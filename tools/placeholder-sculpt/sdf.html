@@ -1,0 +1,25 @@
+<!doctype html><html><head><style>html,body{margin:0;background:transparent}</style></head><body>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { sculpt, colourise, stage } from './sdf.js';
+const cfg = window.__cfg;
+const t0 = performance.now();
+const model = sculpt(cfg.sculpt || {});
+console.log('sculpt ms', Math.round(performance.now() - t0), 'verts', model.labels.length);
+const st = stage({ width: 800, height: 1200, exposure: cfg.exposure ?? 1.0 });
+const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: cfg.rough ?? 0.5, metalness: 0 });
+const mesh = new THREE.Mesh(model.geo, mat);
+st.scene.add(mesh);
+window.__pngs = {};
+for (const s of cfg.shots) {
+  colourise(model, { base: s.base || cfg.base, paint: s.paint || {}, aoStrength: s.ao ?? 1 });
+  st.renderer.setSize(s.width, s.height);
+  st.cam.aspect = s.width / s.height;
+  if (s.bg) st.renderer.setClearColor(s.bg, 1); else st.renderer.setClearColor(0x000000, 0);
+  st.aim(s);
+  st.renderer.render(st.scene, st.cam);
+  window.__pngs[s.name] = st.renderer.domElement.toDataURL('image/png');
+}
+window.__done = true;
+</script></body></html>

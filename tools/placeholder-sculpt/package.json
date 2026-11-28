@@ -1,0 +1,8 @@
+{
+  "name": "bodyx-placeholder-sculpt",
+  "private": true,
+  "description": "Procedural stand-in sculpture used for portfolio renders (not the production model).",
+  "scripts": { "render": "node sdfrender.cjs cfg_final.json out" },
+  "dependencies": { "three": "0.160.0" },
+  "devDependencies": { "playwright": "^1.48.0" }
+}
