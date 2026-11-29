@@ -35,9 +35,9 @@ MACRO = {
 FACE = {
     'head/head-square': 0.75, 'head/head-fat-decr': 0.35, 'head/head-age-decr': 0.25,
     'head/head-scale-vert-decr': 0.15,
-    'chin/chin-bones-incr': 0.8, 'chin/chin-width-incr': 0.45, 'chin/chin-prominent-incr': 0.4,
+    'chin/chin-bones-incr': 0.85, 'chin/chin-width-incr': 0.6, 'chin/chin-prominent-incr': 0.5,
     'chin/chin-height-decr': 0.2, 'chin/chin-cleft-incr': 0.2,
-    'cheek/l-cheek-bones-incr': 0.55, 'cheek/r-cheek-bones-incr': 0.55,
+    'cheek/l-cheek-bones-incr': 0.75, 'cheek/r-cheek-bones-incr': 0.75,
     'cheek/l-cheek-volume-decr': 0.2, 'cheek/r-cheek-volume-decr': 0.2,
     'cheek/l-cheek-inner-decr': 0.15, 'cheek/r-cheek-inner-decr': 0.15,
     'nose/nose-hump-decr': 0.45, 'nose/nose-scale-vert-decr': 0.15, 'nose/nose-width1-decr': 0.2,
@@ -46,9 +46,11 @@ FACE = {
     'eyebrows/eyebrows-trans-down': 0.3, 'eyebrows/eyebrows-angle-down': 0.2, 'forehead/forehead-nubian-incr': 0.15,
     'forehead/forehead-scale-vert-decr': 0.25,
     'eyes/l-eye-height2-decr': 0.35, 'eyes/r-eye-height2-decr': 0.35, 'eyes/l-eye-bag-decr': 0.5, 'eyes/r-eye-bag-decr': 0.5,
-    'eyes/l-eye-corner1-up': 0.2, 'eyes/r-eye-corner1-up': 0.2,
+    'eyes/l-eye-corner1-up': 0.15, 'eyes/r-eye-corner1-up': 0.15,
+    'eyes/l-eye-height1-decr': 0.3, 'eyes/r-eye-height1-decr': 0.3, 'eyes/l-eye-eyefold-down': 0.45, 'eyes/r-eye-eyefold-down': 0.45,
+    'eyes/l-eye-push1-in': 0.3, 'eyes/r-eye-push1-in': 0.3, 'eyebrows/eyebrows-trans-forward': 0.35,
     'mouth/mouth-cupidsbow-incr': 0.4, 'mouth/mouth-lowerlip-volume-incr': 0.3, 'mouth/mouth-upperlip-volume-incr': 0.2,
-    'mouth/mouth-scale-horiz-incr': 0.1, 'mouth/mouth-scale-vert-decr': 0.1,
+    'mouth/mouth-scale-horiz-incr': 0.25, 'mouth/mouth-scale-vert-decr': 0.1,
     'neck/neck-scale-horiz-incr': 0.55, 'neck/neck-scale-depth-incr': 0.35,
 }
 
@@ -205,7 +207,7 @@ def laplace(x, e, deg, it, lam=0.5, w=None):
 # ------------------------------------------------------------------ dense skin mesh
 # hairline height (above the eye centre) around the head
 HL_AZ = [0.00, 0.40, 0.80, 1.05, 1.22, 1.36, 1.46, 1.62, 2.05, 2.35, 2.75, np.pi]
-HL_Y = [0.070, 0.074, 0.050, 0.008, -0.026, -0.026, 0.022, 0.026, 0.020, -0.050, -0.072, -0.078]
+HL_Y = [0.064, 0.066, 0.052, 0.032, 0.006, -0.008, 0.012, 0.030, 0.026, -0.040, -0.070, -0.078]
 HAIR_T = -0.0004   # hair colour starts this far below the hairline; the hair volume starts at it
 
 # head centre (eye-relative), for azimuth/elevation around the skull
@@ -260,6 +262,8 @@ def fields(D):
         q = (rel - E) / np.array([0.030, 0.036, 0.024])
         ear |= (np.einsum('ij,ij->i', q, q) < 1) & (s * rel[:, 0] > 0)
     dh = rel[:, 1] - np.interp(np.abs(az), HL_AZ, HL_Y)
+    # a natural, irregular hairline: low-frequency wobble of a few millimetres
+    dh = dh + 0.004 * np.sin(9 * az + 1.3) + 0.003 * np.sin(23 * az + 0.4)
     dh = np.where(ear, -0.01, dh)
     # brows: thick, slightly arched, low over the eyes
     brows = np.zeros(len(D))
@@ -322,40 +326,67 @@ def noise_at(pts, scale, offset):
 
 H = np.nonzero(hair > 0.001)[0]
 hp = h[H]
-topness = smoothstep(0.30, 0.85, np.sin(el[H]))          # 0 on the sides/back, 1 on top
 fw = front_w[H]
+sel = np.sin(el[H])
+crown = smoothstep(0.10, 0.80, sel)
 
-# volume: full on top with a lifted front (textured quiff), faded short sides and back
-crown = smoothstep(0.10, 0.80, np.sin(el[H]))
-thick = (0.0050 + 0.0060 * smoothstep(-0.4, 0.4, -np.cos(az[H]))           # a little more at the back
-         + 0.0170 * crown * (0.55 + 0.45 * fw)
-         + 0.0040 * smoothstep(0.10, 0.50, np.sin(el[H])) * (1 - smoothstep(0.75, 0.95, np.sin(el[H])))  # fuller upper sides
-         + 0.0060 * smoothstep(0.35, 0.80, np.sin(el[H])) * smoothstep(0.70, 0.98, fw))
-fade = 0.20 + 0.80 * smoothstep(0.0, 0.024, dh[H])                         # tapered edge on sides/back
-fade = np.maximum(fade, smoothstep(0.85, 0.97, fw) * smoothstep(0.0, 0.006, dh[H]))  # crisp front edge
-thick *= fade
-thick += 0.0060 * noise_at(hp, [1 / 0.045] * 3, (3.1, 7.7, 1.3)) * crown  # big soft waves on top
-
-# locks: anisotropic noise, long along the strands (front-back on top, downward on the sides);
-# the zero set of the noise gives the grooves between locks, the wave warp makes them wavy
-waveT = 0.008 * np.sin(2 * np.pi * hp[:, 2] / 0.040 + 6.0 * noise_at(hp, [1 / 0.05] * 3, (9, 2, 5)))
-qT = np.stack([hp[:, 0] + waveT, hp[:, 1], hp[:, 2]], 1)
-nT = noise_at(qT, [1 / 0.016, 1 / 0.030, 1 / 0.048], (1.7, 4.2, 8.9))
-waveS = 0.004 * np.sin(2 * np.pi * hp[:, 1] / 0.030 + 4.0 * noise_at(hp, [1 / 0.04] * 3, (5, 1, 3)))
-lat = np.where(np.abs(hp[:, 0]) > np.abs(hp[:, 2]), hp[:, 2], hp[:, 0])   # across the strands on the sides
-qS = np.stack([lat + waveS, hp[:, 1], np.abs(hp[:, 0]) + np.abs(hp[:, 2])], 1)
-nS = noise_at(qS, [1 / 0.011, 1 / 0.032, 1 / 0.03], (6.3, 0.4, 2.2))
-g = np.abs(topness * nT + (1 - topness) * nS)
-locks = smoothstep(0.0, 0.30, g) - 0.6
-amp = 0.0012 + 0.0052 * crown
-disp = np.zeros(len(D))
-disp[H] = hair[H] * (thick + amp * locks)
-
-# displacement direction: heavily smoothed normals so locks do not fold over each other
+# smoothed normals: displacement direction and local frames for the curls
 Ns = laplace(N, e, deg, 20)
 Ns /= np.linalg.norm(Ns, axis=1, keepdims=True)
+
+# base volume: full and rounded on top, shorter on the sides and the back
+thick = (0.0050 + 0.0070 * smoothstep(-0.4, 0.4, -np.cos(az[H]))
+         + 0.0220 * smoothstep(0.15, 0.95, sel) * (0.6 + 0.4 * fw)
+         + 0.0070 * smoothstep(0.05, 0.45, sel) * (1 - smoothstep(0.70, 0.95, sel)))   # round, wide silhouette
+fade = 0.12 + 0.88 * smoothstep(0.0, 0.022, dh[H])
+fade = np.maximum(fade, smoothstep(0.85, 0.97, fw) * smoothstep(0.0, 0.005, dh[H]))
+thick *= fade
+thick += 0.0035 * noise_at(hp, [1 / 0.05] * 3, (3.1, 7.7, 1.3)) * crown
+
+# curls (reference: dark, voluminous, curly): clumps scattered over the scalp with jittered-grid
+# sampling, bigger and taller on top, small and tight on the sides and nape. Each clump is a
+# rounded mound with a spiral of strand grooves around its centre; taking the highest mound per
+# vertex leaves crevices where clumps meet.
+rng = np.random.default_rng(7)
+big = crown > 0.45
+seeds = []
+for zone, vox in ((big, 0.0170), (~big, 0.0115)):
+    idx = np.nonzero(zone)[0]
+    key = np.floor((hp[idx] + rng.uniform(0, vox, 3)) / vox).astype(np.int64)
+    perm = rng.permutation(len(idx))
+    _, first = np.unique(key[perm], axis=0, return_index=True)
+    seeds.append(idx[perm[first]])
+seeds = np.concatenate(seeds)
+S_p = hp[seeds]
+S_n = Ns[H][seeds]
+S_R = np.where(crown[seeds] > 0.45, 0.0135, 0.0090)
+S_A = (0.0045 + 0.0050 * crown[seeds]) * rng.uniform(0.8, 1.2, len(seeds))
+S_ph = rng.uniform(0, 2 * np.pi, len(seeds))
+S_hand = rng.choice([-1.0, 1.0], len(seeds))
+up = np.array([0.0, 1.0, 0.0])
+S_t1 = np.cross(S_n, up)
+S_t1[np.linalg.norm(S_t1, axis=1) < 1e-6] = [1.0, 0.0, 0.0]
+S_t1 /= np.linalg.norm(S_t1, axis=1, keepdims=True)
+S_t2 = np.cross(S_n, S_t1)
+curl = np.zeros(len(H))
+for c0 in range(0, len(H), 4000):
+    q = hp[c0:c0 + 4000]
+    dd = np.linalg.norm(q[:, None, :] - S_p[None, :, :], axis=2)          # (chunk, seeds)
+    rho = dd / S_R[None, :]
+    mound = S_A[None, :] * np.sqrt(np.clip(1 - rho ** 2, 0, 1))
+    j = mound.argmax(1)
+    rows = np.arange(len(q))
+    v = q - S_p[j]
+    th = np.arctan2((v * S_t2[j]).sum(1), (v * S_t1[j]).sum(1)) * S_hand[j]
+    r = np.clip(rho[rows, j], 0, 1)
+    spiral = np.cos(th + 2 * np.pi * 1.2 * r + S_ph[j]) * 4 * r * (1 - r)    # strand grooves
+    curl[c0:c0 + 4000] = mound[rows, j] + 0.30 * S_A[j] * spiral
+print('curls', len(seeds))
+disp = np.zeros(len(D))
+disp[H] = hair[H] * (thick + curl - 0.0035 * crown)
+
 X = D + Ns * disp[:, None]
-X = laplace(X, e, deg, 2, lam=0.4, w=hair)                  # soften noise spikes on the hair only
+X = laplace(X, e, deg, 1, lam=0.3, w=hair)                  # soften the sharpest crevices
 X = X + Ns * (0.0005 * (label('brows') > 0.25))[:, None]                        # brows sit just proud of the skin
 
 # ------------------------------------------------------------------ materials + export

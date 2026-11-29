@@ -1,6 +1,6 @@
 # Anatomy model licence and attribution
 
-The files in `Assets/Anatomy/` (`body.bxm`, `body_athlete.bxm`, `catalog.json`, `catalog_athlete.json`, `fibre_albedo.png`, `fibre_normal.png`) are a derivative work. They are distributed under the **Creative Commons Attribution-ShareAlike 4.0 International** licence (https://creativecommons.org/licenses/by-sa/4.0/).
+The files in `Assets/Anatomy/` (`body.bxm`, `body_athlete.bxm`, `catalog.json`, `catalog_athlete.json`, `fibre_albedo.png`, `fibre_normal.png`) and the studio renders in `Assets/Hero/` (frames, muscle-ID maps, `hero_regions.json`) are a derivative work. They are distributed under the **Creative Commons Attribution-ShareAlike 4.0 International** licence (https://creativecommons.org/licenses/by-sa/4.0/).
 
 They are derived from:
 

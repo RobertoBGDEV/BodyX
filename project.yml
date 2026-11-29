@@ -29,6 +29,8 @@ targets:
       - path: Shared
       - path: Assets/Anatomy
         buildPhase: resources
+      - path: Assets/Hero
+        buildPhase: resources
       - path: Content
         buildPhase: resources
     dependencies:

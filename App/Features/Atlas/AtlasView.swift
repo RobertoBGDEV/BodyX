@@ -14,14 +14,28 @@ struct AtlasView: View {
         Binding(get: { app.selectedId != nil }, set: { if !$0 { app.select(nil, fly: false) } })
     }
 
+    private var targetSheetBinding: Binding<Bool> {
+        Binding(get: { app.selectedTarget != nil }, set: { if !$0 { app.selectTarget(nil) } })
+    }
+
+    private var heroAssets: HeroAssets? { app.atlasMode == .hero ? app.hero : nil }
+
     var body: some View {
         ZStack(alignment: .top) {
-            SculptureView(controller: sculpture)
-                .ignoresSafeArea()
-                .accessibilityLabel("Interactive 3D muscle sculpture. Use the Muscles list for a non-visual alternative.")
+            if let hero = heroAssets {
+                LinearGradient(colors: [Theme.plaster, Color(hex: 0xE3E6EA)], startPoint: .top, endPoint: .bottom)
+                    .ignoresSafeArea()
+                HeroView(assets: hero, bottomInset: app.selectedTarget == nil ? 0 : 330)
+                    .padding(.top, 70)
+                    .ignoresSafeArea(edges: .bottom)
+            } else {
+                SculptureView(controller: sculpture)
+                    .ignoresSafeArea()
+                    .accessibilityLabel("Interactive 3D muscle sculpture. Use the Muscles list for a non-visual alternative.")
 
-            if !sculpture.isLoaded {
-                LoadingSculpture(progress: sculpture.loadProgress, error: sculpture.loadError ?? app.loadError)
+                if !sculpture.isLoaded {
+                    LoadingSculpture(progress: sculpture.loadProgress, error: sculpture.loadError ?? app.loadError)
+                }
             }
 
             VStack(spacing: 0) {
@@ -33,7 +47,7 @@ struct AtlasView: View {
                 .padding(.trailing, 14)
                 .padding(.top, 10)
                 Spacer()
-                if app.selectedId == nil && sculpture.isLoaded {
+                if app.selectedId == nil && app.selectedTarget == nil && (heroAssets != nil || sculpture.isLoaded) {
                     groupChips
                         .padding(.bottom, 12)
                 }
@@ -42,6 +56,16 @@ struct AtlasView: View {
         .sheet(isPresented: sheetBinding) {
             if let id = app.selectedId {
                 StructureSheet(structureId: id)
+                    .environmentObject(app)
+                    .presentationDetents([.height(330), .medium, .large], selection: $detent)
+                    .presentationBackgroundInteraction(.enabled(upThrough: .medium))
+                    .presentationCornerRadius(30)
+                    .presentationDragIndicator(.visible)
+            }
+        }
+        .sheet(isPresented: targetSheetBinding) {
+            if let t = app.selectedTarget {
+                TargetSheet(targetId: t)
                     .environmentObject(app)
                     .presentationDetents([.height(330), .medium, .large], selection: $detent)
                     .presentationBackgroundInteraction(.enabled(upThrough: .medium))
@@ -79,7 +103,9 @@ struct AtlasView: View {
         HStack(alignment: .center) {
             VStack(alignment: .leading, spacing: 2) {
                 Text("BodyX").font(Theme.display(32))
-                Text("ATLAS · \(app.catalog?.structures.filter(\.isSelectable).count ?? 0) STRUCTURES")
+                Text(heroAssets != nil
+                     ? "ATLAS · \(app.hero?.manifest.regions.filter(\.visible).count ?? 0) MUSCLES"
+                     : "ATLAS · \(app.catalog?.structures.filter(\.isSelectable).count ?? 0) STRUCTURES")
                     .font(Theme.mono(10, weight: .medium)).tracking(1.8)
                     .foregroundStyle(Theme.secondaryText)
             }
@@ -102,8 +128,34 @@ struct AtlasView: View {
         .padding(.top, 8)
     }
 
+    @ViewBuilder
     private var toolColumn: some View {
+        if heroAssets != nil {
+            VStack(spacing: 6) {
+                ToolButton(icon: "rotate.3d", label: "Interactive 3D anatomy") {
+                    app.selectTarget(nil)
+                    app.atlasMode = .sculpture
+                }
+                ToolButton(icon: "arrow.counterclockwise", label: "Reset view") {
+                    app.selectTarget(nil)
+                }
+            }
+            .padding(6)
+            .glassSurface(cornerRadius: 28)
+            .foregroundStyle(Theme.ink)
+        } else {
+            sculptureTools
+        }
+    }
+
+    private var sculptureTools: some View {
         VStack(spacing: 6) {
+            if app.hero != nil {
+                ToolButton(icon: "photo.artframe", label: "Studio view") {
+                    app.select(nil, fly: false)
+                    app.atlasMode = .hero
+                }
+            }
             ToolButton(icon: sculpture.isShowingBack ? "person.fill.turn.left" : "person.fill.turn.right",
                        label: sculpture.isShowingBack ? "Show front" : "Show back") {
                 sculpture.isShowingBack ? sculpture.showFront() : sculpture.showBack()

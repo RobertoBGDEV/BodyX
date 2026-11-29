@@ -1,22 +1,23 @@
 # BodyX
 
-A sculpted 3D body you can touch. Tap any muscle and the camera flies in. The muscle glows, and a glass sheet explains what it does and which exercises train it. Open an exercise for an evidence-graded, phase-by-phase breakdown: scrub the rep and the sculpture re-tints along each muscle's activation curve.
+A sculpted body you can touch. The home screen is a studio sculpture: drag to turn it, tap a muscle and it lights up, the view zooms in, and a glass sheet shows which exercises train it. Behind it sits a full 3D anatomy with layers, the skeleton and AR. Open an exercise for an evidence-graded, phase-by-phase breakdown: scrub the rep and the sculpture re-tints along each muscle's activation curve.
 
 Native iPhone app (SwiftUI + RealityKit), with a web preview of the same sculpture.
 
 | | |
 |---|---|
-| **Models** | Two switchable sculptures: **Sculpted athlete** (default: a realistic head built to the character reference sheet: square jaw, thick brows, dark wavy hair that is full on top and short on the sides, skin and eye colours from its palette. It sits on a stronger build with bulked superficial muscles, after the Military Press reference boards) and **Anatomical** (the full écorché: skull, face and eye muscles) |
+| **Studio view** (home) | A pre-rendered studio turntable of the sculpture (36 angles, Military Press board style) with a pixel-exact muscle map under every frame. Taps, highlights and heat maps are per pixel, at gym level: 35 tappable training targets. See [docs/HERO_PIPELINE.md](docs/HERO_PIPELINE.md). |
+| **Models** | Two switchable sculptures: **Sculpted athlete** (default: a realistic head after the character reference sheet: square jaw, deep-set eyes, thick brows, dark voluminous curly hair. It sits on a stronger build with bulked superficial muscles, after the Military Press reference boards) and **Anatomical** (the full écorché: skull, face and eye muscles) |
 | **Sculpture** | 786 anatomical structures from real anatomy (Z-Anatomy / BodyParts3D): 464 muscles, tendons and key aponeuroses, 269 bones and the eyes. About 1.23M triangles, with per-muscle fibre direction and a tiling fibre normal map, so striations follow each muscle's real fibres. |
 | **Interaction** | Exact triangle picking, a fly-to camera along the tapped surface, layer peeling (superficial → deepest), isolate, skeleton toggle, orbit, pan and pinch |
 | **Content** | 43 training targets mapped onto the anatomy, 70 exercises, 7 Exercise Labs (activation curves, phases, modelled share, evidence grade) and 13 cited studies |
 | **App** | Atlas · Library · Train (SwiftData log, rest timer, Live Activity) · Progress (weekly volume / recovery painted on the body) · Ask (on-device Apple Intelligence where available) · AR placement · widget |
 
 <p align="center">
-  <img src="docs/images/athlete_front.jpg" width="24%" alt="Sculpted athlete, front">
-  <img src="docs/images/athlete_head.jpg" width="24%" alt="Sculpted athlete head, front">
-  <img src="docs/images/athlete_head_tq.jpg" width="24%" alt="Sculpted athlete head, three-quarter view">
-  <img src="docs/images/athlete_bust.jpg" width="24%" alt="Sculpted athlete bust">
+  <img src="docs/images/studio_front.jpg" width="24%" alt="Studio sculpture, front">
+  <img src="docs/images/studio_back.jpg" width="24%" alt="Studio sculpture, back">
+  <img src="docs/images/studio_tap.jpg" width="24%" alt="Tap the side delt: it lights up and the view zooms in">
+  <img src="docs/images/studio_chip.jpg" width="24%" alt="Pick Hamstrings: the sculpture turns to the back and zooms in">
 </p>
 <p align="center">
   <img src="docs/images/front.jpg" width="24%" alt="Sculpture, front">
@@ -48,7 +49,8 @@ In Xcode, select the **BodyX** target, then **Signing & Capabilities**, and pick
 
 ```bash
 python3 -m http.server 8000      # from the repo root
-# open http://localhost:8000/web/   (athlete)  ·  /web/?model=anatomical  (écorché)
+# open http://localhost:8000/web/hero.html   (studio view, like the app's home)
+#      http://localhost:8000/web/             (3D athlete)  ·  /web/?model=anatomical  (écorché)
 ```
 
 The preview loads the same `Assets/Anatomy/body.bxm` the app ships. Tap a muscle to fly in, use DEPTH to peel layers, and search by name.
@@ -62,8 +64,10 @@ Packages/BodyXCore/     Pure-Swift core: BXM decoder, catalog, content, picking 
 Widgets/                Muscle-of-the-day widget + rest-timer Live Activity
 Shared/                 ActivityKit attributes shared by app + widget
 Assets/Anatomy/         body.bxm (mesh pack), catalog.json, fibre textures   ← CC BY-SA 4.0 (see LICENSE-ANATOMY.md)
+Assets/Hero/            studio frames (WebP), muscle-ID maps (PNG), hero_regions.json  ← CC BY-SA 4.0
 Content/content.json    Targets, exercises, labs, studies                   ← built by tools/content/build_content.py
 tools/anatomy-pipeline/ Blender (bpy) pipeline that builds the sculpture from Z-Anatomy
+tools/render/           Studio turntable + muscle-ID maps (Cycles), packed into Assets/Hero
 tools/content/          Content source + validator
 web/                    three.js preview viewer (bxm.js decoder shares the app's format)
 docs/PLAN.md            Product plan and research
@@ -84,6 +88,11 @@ git clone --filter=blob:none --no-checkout https://github.com/makehumancommunity
 .venv/bin/python tools/anatomy-pipeline/make_head.py -- mh/makehuman/data Assets/Anatomy/body.bxm build/head
 .venv/bin/python tools/anatomy-pipeline/build_model.py -- za/Z-Anatomy/Startup.blend build/athlete --variant athlete --head build/head
 cp build/athlete/body.bxm Assets/Anatomy/body_athlete.bxm && cp build/athlete/catalog.json Assets/Anatomy/catalog_athlete.json
+
+# Studio view: render the turntable + ID maps, then pack them for the app and the web preview
+.venv/bin/python tools/render/render_hero.py -- --bxm Assets/Anatomy/body_athlete.bxm --catalog Assets/Anatomy/catalog_athlete.json \
+  --content Content/content.json --textures Assets/Anatomy --head build/head --out build/hero --frames 36 --size 720x1280 --samples 40
+python3 tools/render/pack_hero.py build/hero Assets/Hero
 ```
 
 The pipeline welds and smooths each mesh, peels the body with ray casts to find each structure's layer, decimates to a per-layer budget, and computes a fibre parameterisation per muscle (curved centreline, flat-sheet or fan mode, with direction hints for pecs, lats, traps, deltoid heads, obliques, glutes…). It then writes the compact `BXM1` mesh pack.

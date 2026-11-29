@@ -14,6 +14,39 @@ final class AppModel: ObservableObject {
 
     /// Currently selected structure id on the atlas.
     @Published var selectedId: String?
+
+    /// Home view: the pre-rendered hero sculpture (default) or the interactive 3D sculpture.
+    enum AtlasMode: String { case hero, sculpture }
+    @Published var atlasMode: AtlasMode = AtlasMode(rawValue: UserDefaults.standard.string(forKey: "atlasMode") ?? "") ?? .hero {
+        didSet { UserDefaults.standard.set(atlasMode.rawValue, forKey: "atlasMode") }
+    }
+    /// The pre-rendered turntable + muscle-ID maps (nil if the app was built without them).
+    lazy var hero: HeroAssets? = HeroAssets()
+    /// Selected training target on the hero view.
+    @Published var selectedTarget: String?
+    /// Colours painted on the hero view, by training target id.
+    @Published private(set) var heroTints: [String: UIColor] = [:]
+    /// Bumped to ask the hero view to spin to and zoom on a target.
+    struct HeroFocus: Equatable { let target: String; let nonce: Int }
+    @Published private(set) var heroFocus: HeroFocus?
+
+    func heroTintsByIndex() -> [Int: UIColor] {
+        guard let hero else { return [:] }
+        var out: [Int: UIColor] = [:]
+        for (t, c) in heroTints { if let r = hero.regionsByTarget[t] { out[r.index] = c } }
+        return out
+    }
+
+    /// Selects a training target on the hero view (both sides light up) and spins to it.
+    func selectTarget(_ id: String?, focus: Bool = true) {
+        selectedTarget = id
+        heroTints = id.map { [$0: Theme.uiEmber] } ?? [:]
+        if let id, focus { heroFocus = HeroFocus(target: id, nonce: (heroFocus?.nonce ?? 0) + 1) }
+    }
+
+    private func targets(inGroupTrainable group: String) -> [String] {
+        library?.targets(inGroup: group).map(\.id) ?? []
+    }
     @Published var tab: AppTab = .atlas
 
     private(set) var structureIndex: StructureIndex?
@@ -103,6 +136,7 @@ final class AppModel: ObservableObject {
     func paintSelection() {
         guard let s = structure(selectedId) else {
             sculpture.clearTints()
+            if selectedTarget == nil { heroTints = [:] }
             return
         }
         var map: [String: UIColor] = [s.id: Theme.uiEmber]
@@ -114,24 +148,30 @@ final class AppModel: ObservableObject {
     func paint(exercise: Exercise) {
         guard let library else { return }
         var map: [String: UIColor] = [:]
+        var hero: [String: UIColor] = [:]
         for (target, weight) in library.emphasis(for: exercise) {
             let c = Theme.uiMuscle.mixed(with: Theme.uiEmber, amount: CGFloat(weight >= 1 ? 1 : weight >= 0.5 ? 0.6 : 0.3))
             for id in structureIds(forTarget: target) { map[id] = c }
+            hero[target] = Theme.uiEmber.withAlphaComponent(CGFloat(weight >= 1 ? 1 : weight >= 0.5 ? 0.65 : 0.35))
         }
         sculpture.setTints(map)
+        heroTints = hero
     }
 
     /// Paints a lab at a point of the movement: each target in its spectrum colour,
     /// intensity following the activation curve.
     func paint(lab: ExerciseLab, at x: Double) {
         var map: [String: UIColor] = [:]
+        var hero: [String: UIColor] = [:]
         for (i, series) in lab.activation.series.enumerated() {
             let v = lab.activation.value(target: series.target, at: x) ?? 0
             let base = Theme.uiSpectrum[i % Theme.uiSpectrum.count]
             let c = Theme.uiMuscle.mixed(with: base, amount: CGFloat(0.15 + 0.85 * min(v / 90, 1)))
             for id in structureIds(forTarget: series.target) { map[id] = c }
+            hero[series.target] = base.withAlphaComponent(CGFloat(0.2 + 0.8 * min(v / 90, 1)))
         }
         sculpture.setTints(map)
+        heroTints = hero
     }
 
     func color(forSeries index: Int) -> Color { Theme.spectrum[index % Theme.spectrum.count] }
@@ -140,23 +180,29 @@ final class AppModel: ObservableObject {
     func paintHeat(groupSets: [String: Double]) {
         guard let idx = structureIndex else { return }
         var map: [String: UIColor] = [:]
+        var hero: [String: UIColor] = [:]
         for (group, structures) in idx.byGroup where BodyGroup.named(group).trainable {
             let c = Theme.heatColor(TrainingAnalytics.heat(sets: groupSets[group] ?? 0))
             for s in structures where s.tissue == .muscle { map[s.id] = c }
+            for t in targets(inGroupTrainable: group) { hero[t] = c }
         }
         sculpture.setTints(map)
+        heroTints = hero
     }
 
     /// Paints recovery (dark = fatigued, light = fresh).
     func paintRecovery(_ recovery: [String: Double]) {
         guard let idx = structureIndex else { return }
         var map: [String: UIColor] = [:]
+        var hero: [String: UIColor] = [:]
         for (group, structures) in idx.byGroup where BodyGroup.named(group).trainable {
             let r = recovery[group] ?? 1
             let c = UIColor(hex: 0x3A3F47).mixed(with: UIColor(hex: 0xE9F2EE), amount: CGFloat(r))
             for s in structures where s.tissue == .muscle { map[s.id] = c }
+            for t in targets(inGroupTrainable: group) { hero[t] = c }
         }
         sculpture.setTints(map)
+        heroTints = hero
     }
 
     // MARK: - Selection
@@ -168,6 +214,14 @@ final class AppModel: ObservableObject {
     }
 
     func selectGroup(_ group: String) {
+        if atlasMode == .hero, hero != nil, let first = library?.targets(inGroup: group).first {
+            selectedTarget = first.id
+            var tints: [String: UIColor] = [:]
+            for t in targets(inGroupTrainable: group) { tints[t] = Theme.uiEmber }
+            heroTints = tints
+            heroFocus = HeroFocus(target: first.id, nonce: (heroFocus?.nonce ?? 0) + 1)
+            return
+        }
         let ids = structureIds(forGroup: group)
         guard let first = ids.first else { return }
         selectedId = first
