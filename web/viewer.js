@@ -21,7 +21,7 @@ const GROUP_NAMES = {
 const COLORS = { muscle: 0xa6a9b0, tendon: 0xdad6cc, connective: 0xdad6cc, bone: 0xd8d3c6, eye: 0xc4c6cb, ember: 0xff5a1f,
   // sculpted athlete head (character reference sheet palette)
   skin: 0xc9a98f, hair: 0x1b1b1b, brows: 0x241b16, lips: 0xb87373, sclera: 0xece8e2, iris: 0x3b2a21, pupil: 0x0a0a0a };
-const ROUGHNESS = { bone: 0.72, eye: 0.3, skin: 0.55, muscle: 0.52, hair: 0.45, brows: 0.7, lips: 0.45, sclera: 0.25, iris: 0.2, pupil: 0.1 };
+const ROUGHNESS = { bone: 0.72, eye: 0.3, skin: 0.55, muscle: 0.52, hair: 0.6, brows: 0.7, lips: 0.45, sclera: 0.25, iris: 0.2, pupil: 0.1 };
 const FIXED_KINDS = new Set(['hair', 'brows', 'lips', 'sclera', 'iris', 'pupil']); // never tinted
 
 const canvasHost = document.body;

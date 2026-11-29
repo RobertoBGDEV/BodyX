@@ -18,6 +18,7 @@ Writes head_skin.obj and head_eyes.obj (Blender coordinates: Z up, front = -Y, m
 import sys, os
 import numpy as np
 import bpy
+import bmesh
 from mathutils import Vector, noise as mnoise
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -202,62 +203,115 @@ def laplace(x, e, deg, it, lam=0.5, w=None):
 
 
 # ------------------------------------------------------------------ dense skin mesh
+# hairline height (above the eye centre) around the head
+HL_AZ = [0.00, 0.40, 0.80, 1.05, 1.22, 1.36, 1.46, 1.62, 2.05, 2.35, 2.75, np.pi]
+HL_Y = [0.070, 0.074, 0.050, 0.008, -0.026, -0.026, 0.022, 0.026, 0.020, -0.050, -0.072, -0.078]
+HAIR_T = -0.0004   # hair colour starts this far below the hairline; the hair volume starts at it
+
+# head centre (eye-relative), for azimuth/elevation around the skull
+relb = Ph - a_eye
+cranb = relb[relb[:, 1] > 0.03]
+C = np.array([0.0, 0.025, (cranb[:, 2].max() + cranb[:, 2].min()) / 2])
+hb = relb - C
+dhb = relb[:, 1] - np.interp(np.abs(np.arctan2(hb[:, 0], hb[:, 2])), HL_AZ, HL_Y)
+
 base = make('head_base', Ph, faces)
+# The MakeHuman cranium is much coarser than the face: split the scalp once more before the
+# Catmull-Clark pass so the hair gets the same density as the face.
+bm = bmesh.new()
+bm.from_mesh(base.data)
+bm.verts.ensure_lookup_table()
+scalp = dhb > -0.025
+cut = [ed for ed in bm.edges if scalp[ed.verts[0].index] and scalp[ed.verts[1].index]]
+bmesh.ops.subdivide_edges(bm, edges=cut, cuts=1, use_grid_fill=True)
+bm.to_mesh(base.data)
+bm.free()
 D, polys, N = subdivided(base, 2)
 e, deg = neighbours(len(D), polys)
 print('dense head', len(D), 'verts', len(polys), 'quads')
 
-rel = D - a_eye
 eyeL = P[eyeL_v].mean(0) - a_eye
 eyeR = P[eyeR_v].mean(0) - a_eye
 mouth = P[mouth_v].mean(0) - a_eye
-
-# head-centred spherical coordinates (az 0 = front, +-pi = back; el up from the ear plane)
-cran = rel[rel[:, 1] > 0.03]
-C = np.array([0.0, 0.025, (cran[:, 2].max() + cran[:, 2].min()) / 2])
-h = rel - C
-az = np.arctan2(h[:, 0], h[:, 2])
-aaz = np.abs(az)
-el = np.arctan2(h[:, 1], np.hypot(h[:, 0], h[:, 2]))
-front_w = (np.cos(az) + 1) / 2
+rel = D - a_eye
 
 # ears: the vertices that stand out sideways at ear height, plus a margin
-ear = np.zeros(len(D), bool)
+EARS = []
 for s in (1, -1):
     band = (rel[:, 1] > -0.05) & (rel[:, 1] < 0.025) & (s * rel[:, 0] > 0)
     idx = np.nonzero(band)[0]
     outer = idx[np.argsort(-s * rel[idx, 0])[:120]]
     E = rel[outer].mean(0)
     E[0] -= s * 0.010
-    q = (rel - E) / np.array([0.030, 0.036, 0.024])
-    ear |= (np.einsum('ij,ij->i', q, q) < 1) & (s * rel[:, 0] > 0)
+    EARS.append((s, E))
     print('ear', 'L' if s > 0 else 'R', E.round(3), 'az %.2f' % np.arctan2(E[0] - C[0], E[2] - C[2]))
 
-# hairline height (above the eye centre) around the head
-HL_AZ = [0.00, 0.40, 0.80, 1.05, 1.22, 1.36, 1.46, 1.62, 2.05, 2.35, 2.75, np.pi]
-HL_Y = [0.070, 0.074, 0.050, 0.008, -0.026, -0.026, 0.022, 0.026, 0.020, -0.050, -0.072, -0.078]
-hairline = np.interp(aaz, HL_AZ, HL_Y)
-dh = rel[:, 1] - hairline
-hair = smoothstep(0.0, 0.006, dh) * (~ear)                  # displacement weight
-hair_mat = (dh > -0.0008) & (~ear)                           # every displaced vertex is hair-coloured
 
-# brows: thick, slightly arched, low over the eyes
-brows = np.zeros(len(D))
-for eye in (eyeL, eyeR):
-    s = np.sign(eye[0]) if eye[0] != 0 else 1.0
-    u = (s * rel[:, 0] - 0.0095) / 0.047
-    uc = np.clip(u, 0, 1)
-    yb = eye[1] + 0.0150 + 0.0040 * np.sin(np.pi * uc * 0.85) - 0.0040 * uc
-    th = 0.0090 * (1 - uc) ** 0.7 + 0.0030 * uc
-    m = 1 - smoothstep(th * 0.5 - 0.0008, th * 0.5 + 0.0008, np.abs(rel[:, 1] - yb))
-    m = m * smoothstep(-0.10, 0.0, u) * (1 - smoothstep(0.92, 1.05, u))
-    m = m * (rel[:, 2] > eye[2] - 0.015)
-    brows = np.maximum(brows, m)
 
-# lips: mouth-centred ellipse on the front of the face
-ly = np.where(rel[:, 1] > mouth[1], (rel[:, 1] - mouth[1]) / 0.0078, (mouth[1] - rel[:, 1]) / 0.0095)
-lx = (rel[:, 0] - mouth[0]) / 0.0255
-lips = (1 - smoothstep(0.75, 1.05, np.sqrt(lx ** 2 + ly ** 2))) * (rel[:, 2] > mouth[2] - 0.004)
+def fields(D):
+    """Region fields on the dense mesh: head-centred angles, hair (signed height over the
+    hairline, negative on the ears), brow and lip masks."""
+    rel = D - a_eye
+    h = rel - C
+    az = np.arctan2(h[:, 0], h[:, 2])                        # 0 = front, +-pi = back
+    el = np.arctan2(h[:, 1], np.hypot(h[:, 0], h[:, 2]))     # up from the ear plane
+    ear = np.zeros(len(D), bool)
+    for s, E in EARS:
+        q = (rel - E) / np.array([0.030, 0.036, 0.024])
+        ear |= (np.einsum('ij,ij->i', q, q) < 1) & (s * rel[:, 0] > 0)
+    dh = rel[:, 1] - np.interp(np.abs(az), HL_AZ, HL_Y)
+    dh = np.where(ear, -0.01, dh)
+    # brows: thick, slightly arched, low over the eyes
+    brows = np.zeros(len(D))
+    for eye in (eyeL, eyeR):
+        s = np.sign(eye[0]) if eye[0] != 0 else 1.0
+        u = (s * rel[:, 0] - 0.0095) / 0.047
+        uc = np.clip(u, 0, 1)
+        yb = eye[1] + 0.0150 + 0.0040 * np.sin(np.pi * uc * 0.85) - 0.0040 * uc
+        th = 0.0090 * (1 - uc) ** 0.7 + 0.0030 * uc
+        m = 1 - smoothstep(th * 0.5 - 0.0008, th * 0.5 + 0.0008, np.abs(rel[:, 1] - yb))
+        m = m * smoothstep(-0.10, 0.0, u) * (1 - smoothstep(0.92, 1.05, u))
+        m = m * (rel[:, 2] > eye[2] - 0.015)
+        brows = np.maximum(brows, m)
+    # lips: mouth-centred ellipse on the front of the face
+    ly = np.where(rel[:, 1] > mouth[1], (rel[:, 1] - mouth[1]) / 0.0078, (mouth[1] - rel[:, 1]) / 0.0095)
+    lx = (rel[:, 0] - mouth[0]) / 0.0255
+    lips = (1 - smoothstep(0.75, 1.05, np.sqrt(lx ** 2 + ly ** 2))) * (rel[:, 2] > mouth[2] - 0.004)
+    return dict(rel=rel, h=h, az=az, el=el, dh=dh, hair=dh - HAIR_T, brows=brows - 0.5, lips=lips - 0.5)
+
+
+# Snap the vertices nearest each material border onto the border itself (the zero line of the
+# region's field), so the colour edges follow smooth curves instead of the quad grid's stairs.
+ue = e[e[:, 0] < e[:, 1]]
+snapped = {}
+for name in ('hair', 'brows', 'lips'):
+    f = fields(D)[name]
+    a, b = ue[:, 0], ue[:, 1]
+    cross = (f[a] > 0) != (f[b] > 0)
+    a, b = a[cross], b[cross]
+    s = f[a] / (f[a] - f[b])
+    pt = D[a] + s[:, None] * (D[b] - D[a])
+    who = np.where(s < 0.5, a, b)
+    acc = np.zeros_like(D)
+    cnt = np.zeros(len(D))
+    np.add.at(acc, who, pt)
+    np.add.at(cnt, who, 1)
+    moved = cnt > 0
+    D[moved] = acc[moved] / cnt[moved][:, None]
+    snapped[name] = moved
+    print('snapped', name, int(moved.sum()), 'border vertices')
+
+F_ = fields(D)
+rel, h, az, el = F_['rel'], F_['h'], F_['az'], F_['el']
+aaz = np.abs(az)
+front_w = (np.cos(az) + 1) / 2
+dh = F_['dh']
+hair = smoothstep(0.0, 0.006, dh)                                  # hair volume weight
+
+
+def label(name):
+    """Per-vertex material label: 1 inside, 0 outside, 0.5 on the snapped border."""
+    return np.where(snapped[name], 0.5, (F_[name] > 0).astype(float))
 
 
 # ------------------------------------------------------------------ hair sculpt
@@ -280,7 +334,7 @@ thick = (0.0050 + 0.0060 * smoothstep(-0.4, 0.4, -np.cos(az[H]))           # a l
 fade = 0.20 + 0.80 * smoothstep(0.0, 0.024, dh[H])                         # tapered edge on sides/back
 fade = np.maximum(fade, smoothstep(0.85, 0.97, fw) * smoothstep(0.0, 0.006, dh[H]))  # crisp front edge
 thick *= fade
-thick += 0.0045 * noise_at(hp, [1 / 0.045] * 3, (3.1, 7.7, 1.3)) * crown  # big soft waves on top
+thick += 0.0060 * noise_at(hp, [1 / 0.045] * 3, (3.1, 7.7, 1.3)) * crown  # big soft waves on top
 
 # locks: anisotropic noise, long along the strands (front-back on top, downward on the sides);
 # the zero set of the noise gives the grooves between locks, the wave warp makes them wavy
@@ -293,7 +347,7 @@ qS = np.stack([lat + waveS, hp[:, 1], np.abs(hp[:, 0]) + np.abs(hp[:, 2])], 1)
 nS = noise_at(qS, [1 / 0.011, 1 / 0.032, 1 / 0.03], (6.3, 0.4, 2.2))
 g = np.abs(topness * nT + (1 - topness) * nS)
 locks = smoothstep(0.0, 0.30, g) - 0.6
-amp = 0.0010 + 0.0036 * crown
+amp = 0.0012 + 0.0052 * crown
 disp = np.zeros(len(D))
 disp[H] = hair[H] * (thick + amp * locks)
 
@@ -302,7 +356,7 @@ Ns = laplace(N, e, deg, 20)
 Ns /= np.linalg.norm(Ns, axis=1, keepdims=True)
 X = D + Ns * disp[:, None]
 X = laplace(X, e, deg, 2, lam=0.4, w=hair)                  # soften noise spikes on the hair only
-X = X + Ns * (0.0005 * brows)[:, None]                        # brows sit just proud of the skin
+X = X + Ns * (0.0005 * (label('brows') > 0.25))[:, None]                        # brows sit just proud of the skin
 
 # ------------------------------------------------------------------ materials + export
 
@@ -314,26 +368,6 @@ def triangulate(polys):
             tri.append((p[0], p[j], p[j + 1]))
             src.append(i)
     return np.array(tri), np.array(src)
-
-
-def majority(tri, mat, passes=2):
-    """Clean material borders: a face takes the material of at least two of its three neighbours."""
-    E = np.concatenate([tri[:, [0, 1]], tri[:, [1, 2]], tri[:, [2, 0]]])
-    E.sort(1)
-    fid = np.tile(np.arange(len(tri)), 3)
-    key = E[:, 0] * 10 ** 7 + E[:, 1]
-    o = np.argsort(key)
-    ks, fo = key[o], fid[o]
-    same = ks[1:] == ks[:-1]
-    a, b = fo[:-1][same], fo[1:][same]
-    for _ in range(passes):
-        cnt = np.zeros((len(tri), mat.max() + 1), int)
-        np.add.at(cnt, (a, mat[b]), 1)
-        np.add.at(cnt, (b, mat[a]), 1)
-        best = cnt.argmax(1)
-        flip = (cnt.max(1) >= 2) & (best != mat) & (cnt[np.arange(len(tri)), mat] == 0)
-        mat = np.where(flip, best, mat)
-    return mat
 
 
 def write_obj(path, co, tri, mat_of_face, names):
@@ -352,12 +386,11 @@ def write_obj(path, co, tri, mat_of_face, names):
 
 
 tri, _ = triangulate(polys)
-avg = {n: w[tri].mean(1) for n, w in (('hair', hair_mat.astype(float)), ('brows', brows), ('lips', lips))}
+avg = {n: label(n)[tri].mean(1) for n in ('hair', 'brows', 'lips')}
 mat = np.zeros(len(tri), int)                    # 0 skin
 mat[avg['lips'] > 0.5] = 3
 mat[avg['brows'] > 0.5] = 2
 mat[avg['hair'] > 0.5] = 1
-mat = majority(tri, mat)
 write_obj(os.path.join(OUT, 'head_skin.obj'), to_blender(X), tri, mat, ['skin', 'hair', 'brows', 'lips'])
 
 eye_v = np.concatenate([eyeL_v, eyeR_v])

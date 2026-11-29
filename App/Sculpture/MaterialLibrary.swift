@@ -57,7 +57,7 @@ final class MaterialLibrary {
             m.specular = .init(floatLiteral: 0.4)
         case "hair":
             m.baseColor = .init(tint: Theme.uiHair)
-            m.roughness = .init(floatLiteral: 0.45)
+            m.roughness = .init(floatLiteral: 0.6)
             m.specular = .init(floatLiteral: 0.5)
         case "brows":
             m.baseColor = .init(tint: Theme.uiBrows)
