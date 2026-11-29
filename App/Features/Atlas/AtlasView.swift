@@ -1,0 +1,194 @@
+import SwiftUI
+import BodyXCore
+
+/// Home: the sculpture is the navigation. Tap a muscle → it glows, the camera flies in,
+/// a glass sheet explains it and lists what trains it.
+struct AtlasView: View {
+    @EnvironmentObject private var app: AppModel
+    @ObservedObject var sculpture: SculptureController
+    @State private var showSearch = false
+    @State private var showAbout = false
+    @State private var detent: PresentationDetent = .height(330)
+
+    private var sheetBinding: Binding<Bool> {
+        Binding(get: { app.selectedId != nil }, set: { if !$0 { app.select(nil, fly: false) } })
+    }
+
+    var body: some View {
+        ZStack(alignment: .top) {
+            SculptureView(controller: sculpture)
+                .ignoresSafeArea()
+                .accessibilityLabel("Interactive 3D muscle sculpture. Use the Muscles list for a non-visual alternative.")
+
+            if !sculpture.isLoaded {
+                LoadingSculpture(progress: sculpture.loadProgress, error: sculpture.loadError ?? app.loadError)
+            }
+
+            VStack(spacing: 0) {
+                topBar
+                HStack(alignment: .top) {
+                    Spacer()
+                    toolColumn
+                }
+                .padding(.trailing, 14)
+                .padding(.top, 10)
+                Spacer()
+                if app.selectedId == nil && sculpture.isLoaded {
+                    groupChips
+                        .padding(.bottom, 12)
+                }
+            }
+        }
+        .sheet(isPresented: sheetBinding) {
+            if let id = app.selectedId {
+                StructureSheet(structureId: id)
+                    .environmentObject(app)
+                    .presentationDetents([.height(330), .medium, .large], selection: $detent)
+                    .presentationBackgroundInteraction(.enabled(upThrough: .medium))
+                    .presentationCornerRadius(30)
+                    .presentationDragIndicator(.visible)
+            }
+        }
+        .sheet(isPresented: $showSearch) {
+            SearchView().environmentObject(app)
+        }
+        .sheet(isPresented: $showAbout) {
+            AboutView()
+        }
+        .onChange(of: app.selectedId) { _, newValue in
+            sculpture.verticalBias = newValue == nil ? 0 : 0.2
+        }
+        .onAppear {
+            sculpture.verticalBias = app.selectedId == nil ? 0 : 0.2
+            app.paintSelection()
+            let model = app
+            sculpture.onPick = { [weak model] id, hit in
+                guard let model else { return }
+                if let id {
+                    model.select(id, normal: hit?.normal)
+                } else if model.selectedId != nil {
+                    model.select(nil, fly: false)
+                }
+            }
+        }
+    }
+
+    // MARK: - Pieces
+
+    private var topBar: some View {
+        HStack(alignment: .center) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text("BodyX").font(Theme.display(32))
+                Text("ATLAS · \(app.catalog?.structures.filter(\.isSelectable).count ?? 0) STRUCTURES")
+                    .font(Theme.mono(10, weight: .medium)).tracking(1.8)
+                    .foregroundStyle(Theme.secondaryText)
+            }
+            Spacer()
+            Button { showSearch = true } label: {
+                Image(systemName: "magnifyingglass").font(.system(size: 17, weight: .semibold))
+                    .frame(width: 44, height: 44)
+            }
+            .glassCapsule()
+            .accessibilityLabel("Search muscles and exercises")
+            Button { showAbout = true } label: {
+                Image(systemName: "info").font(.system(size: 16, weight: .semibold))
+                    .frame(width: 44, height: 44)
+            }
+            .glassCapsule()
+            .accessibilityLabel("About and credits")
+        }
+        .foregroundStyle(Theme.ink)
+        .padding(.horizontal, 18)
+        .padding(.top, 8)
+    }
+
+    private var toolColumn: some View {
+        VStack(spacing: 6) {
+            ToolButton(icon: sculpture.isShowingBack ? "person.fill.turn.left" : "person.fill.turn.right",
+                       label: sculpture.isShowingBack ? "Show front" : "Show back") {
+                sculpture.isShowingBack ? sculpture.showFront() : sculpture.showBack()
+            }
+            Menu {
+                Picker("Depth", selection: $sculpture.peelDepth) {
+                    Text("Surface").tag(0)
+                    Text("Peel layer 1").tag(1)
+                    Text("Peel layers 1–2").tag(2)
+                    Text("Peel layers 1–3").tag(3)
+                    Text("Deepest").tag(4)
+                }
+            } label: {
+                Image(systemName: sculpture.peelDepth == 0 ? "square.3.layers.3d" : "square.3.layers.3d.down.right")
+                    .font(.system(size: 17, weight: .semibold))
+                    .frame(width: 44, height: 44)
+            }
+            .accessibilityLabel("Muscle layers")
+            ToolButton(icon: sculpture.showBones ? "figure.walk" : "figure.walk.motion", label: sculpture.showBones ? "Hide skeleton" : "Show skeleton") {
+                sculpture.showBones.toggle()
+            }
+            ToolButton(icon: "arrow.counterclockwise", label: "Reset view") {
+                sculpture.isolate(nil)
+                sculpture.resetView()
+            }
+        }
+        .padding(6)
+        .glassSurface(cornerRadius: 28)
+        .foregroundStyle(Theme.ink)
+    }
+
+    private var groupChips: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach(["chest", "shoulders", "lats", "traps", "biceps", "triceps", "abs", "glutes", "quads", "hamstrings", "calves"], id: \.self) { g in
+                    Button {
+                        app.selectGroup(g)
+                    } label: {
+                        Text(BodyGroup.named(g).name)
+                            .font(.system(size: 14, weight: .semibold))
+                            .padding(.horizontal, 14).padding(.vertical, 10)
+                    }
+                    .glassCapsule()
+                    .foregroundStyle(Theme.ink)
+                }
+            }
+            .padding(.horizontal, 16)
+        }
+    }
+}
+
+struct ToolButton: View {
+    let icon: String
+    let label: String
+    let action: () -> Void
+    var body: some View {
+        Button(action: action) {
+            Image(systemName: icon).font(.system(size: 17, weight: .semibold)).frame(width: 44, height: 44)
+        }
+        .accessibilityLabel(label)
+    }
+}
+
+struct LoadingSculpture: View {
+    let progress: Double
+    let error: String?
+    var body: some View {
+        VStack(spacing: 14) {
+            Spacer()
+            if let error {
+                Image(systemName: "exclamationmark.triangle").font(.largeTitle)
+                Text("The sculpture could not load").font(Theme.display(22))
+                Text(error).font(.footnote).foregroundStyle(Theme.secondaryText).multilineTextAlignment(.center)
+            } else {
+                Text("Sculpting").font(Theme.display(26))
+                ProgressView(value: progress)
+                    .tint(Theme.ember)
+                    .frame(width: 180)
+                Text("\(Int(progress * 100))%  ·  786 structures from real anatomy")
+                    .font(Theme.mono(11)).foregroundStyle(Theme.secondaryText)
+            }
+            Spacer()
+        }
+        .padding(30)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Theme.plaster.opacity(0.85))
+    }
+}

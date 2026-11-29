@@ -1,0 +1,394 @@
+import SwiftUI
+import RealityKit
+import Combine
+import UIKit
+import CoreGraphics
+import BodyXCore
+
+/// Owns the single RealityKit view that renders the anatomical sculpture.
+/// Screens host it with `SculptureView`; whichever host is on screen adopts it.
+@MainActor
+final class SculptureController: NSObject, ObservableObject, UIGestureRecognizerDelegate {
+    let arView: ARView
+
+    @Published private(set) var isLoaded = false
+    @Published private(set) var loadProgress: Double = 0
+    @Published private(set) var loadError: String?
+    /// Structures with layer <= peelDepth are hidden (0 = everything visible).
+    @Published var peelDepth: Int = 0 { didSet { if peelDepth != oldValue { applyVisibility(); Haptics.tick() } } }
+    @Published var showBones = true { didSet { applyVisibility() } }
+    @Published private(set) var isolated: Set<String>?
+
+    /// Called on tap with the picked structure id (nil = tapped empty space).
+    var onPick: (@MainActor (String?, MeshPicker.Hit?) -> Void)?
+
+    private let world = AnchorEntity(world: .zero)
+    private let bodyRoot = Entity()
+    private let camera = PerspectiveCamera()
+    private let lightRig = Entity()
+    private var entities: [ModelEntity] = []
+    private var structures: [Structure?] = []
+    private var submeshKinds: [[String]] = []
+    private var appliedKeys: [String] = []
+    private var indexById: [String: Int] = [:]
+    private var picker: MeshPicker?
+    private var materials: MaterialLibrary?
+    private(set) var catalog: StructureIndex?
+
+    private(set) var orbit = OrbitState.fullBody
+    private var animation: (from: OrbitState, to: OrbitState, t: Float, duration: Float)?
+    private var updateSub: Cancellable?
+    private var tints: [String: UIColor] = [:]
+    private var lastYawStep = 0
+    /// 0…0.5: shifts the framed subject up when a sheet covers the bottom of the screen.
+    var verticalBias: Float = 0 { didSet { applyCamera() } }
+    let fieldOfView: Float = 30
+
+    override init() {
+        arView = ARView(frame: .zero, cameraMode: .nonAR, automaticallyConfigureSession: false)
+        super.init()
+        configureView()
+        configureScene()
+        configureGestures()
+    }
+
+    // MARK: - Setup
+
+    private func configureView() {
+        arView.environment.background = .color(Theme.uiBackground)
+        arView.renderOptions.insert(.disableMotionBlur)
+        arView.renderOptions.insert(.disableDepthOfField)
+        arView.renderOptions.insert(.disableCameraGrain)
+        if let env = SculptureController.makeStudioEnvironment() {
+            arView.environment.lighting.resource = env
+            arView.environment.lighting.intensityExponent = 0.6
+        }
+    }
+
+    private func configureScene() {
+        arView.scene.addAnchor(world)
+        world.addChild(bodyRoot)
+        world.addChild(lightRig)
+
+        camera.camera.fieldOfViewInDegrees = fieldOfView
+        camera.camera.near = 0.02
+        camera.camera.far = 40
+        world.addChild(camera)
+
+        let key = DirectionalLight()
+        key.light.color = .white
+        key.light.intensity = 2600
+        key.shadow = DirectionalLightComponent.Shadow(maximumDistance: 5, depthBias: 2)
+        lightRig.addChild(key)
+        key.look(at: [0, 0.9, 0], from: [-1.7, 3.2, 2.6], relativeTo: lightRig)
+
+        let rim = DirectionalLight()
+        rim.light.color = .white
+        rim.light.intensity = 1700
+        lightRig.addChild(rim)
+        rim.look(at: [0, 1.0, 0], from: [1.6, 2.3, -3.2], relativeTo: lightRig)
+
+        let fill = DirectionalLight()
+        fill.light.color = UIColor(red: 0.88, green: 0.91, blue: 1, alpha: 1)
+        fill.light.intensity = 650
+        lightRig.addChild(fill)
+        fill.look(at: [0, 0.9, 0], from: [2.6, 0.8, 2.0], relativeTo: lightRig)
+
+        applyCamera()
+        updateSub = arView.scene.subscribe(to: SceneEvents.Update.self) { [weak self] event in
+            let dt = Float(event.deltaTime)
+            MainActor.assumeIsolated { self?.tick(dt) }
+        }
+    }
+
+    private func configureGestures() {
+        let pan = UIPanGestureRecognizer(target: self, action: #selector(handlePan(_:)))
+        pan.minimumNumberOfTouches = 1
+        pan.maximumNumberOfTouches = 1
+        pan.delegate = self
+        let pan2 = UIPanGestureRecognizer(target: self, action: #selector(handlePan2(_:)))
+        pan2.minimumNumberOfTouches = 2
+        pan2.maximumNumberOfTouches = 2
+        pan2.delegate = self
+        let pinch = UIPinchGestureRecognizer(target: self, action: #selector(handlePinch(_:)))
+        pinch.delegate = self
+        let doubleTap = UITapGestureRecognizer(target: self, action: #selector(handleDoubleTap(_:)))
+        doubleTap.numberOfTapsRequired = 2
+        let tap = UITapGestureRecognizer(target: self, action: #selector(handleTap(_:)))
+        tap.require(toFail: doubleTap)
+        [pan, pan2, pinch, doubleTap, tap].forEach { arView.addGestureRecognizer($0) }
+    }
+
+    func gestureRecognizer(_ g: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer) -> Bool {
+        true
+    }
+
+    /// Soft grey studio dome used for image-based lighting.
+    private static func makeStudioEnvironment() -> EnvironmentResource? {
+        let w = 256, h = 128
+        let cs = CGColorSpaceCreateDeviceRGB()
+        guard let ctx = CGContext(data: nil, width: w, height: h, bitsPerComponent: 8, bytesPerRow: 0, space: cs,
+                                  bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue) else { return nil }
+        let colors = [UIColor(white: 1.0, alpha: 1).cgColor, UIColor(white: 0.82, alpha: 1).cgColor,
+                      UIColor(white: 0.55, alpha: 1).cgColor, UIColor(white: 0.32, alpha: 1).cgColor] as CFArray
+        guard let g = CGGradient(colorsSpace: cs, colors: colors, locations: [0, 0.35, 0.55, 1]) else { return nil }
+        ctx.drawLinearGradient(g, start: CGPoint(x: 0, y: h), end: CGPoint(x: 0, y: 0), options: [])
+        // a soft key "window" on the front-left
+        ctx.setFillColor(UIColor(white: 1, alpha: 0.9).cgColor)
+        ctx.fillEllipse(in: CGRect(x: w / 2 - 70, y: h - 46, width: 44, height: 26))
+        guard let image = ctx.makeImage() else { return nil }
+        return try? EnvironmentResource.generate(fromEquirectangular: image)
+    }
+
+    // MARK: - Loading
+
+    func load(pack: BXMPack, catalog: AnatomyCatalog) async {
+        guard !isLoaded else { return }
+        let index = StructureIndex(catalog)
+        self.catalog = index
+        let lib = MaterialLibrary()
+        materials = lib
+        let meshes = pack.meshes
+        let pickerTask = Task.detached(priority: .userInitiated) { MeshPicker(meshes: meshes) }
+
+        for (i, m) in meshes.enumerated() {
+            let s = index[m.id]
+            let entity: ModelEntity
+            do {
+                entity = try makeEntity(m, materials: lib)
+            } catch {
+                entity = ModelEntity()
+                entity.isEnabled = false
+            }
+            entity.name = m.id
+            bodyRoot.addChild(entity)
+            entities.append(entity)
+            structures.append(s)
+            submeshKinds.append(m.submeshes.map(\.material))
+            appliedKeys.append("")
+            indexById[m.id] = i
+            if i % 20 == 0 {
+                loadProgress = Double(i) / Double(max(meshes.count, 1))
+                await Task.yield()
+            }
+        }
+        picker = await pickerTask.value
+        loadProgress = 1
+        isLoaded = true
+        applyVisibility()
+        applyMaterials()
+    }
+
+    func reportLoadError(_ message: String) { loadError = message }
+
+    private func makeEntity(_ m: BXMMesh, materials lib: MaterialLibrary) throws -> ModelEntity {
+        var d = MeshDescriptor(name: m.id)
+        d.positions = MeshBuffers.Positions(m.positions)
+        d.normals = MeshBuffers.Normals(m.normals)
+        d.textureCoordinates = MeshBuffers.TextureCoordinates(m.uvs)
+        var tangents = [SIMD3<Float>]()
+        var bitangents = [SIMD3<Float>]()
+        tangents.reserveCapacity(m.tangents.count)
+        bitangents.reserveCapacity(m.tangents.count)
+        for i in 0..<m.tangents.count {
+            let t4 = m.tangents[i]
+            let t = SIMD3<Float>(t4.x, t4.y, t4.z)
+            tangents.append(t)
+            bitangents.append(vcross(m.normals[i], t) * t4.w)
+        }
+        d.tangents = MeshBuffers.Tangents(tangents)
+        d.bitangents = MeshBuffers.Bitangents(bitangents)
+        d.primitives = .triangles(m.indices)
+        var faceMaterials = [UInt32](repeating: 0, count: m.indices.count / 3)
+        for (si, sm) in m.submeshes.enumerated() {
+            let a = sm.start / 3, b = min((sm.start + sm.count) / 3, faceMaterials.count)
+            if a < b { for f in a..<b { faceMaterials[f] = UInt32(si) } }
+        }
+        d.materials = .perFace(faceMaterials)
+        let resource = try MeshResource.generate(from: [d])
+        let mats = m.submeshes.map { lib.material(kind: $0.material) }
+        return ModelEntity(mesh: resource, materials: mats.isEmpty ? [lib.material(kind: "muscle")] : mats)
+    }
+
+    // MARK: - Hosting
+
+    func attach(to container: UIView) {
+        guard arView.superview !== container else { return }
+        arView.removeFromSuperview()
+        arView.frame = container.bounds
+        arView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        container.addSubview(arView)
+    }
+
+    /// A clone of the sculpture for AR (shares mesh resources).
+    func makeClone() -> Entity { bodyRoot.clone(recursive: true) }
+
+    // MARK: - Appearance
+
+    /// Per-structure tint overrides (id → colour). Everything else keeps its tissue colour.
+    func setTints(_ map: [String: UIColor]) {
+        tints = map
+        applyMaterials()
+    }
+
+    func clearTints() { setTints([:]) }
+
+    func isolate(_ ids: Set<String>?) {
+        isolated = ids
+        applyVisibility()
+    }
+
+    private func applyMaterials() {
+        guard let lib = materials else { return }
+        for i in entities.indices {
+            guard let s = structures[i] else { continue }
+            let tint = tints[s.id]
+            let key = tint.map(MaterialLibrary.key) ?? "-"
+            if appliedKeys[i] == key { continue }
+            appliedKeys[i] = key
+            let kinds = submeshKinds[i]
+            let mats: [RealityKit.Material] = kinds.map { kind in
+                guard let tint else { return lib.material(kind: kind) }
+                if kind == "tendon" { return lib.material(kind: kind, tint: tint.mixed(with: Theme.uiTendon, amount: 0.55)) }
+                return lib.material(kind: kind, tint: tint)
+            }
+            if !mats.isEmpty { entities[i].model?.materials = mats }
+        }
+    }
+
+    private func applyVisibility() {
+        for i in entities.indices {
+            guard let s = structures[i] else { continue }
+            var visible: Bool
+            switch s.tissue {
+            case .bone: visible = showBones
+            case .eye: visible = peelDepth == 0
+            default: visible = s.layer == 0 || s.layer > peelDepth
+            }
+            if let iso = isolated, s.tissue != .bone {
+                visible = iso.contains(s.id)
+            }
+            entities[i].isEnabled = visible
+        }
+    }
+
+    func isVisible(_ id: String) -> Bool {
+        guard let i = indexById[id] else { return false }
+        return entities[i].isEnabled
+    }
+
+    // MARK: - Camera
+
+    func animate(to target: OrbitState, duration: Float = 0.85) {
+        animation = (orbit, target.clamped(), 0, max(duration, 0.01))
+    }
+
+    func resetView() { animate(to: .fullBody) }
+
+    func showFront() { animate(to: OrbitState(target: orbit.target, yaw: 0, pitch: orbit.pitch, distance: orbit.distance)) }
+
+    func showBack() { animate(to: OrbitState(target: orbit.target, yaw: .pi, pitch: orbit.pitch, distance: orbit.distance)) }
+
+    var isShowingBack: Bool { cos(orbit.yaw) < 0 }
+
+    /// Fly to one structure, looking along the tapped surface normal when we have it.
+    func focus(on id: String, normal: SIMD3<Float>? = nil) {
+        guard let s = catalog?[id] else { return }
+        let n = normal ?? SIMD3<Float>(s.center[0] * 0.6, 0.15, s.facesBack ? -1 : 1)
+        animate(to: OrbitState.focus(on: s.centerVector, radius: s.radius, normal: n, fovDegrees: fieldOfView))
+    }
+
+    /// Frame several structures (e.g. every muscle an exercise uses).
+    func focus(onIds ids: [String], preferBack: Bool? = nil) {
+        guard let index = catalog else { return }
+        let ss = ids.compactMap { index[$0] }
+        guard !ss.isEmpty else { return }
+        var lo = SIMD3<Float>(repeating: .greatestFiniteMagnitude)
+        var hi = SIMD3<Float>(repeating: -.greatestFiniteMagnitude)
+        var back = 0
+        for s in ss {
+            let b = s.bounds
+            lo = SIMD3(min(lo.x, b.min.x), min(lo.y, b.min.y), min(lo.z, b.min.z))
+            hi = SIMD3(max(hi.x, b.max.x), max(hi.y, b.max.y), max(hi.z, b.max.z))
+            if s.facesBack { back += 1 }
+        }
+        let center = (lo + hi) * 0.5
+        let radius = vlength(hi - lo) * 0.5
+        let fromBack = preferBack ?? (back * 2 > ss.count)
+        animate(to: OrbitState.focus(on: center, radius: radius, normal: SIMD3(0.25, 0.12, fromBack ? -1 : 1), fovDegrees: fieldOfView))
+    }
+
+    private func tick(_ dt: Float) {
+        if var a = animation {
+            a.t += dt / a.duration
+            if a.t >= 1 {
+                orbit = a.to
+                animation = nil
+            } else {
+                orbit = OrbitState.lerp(a.from, a.to, easeInOut(a.t))
+                animation = a
+            }
+            applyCamera()
+        }
+    }
+
+    private func applyCamera() {
+        let eye = orbit.eye
+        // shift framing so the subject sits above any sheet covering the bottom of the screen
+        let forward = vnormalize(orbit.target - eye)
+        let right = vnormalize(vcross(forward, SIMD3<Float>(0, 1, 0)))
+        let up = vcross(right, forward)
+        let shift = up * (orbit.distance * tan(fieldOfView * .pi / 360) * 2 * verticalBias)
+        camera.look(at: orbit.target - shift, from: eye - shift, relativeTo: nil)
+        lightRig.orientation = simd_quatf(angle: orbit.yaw, axis: SIMD3<Float>(0, 1, 0))
+    }
+
+    // MARK: - Gestures
+
+    @objc private func handlePan(_ g: UIPanGestureRecognizer) {
+        let d = g.translation(in: arView)
+        g.setTranslation(.zero, in: arView)
+        animation = nil
+        orbit.yaw -= Float(d.x) * 0.0065
+        orbit.pitch = clampf(orbit.pitch + Float(d.y) * 0.005, -1.1, 1.1)
+        let step = Int((orbit.yaw / (.pi / 4)).rounded(.down))
+        if step != lastYawStep { lastYawStep = step; Haptics.soft() }
+        applyCamera()
+    }
+
+    @objc private func handlePan2(_ g: UIPanGestureRecognizer) {
+        let d = g.translation(in: arView)
+        g.setTranslation(.zero, in: arView)
+        animation = nil
+        let right = SIMD3<Float>(cos(orbit.yaw), 0, -sin(orbit.yaw))
+        let k = orbit.distance * 0.0016
+        orbit.target += (-right * Float(d.x) + SIMD3<Float>(0, 1, 0) * Float(d.y)) * k
+        orbit.target.y = clampf(orbit.target.y, 0, 1.85)
+        applyCamera()
+    }
+
+    @objc private func handlePinch(_ g: UIPinchGestureRecognizer) {
+        guard g.scale > 0 else { return }
+        animation = nil
+        orbit.distance = clampf(orbit.distance / Float(g.scale), 0.18, 7.5)
+        g.scale = 1
+        applyCamera()
+    }
+
+    @objc private func handleDoubleTap(_ g: UITapGestureRecognizer) {
+        resetView()
+    }
+
+    @objc private func handleTap(_ g: UITapGestureRecognizer) {
+        guard let picker else { return }
+        let p = g.location(in: arView)
+        guard let ray = arView.ray(through: p) else { return }
+        let visible = entities.map(\.isEnabled)
+        let pickable = structures.map { $0.map { $0.tissue != .eye } ?? false }
+        let hit = picker.pick(origin: ray.origin, direction: ray.direction) { i, _ in
+            i < visible.count && visible[i] && pickable[i]
+        }
+        if hit != nil { Haptics.select() }
+        onPick?(hit?.id, hit)
+    }
+}

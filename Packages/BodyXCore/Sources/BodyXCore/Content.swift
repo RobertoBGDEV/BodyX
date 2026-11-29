@@ -1,0 +1,236 @@
+import Foundation
+
+// Training content: targets (trainable muscles mapped onto catalog structures), exercises,
+// exercise labs (phase-by-phase activation) and the studies behind them.
+
+public enum MuscleRole: String, Codable, Sendable, CaseIterable, Comparable {
+    case primary, secondary, stabilizer
+
+    public var weight: Double {
+        switch self {
+        case .primary: return 1.0
+        case .secondary: return 0.5
+        case .stabilizer: return 0.25
+        }
+    }
+
+    public var label: String {
+        switch self {
+        case .primary: return "Primary"
+        case .secondary: return "Secondary"
+        case .stabilizer: return "Stabiliser"
+        }
+    }
+
+    public static func < (a: MuscleRole, b: MuscleRole) -> Bool { a.weight > b.weight }
+}
+
+public struct TrainingTarget: Codable, Identifiable, Hashable, Sendable {
+    public var id: String
+    public var name: String
+    public var anatomical: String
+    public var group: String
+    /// Catalog base names (structure.base) that make up this target, both sides.
+    public var bases: [String]
+    public var note: String?
+}
+
+public struct ExerciseMuscle: Codable, Hashable, Sendable {
+    public var target: String
+    public var role: MuscleRole
+}
+
+public struct Exercise: Codable, Identifiable, Hashable, Sendable {
+    public var id: String
+    public var name: String
+    public var aliases: [String]
+    public var equipment: [String]
+    public var pattern: String
+    public var mechanic: String
+    public var level: String
+    public var muscles: [ExerciseMuscle]
+    public var cues: [String]
+    public var summary: String
+    public var lab: String?
+
+    public func role(for target: String) -> MuscleRole? { muscles.first { $0.target == target }?.role }
+    public var primaryTargets: [String] { muscles.filter { $0.role == .primary }.map(\.target) }
+    public var equipmentLabel: String { equipment.map { $0.replacingOccurrences(of: "_", with: " ").capitalized }.joined(separator: " · ") }
+}
+
+public struct PhaseNote: Codable, Hashable, Sendable {
+    public var target: String
+    public var text: String
+}
+
+public struct LabPhase: Codable, Identifiable, Hashable, Sendable {
+    public var id: String
+    public var name: String
+    public var start: Double
+    public var end: Double
+    public var focus: Double
+    public var caption: String
+    public var notes: [PhaseNote]
+}
+
+public struct ActivationSeries: Codable, Hashable, Sendable {
+    public var target: String
+    public var values: [Double]
+}
+
+public struct Activation: Codable, Hashable, Sendable {
+    public var x: [Double]
+    public var series: [ActivationSeries]
+    public var method: String
+    public var confidence: String
+
+    /// Catmull-Rom interpolation of a series at x (clamped to the sampled range).
+    public func value(target: String, at xq: Double) -> Double? {
+        guard let s = series.first(where: { $0.target == target }) else { return nil }
+        return Activation.interpolate(x: x, y: s.values, at: xq)
+    }
+
+    public static func interpolate(x: [Double], y: [Double], at xq: Double) -> Double {
+        guard x.count == y.count, let first = x.first, let last = x.last, x.count > 1 else { return y.first ?? 0 }
+        let q = min(max(xq, first), last)
+        var i = 0
+        while i < x.count - 2 && q > x[i + 1] { i += 1 }
+        let t = (q - x[i]) / max(x[i + 1] - x[i], 1e-9)
+        let p0 = y[max(i - 1, 0)], p1 = y[i], p2 = y[i + 1], p3 = y[min(i + 2, y.count - 1)]
+        let t2 = t * t, t3 = t2 * t
+        let v = 0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t3)
+        return min(max(v, 0), 100)
+    }
+}
+
+public struct ShareRange: Codable, Hashable, Sendable {
+    public var target: String
+    public var low: Double
+    public var high: Double
+}
+
+public struct Evidence: Codable, Hashable, Sendable {
+    public var grade: String
+    public var studies: [String]
+    public var summary: String
+}
+
+public struct ExerciseLab: Codable, Identifiable, Hashable, Sendable {
+    public var id: String
+    public var axisLabel: String
+    public var unit: String
+    public var phases: [LabPhase]
+    public var activation: Activation
+    public var share: [ShareRange]
+    public var shareConfidence: String
+    public var evidence: Evidence
+
+    public func phase(at x: Double) -> LabPhase? {
+        phases.first { x >= $0.start && x <= $0.end } ?? phases.last
+    }
+
+    public var range: ClosedRange<Double> {
+        (activation.x.first ?? 0)...(activation.x.last ?? 1)
+    }
+}
+
+public struct Study: Codable, Identifiable, Hashable, Sendable {
+    public var id: String
+    public var authors: String
+    public var year: Int
+    public var title: String
+    public var journal: String
+    public var design: String
+    public var finding: String
+
+    /// PubMed search link built from the title (always resolves, no fragile ids).
+    public var link: URL? {
+        var c = URLComponents(string: "https://pubmed.ncbi.nlm.nih.gov/")
+        c?.queryItems = [URLQueryItem(name: "term", value: title)]
+        return c?.url
+    }
+
+    public var citation: String { "\(authors) (\(year)). \(title). \(journal)." }
+}
+
+public struct ContentBundle: Codable, Sendable {
+    public var version: Int
+    public var targets: [TrainingTarget]
+    public var exercises: [Exercise]
+    public var labs: [ExerciseLab]
+    public var studies: [Study]
+}
+
+/// Read-only access to all training content with the lookups the screens need.
+public final class ContentLibrary: @unchecked Sendable {
+    public let bundle: ContentBundle
+    public let targetsById: [String: TrainingTarget]
+    public let exercisesById: [String: Exercise]
+    public let labsById: [String: ExerciseLab]
+    public let studiesById: [String: Study]
+    private let targetsByBase: [String: [TrainingTarget]]
+
+    public init(bundle: ContentBundle) {
+        self.bundle = bundle
+        targetsById = Dictionary(bundle.targets.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+        exercisesById = Dictionary(bundle.exercises.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+        labsById = Dictionary(bundle.labs.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+        studiesById = Dictionary(bundle.studies.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+        var byBase: [String: [TrainingTarget]] = [:]
+        for t in bundle.targets { for b in t.bases { byBase[b, default: []].append(t) } }
+        targetsByBase = byBase
+    }
+
+    public static func load(_ data: Data) throws -> ContentLibrary {
+        ContentLibrary(bundle: try JSONDecoder().decode(ContentBundle.self, from: data))
+    }
+
+    public var targets: [TrainingTarget] { bundle.targets }
+    public var exercises: [Exercise] { bundle.exercises }
+
+    public func targets(inGroup group: String) -> [TrainingTarget] { bundle.targets.filter { $0.group == group } }
+
+    public func targets(forBase base: String) -> [TrainingTarget] { targetsByBase[base] ?? [] }
+
+    public func lab(for exercise: Exercise) -> ExerciseLab? { exercise.lab.flatMap { labsById[$0] } }
+
+    /// Exercises that train any of the targets, ranked by role then by mechanic (compound first).
+    public func exercises(forTargets ids: Set<String>) -> [(exercise: Exercise, role: MuscleRole)] {
+        var out: [(Exercise, MuscleRole)] = []
+        for e in bundle.exercises {
+            let roles = e.muscles.filter { ids.contains($0.target) }.map(\.role)
+            if let best = roles.min() { out.append((e, best)) }
+        }
+        return out.sorted { a, b in
+            if a.1 != b.1 { return a.1 < b.1 }
+            if (a.0.lab != nil) != (b.0.lab != nil) { return a.0.lab != nil }
+            return a.0.name < b.0.name
+        }.map { (exercise: $0.0, role: $0.1) }
+    }
+
+    public func exercises(forGroup group: String) -> [(exercise: Exercise, role: MuscleRole)] {
+        exercises(forTargets: Set(targets(inGroup: group).map(\.id)))
+    }
+
+    /// Exercises for a single catalog structure (e.g. a tapped muscle).
+    public func exercises(forBase base: String, group: String) -> [(exercise: Exercise, role: MuscleRole)] {
+        let ids = Set(targets(forBase: base).map(\.id))
+        let direct = exercises(forTargets: ids)
+        return direct.isEmpty ? exercises(forGroup: group) : direct
+    }
+
+    /// Per-target weight (0…1) for painting an exercise onto the sculpture.
+    public func emphasis(for exercise: Exercise) -> [String: Double] {
+        var out: [String: Double] = [:]
+        for m in exercise.muscles { out[m.target] = max(out[m.target] ?? 0, m.role.weight) }
+        return out
+    }
+
+    /// Simple comparison between two exercises: per-target role weights side by side.
+    public func compare(_ a: Exercise, _ b: Exercise) -> [(target: TrainingTarget, a: Double, b: Double)] {
+        let ea = emphasis(for: a), eb = emphasis(for: b)
+        let ids = Set(ea.keys).union(eb.keys)
+        return ids.compactMap { id in targetsById[id].map { (target: $0, a: ea[id] ?? 0, b: eb[id] ?? 0) } }
+            .sorted { max($0.a, $0.b) > max($1.a, $1.b) || (max($0.a, $0.b) == max($1.a, $1.b) && $0.target.name < $1.target.name) }
+    }
+}

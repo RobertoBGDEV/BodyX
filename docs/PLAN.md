@@ -190,9 +190,9 @@ The app is a set of feature modules (Swift packages) with `@Observable` view mod
 | **B. License a commercial anatomical model** (e.g. Zygote or a marketplace écorché) and restyle it | Anatomically solid fast | Licence terms for app distribution vary; less unique |
 | **C. Start from Z-Anatomy / BodyParts3D** (CC BY-SA 4.0, Terminologia Anatomica labels) | Free, labelled, good for the spike | **ShareAlike**: derivative models must be shared under the same licence, so this is not suitable for a proprietary shipped asset without legal review |
 
-**Recommendation:** use **C for the 3-week spike** (internal only) and **A for production**, keeping C's naming scheme (Terminologia Anatomica IDs) as our muscle IDs.
+**Decision (Nov 2026):** route **C** was taken to get every muscle of the body at high detail now. The Z-Anatomy atlas is processed by `tools/anatomy-pipeline` into the shipped sculpture: 786 structures, about 1.2M triangles, and per-muscle fibre mapping. The derived model files are published under **CC BY-SA 4.0** with attribution (`LICENSE-ANATOMY.md`, shown in the app's About screen), while the app code remains a separate work. A commissioned sculpt (route A) stays an option if a proprietary, more athletic look is wanted later; the pipeline accepts any per-muscle mesh set named the same way.
 
-The renders in the portfolio are a quick procedural stand-in made for these mockups. They are **not** the production model.
+The renders in the original design portfolio were a quick procedural stand-in. They have been replaced by the anatomical model.
 
 ### 7.2 Specification for the artist
 - Neutral athletic male and female bodies (female from v1.1), A-pose, real-world scale in metres.
