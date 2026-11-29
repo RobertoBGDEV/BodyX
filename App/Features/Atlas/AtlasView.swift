@@ -53,7 +53,7 @@ struct AtlasView: View {
             SearchView().environmentObject(app)
         }
         .sheet(isPresented: $showAbout) {
-            AboutView()
+            AboutView().environmentObject(app)
         }
         .onChange(of: app.selectedId) { _, newValue in
             sculpture.verticalBias = newValue == nil ? 0 : 0.2
@@ -125,6 +125,20 @@ struct AtlasView: View {
             ToolButton(icon: sculpture.showBones ? "figure.walk" : "figure.walk.motion", label: sculpture.showBones ? "Hide skeleton" : "Show skeleton") {
                 sculpture.showBones.toggle()
             }
+            Menu {
+                ForEach(AppModel.ModelVariant.allCases) { v in
+                    Button {
+                        Task { await app.switchModel(to: v) }
+                    } label: {
+                        Label("\(v.title) — \(v.subtitle)", systemImage: app.variant == v ? "checkmark" : (v == .athlete ? "figure.strengthtraining.traditional" : "figure.stand"))
+                    }
+                }
+            } label: {
+                Image(systemName: "person.2.crop.square.stack")
+                    .font(.system(size: 17, weight: .semibold))
+                    .frame(width: 44, height: 44)
+            }
+            .accessibilityLabel("Choose model: \(app.variant.title)")
             ToolButton(icon: "arrow.counterclockwise", label: "Reset view") {
                 sculpture.isolate(nil)
                 sculpture.resetView()
@@ -182,7 +196,7 @@ struct LoadingSculpture: View {
                 ProgressView(value: progress)
                     .tint(Theme.ember)
                     .frame(width: 180)
-                Text("\(Int(progress * 100))%  ·  786 structures from real anatomy")
+                Text("\(Int(progress * 100))%  ·  hundreds of structures from real anatomy")
                     .font(Theme.mono(11)).foregroundStyle(Theme.secondaryText)
             }
             Spacer()

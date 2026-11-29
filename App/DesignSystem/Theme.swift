@@ -21,6 +21,14 @@ enum Theme {
     static let uiTendon = UIColor(hex: 0xDAD6CC)
     static let uiBone = UIColor(hex: 0xD8D3C6)
     static let uiEye = UIColor(hex: 0xEAE8E2)
+    // sculpted athlete head, from the character reference sheet palette
+    static let uiSkin = UIColor(hex: 0xC9A98F)
+    static let uiHair = UIColor(hex: 0x1B1B1B)
+    static let uiBrows = UIColor(hex: 0x241B16)
+    static let uiLips = UIColor(hex: 0xB87373)
+    static let uiSclera = UIColor(hex: 0xECE8E2)
+    static let uiIris = UIColor(hex: 0x3B2A21)
+    static let uiPupil = UIColor(hex: 0x0A0A0A)
     static let uiEmber = UIColor(hex: 0xFF5A1F)
 
     /// Analysis spectrum from the Military Press boards (front delt red, side delt orange, …).

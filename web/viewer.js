@@ -8,6 +8,8 @@ import { loadBXM } from './bxm.js';
 const params = new URLSearchParams(location.search);
 const ASSETS = params.get('assets') || '../Assets/Anatomy/';
 const CONTENT = params.get('content') || '../Content/content.json';
+const MODEL = params.get('model') === 'anatomical' ? 'anatomical' : 'athlete';
+const PACK = MODEL === 'athlete' ? { bxm: 'body_athlete.bxm', catalog: 'catalog_athlete.json' } : { bxm: 'body.bxm', catalog: 'catalog.json' };
 
 const GROUP_NAMES = {
   chest: 'Chest', shoulders: 'Shoulders', biceps: 'Biceps', triceps: 'Triceps', forearms: 'Forearms', abs: 'Abs', obliques: 'Obliques',
@@ -16,7 +18,11 @@ const GROUP_NAMES = {
   calves: 'Calves', shins: 'Shins', neck: 'Neck', deep_core: 'Deep core', breathing: 'Breathing muscles', jaw: 'Jaw', head: 'Head & face',
   hands: 'Hands', feet: 'Feet', pelvic_floor: 'Pelvic floor', bone: 'Skeleton', eye: 'Eyes'
 };
-const COLORS = { muscle: 0xa6a9b0, tendon: 0xdad6cc, connective: 0xdad6cc, bone: 0xd8d3c6, eye: 0xeae8e2, ember: 0xff5a1f };
+const COLORS = { muscle: 0xa6a9b0, tendon: 0xdad6cc, connective: 0xdad6cc, bone: 0xd8d3c6, eye: 0xc4c6cb, ember: 0xff5a1f,
+  // sculpted athlete head (character reference sheet palette)
+  skin: 0xc9a98f, hair: 0x1b1b1b, brows: 0x241b16, lips: 0xb87373, sclera: 0xece8e2, iris: 0x3b2a21, pupil: 0x0a0a0a };
+const ROUGHNESS = { bone: 0.72, eye: 0.3, skin: 0.55, muscle: 0.52, hair: 0.45, brows: 0.7, lips: 0.45, sclera: 0.25, iris: 0.2, pupil: 0.1 };
+const FIXED_KINDS = new Set(['hair', 'brows', 'lips', 'sclera', 'iris', 'pupil']); // never tinted
 
 const canvasHost = document.body;
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
@@ -67,7 +73,7 @@ function material(kind, tint) {
   const textured = kind === 'muscle' || kind === 'tendon' || kind === 'connective';
   const m = new THREE.MeshStandardMaterial({
     color: tint ?? COLORS[kind] ?? COLORS.muscle,
-    roughness: kind === 'bone' ? 0.72 : kind === 'eye' ? 0.25 : kind === 'muscle' ? 0.52 : 0.36,
+    roughness: ROUGHNESS[kind] ?? 0.36,
     metalness: 0,
     map: textured ? albedo : null,
     normalMap: textured ? normal : null,
@@ -78,8 +84,8 @@ function material(kind, tint) {
 }
 
 const [pack, catalog, content] = await Promise.all([
-  loadBXM(ASSETS + 'body.bxm'),
-  fetch(ASSETS + 'catalog.json').then((r) => r.json()),
+  loadBXM(ASSETS + PACK.bxm),
+  fetch(ASSETS + PACK.catalog).then((r) => r.json()),
   fetch(CONTENT).then((r) => r.json()).catch(() => null),
 ]);
 state.catalog = catalog; state.content = content;
@@ -95,7 +101,9 @@ for (const m of pack.meshes) {
   state.meshes.push(mesh);
   state.meshById[m.id] = mesh;
 }
-$('count').textContent = `ATLAS · ${catalog.structures.filter((s) => s.tissue === 'muscle' || s.tissue === 'connective').length} STRUCTURES`;
+$('count').textContent = `${MODEL === 'athlete' ? 'ATHLETE' : 'ANATOMICAL'} · ${catalog.structures.filter((s) => s.tissue === 'muscle' || s.tissue === 'connective').length} STRUCTURES`;
+$('model').setAttribute('aria-label', MODEL === 'athlete' ? 'Switch to the anatomical model' : 'Switch to the sculpted athlete');
+$('model').onclick = () => { const p = new URLSearchParams(location.search); p.set('model', MODEL === 'athlete' ? 'anatomical' : 'athlete'); location.search = p.toString(); };
 $('loading').remove();
 
 // exercises per base name (from content targets)
@@ -124,7 +132,7 @@ function paint() {
     let tint = null;
     if (sel && s.id === sel.id) tint = COLORS.ember;
     else if (mirror && s.id === mirror) tint = 0xd88a6a;
-    mesh.material = mesh.userData.kinds.map((k) => material(k, tint == null ? null : (k === 'tendon' ? 0xe6b49e : tint)));
+    mesh.material = mesh.userData.kinds.map((k) => material(k, tint == null || FIXED_KINDS.has(k) ? null : (k === 'tendon' ? 0xe6b49e : tint)));
   }
 }
 
@@ -135,7 +143,8 @@ function applyVisibility() {
     const s = mesh.userData.structure;
     let visible = true;
     if (s.tissue === 'bone') visible = state.bones;
-    else if (s.tissue === 'eye') visible = state.peel === 0;
+    else if (s.tissue === 'eye') visible = state.peel === 0 || MODEL === 'athlete';
+    else if (s.tissue === 'skin') visible = true;
     else visible = !s.layer || s.layer > state.peel;
     if (state.isolate && sel && s.tissue !== 'bone') visible = keep.has(s.id);
     mesh.visible = visible;
@@ -266,7 +275,7 @@ search.addEventListener('input', () => {
   results.innerHTML = '';
   if (q.length < 2) { results.style.display = 'none'; return; }
   const seen = new Set();
-  const hits = catalog.structures.filter((s) => (s.tissue === 'muscle' || s.tissue === 'connective') && (s.base.toLowerCase().includes(q) || (GROUP_NAMES[s.group] || '').toLowerCase().includes(q)))
+  const hits = catalog.structures.filter((s) => (s.tissue === 'muscle' || s.tissue === 'connective' || s.tissue === 'skin') && (s.base.toLowerCase().includes(q) || (GROUP_NAMES[s.group] || '').toLowerCase().includes(q)))
     .filter((s) => (seen.has(s.base) ? false : seen.add(s.base)))
     .slice(0, 24);
   for (const s of hits) {

@@ -29,6 +29,8 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
     private var entities: [ModelEntity] = []
     private var structures: [Structure?] = []
     private var submeshKinds: [[String]] = []
+    /// True for the athlete variant, whose head is a single skin mesh that stays on when layers are peeled.
+    private var hasSculptedHead = false
     private var appliedKeys: [String] = []
     private var indexById: [String: Int] = [:]
     private var picker: MeshPicker?
@@ -173,6 +175,7 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
             }
         }
         picker = await pickerTask.value
+        hasSculptedHead = structures.contains { $0?.tissue == .skin }
         loadProgress = 1
         isLoaded = true
         applyVisibility()
@@ -180,6 +183,25 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
     }
 
     func reportLoadError(_ message: String) { loadError = message }
+
+    /// Removes the current sculpture so another model variant can be loaded.
+    func unload() {
+        for e in entities { e.removeFromParent() }
+        entities = []
+        structures = []
+        submeshKinds = []
+        hasSculptedHead = false
+        appliedKeys = []
+        indexById = [:]
+        picker = nil
+        catalog = nil
+        tints = [:]
+        isolated = nil
+        peelDepth = 0
+        loadProgress = 0
+        loadError = nil
+        isLoaded = false
+    }
 
     private func makeEntity(_ m: BXMMesh, materials lib: MaterialLibrary) throws -> ModelEntity {
         var d = MeshDescriptor(name: m.id)
@@ -248,7 +270,7 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
             appliedKeys[i] = key
             let kinds = submeshKinds[i]
             let mats: [RealityKit.Material] = kinds.map { kind in
-                guard let tint else { return lib.material(kind: kind) }
+                guard let tint, !MaterialLibrary.fixedKinds.contains(kind) else { return lib.material(kind: kind) }
                 if kind == "tendon" { return lib.material(kind: kind, tint: tint.mixed(with: Theme.uiTendon, amount: 0.55)) }
                 return lib.material(kind: kind, tint: tint)
             }
@@ -262,7 +284,8 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
             var visible: Bool
             switch s.tissue {
             case .bone: visible = showBones
-            case .eye: visible = peelDepth == 0
+            case .eye: visible = peelDepth == 0 || hasSculptedHead
+            case .skin: visible = true
             default: visible = s.layer == 0 || s.layer > peelDepth
             }
             if let iso = isolated, s.tissue != .bone {

@@ -6,11 +6,18 @@ Native iPhone app (SwiftUI + RealityKit), with a web preview of the same sculptu
 
 | | |
 |---|---|
+| **Models** | Two switchable sculptures: **Sculpted athlete** (default: a realistic head built to the character reference sheet: square jaw, thick brows, dark wavy hair that is full on top and short on the sides, skin and eye colours from its palette. It sits on a stronger build with bulked superficial muscles, after the Military Press reference boards) and **Anatomical** (the full écorché: skull, face and eye muscles) |
 | **Sculpture** | 786 anatomical structures from real anatomy (Z-Anatomy / BodyParts3D): 464 muscles, tendons and key aponeuroses, 269 bones and the eyes. About 1.23M triangles, with per-muscle fibre direction and a tiling fibre normal map, so striations follow each muscle's real fibres. |
 | **Interaction** | Exact triangle picking, a fly-to camera along the tapped surface, layer peeling (superficial → deepest), isolate, skeleton toggle, orbit, pan and pinch |
 | **Content** | 43 training targets mapped onto the anatomy, 70 exercises, 7 Exercise Labs (activation curves, phases, modelled share, evidence grade) and 13 cited studies |
 | **App** | Atlas · Library · Train (SwiftData log, rest timer, Live Activity) · Progress (weekly volume / recovery painted on the body) · Ask (on-device Apple Intelligence where available) · AR placement · widget |
 
+<p align="center">
+  <img src="docs/images/athlete_front.jpg" width="24%" alt="Sculpted athlete, front">
+  <img src="docs/images/athlete_head.jpg" width="24%" alt="Sculpted athlete head, front">
+  <img src="docs/images/athlete_head_tq.jpg" width="24%" alt="Sculpted athlete head, three-quarter view">
+  <img src="docs/images/athlete_bust.jpg" width="24%" alt="Sculpted athlete bust">
+</p>
 <p align="center">
   <img src="docs/images/front.jpg" width="24%" alt="Sculpture, front">
   <img src="docs/images/back.jpg" width="24%" alt="Sculpture, back">
@@ -41,7 +48,7 @@ In Xcode, select the **BodyX** target, then **Signing & Capabilities**, and pick
 
 ```bash
 python3 -m http.server 8000      # from the repo root
-# open http://localhost:8000/web/
+# open http://localhost:8000/web/   (athlete)  ·  /web/?model=anatomical  (écorché)
 ```
 
 The preview loads the same `Assets/Anatomy/body.bxm` the app ships. Tap a muscle to fly in, use DEPTH to peel layers, and search by name.
@@ -70,6 +77,13 @@ git clone --depth 1 https://github.com/Z-Anatomy/Models-of-human-anatomy za && (
 .venv/bin/python tools/anatomy-pipeline/build_model.py -- za/Z-Anatomy/Startup.blend Assets/Anatomy
 python3 tools/anatomy-pipeline/make_fibre_textures.py Assets/Anatomy 1024
 python3 tools/content/build_content.py Assets/Anatomy/catalog.json
+
+# Sculpted athlete variant (head from the MakeHuman base mesh, CC0)
+git clone --filter=blob:none --no-checkout https://github.com/makehumancommunity/makehuman mh && (cd mh && git checkout HEAD -- \
+  makehuman/data/3dobjs/base.obj makehuman/data/targets/{macrodetails,head,chin,cheek,nose,eyes,eyebrows,forehead,mouth,neck})
+.venv/bin/python tools/anatomy-pipeline/make_head.py -- mh/makehuman/data Assets/Anatomy/body.bxm build/head
+.venv/bin/python tools/anatomy-pipeline/build_model.py -- za/Z-Anatomy/Startup.blend build/athlete --variant athlete --head build/head
+cp build/athlete/body.bxm Assets/Anatomy/body_athlete.bxm && cp build/athlete/catalog.json Assets/Anatomy/catalog_athlete.json
 ```
 
 The pipeline welds and smooths each mesh, peels the body with ray casts to find each structure's layer, decimates to a per-layer budget, and computes a fibre parameterisation per muscle (curved centreline, flat-sheet or fan mode, with direction hints for pecs, lats, traps, deltoid heads, obliques, glutes…). It then writes the compact `BXM1` mesh pack.

@@ -1,7 +1,7 @@
 import Foundation
 
 public enum Tissue: String, Codable, Sendable, CaseIterable {
-    case muscle, connective, bone, eye
+    case muscle, connective, bone, eye, skin
 }
 
 public enum Side: String, Codable, Sendable {
@@ -35,7 +35,7 @@ public struct Structure: Codable, Identifiable, Hashable, Sendable {
 
     public var centerVector: Vec3 { Vec3(center[0], center[1], center[2]) }
     public var bounds: AABB { AABB(min: Vec3(min[0], min[1], min[2]), max: Vec3(max[0], max[1], max[2])) }
-    public var isSelectable: Bool { tissue == .muscle || tissue == .connective }
+    public var isSelectable: Bool { tissue == .muscle || tissue == .connective || tissue == .skin }
     /// Name with side, e.g. "Gluteus maximus · Left"
     public var fullName: String { side == .c ? name : "\(name) · \(side.label)" }
     /// Back-facing structures should be approached from behind.

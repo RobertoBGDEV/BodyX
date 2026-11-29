@@ -20,23 +20,52 @@ final class AppModel: ObservableObject {
 
     enum AppTab: Hashable { case atlas, library, train, progress, ask }
 
+    /// Which sculpture is shown: the sculpted athlete (default) or the full anatomical écorché.
+    enum ModelVariant: String, CaseIterable, Identifiable {
+        case athlete, anatomical
+        var id: String { rawValue }
+        var title: String { self == .athlete ? "Sculpted athlete" : "Anatomical" }
+        var subtitle: String { self == .athlete ? "Realistic head, stronger build" : "Every structure, skull and face muscles" }
+        var bxm: String { self == .athlete ? "body_athlete" : "body" }
+        var catalogName: String { self == .athlete ? "catalog_athlete" : "catalog" }
+    }
+
+    @Published private(set) var variant: ModelVariant =
+        ModelVariant(rawValue: UserDefaults.standard.string(forKey: "modelVariant") ?? "") ?? .athlete
+
+    func switchModel(to v: ModelVariant) async {
+        guard v != variant else { return }
+        variant = v
+        UserDefaults.standard.set(v.rawValue, forKey: "modelVariant")
+        selectedId = nil
+        sculpture.unload()
+        catalog = nil
+        await load()
+        sculpture.resetView()
+    }
+
     func load() async {
         guard catalog == nil else { return }
         do {
             let bundle = Bundle.main
-            guard let catURL = bundle.url(forResource: "catalog", withExtension: "json"),
-                  let bxmURL = bundle.url(forResource: "body", withExtension: "bxm"),
+            guard let catURL = bundle.url(forResource: variant.catalogName, withExtension: "json"),
+                  let bxmURL = bundle.url(forResource: variant.bxm, withExtension: "bxm"),
                   let contentURL = bundle.url(forResource: "content", withExtension: "json") else {
                 throw NSError(domain: "BodyX", code: 1, userInfo: [NSLocalizedDescriptionKey: "Missing bundled anatomy or content files."])
             }
-            let (catalog, library, pack) = try await Task.detached(priority: .userInitiated) {
+            let library: ContentLibrary
+            if let existing = self.library {
+                library = existing
+            } else {
+                library = try ContentLibrary.load(Data(contentsOf: contentURL))
+                self.library = library
+            }
+            let (catalog, pack) = try await Task.detached(priority: .userInitiated) {
                 let catalog = try AnatomyCatalog.load(Data(contentsOf: catURL))
-                let library = try ContentLibrary.load(Data(contentsOf: contentURL))
                 let pack = try BXMDecoder.decode(Data(contentsOf: bxmURL))
-                return (catalog, library, pack)
+                return (catalog, pack)
             }.value
             self.catalog = catalog
-            self.library = library
             self.structureIndex = StructureIndex(catalog)
             self.searchIndex = SearchIndex(catalog: catalog, library: library)
             await sculpture.load(pack: pack, catalog: catalog)

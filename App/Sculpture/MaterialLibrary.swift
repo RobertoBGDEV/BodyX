@@ -32,7 +32,11 @@ final class MaterialLibrary {
         return MaterialParameters.Texture.Sampler(d)
     }()
 
-    /// kind: "muscle", "tendon", "connective", "bone" or "eye".
+    /// Kinds that keep their own colour when a structure is tinted (selection, heat maps).
+    static let fixedKinds: Set<String> = ["hair", "brows", "lips", "sclera", "iris", "pupil"]
+
+    /// kind: "muscle", "tendon", "connective", "bone", "eye", or one of the sculpted head's
+    /// materials: "skin", "hair", "brows", "lips", "sclera", "iris", "pupil".
     func material(kind: String, tint: UIColor? = nil, opacity: Float = 1) -> RealityKit.Material {
         let key = "\(kind)|\(tint.map(MaterialLibrary.key) ?? "-")|\(opacity)"
         if let m = cache[key] { return m }
@@ -47,6 +51,30 @@ final class MaterialLibrary {
         case "eye":
             m.baseColor = .init(tint: tint ?? Theme.uiEye)
             m.roughness = .init(floatLiteral: 0.2)
+        case "skin":
+            m.baseColor = .init(tint: tint ?? Theme.uiSkin)
+            m.roughness = .init(floatLiteral: 0.55)
+            m.specular = .init(floatLiteral: 0.4)
+        case "hair":
+            m.baseColor = .init(tint: Theme.uiHair)
+            m.roughness = .init(floatLiteral: 0.45)
+            m.specular = .init(floatLiteral: 0.5)
+        case "brows":
+            m.baseColor = .init(tint: Theme.uiBrows)
+            m.roughness = .init(floatLiteral: 0.7)
+        case "lips":
+            m.baseColor = .init(tint: Theme.uiLips)
+            m.roughness = .init(floatLiteral: 0.45)
+            m.specular = .init(floatLiteral: 0.45)
+        case "sclera":
+            m.baseColor = .init(tint: Theme.uiSclera)
+            m.roughness = .init(floatLiteral: 0.25)
+        case "iris":
+            m.baseColor = .init(tint: Theme.uiIris)
+            m.roughness = .init(floatLiteral: 0.2)
+        case "pupil":
+            m.baseColor = .init(tint: Theme.uiPupil)
+            m.roughness = .init(floatLiteral: 0.1)
         case "tendon", "connective":
             m.baseColor = .init(tint: tint ?? Theme.uiTendon, texture: albedoTexture)
             m.roughness = .init(floatLiteral: 0.36)

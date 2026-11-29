@@ -14,13 +14,15 @@ Builds the app's sculpture from the Z-Anatomy atlas (BodyParts3D-derived, CC BY-
 Run (Blender as a Python module, `pip install bpy`):
   python build_model.py -- <Startup.blend> <out_dir> [--quick]
 """
-import bpy, bmesh, mathutils, sys, re, json, math, struct
+import bpy, bmesh, mathutils, sys, os, re, json, math, struct
 import numpy as np
 from mathutils.bvhtree import BVHTree
 
 ARGS = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[-2:]
 SRC, OUT = ARGS[0], ARGS[1]
 QUICK = '--quick' in ARGS
+VARIANT = ARGS[ARGS.index('--variant') + 1] if '--variant' in ARGS else 'anatomical'
+HEAD_DIR = ARGS[ARGS.index('--head') + 1] if '--head' in ARGS else None
 
 # ---------------------------------------------------------------- selection
 SIDE_RE = re.compile(r'^(.*)\.(l|r)$')
@@ -36,7 +38,7 @@ BUNDLE = 0.0028          # m per bundle
 L_TILE = 0.07            # m per tile along fibres
 
 # decimation targets (m^2 per triangle) by layer
-TARGET_AREA = {1: 4.5e-6, 2: 11e-6, 3: 20e-6, 4: 32e-6, 5: 40e-6, 'bone': 13e-6, 'eye': 6e-6}
+TARGET_AREA = {1: 4.5e-6, 2: 11e-6, 3: 20e-6, 4: 32e-6, 5: 40e-6, 'bone': 13e-6, 'eye': 6e-6, 'skin': 2.6e-6}
 
 
 def split_name(n):
@@ -56,6 +58,108 @@ def display_name(base):
     n = base.strip('()')
     n = re.sub(r' muscles?$', '', n)
     return n[0].upper() + n[1:]
+
+
+GROUPS = [
+    ('pectoralis major', 'chest'), ('pectoralis minor', 'chest'), ('subclavius', 'chest'),
+    ('deltoid', 'shoulders'),
+    ('supraspinatus', 'rotator_cuff'), ('infraspinatus', 'rotator_cuff'), ('teres minor', 'rotator_cuff'), ('subscapularis', 'rotator_cuff'),
+    ('trapezius', 'traps'), ('levator scapulae', 'traps'),
+    ('latissimus dorsi', 'lats'), ('teres major', 'upper_back'), ('rhomboid', 'upper_back'), ('serratus posterior', 'upper_back'),
+    ('serratus anterior', 'serratus'),
+    ('biceps brachii', 'biceps'), ('brachialis', 'biceps'), ('coracobrachialis', 'biceps'),
+    ('triceps brachii', 'triceps'), ('anconeus', 'triceps'),
+    ('brachioradialis', 'forearms'), ('carpi', 'forearms'), ('digitorum superficialis', 'forearms'), ('digitorum profundus', 'forearms'),
+    ('pronator', 'forearms'), ('supinator', 'forearms'), ('palmaris longus', 'forearms'), ('flexor pollicis longus', 'forearms'),
+    ('extensor pollicis', 'forearms'), ('abductor pollicis longus', 'forearms'), ('extensor indicis', 'forearms'),
+    ('extensor digitorum', 'forearms'), ('extensor digiti minimi', 'forearms'), ('extensor retinaculum of wrist', 'forearms'), ('flexor retinaculum of wrist', 'forearms'),
+    ('of hand', 'hands'), ('pollicis', 'hands'), ('palmar', 'hands'), ('metacarpal', 'hands'),
+    ('rectus abdominis', 'abs'), ('pyramidalis', 'abs'), ('linea alba', 'abs'),
+    ('abdominal oblique', 'obliques'), ('transversus abdominis', 'deep_core'), ('quadratus lumborum', 'deep_core'),
+    ('intercostal', 'breathing'), ('subcostal', 'breathing'), ('transversus thoracis', 'breathing'), ('levatores', 'breathing'), ('diaphragm', 'breathing'),
+    ('splenius', 'neck'), ('semispinalis capitis', 'neck'), ('rectus capitis', 'neck'), ('obliquus capitis', 'neck'),
+    ('iliocostalis', 'lower_back'), ('longissimus', 'lower_back'), ('spinalis', 'lower_back'), ('multifidus', 'lower_back'),
+    ('rotatores', 'lower_back'), ('interspinales', 'lower_back'), ('intertransversarii', 'lower_back'), ('semispinalis', 'lower_back'),
+    ('thoracolumbar', 'lower_back'),
+    ('gluteus', 'glutes'), ('tensor fasciae latae', 'glutes'), ('iliotibial', 'glutes'),
+    ('piriformis', 'deep_hip'), ('gemellus', 'deep_hip'), ('obturator', 'deep_hip'), ('quadratus femoris', 'deep_hip'),
+    ('iliacus', 'hip_flexors'), ('psoas', 'hip_flexors'), ('iliopectineal', 'hip_flexors'), ('inguinal', 'hip_flexors'),
+    ('rectus femoris', 'quads'), ('vastus', 'quads'), ('articularis genus', 'quads'), ('sartorius', 'quads'), ('patellar retinaculum', 'quads'),
+    ('biceps femoris', 'hamstrings'), ('semitendinosus', 'hamstrings'), ('semimembranosus', 'hamstrings'),
+    ('adductor hallucis', 'feet'), ('adductor', 'adductors'), ('gracilis', 'adductors'), ('pectineus', 'adductors'),
+    ('gastrocnemius', 'calves'), ('soleus', 'calves'), ('plantaris', 'calves'), ('calcaneal tendon', 'calves'), ('popliteus', 'calves'),
+    ('tibialis posterior', 'calves'), ('flexor digitorum longus', 'calves'), ('flexor hallucis longus', 'calves'),
+    ('tibialis anterior', 'shins'), ('extensor digitorum longus', 'shins'), ('extensor hallucis longus', 'shins'), ('fibularis', 'shins'),
+    ('retinaculum of ankle', 'shins'), ('fibular retinaculum', 'shins'),
+    ('of foot', 'feet'), ('hallucis', 'feet'), ('quadratus plantae', 'feet'), ('plantar', 'feet'), ('digitorum brevis', 'feet'), ('metatarsal', 'feet'),
+    ('sternocleidomastoid', 'neck'), ('scalene', 'neck'), ('scalenus', 'neck'), ('platysma', 'neck'), ('hyoid', 'neck'), ('digastric', 'neck'),
+    ('longus colli', 'neck'), ('longus capitis', 'neck'), ('omohyoid', 'neck'), ('sternothyroid', 'neck'),
+    ('masseter', 'jaw'), ('temporalis', 'jaw'), ('pterygoid', 'jaw'),
+    ('levator ani', 'pelvic_floor'), ('coccygeus', 'pelvic_floor'), ('sphincter', 'pelvic_floor'), ('perine', 'pelvic_floor'),
+    ('bulbospongiosus', 'pelvic_floor'), ('ischiocavernosus', 'pelvic_floor'), ('iliococcygeus', 'pelvic_floor'), ('pubococcygeus', 'pelvic_floor'), ('puborectalis', 'pelvic_floor'),
+]
+
+
+def group_for(it):
+    if it['tissue'] in ('bone', 'eye'):
+        return it['tissue']
+    b = it['base'].lower()
+    for k, g in GROUPS:
+        if k in b:
+            return g
+    return 'head'
+
+
+
+FIBRE_HINTS = [  # (substring, direction for the LEFT side in Blender coords: +x lateral-left, -y front, +z up)
+    ('sternocostal head of pectoralis major', (1, 0, 0.25)),
+    ('clavicular head of pectoralis major', (1, 0, -0.35)),
+    ('abdominal part of pectoralis major', (1, 0, 0.8)),
+    ('latissimus dorsi', (0.55, 0, 0.85)),
+    ('clavicular part of deltoid', (0.35, -0.25, -1)),
+    ('acromial part of deltoid', (0.15, 0, -1)),
+    ('spinal part of deltoid', (0.35, 0.25, -1)),
+    ('descending part of trapezius', (1, 0.15, -0.9)),
+    ('transverse part of trapezius', (1, 0, 0)),
+    ('ascending part of trapezius', (1, 0, 1.1)),
+    ('serratus anterior', (0.4, -1, -0.15)),
+    ('external abdominal oblique', (-0.55, -0.45, -0.7)),
+    ('internal abdominal oblique', (-0.6, -0.3, 0.75)),
+    ('gluteus maximus', (0.75, -0.1, -0.65)),
+    ('gluteus medius', (0.3, 0, -1)),
+    ('gluteus minimus', (0.3, 0, -1)),
+    ('rhomboid', (1, 0, -0.6)),
+    ('infraspinatus', (1, -0.1, 0.25)),
+    ('teres major', (0.8, -0.3, 0.7)),
+    ('teres minor', (1, -0.1, 0.3)),
+    ('supraspinatus', (1, 0, 0)),
+    ('temporalis', (0, 0.2, 1)),
+    ('frontalis', (0, 0, 1)),
+    ('occipitalis', (0, 0, 1)),
+    ('epicranial aponeurosis', (0, 1, 0)),
+    ('buccinator', (0, 1, 0)),
+    ('pectoralis minor', (0.3, -0.2, 1)),
+    ('platysma', (0.2, -0.2, 1)),
+]
+HEIGHT_MODE = ('transversus abdominis', 'diaphragm')
+RADIAL_MODE = ('orbicularis oris', 'orbicularis oculi', 'external anal sphincter')
+
+
+def hint_for(it):
+    b = it['base'].lower()
+    for key, d in FIBRE_HINTS:
+        if key in b:
+            d = np.array(d, float)
+            if it['side'] == 'r':
+                d[0] = -d[0]
+            return d / np.linalg.norm(d)
+    return None
+
+
+def unit(v):
+    n = np.linalg.norm(v, axis=-1, keepdims=True)
+    return v / np.maximum(n, 1e-12)
+
 
 
 bpy.ops.wm.open_mainfile(filepath=SRC)
@@ -103,17 +207,63 @@ if _os.environ.get('BXM_ONLY'):
     items = [it for it in items if it['obj'].name in _only or it['tissue'] == 'bone']
 if QUICK:
     items = [it for it in items if it['tissue'] != 'muscle' or any(k in it['base'].lower() for k in ('deltoid', 'pectoralis', 'trapezius', 'biceps', 'latissimus', 'abdominis', 'oblique'))]
+if VARIANT == 'athlete':
+    # The sculpted head (MakeHuman, CC0) covers the anatomical head: drop the structures inside it.
+    def _centre_z(o):
+        mw = np.array(o.matrix_world)
+        bb = np.array([list(c) for c in o.bound_box]) @ mw[:3, :3].T + mw[:3, 3]
+        return bb[:, 2].mean(), bb[:, 2].min()
+    kept = []
+    for it in items:
+        cz, zmin = _centre_z(it['obj'])
+        g = group_for(it)
+        b = it['base'].lower()
+        axial = any(k in b for k in ('vertebra', 'atlas', 'axis', 'clavicle', 'scapula', 'sternum', 'rib'))
+        if (it['tissue'] == 'eye' or g in ('head', 'jaw')
+                or (cz > 1.545 and 'trapezius' not in b)
+                or (it['tissue'] == 'bone' and cz > 1.50 and not axial)
+                or (g == 'neck' and 'levator scapulae' not in b)):   # the head's skin neck replaces them
+            continue
+        kept.append(it)
+    print('athlete: dropped', len(items) - len(kept), 'head structures')
+    items = kept
+    if HEAD_DIR:
+        items.append(dict(obj=None, base='Head', side='c', tissue='skin', func=None, mesh_file=os.path.join(HEAD_DIR, 'head_skin.obj')))
+        items.append(dict(obj=None, base='Eyes', side='c', tissue='eye', func=None, mesh_file=os.path.join(HEAD_DIR, 'head_eyes.obj')))
+
 # Capture stored world transforms before any depsgraph evaluation: many atlas meshes are parented to
 # animated label objects, and evaluating the scene moves them.
 for it in items:
-    it['mw'] = np.array(it['obj'].matrix_world)
+    it['mw'] = np.array(it['obj'].matrix_world) if it['obj'] is not None else np.eye(4)
 print('selected', len(items), {t: sum(1 for i in items if i['tissue'] == t) for t in ('muscle', 'connective', 'bone', 'eye')})
 
 # ---------------------------------------------------------------- extraction + cleanup
 dg = bpy.context.evaluated_depsgraph_get()
 
 
+def read_obj(path):
+    """OBJ reader returning vertices, triangles, per-face material index and material names (usemtl)."""
+    vs, fs, mi, names = [], [], [], []
+    cur = 0
+    for line in open(path):
+        if line.startswith('v '):
+            vs.append([float(x) for x in line.split()[1:4]])
+        elif line.startswith('usemtl '):
+            n = line.split()[1]
+            if n not in names:
+                names.append(n)
+            cur = names.index(n)
+        elif line.startswith('f '):
+            fs.append([int(t.split('/')[0]) - 1 for t in line.split()[1:4]])
+            mi.append(cur)
+    return np.array(vs), np.array(fs, np.int64), np.array(mi, np.int64), (names or ['skin'])
+
+
 def extract(it):
+    if it.get('mesh_file'):
+        co, tri, mi, names = read_obj(it['mesh_file'])
+        it['mat_names'] = names
+        return co, tri, mi
     o = it['obj']
     eo = o.evaluated_get(dg)
     me = eo.to_mesh()
@@ -132,10 +282,11 @@ def extract(it):
     me.loop_triangles.foreach_get('material_index', mi)
     slots = [s.material.name if s.material else '' for s in o.material_slots]
     tendon = np.array([(slots[i] == 'Tendon') if i < len(slots) else False for i in mi], bool)
+    it['mat_names'] = ['muscle' if it['tissue'] == 'muscle' else it['tissue'], 'tendon']
     eo.to_mesh_clear()
     if np.linalg.det(mw[:3, :3]) < 0:
         tri = tri[:, ::-1]
-    return co, tri, tendon
+    return co, tri, tendon.astype(np.int64)
 
 
 def make_object(name, co, tri, tendon):
@@ -204,7 +355,7 @@ def arrays(ob):
     nt = len(me.loop_triangles)
     tri = np.empty(nt * 3, np.int64); me.loop_triangles.foreach_get('vertices', tri); tri = tri.reshape(-1, 3)
     mi = np.empty(nt, np.int64); me.loop_triangles.foreach_get('material_index', mi)
-    return co, nrm, tri, mi.astype(bool)
+    return co, nrm, tri, mi
 
 
 def tri_areas(co, tri):
@@ -216,12 +367,12 @@ def tri_areas(co, tri):
 # Extract everything first: adding objects re-evaluates the depsgraph, and the atlas parents many
 # meshes to label objects whose transforms change on re-evaluation.
 raw = [extract(it) for it in items]
-for it, (co, tri, tendon) in zip(items, raw):
+for it, (co, tri, tendon) in zip(items, raw):  # 'tendon' = per-face material index
     if _os.environ.get('BXM_ONLY') and it['tissue'] != 'bone':
         print('DBG extract', it['obj'].name, co.min(0).round(3), co.max(0).round(3))
     it['id'] = slug(it['base']) + ('' if it['side'] == 'c' else '_' + it['side'])
     ob = make_object(it['id'], co, tri, tendon)
-    clean(ob, 0 if it['tissue'] in ('bone', 'eye') else (1 if it['tissue'] == 'connective' else 3))
+    clean(ob, 0 if it['tissue'] in ('bone', 'eye', 'skin') else (1 if it['tissue'] == 'connective' else 3))
     it['ob'] = ob
 del raw
 print('extracted + cleaned')
@@ -268,7 +419,7 @@ def exposure(k, it, bvh, owner, n_samples=260):
     return frac, outward
 
 
-soft = [(k, it) for k, it in enumerate(items) if it['tissue'] in ('muscle', 'connective')]
+soft = [(k, it) for k, it in enumerate(items) if it['tissue'] in ('muscle', 'connective', 'skin')]
 hard = [(k, it) for k, it in enumerate(items) if it['tissue'] in ('bone', 'eye')]
 for _, it in soft + hard:
     co, _, tri, _ = arrays(it['ob'])
@@ -298,14 +449,82 @@ for _, it in hard:
     it['layer'] = 0
     it['exposure'] = 0.0
 
+# ---------------------------------------------------------------- athlete bulk
+BULK = {'chest': 0.013, 'shoulders': 0.016, 'traps': 0.016, 'lats': 0.011, 'upper_back': 0.007, 'rotator_cuff': 0.005,
+        'serratus': 0.005, 'biceps': 0.013, 'triceps': 0.013, 'forearms': 0.007, 'abs': 0.006, 'obliques': 0.004,
+        'lower_back': 0.007, 'glutes': 0.012, 'quads': 0.015, 'hamstrings': 0.012, 'adductors': 0.008, 'calves': 0.012,
+        'shins': 0.005, 'neck': 0.0, 'deep_hip': 0.004}
+
+
+def bulk_muscle(it, gain):
+    """Thicken the muscle belly along its normals; attachments and tendons stay anchored."""
+    me = it['ob'].data
+    co, nrm, tri, tend = arrays(it['ob'])
+    c = co.mean(0)
+    X = co - c
+    h = hint_for(it)
+    if h is None:
+        w_, V_ = np.linalg.eigh(X.T @ X)
+        h = V_[:, 2]
+    t = X @ h
+    lo, hi = np.percentile(t, 1), np.percentile(t, 99)
+    tn = np.clip((t - lo) / max(hi - lo, 1e-4), 0, 1)
+    belly = np.sin(np.pi * tn) ** 0.6
+    # displace along a heavily smoothed normal field: the scan's sculpted fibre noise makes raw
+    # vertex normals jitter, which would crumple the surface
+    ed = np.empty(len(me.edges) * 2, np.int64)
+    me.edges.foreach_get('vertices', ed)
+    E = ed.reshape(-1, 2)
+    ns = unit(nrm.copy())
+    for _ in range(28):
+        acc = ns.copy()
+        np.add.at(acc, E[:, 0], ns[E[:, 1]])
+        np.add.at(acc, E[:, 1], ns[E[:, 0]])
+        ns = unit(acc)
+    nrm = ns
+    out = it.get('outward', np.zeros(3))
+    out = out / np.linalg.norm(out) if np.linalg.norm(out) > 1e-9 else np.zeros(3)
+    facing = np.clip(0.35 + 0.65 * (nrm @ out), 0.15, 1.0) if out.any() else 0.6
+    w = belly * facing
+    tend = tend == 1
+    if tend.any():
+        tv = np.unique(tri[tend].ravel())
+        w[tv] = 0
+    disp = nrm * (gain * w)[:, None]
+    new = (co + disp).astype(np.float32)
+    me.vertices.foreach_set('co', new.ravel())
+    me.update()
+
+
+def group_of(it):
+    b = it['base'].lower()
+    for k, g in GROUPS:
+        if k in b:
+            return g
+    return 'head'
+
+
+if VARIANT == 'athlete':
+    n_bulk = 0
+    for it in items:
+        if it['tissue'] != 'muscle' or it.get('layer', 9) > 2:
+            continue
+        g = BULK.get(group_of(it), 0.0) * (1.0 if it['layer'] == 1 else 0.55)
+        if g > 0:
+            bulk_muscle(it, g)
+            n_bulk += 1
+    print('athlete: bulked', n_bulk, 'muscles')
+
 # ---------------------------------------------------------------- decimation
 total = 0
 for it in items:
     ob = it['ob']
     co, _, tri, _ = arrays(ob)
     area = it['area']
-    tgt = TARGET_AREA['bone'] if it['tissue'] == 'bone' else TARGET_AREA['eye'] if it['tissue'] == 'eye' else TARGET_AREA[it['layer']]
+    tgt = TARGET_AREA[it['tissue']] if it['tissue'] in ('bone', 'eye', 'skin') else TARGET_AREA[it['layer']]
     want = max(80, int(area / tgt))
+    if it.get('mesh_file'):
+        want = len(tri)  # the sculpted head and eyes come at their final density; decimating would blur the material borders
     if len(tri) > want * 1.15:
         mod = ob.modifiers.new('dec', 'DECIMATE')
         mod.ratio = want / len(tri)
@@ -321,56 +540,6 @@ for it in items:
 print('total triangles after decimation', total)
 
 # ---------------------------------------------------------------- fibre parameterisation
-FIBRE_HINTS = [  # (substring, direction for the LEFT side in Blender coords: +x lateral-left, -y front, +z up)
-    ('sternocostal head of pectoralis major', (1, 0, 0.25)),
-    ('clavicular head of pectoralis major', (1, 0, -0.35)),
-    ('abdominal part of pectoralis major', (1, 0, 0.8)),
-    ('latissimus dorsi', (0.55, 0, 0.85)),
-    ('clavicular part of deltoid', (0.35, -0.25, -1)),
-    ('acromial part of deltoid', (0.15, 0, -1)),
-    ('spinal part of deltoid', (0.35, 0.25, -1)),
-    ('descending part of trapezius', (1, 0.15, -0.9)),
-    ('transverse part of trapezius', (1, 0, 0)),
-    ('ascending part of trapezius', (1, 0, 1.1)),
-    ('serratus anterior', (0.4, -1, -0.15)),
-    ('external abdominal oblique', (-0.55, -0.45, -0.7)),
-    ('internal abdominal oblique', (-0.6, -0.3, 0.75)),
-    ('gluteus maximus', (0.75, -0.1, -0.65)),
-    ('gluteus medius', (0.3, 0, -1)),
-    ('gluteus minimus', (0.3, 0, -1)),
-    ('rhomboid', (1, 0, -0.6)),
-    ('infraspinatus', (1, -0.1, 0.25)),
-    ('teres major', (0.8, -0.3, 0.7)),
-    ('teres minor', (1, -0.1, 0.3)),
-    ('supraspinatus', (1, 0, 0)),
-    ('temporalis', (0, 0.2, 1)),
-    ('frontalis', (0, 0, 1)),
-    ('occipitalis', (0, 0, 1)),
-    ('epicranial aponeurosis', (0, 1, 0)),
-    ('buccinator', (0, 1, 0)),
-    ('pectoralis minor', (0.3, -0.2, 1)),
-    ('platysma', (0.2, -0.2, 1)),
-]
-HEIGHT_MODE = ('transversus abdominis', 'diaphragm')
-RADIAL_MODE = ('orbicularis oris', 'orbicularis oculi', 'external anal sphincter')
-
-
-def hint_for(it):
-    b = it['base'].lower()
-    for key, d in FIBRE_HINTS:
-        if key in b:
-            d = np.array(d, float)
-            if it['side'] == 'r':
-                d[0] = -d[0]
-            return d / np.linalg.norm(d)
-    return None
-
-
-def unit(v):
-    n = np.linalg.norm(v, axis=-1, keepdims=True)
-    return v / np.maximum(n, 1e-12)
-
-
 def fibre_uv(co, tri, it):
     """Return per-corner uv (T,3,2) following the muscle's fibre direction."""
     b = it['base'].lower()
@@ -549,6 +718,7 @@ for it in items:
         continue
     order = np.argsort(tend, kind='stable')
     tri, tend = tri[order], tend[order]
+    names = it.get('mat_names') or ['muscle' if it['tissue'] == 'muscle' else it['tissue'], 'tendon']
     if it['tissue'] in ('muscle', 'connective'):
         cuv = fibre_uv(co, tri, it)
     else:
@@ -580,10 +750,13 @@ for it in items:
     Tg[bad] = np.cross(Nn[bad], [0, 0, 1.0]) + 1e-6
     Tg = unit(Tg)
     sign = np.where((np.cross(Nn, Tg) * Bacc).sum(1) < 0, -1.0, 1.0)
-    n_tendon = int(tend.sum())
-    meshes.append(dict(it=it, P=to_yup(P), N=to_yup(Nn), UV=UV, T=to_yup(Tg), S=sign, I=I,
-                       sub=[('muscle' if it['tissue'] == 'muscle' else it['tissue'], 0, (len(I) - n_tendon) * 3)] +
-                           ([('tendon', (len(I) - n_tendon) * 3, n_tendon * 3)] if n_tendon else [])))
+    sub = []
+    start = 0
+    for k in sorted(set(tend.tolist())):
+        n = int((tend == k).sum())
+        sub.append((names[k] if k < len(names) else names[0], start * 3, n * 3))
+        start += n
+    meshes.append(dict(it=it, P=to_yup(P), N=to_yup(Nn), UV=UV, T=to_yup(Tg), S=sign, I=I, sub=sub))
 print('meshes', len(meshes), 'tris', sum(len(m['I']) for m in meshes), 'verts', sum(len(m['P']) for m in meshes))
 
 # ---------------------------------------------------------------- write binary pack
@@ -628,56 +801,6 @@ with open(os.path.join(OUT, 'body.bxm'), 'wb') as f:
 print('wrote body.bxm', (8 + len(hj) + pad + len(blob)) / 1e6, 'MB')
 
 # ---------------------------------------------------------------- catalog
-GROUPS = [
-    ('pectoralis major', 'chest'), ('pectoralis minor', 'chest'), ('subclavius', 'chest'),
-    ('deltoid', 'shoulders'),
-    ('supraspinatus', 'rotator_cuff'), ('infraspinatus', 'rotator_cuff'), ('teres minor', 'rotator_cuff'), ('subscapularis', 'rotator_cuff'),
-    ('trapezius', 'traps'), ('levator scapulae', 'traps'),
-    ('latissimus dorsi', 'lats'), ('teres major', 'upper_back'), ('rhomboid', 'upper_back'), ('serratus posterior', 'upper_back'),
-    ('serratus anterior', 'serratus'),
-    ('biceps brachii', 'biceps'), ('brachialis', 'biceps'), ('coracobrachialis', 'biceps'),
-    ('triceps brachii', 'triceps'), ('anconeus', 'triceps'),
-    ('brachioradialis', 'forearms'), ('carpi', 'forearms'), ('digitorum superficialis', 'forearms'), ('digitorum profundus', 'forearms'),
-    ('pronator', 'forearms'), ('supinator', 'forearms'), ('palmaris longus', 'forearms'), ('flexor pollicis longus', 'forearms'),
-    ('extensor pollicis', 'forearms'), ('abductor pollicis longus', 'forearms'), ('extensor indicis', 'forearms'),
-    ('extensor digitorum', 'forearms'), ('extensor digiti minimi', 'forearms'), ('extensor retinaculum of wrist', 'forearms'), ('flexor retinaculum of wrist', 'forearms'),
-    ('of hand', 'hands'), ('pollicis', 'hands'), ('palmar', 'hands'), ('metacarpal', 'hands'),
-    ('rectus abdominis', 'abs'), ('pyramidalis', 'abs'), ('linea alba', 'abs'),
-    ('abdominal oblique', 'obliques'), ('transversus abdominis', 'deep_core'), ('quadratus lumborum', 'deep_core'),
-    ('intercostal', 'breathing'), ('subcostal', 'breathing'), ('transversus thoracis', 'breathing'), ('levatores', 'breathing'), ('diaphragm', 'breathing'),
-    ('splenius', 'neck'), ('semispinalis capitis', 'neck'), ('rectus capitis', 'neck'), ('obliquus capitis', 'neck'),
-    ('iliocostalis', 'lower_back'), ('longissimus', 'lower_back'), ('spinalis', 'lower_back'), ('multifidus', 'lower_back'),
-    ('rotatores', 'lower_back'), ('interspinales', 'lower_back'), ('intertransversarii', 'lower_back'), ('semispinalis', 'lower_back'),
-    ('thoracolumbar', 'lower_back'),
-    ('gluteus', 'glutes'), ('tensor fasciae latae', 'glutes'), ('iliotibial', 'glutes'),
-    ('piriformis', 'deep_hip'), ('gemellus', 'deep_hip'), ('obturator', 'deep_hip'), ('quadratus femoris', 'deep_hip'),
-    ('iliacus', 'hip_flexors'), ('psoas', 'hip_flexors'), ('iliopectineal', 'hip_flexors'), ('inguinal', 'hip_flexors'),
-    ('rectus femoris', 'quads'), ('vastus', 'quads'), ('articularis genus', 'quads'), ('sartorius', 'quads'), ('patellar retinaculum', 'quads'),
-    ('biceps femoris', 'hamstrings'), ('semitendinosus', 'hamstrings'), ('semimembranosus', 'hamstrings'),
-    ('adductor hallucis', 'feet'), ('adductor', 'adductors'), ('gracilis', 'adductors'), ('pectineus', 'adductors'),
-    ('gastrocnemius', 'calves'), ('soleus', 'calves'), ('plantaris', 'calves'), ('calcaneal tendon', 'calves'), ('popliteus', 'calves'),
-    ('tibialis posterior', 'calves'), ('flexor digitorum longus', 'calves'), ('flexor hallucis longus', 'calves'),
-    ('tibialis anterior', 'shins'), ('extensor digitorum longus', 'shins'), ('extensor hallucis longus', 'shins'), ('fibularis', 'shins'),
-    ('retinaculum of ankle', 'shins'), ('fibular retinaculum', 'shins'),
-    ('of foot', 'feet'), ('hallucis', 'feet'), ('quadratus plantae', 'feet'), ('plantar', 'feet'), ('digitorum brevis', 'feet'), ('metatarsal', 'feet'),
-    ('sternocleidomastoid', 'neck'), ('scalene', 'neck'), ('scalenus', 'neck'), ('platysma', 'neck'), ('hyoid', 'neck'), ('digastric', 'neck'),
-    ('longus colli', 'neck'), ('longus capitis', 'neck'), ('omohyoid', 'neck'), ('sternothyroid', 'neck'),
-    ('masseter', 'jaw'), ('temporalis', 'jaw'), ('pterygoid', 'jaw'),
-    ('levator ani', 'pelvic_floor'), ('coccygeus', 'pelvic_floor'), ('sphincter', 'pelvic_floor'), ('perine', 'pelvic_floor'),
-    ('bulbospongiosus', 'pelvic_floor'), ('ischiocavernosus', 'pelvic_floor'), ('iliococcygeus', 'pelvic_floor'), ('pubococcygeus', 'pelvic_floor'), ('puborectalis', 'pelvic_floor'),
-]
-
-
-def group_for(it):
-    if it['tissue'] in ('bone', 'eye'):
-        return it['tissue']
-    b = it['base'].lower()
-    for k, g in GROUPS:
-        if k in b:
-            return g
-    return 'head'
-
-
 def definition(base):
     t = bpy.data.texts.get(base) or bpy.data.texts.get(base.strip('()'))
     if not t:
