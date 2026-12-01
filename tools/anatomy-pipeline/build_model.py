@@ -48,6 +48,18 @@ def split_name(n):
     return n, 'c'
 
 
+# Corrections to the source's labels, each verified on the geometry (validate_anatomy.py checks the
+# attachments). Z-Anatomy swaps the names of the trapezius' upper and lower parts: the object it calls
+# "Descending part" runs from the thoracic spines (T3-T12) to the spine of the scapula, which is the
+# ascending part (pars ascendens, lower trapezius); the one it calls "Ascending part" runs from the
+# cervical spine to the lateral clavicle, which is the descending part (pars descendens, upper
+# trapezius). The ids, names, training targets and fibre directions follow the corrected names.
+NAME_FIXES = {
+    'Descending part of trapezius muscle': 'Ascending part of trapezius muscle',
+    'Ascending part of trapezius muscle': 'Descending part of trapezius muscle',
+}
+
+
 def slug(s):
     s = s.lower().replace('(', '').replace(')', '').replace("'", '')
     s = re.sub(r'[^a-z0-9]+', '_', s).strip('_')
@@ -61,6 +73,12 @@ def display_name(base):
 
 
 GROUPS = [
+    # leg and foot muscles whose names contain a forearm muscle's ("extensor digitorum"): before it, or they
+    # would get the forearms' group, training target and skin patch (validated by audit_catalog.py)
+    ('extensor digitorum longus', 'shins'), ('extensor digitorum brevis', 'feet'),
+    ('pubo-analis', 'pelvic_floor'),
+    ('rectus anterior capitis', 'neck'), ('rectus lateralis capitis', 'neck'), ('rectus posterior', 'neck'),
+    ('obliquus inferior capitis', 'neck'), ('obliquus superior capitis', 'neck'),
     ('pectoralis major', 'chest'), ('pectoralis minor', 'chest'), ('subclavius', 'chest'),
     ('deltoid', 'shoulders'),
     ('supraspinatus', 'rotator_cuff'), ('infraspinatus', 'rotator_cuff'), ('teres minor', 'rotator_cuff'), ('subscapularis', 'rotator_cuff'),
@@ -176,6 +194,7 @@ for o in musc.all_objects:
         continue
     mat0 = o.material_slots[0].material.name if o.material_slots and o.material_slots[0].material else ''
     base, side = split_name(o.name)
+    base = NAME_FIXES.get(base, base)
     if mat0 == 'Fascia':
         if base not in FASCIA_KEEP:
             continue
@@ -367,6 +386,13 @@ def tri_areas(co, tri):
 # Extract everything first: adding objects re-evaluates the depsgraph, and the atlas parents many
 # meshes to label objects whose transforms change on re-evaluation.
 raw = [extract(it) for it in items]
+# A paired structure the source names without its side (the left iliocostalis colli is "Iliocostalis
+# colli muscle" next to "...muscle.r"): it lies wholly on one side, so it takes that side's id.
+sided_bases = {it['base'] for it in items if it['side'] in ('l', 'r')}
+for it, (co, tri, tendon) in zip(items, raw):
+    if it['side'] == 'c' and it['base'] in sided_bases and (co[:, 0].min() > 0.005 or co[:, 0].max() < -0.005):
+        it['side'] = 'l' if co[:, 0].mean() > 0 else 'r'      # Blender: +x is the subject's left
+        print('side from geometry:', it['base'], '->', it['side'])
 for it, (co, tri, tendon) in zip(items, raw):  # 'tendon' = per-face material index
     if _os.environ.get('BXM_ONLY') and it['tissue'] != 'bone':
         print('DBG extract', it['obj'].name, co.min(0).round(3), co.max(0).round(3))
@@ -445,6 +471,18 @@ for layer in range(1, 5):
     print(f'layer {layer}: {len(assigned)} structures, {len(remaining)} left')
 for k, it in remaining.items():
     it['layer'] = 5
+# a left/right pair sits at one depth: the peeling can split them by a layer where the two sides' meshes
+# differ slightly, which would peel, bulk and decimate the two sides differently. Both take the deeper.
+pair = {}
+for _, it in soft:
+    if it['side'] in ('l', 'r'):
+        pair.setdefault((it['base'], it['tissue']), []).append(it)
+for (base, _), its in pair.items():
+    deep = max(it['layer'] for it in its)
+    if len(its) == 2 and any(it['layer'] != deep for it in its):
+        print('layer of %s: %s -> %d on both sides' % (base, '/'.join(str(it['layer']) for it in its), deep))
+        for it in its:
+            it['layer'] = deep
 for _, it in hard:
     it['layer'] = 0
     it['exposure'] = 0.0
@@ -504,16 +542,103 @@ def group_of(it):
     return 'head'
 
 
+def belly_weight(it, co):
+    """0 at the muscle's two ends (its attachments), 1 over the belly, along its fibre direction."""
+    X = co - co.mean(0)
+    h = hint_for(it)
+    if h is None:
+        w_, V_ = np.linalg.eigh(X.T @ X)
+        h = V_[:, 2]
+    t = X @ h
+    lo, hi = np.percentile(t, 1), np.percentile(t, 99)
+    return np.sin(np.pi * np.clip((t - lo) / max(hi - lo, 1e-4), 0, 1)) ** 0.6
+
+
+def athlete_bulk_field(items, cell=0.006, depth=0.03, sig_gain=0.015, sig_dir=0.010):
+    """Athletic bulk as ONE smooth displacement field applied to every soft structure, instead of each
+    muscle swelling along its own normals (which let a swollen belly push through the neighbour lying
+    over it: the biceps through the front deltoid, the medial triceps through the long head, the
+    intercostals through the pectoralis, so a tap there selected the wrong muscle).
+
+    Every point moves away from the nearest bone by gain(p) * s(depth): s grows from 0 at the bone to
+    1 at `depth` metres from it, so a deep muscle moves less than the one over it and every stack of
+    muscles keeps its order (each muscle thickens, none overtakes another). gain(p) is the athletic
+    bulk of the superficial muscles there (BULK by group, fading to 0 at their attachments), smoothed
+    in space so that neighbours share it and no seam opens or folds between them. Bones stay put."""
+    try:
+        from scipy.spatial import cKDTree
+        from scipy.ndimage import gaussian_filter, map_coordinates
+    except ImportError:
+        raise SystemExit('athlete bulk needs scipy (pip install scipy)')
+    soft = [it for it in items if it['tissue'] in ('muscle', 'connective')]
+    bones = [it for it in items if it['tissue'] == 'bone']
+    bone_pts = np.vstack([arrays(it['ob'])[0] for it in bones])
+    tree = cKDTree(bone_pts)
+    data = {id(it): arrays(it['ob']) for it in soft}
+    allco = np.vstack([d[0] for d in data.values()])
+    lo, hi = allco.min(0) - 0.05, allco.max(0) + 0.05
+    shape = tuple(np.ceil((hi - lo) / cell).astype(int) + 1)
+    # gain: scattered from the bulked muscles' vertices (tendons and unbulked muscles add zeros)
+    gsum = np.zeros(shape, np.float32)
+    gw = np.zeros(shape, np.float32)
+    wsum = np.zeros(shape, np.float32)
+    for it in soft:
+        co, nrm, tri, tend = data[id(it)]
+        ijk = tuple(np.clip(np.round((co - lo) / cell).astype(int), 0, np.array(shape) - 1).T)
+        np.add.at(wsum, ijk, 1.0)
+        if it['tissue'] == 'muscle' and it.get('layer', 9) > 2:
+            continue                       # deep muscles take the gain of the muscles over them
+        g = 0.0
+        if it['tissue'] == 'muscle':
+            g = BULK.get(group_of(it), 0.0) * (1.0 if it['layer'] == 1 else 0.55)
+        val = np.full(len(co), g) * (belly_weight(it, co) if g > 0 else 1.0)
+        if (tend == 1).any():
+            val[np.unique(tri[tend == 1].ravel())] = 0.0     # tendons anchor the field
+        np.add.at(gsum, ijk, val)
+        np.add.at(gw, ijk, 1.0)
+    s_g = sig_gain / cell
+    gain = gaussian_filter(gsum, s_g) / np.maximum(gaussian_filter(gw, s_g), 1e-6)
+    gain *= gaussian_filter(gw, s_g) > 1e-5
+    # direction and depth: away from the nearest bone, on the grid cells that hold tissue
+    occ = gaussian_filter(wsum, 2.0) > 1e-4
+    cells = np.argwhere(occ)
+    pts = lo + cells * cell
+    d, j = tree.query(pts)
+    u = (pts - bone_pts[j]) / np.maximum(d, 1e-6)[:, None]
+    t = np.clip(d / depth, 0, 1)
+    sd = (t * t * (3 - 2 * t))[:, None] * u
+    V = np.zeros(shape + (3,), np.float32)
+    V[tuple(cells.T)] = sd
+    s_d = sig_dir / cell
+    W = gaussian_filter(occ.astype(np.float32), s_d)
+    V = np.stack([gaussian_filter(V[..., c], s_d) for c in range(3)], -1) / np.maximum(W, 1e-6)[..., None]
+    moved = 0
+    for it in soft:
+        co, nrm, tri, tend = data[id(it)]
+        q = ((co - lo) / cell).T
+        gq = map_coordinates(gain, q, order=1, mode='nearest')
+        vq = np.stack([map_coordinates(V[..., c], q, order=1, mode='nearest') for c in range(3)], -1)
+        disp = vq * gq[:, None]
+        me = it['ob'].data
+        me.vertices.foreach_set('co', (co + disp).astype(np.float32).ravel())
+        me.update()
+        moved += 1
+    print('athlete: bulk field applied to %d soft structures (grid %s, max %.1f mm)' % (moved, shape, 1000 * float(gain.max())))
+
+
 if VARIANT == 'athlete':
-    n_bulk = 0
-    for it in items:
-        if it['tissue'] != 'muscle' or it.get('layer', 9) > 2:
-            continue
-        g = BULK.get(group_of(it), 0.0) * (1.0 if it['layer'] == 1 else 0.55)
-        if g > 0:
-            bulk_muscle(it, g)
-            n_bulk += 1
-    print('athlete: bulked', n_bulk, 'muscles')
+    if '--legacy-bulk' in ARGS:                        # the earlier per-muscle swelling (kept for comparison)
+        n_bulk = 0
+        for it in items:
+            if it['tissue'] != 'muscle' or it.get('layer', 9) > 2:
+                continue
+            g = BULK.get(group_of(it), 0.0) * (1.0 if it['layer'] == 1 else 0.55)
+            if g > 0:
+                bulk_muscle(it, g)
+                n_bulk += 1
+        print('athlete: bulked', n_bulk, 'muscles (legacy)')
+    else:
+        athlete_bulk_field(items)
 
 # ---------------------------------------------------------------- decimation
 total = 0

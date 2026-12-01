@@ -8,18 +8,41 @@ import Metal
 final class MaterialLibrary {
     let albedo: TextureResource?
     let normal: TextureResource?
+    // photoreal character (tools/render/render_photo.py --bake; absent in older packs)
+    let skinAlbedo, skinNormal, skinRoughness: TextureResource?
+    let faceAlbedo, faceNormal, faceRoughness: TextureResource?
+    let hairStrands, eyeTexture: TextureResource?
     private var cache: [String: RealityKit.Material] = [:]
 
     init(bundle: Bundle = .main) {
         albedo = MaterialLibrary.texture("fibre_albedo", semantic: .color, bundle: bundle)
         normal = MaterialLibrary.texture("fibre_normal", semantic: .normal, bundle: bundle)
+        skinAlbedo = MaterialLibrary.texture("skin_albedo", ext: "jpg", semantic: .color, bundle: bundle)
+        skinNormal = MaterialLibrary.texture("skin_normal", semantic: .normal, bundle: bundle)
+        skinRoughness = MaterialLibrary.texture("skin_roughness", ext: "jpg", semantic: .raw, bundle: bundle)
+        faceAlbedo = MaterialLibrary.texture("face_albedo", ext: "jpg", semantic: .color, bundle: bundle)
+        faceNormal = MaterialLibrary.texture("face_normal", semantic: .normal, bundle: bundle)
+        faceRoughness = MaterialLibrary.texture("face_roughness", ext: "jpg", semantic: .raw, bundle: bundle)
+        hairStrands = MaterialLibrary.texture("hair_strands", semantic: .color, bundle: bundle)
+        eyeTexture = MaterialLibrary.texture("eye_brown", semantic: .color, bundle: bundle)
     }
 
-    private static func texture(_ name: String, semantic: TextureResource.Semantic, bundle: Bundle) -> TextureResource? {
-        guard let url = bundle.url(forResource: name, withExtension: "png") else { return nil }
+    private static func texture(_ name: String, ext: String = "png", semantic: TextureResource.Semantic, bundle: Bundle) -> TextureResource? {
+        guard let url = bundle.url(forResource: name, withExtension: ext) else { return nil }
         return try? TextureResource.load(contentsOf: url, withName: name,
                                          options: .init(semantic: semantic, mipmapsMode: .allocateAndGenerateAll))
     }
+
+    private lazy var clampSampler: MaterialParameters.Texture.Sampler = {
+        let d = MTLSamplerDescriptor()
+        d.sAddressMode = .clampToEdge
+        d.tAddressMode = .clampToEdge
+        d.minFilter = .linear
+        d.magFilter = .linear
+        d.mipFilter = .linear
+        d.maxAnisotropy = 8
+        return MaterialParameters.Texture.Sampler(d)
+    }()
 
     private lazy var sampler: MaterialParameters.Texture.Sampler = {
         let d = MTLSamplerDescriptor()
@@ -33,10 +56,11 @@ final class MaterialLibrary {
     }()
 
     /// Kinds that keep their own colour when a structure is tinted (selection, heat maps).
-    static let fixedKinds: Set<String> = ["hair", "brows", "lips", "sclera", "iris", "pupil"]
+    static let fixedKinds: Set<String> = ["hair", "brows", "lips", "sclera", "iris", "pupil", "haircard", "eyeball", "cornea", "cloth"]
 
     /// kind: "muscle", "tendon", "connective", "bone", "eye", or one of the sculpted head's
-    /// materials: "skin", "hair", "brows", "lips", "sclera", "iris", "pupil".
+    /// materials: "skin", "hair", "brows", "lips", "sclera", "iris", "pupil", and the photoreal
+    /// character's "face", "haircard", "eyeball", "cornea", "cloth".
     func material(kind: String, tint: UIColor? = nil, opacity: Float = 1) -> RealityKit.Material {
         let key = "\(kind)|\(tint.map(MaterialLibrary.key) ?? "-")|\(opacity)"
         if let m = cache[key] { return m }
@@ -51,10 +75,54 @@ final class MaterialLibrary {
         case "eye":
             m.baseColor = .init(tint: tint ?? Theme.uiEye)
             m.roughness = .init(floatLiteral: 0.2)
-        case "skin":
-            m.baseColor = .init(tint: tint ?? Theme.uiSkin)
-            m.roughness = .init(floatLiteral: 0.55)
+        case "skin", "face":
+            // photoreal: baked albedo, normal and roughness; a warm sheen stands in for subsurface
+            // scattering. Tinted (selection, exercise) it is plain grey so the colour belongs to the anatomy.
+            let face = kind == "face"
+            if tint == nil, let alb = face ? faceAlbedo : skinAlbedo {
+                m.baseColor = .init(tint: .white, texture: MaterialParameters.Texture(alb, sampler: clampSampler))
+                if let n = face ? faceNormal : skinNormal { m.normal = PhysicallyBasedMaterial.Normal(texture: MaterialParameters.Texture(n, sampler: clampSampler)) }
+                if let r = face ? faceRoughness : skinRoughness {
+                    m.roughness = .init(scale: 1, texture: MaterialParameters.Texture(r, sampler: clampSampler))
+                } else {
+                    m.roughness = .init(floatLiteral: 0.55)
+                }
+                m.sheen = PhysicallyBasedMaterial.SheenColor(tint: UIColor(red: 0.85, green: 0.42, blue: 0.30, alpha: 1))
+            } else {
+                m.baseColor = .init(tint: tint ?? Theme.uiSkin)
+                m.roughness = .init(floatLiteral: 0.58)
+            }
             m.specular = .init(floatLiteral: 0.4)
+            #if compiler(>=6.0)
+            // a cutaway's rim reads as a cut in the skin, not a hole into the void
+            if #available(iOS 18.0, *) { m.faceCulling = .none }
+            #endif
+        case "haircard":
+            if let tex = hairStrands {
+                m.baseColor = .init(tint: .white, texture: MaterialParameters.Texture(tex, sampler: clampSampler))
+                m.blending = .transparent(opacity: .init(scale: 1, texture: MaterialParameters.Texture(tex, sampler: clampSampler)))
+                m.opacityThreshold = 0.42
+            } else {
+                m.baseColor = .init(tint: Theme.uiHair)
+            }
+            m.roughness = .init(floatLiteral: 0.9)          // matte: no foil-like glints on the flat cards
+            m.specular = .init(floatLiteral: 0.2)
+            #if compiler(>=6.0)
+            if #available(iOS 18.0, *) { m.faceCulling = .none }
+            #endif
+        case "eyeball":
+            if let tex = eyeTexture { m.baseColor = .init(tint: .white, texture: MaterialParameters.Texture(tex, sampler: clampSampler)) }
+            m.roughness = .init(floatLiteral: 0.25)
+            m.clearcoat = .init(floatLiteral: 1.0)
+            m.clearcoatRoughness = .init(floatLiteral: 0.03)
+        case "cornea":
+            m.baseColor = .init(tint: .white)
+            m.roughness = .init(floatLiteral: 0.02)
+            m.blending = .transparent(opacity: .init(floatLiteral: 0.08))
+        case "cloth":
+            m.baseColor = .init(tint: UIColor(hex: 0x141518))
+            m.roughness = .init(floatLiteral: 0.9)
+            m.specular = .init(floatLiteral: 0.25)
         case "hair":
             m.baseColor = .init(tint: Theme.uiHair)
             m.roughness = .init(floatLiteral: 0.6)

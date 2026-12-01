@@ -1,0 +1,90 @@
+{
+ "source": "Microsoft Rocketbox avatar library, Male_Adult_13 (head textures m010_head_*), MIT licence, https://github.com/microsoft/Microsoft-Rocketbox",
+ "files": {
+  "color": "Textures/m010_head_color.tga",
+  "normal": "Textures/m010_head_normal.tga",
+  "specular": "Textures/m010_head_specular.tga",
+  "body_color": "Textures/m010_body_color.tga",
+  "body_normal": "Textures/m010_body_normal.tga",
+  "body_specular": "Textures/m010_body_specular.tga",
+  "fbx": "Export/Male_Adult_13.fbx"
+ },
+ "size": 2048,
+ "note": "Facial landmarks in the head colour texture's pixels (x right, y down; the image's left is the subject's right), read off the texture by hand. Names match face_landmarks3d.json. Paths are relative to the avatar's folder (Assets/Avatars/Adults/Male_Adult_13 in the Rocketbox repository).",
+ "landmarks": {
+  "eye_r": [
+   889.6,
+   586.2
+  ],
+  "eye_l": [
+   1158.4,
+   586.2
+  ],
+  "nose_tip": [
+   1024,
+   691.2
+  ],
+  "alar_r": [
+   950,
+   712
+  ],
+  "alar_l": [
+   1100,
+   712
+  ],
+  "subnasale": [
+   1024,
+   736
+  ],
+  "mouth_r": [
+   919,
+   819
+  ],
+  "mouth_l": [
+   1129,
+   819
+  ],
+  "lip_top": [
+   1024,
+   800
+  ],
+  "lip_bot": [
+   1024,
+   857.6
+  ],
+  "pogonion": [
+   1024,
+   1000
+  ],
+  "brow_in_r": [
+   966,
+   518
+  ],
+  "brow_in_l": [
+   1081.6,
+   518
+  ],
+  "brow_out_r": [
+   806,
+   531
+  ],
+  "brow_out_l": [
+   1241.6,
+   531
+  ],
+  "ear_r": [
+   537.6,
+   729.6
+  ],
+  "ear_l": [
+   1516.8,
+   729.6
+  ]
+ },
+ "body_patch": [
+  1180,
+  620,
+  200
+ ],
+ "body_patch_note": "x, y, size in the head colour texture: an even field of pores on the cheek (no folds, no hair), used as a tileable body-skin detail patch (about 5 cm across)"
+}

@@ -18,7 +18,7 @@ upper left and rim lights from behind.
 Outputs (out/): beauty/fNNN.png (RGBA), ids/fNNN.png (8-bit: 0 = nothing tappable, k = target k),
 regions.json (target per index, frame count, angle step).
 """
-import sys, os, json, math, re
+import sys, os, json, math
 import numpy as np
 import bpy
 import mathutils
@@ -42,52 +42,15 @@ SAMPLES = int(opt('samples', 48))
 ONLY = [int(v) for v in opt('only').split(',')] if opt('only') else list(range(FRAMES))
 STYLE = opt('style', 'statue')
 IDS_ONLY = '--ids-only' in argv     # re-render only the ID maps (labels changed, look did not)
+REVEAL_ABS = '--keep-aponeurosis' not in argv
 for d in ('beauty', 'ids'):
     os.makedirs(os.path.join(OUT, d), exist_ok=True)
 
 # ---------------------------------------------------------------- regions (gym training targets)
-content = json.load(open(CONTENT))
-targets = content['targets']
-base_to_region = {}
-for i, t in enumerate(targets):
-    for b in t['bases']:
-        base_to_region[b.strip('()')] = i + 1
-tid = {t['id']: i + 1 for i, t in enumerate(targets)}
-# Muscles that are not listed in a target fall back to the closest training target of their group
-# (a gym user taps "forearm", not one of 56 forearm structures). Hands, feet, pelvic floor and the
-# breathing muscles are not tappable.
-GROUP_FALLBACK = {
-    'chest': 'pec_mid', 'shoulders': 'delt_side', 'traps': 'traps_upper', 'lats': 'lats',
-    'upper_back': 'rhomboids', 'rotator_cuff': 'rotator_cuff', 'serratus': 'serratus', 'biceps': 'biceps',
-    'triceps': 'triceps_short', 'abs': 'rectus_abdominis', 'obliques': 'obliques', 'lower_back': 'erectors',
-    'glutes': 'glute_med', 'quads': 'vasti', 'hamstrings': 'hamstrings', 'adductors': 'adductors',
-    'calves': 'deep_calf', 'shins': 'tibialis_anterior', 'neck': 'neck_flexors', 'deep_hip': 'deep_rotators',
-    'hip_flexors': 'hip_flexors', 'deep_core': 'transversus',
-}
-
-
-def region_of(s):
-    if s['tissue'] not in ('muscle', 'connective'):
-        return 0
-    r = base_to_region.get(s['base'])
-    if r:
-        return r
-    if s['tissue'] != 'muscle':
-        return 0
-    if s['group'] == 'forearms':
-        b = s['base'].lower()
-        return tid['forearm_extensors'] if re.search(r'extensor|supinator|abductor pollicis longus', b) else tid['forearm_flexors']
-    fb = GROUP_FALLBACK.get(s['group'])
-    return tid[fb] if fb else 0
-
-
-# The atlas's external/internal oblique meshes include the aponeurosis over the front of the
-# abdomen; on the surface that is where the six-pack shows, so those faces count as abs.
-# (Blender coordinates: x lateral, -y front, z up.)
-SPLITS = {
-    'External abdominal oblique muscle': ('rectus_abdominis', lambda c: (np.abs(c[:, 0]) < 0.082) & (c[:, 1] < 0) & (c[:, 2] > 0.93) & (c[:, 2] < 1.30)),
-    'Internal abdominal oblique muscle': ('rectus_abdominis', lambda c: (np.abs(c[:, 0]) < 0.082) & (c[:, 1] < 0) & (c[:, 2] > 0.93) & (c[:, 2] < 1.30)),
-}
+# Shared with make_skin.py and the apps (tools/anatomy-pipeline/regions.py): one source of truth.
+from regions import Regions, SPLITS
+REG = Regions(json.load(open(CONTENT)))
+targets, tid, region_of = REG.targets, REG.tid, REG.region_of
 
 catalog = json.load(open(CATALOG))
 structs = {s['id']: s for s in catalog['structures']}
@@ -132,16 +95,18 @@ def srgb(h):
 
 
 PALETTE = {
-    'statue': {'muscle': '#8a8d93', 'tendon': '#a9aaab', 'connective': '#a2a3a5', 'bone': '#b4b3b0',
-               'skin': '#68696c', 'hair': '#1c1c1d', 'brows': '#202021', 'lips': '#646162',
-               'sclera': '#c9c9c9', 'iris': '#353535', 'pupil': '#0e0e0e', 'eye': '#c4c4c4'},
+    'statue': {'muscle': '#83868b', 'tendon': '#87898d', 'connective': '#85878b', 'bone': '#838486',
+               'skin': '#626366', 'hair': '#1d1d1e', 'brows': '#1f1f20', 'lips': '#6d6a6b',
+               'sclera': '#b9b9b9', 'iris': '#2e2e2e', 'pupil': '#0b0b0b', 'eye': '#b4b4b4'},
     'color': {'muscle': '#8a8d93', 'tendon': '#c3c3bf', 'connective': '#bdbdb8', 'bone': '#cfcdc7',
               'skin': '#c9a98f', 'hair': '#1b1b1b', 'brows': '#241b16', 'lips': '#b87373',
               'sclera': '#ece8e2', 'iris': '#3b2a21', 'pupil': '#0a0a0a', 'eye': '#ece8e2'},
 }[STYLE]
-ROUGH = {'muscle': 0.5, 'tendon': 0.35, 'connective': 0.4, 'bone': 0.7, 'skin': 0.5, 'hair': 0.55,
+ROUGH = {'muscle': 0.56, 'tendon': 0.48, 'connective': 0.5, 'bone': 0.66, 'skin': 0.52, 'hair': 0.62,
          'brows': 0.7, 'lips': 0.45, 'sclera': 0.25, 'iris': 0.2, 'pupil': 0.1, 'eye': 0.25}
-FIBRE = {'muscle': 1.0, 'tendon': 0.45, 'connective': 0.45}
+FIBRE = {'muscle': 1.0, 'tendon': 0.5, 'connective': 0.5}
+FIBRE_NORMAL = float(opt('fibre', 1.35))      # strength of the striations
+AO_DIST = float(opt('ao', 0.018))             # ambient occlusion reach (m) for the muscle separations
 albedo_img = bpy.data.images.load(os.path.join(TEX, 'fibre_albedo.png'))
 normal_img = bpy.data.images.load(os.path.join(TEX, 'fibre_normal.png'))
 normal_img.colorspace_settings.name = 'Non-Color'
@@ -158,12 +123,15 @@ def beauty(kind):
     col = srgb(PALETTE.get(kind, PALETTE['muscle']))
     bsdf.inputs['Base Color'].default_value = col
     bsdf.inputs['Roughness'].default_value = ROUGH.get(kind, 0.5)
+    bsdf.inputs['Specular IOR Level'].default_value = 0.38       # matte sculpture, not plastic
     if kind in ('hair', 'brows'):
-        bsdf.inputs['Specular IOR Level'].default_value = 0.25
+        bsdf.inputs['Specular IOR Level'].default_value = 0.22
     if kind in ('skin', 'lips'):
         bsdf.inputs['Subsurface Weight'].default_value = float(opt('sss', 0.05))
         bsdf.inputs['Subsurface Radius'].default_value = (0.012, 0.006, 0.004)
         bsdf.inputs['Subsurface Scale'].default_value = 0.5
+    base_socket = bsdf.inputs['Base Color']
+    color_out = None
     if kind in FIBRE:
         uv = nt.nodes.new('ShaderNodeUVMap')
         uv.uv_map = 'UVMap'
@@ -172,19 +140,48 @@ def beauty(kind):
         mul = nt.nodes.new('ShaderNodeMix')
         mul.data_type = 'RGBA'
         mul.blend_type = 'MULTIPLY'
-        mul.inputs['Factor'].default_value = 0.85 * FIBRE[kind]
+        mul.inputs['Factor'].default_value = 0.95 * FIBRE[kind]
         mul.inputs['A'].default_value = col
         nt.links.new(uv.outputs['UV'], ta.inputs['Vector'])
         nt.links.new(ta.outputs['Color'], mul.inputs['B'])
-        nt.links.new(mul.outputs['Result'], bsdf.inputs['Base Color'])
+        color_out = mul.outputs['Result']
         tn = nt.nodes.new('ShaderNodeTexImage')
         tn.image = normal_img
         nm = nt.nodes.new('ShaderNodeNormalMap')
         nm.uv_map = 'UVMap'
-        nm.inputs['Strength'].default_value = FIBRE[kind]
+        nm.inputs['Strength'].default_value = FIBRE[kind] * FIBRE_NORMAL
         nt.links.new(uv.outputs['UV'], tn.inputs['Vector'])
         nt.links.new(tn.outputs['Color'], nm.inputs['Color'])
         nt.links.new(nm.outputs['Normal'], bsdf.inputs['Normal'])
+    if kind in ('skin', 'lips'):
+        # pores and fine skin texture, anchored to the object so it never swims between frames
+        tc = nt.nodes.new('ShaderNodeTexCoord')
+        nz = nt.nodes.new('ShaderNodeTexNoise')
+        nz.inputs['Scale'].default_value = 2600.0
+        nz.inputs['Detail'].default_value = 3.0
+        bump = nt.nodes.new('ShaderNodeBump')
+        bump.inputs['Strength'].default_value = 0.12
+        bump.inputs['Distance'].default_value = 0.0004
+        nt.links.new(tc.outputs['Object'], nz.inputs['Vector'])
+        nt.links.new(nz.outputs['Fac'], bump.inputs['Height'])
+        nt.links.new(bump.outputs['Normal'], bsdf.inputs['Normal'])
+    if kind in ('muscle', 'tendon', 'connective', 'bone', 'skin', 'lips', 'hair'):
+        # ambient occlusion deepens the separations between muscles (and between curls)
+        ao = nt.nodes.new('ShaderNodeAmbientOcclusion')
+        ao.samples = 8
+        ao.inputs['Distance'].default_value = AO_DIST * (1.6 if kind == 'hair' else 1.0)
+        aom = nt.nodes.new('ShaderNodeMix')
+        aom.data_type = 'RGBA'
+        aom.blend_type = 'MULTIPLY'
+        aom.inputs['Factor'].default_value = 0.55
+        if color_out is not None:
+            nt.links.new(color_out, aom.inputs['A'])
+        else:
+            aom.inputs['A'].default_value = col
+        nt.links.new(ao.outputs['AO'], aom.inputs['B'])
+        color_out = aom.outputs['Result']
+    if color_out is not None:
+        nt.links.new(color_out, base_socket)
     beauty_mats[kind] = m
     return m
 
@@ -229,6 +226,16 @@ for mid, m in meshes.items():
         kinds.append(sm['material'])
     co = to_blender(m['positions'])
     reg = region_of(s)
+    if REVEAL_ABS and s['base'] in SPLITS:
+        # The aponeurosis sheet of the obliques lies over the rectus abdominis and flattens the
+        # six-pack. The statue tucks that part of the sheet behind the rectus instead of cutting
+        # it away, so the edge of the rectus reads as a groove (linea semilunaris), not a gap.
+        # Geometry stays identical for the beauty and ID passes (same 'abs' target either way).
+        box = SPLITS[s['base']][1](co)
+        ax = np.abs(co[:, 0])
+        depth = 0.011 * np.clip((0.080 - ax) / 0.016, 0, 1) ** 1.5 * box
+        co = co.copy()
+        co[:, 1] += depth                       # +y is into the body (front is -y)
     split = SPLITS.get(s['base'])
     if split:
         # part of this mesh belongs to another training target (see SPLITS): extra slots for those faces
@@ -262,7 +269,9 @@ def read_obj(path):
 
 
 if HEAD:
-    for f in ('head_skin.obj', 'head_eyes.obj'):
+    for f in ('head_skin.obj', 'head_eyes.obj', 'head_hair.obj'):
+        if not os.path.exists(os.path.join(HEAD, f)):
+            continue                        # head_hair.obj (curl locks) is optional
         co, tri, mi, names = read_obj(os.path.join(HEAD, f))
         ob = add_mesh(f[:-4], co, tri, mi)     # head OBJs are already in Blender coordinates
         for n in names:
@@ -346,16 +355,17 @@ def light(name, kind, loc, energy, size, aim=(0, 0, 1.15)):
     return ob
 
 
-light('key', 'AREA', (-4.2, -4.2, 4.0), 900, 2.2)
-light('fill', 'AREA', (4.0, -4.4, 1.2), 90, 3.5, aim=(0, 0, 0.9))
-light('rim_r', 'AREA', (3.2, 3.4, 3.2), 1100, 1.2)
-light('rim_l', 'AREA', (-3.4, 3.2, 2.2), 650, 1.2)
-light('top', 'AREA', (0.0, 0.6, 4.6), 200, 1.6, aim=(0, 0, 1.4))
+KEY = float(opt('key', 1.0))
+light('key', 'AREA', (-3.2, -5.2, 4.6), 1500 * KEY, 3.2, aim=(0, 0, 1.2))
+light('fill', 'AREA', (4.2, -4.6, 1.4), 60 * KEY, 4.0, aim=(0, 0, 0.9))
+light('rim_r', 'AREA', (3.4, 3.6, 3.2), 1300 * KEY, 1.3)
+light('rim_l', 'AREA', (-3.6, 3.2, 2.4), 800 * KEY, 1.3)
+light('top', 'AREA', (0.0, 0.8, 5.0), 90 * KEY, 1.8, aim=(0, 0, 1.45))
 world = bpy.data.worlds.new('world')
 scene.world = world
 world.use_nodes = True
 world.node_tree.nodes['Background'].inputs['Color'].default_value = (0.6, 0.62, 0.66, 1)
-world.node_tree.nodes['Background'].inputs['Strength'].default_value = 0.06
+world.node_tree.nodes['Background'].inputs['Strength'].default_value = 0.035
 
 # ---------------------------------------------------------------- render settings
 r = scene.render
@@ -375,9 +385,10 @@ cy.transmission_bounces, cy.transparent_max_bounces, cy.volume_bounces = 2, 2, 0
 cy.caustics_reflective = cy.caustics_refractive = False
 scene.view_settings.view_transform = 'AgX'
 try:
-    scene.view_settings.look = 'AgX - Medium High Contrast'
+    scene.view_settings.look = opt('look', 'AgX - High Contrast')
 except TypeError:
     pass
+scene.view_settings.exposure = float(opt('exposure', -0.85))
 
 
 def set_angle(i):
@@ -408,6 +419,7 @@ cy.filter_width = 0.01
 cy.max_bounces = 0
 scene.view_settings.view_transform = 'Standard'
 scene.view_settings.look = 'None'
+scene.view_settings.exposure = 0.0
 r.dither_intensity = 0
 r.image_settings.color_mode = 'RGB'
 for i in ONLY:

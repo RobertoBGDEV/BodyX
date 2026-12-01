@@ -1,0 +1,37 @@
+{
+  "note": "Expected anatomy of the priority muscles, used by validate_anatomy.py. Ids are given without their side suffix (_l / _r). attach: every entry is a list of alternative bone-id patterns (regular expressions, side suffix ignored), at least one of which must lie within 1 cm of the muscle (origin and insertion). order: [axis, relation, a, b] compares the two muscles' centroids on the same side; axes are the pack's: x toward the subject's left, y up, z forward; 'lat' is |x| (lateral). Sources: Terminologia Anatomica; Gray's Anatomy (pars descendens = upper trapezius from the occiput and nuchal ligament to the lateral clavicle, pars transversa = C7-T3 to the acromion and scapular spine, pars ascendens = T4-T12 to the scapular spine).",
+  "muscles": {
+    "clavicular_part_of_deltoid_muscle": {"common": "Anterior deltoid", "attach": [["^clavicle$"], ["^humerus$"]]},
+    "acromial_part_of_deltoid_muscle": {"common": "Lateral deltoid", "attach": [["^scapula$"], ["^humerus$"]]},
+    "scapular_spinal_part_of_deltoid_muscle": {"common": "Posterior deltoid", "attach": [["^scapula$"], ["^humerus$"]]},
+    "clavicular_head_of_pectoralis_major_muscle": {"common": "Upper chest", "attach": [["^clavicle$"], ["^humerus$"]]},
+    "sternocostal_head_of_pectoralis_major_muscle": {"common": "Mid/lower chest", "attach": [["^body_of_sternum$", "^manubrium_of_sternum$"], ["^costal_cartilage_of_(second|third|fourth|fifth|sixth)_rib$"]]},
+    "abdominal_part_of_pectoralis_major_muscle": {"common": "Lower chest (abdominal part)", "attach": [["^costal_cartilage_of_(sixth|seventh|eighth)_rib$", "^(sixth|seventh)_rib$"], ["^humerus$"]]},
+    "long_head_of_biceps_brachii": {"common": "Biceps long head", "attach": [["^scapula$"], ["^radius$"]]},
+    "short_head_of_biceps_brachii": {"common": "Biceps short head", "attach": [["^scapula$"]]},
+    "long_head_of_triceps_brachii": {"common": "Triceps long head", "attach": [["^scapula$"], ["^ulna$"]]},
+    "lateral_head_of_triceps_brachii": {"common": "Triceps lateral head", "attach": [["^humerus$"], ["^ulna$"]]},
+    "medial_head_of_triceps_brachii": {"common": "Triceps medial head", "attach": [["^humerus$"], ["^ulna$"]]},
+    "descending_part_of_trapezius_muscle": {"common": "Upper trapezius", "attach": [["^(atlas_c1|axis_c2|vertebra_c[3-7])$"], ["^clavicle$"]]},
+    "transverse_part_of_trapezius_muscle": {"common": "Middle trapezius", "attach": [["^vertebra_(c7|t1|t2|t3)$"], ["^scapula$"]]},
+    "ascending_part_of_trapezius_muscle": {"common": "Lower trapezius", "attach": [["^vertebra_t([4-9]|1[0-2])$"], ["^scapula$"]]},
+    "latissimus_dorsi_muscle": {"common": "Lats", "attach": [["^vertebra_t([7-9]|1[0-2])$", "^vertebra_l[1-5]$", "^hip_bone$"], ["^(ninth|tenth|eleventh|twelfth)_rib$"], ["^humerus$"]]}
+  },
+  "order": [
+    ["z", ">", "clavicular_part_of_deltoid_muscle", "acromial_part_of_deltoid_muscle", "the anterior deltoid lies in front of the lateral deltoid"],
+    ["z", ">", "acromial_part_of_deltoid_muscle", "scapular_spinal_part_of_deltoid_muscle", "the lateral deltoid lies in front of the posterior deltoid"],
+    ["lat", ">", "acromial_part_of_deltoid_muscle", "clavicular_part_of_deltoid_muscle", "the lateral deltoid is the most lateral part"],
+    ["lat", ">", "acromial_part_of_deltoid_muscle", "scapular_spinal_part_of_deltoid_muscle", "the lateral deltoid is the most lateral part"],
+    ["y", ">", "clavicular_head_of_pectoralis_major_muscle", "sternocostal_head_of_pectoralis_major_muscle", "the clavicular head lies above the sternocostal head"],
+    ["y", ">", "sternocostal_head_of_pectoralis_major_muscle", "abdominal_part_of_pectoralis_major_muscle", "the abdominal part is the lowest"],
+    ["lat", ">", "long_head_of_biceps_brachii", "short_head_of_biceps_brachii", "the long head is lateral to the short head"],
+    ["z", ">", "long_head_of_biceps_brachii", "lateral_head_of_triceps_brachii", "the biceps is in front of the triceps"],
+    ["lat", ">", "lateral_head_of_triceps_brachii", "long_head_of_triceps_brachii", "the lateral head is lateral to the long head"],
+    ["y", "<", "medial_head_of_triceps_brachii", "long_head_of_triceps_brachii", "the medial head lies distal (lower)"],
+    ["y", ">", "descending_part_of_trapezius_muscle", "transverse_part_of_trapezius_muscle", "the descending (upper) part lies above the transverse part"],
+    ["y", ">", "transverse_part_of_trapezius_muscle", "ascending_part_of_trapezius_muscle", "the ascending (lower) part is the lowest"],
+    ["z", "<", "latissimus_dorsi_muscle", "sternocostal_head_of_pectoralis_major_muscle", "the latissimus is on the back"],
+    ["y", "<", "latissimus_dorsi_muscle", "transverse_part_of_trapezius_muscle", "the latissimus lies below the middle trapezius"]
+  ],
+  "superficial": ["clavicular_part_of_deltoid_muscle", "acromial_part_of_deltoid_muscle", "scapular_spinal_part_of_deltoid_muscle", "clavicular_head_of_pectoralis_major_muscle", "sternocostal_head_of_pectoralis_major_muscle", "long_head_of_biceps_brachii", "short_head_of_biceps_brachii", "long_head_of_triceps_brachii", "lateral_head_of_triceps_brachii", "descending_part_of_trapezius_muscle", "transverse_part_of_trapezius_muscle", "ascending_part_of_trapezius_muscle", "latissimus_dorsi_muscle"]
+}

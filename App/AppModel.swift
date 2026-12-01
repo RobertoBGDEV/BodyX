@@ -17,13 +17,35 @@ final class AppModel: ObservableObject {
 
     /// Home view: the pre-rendered hero sculpture (default) or the interactive 3D sculpture.
     enum AtlasMode: String { case hero, sculpture }
-    @Published var atlasMode: AtlasMode = AtlasMode(rawValue: UserDefaults.standard.string(forKey: "atlasMode") ?? "") ?? .hero {
+    @Published var atlasMode: AtlasMode = AtlasMode(rawValue: UserDefaults.standard.string(forKey: "atlasMode") ?? "") ?? .sculpture {
         didSet { UserDefaults.standard.set(atlasMode.rawValue, forKey: "atlasMode") }
     }
     /// The pre-rendered turntable + muscle-ID maps (nil if the app was built without them).
     lazy var hero: HeroAssets? = HeroAssets()
     /// Selected training target on the hero view.
     @Published var selectedTarget: String?
+    /// Exercise shown in Exercise mode (its movers revealed through the skin, coloured by role).
+    @Published var selectedExercise: Exercise?
+
+    /// Structure ids an exercise moves (primary and secondary targets, both sides).
+    func moverIds(for exercise: Exercise) -> [String] {
+        exercise.muscles.filter { $0.role != .stabilizer }.flatMap { structureIds(forTarget: $0.target) }
+    }
+
+    /// Exercise mode: reveal and colour an exercise's muscles; nil returns to the picker.
+    func showExercise(_ e: Exercise?) {
+        selectedId = nil
+        selectedExercise = e
+        guard let e else {
+            sculpture.reveal(structures: [])
+            sculpture.clearTints()
+            return
+        }
+        if sculpture.presentation != .exercise { sculpture.presentation = .exercise }
+        paint(exercise: e)
+        let movers = moverIds(for: e)
+        if !movers.isEmpty { sculpture.focus(onIds: movers) }
+    }
     /// Colours painted on the hero view, by training target id.
     @Published private(set) var heroTints: [String: UIColor] = [:]
     /// Bumped to ask the hero view to spin to and zoom on a target.
@@ -101,7 +123,7 @@ final class AppModel: ObservableObject {
             self.catalog = catalog
             self.structureIndex = StructureIndex(catalog)
             self.searchIndex = SearchIndex(catalog: catalog, library: library)
-            await sculpture.load(pack: pack, catalog: catalog)
+            await sculpture.load(pack: pack, catalog: catalog, library: library)
         } catch {
             loadError = error.localizedDescription
             sculpture.reportLoadError(error.localizedDescription)
@@ -137,8 +159,10 @@ final class AppModel: ObservableObject {
         guard let s = structure(selectedId) else {
             sculpture.clearTints()
             if selectedTarget == nil { heroTints = [:] }
+            if let e = selectedExercise { paint(exercise: e) } else { sculpture.reveal(selected: nil) }
             return
         }
+        sculpture.reveal(selected: s.id)
         var map: [String: UIColor] = [s.id: Theme.uiEmber]
         if let m = mirror(of: s) { map[m.id] = Theme.uiMuscle.mixed(with: Theme.uiEmber, amount: 0.55) }
         sculpture.setTints(map)
@@ -150,11 +174,13 @@ final class AppModel: ObservableObject {
         var map: [String: UIColor] = [:]
         var hero: [String: UIColor] = [:]
         for (target, weight) in library.emphasis(for: exercise) {
-            let c = Theme.uiMuscle.mixed(with: Theme.uiEmber, amount: CGFloat(weight >= 1 ? 1 : weight >= 0.5 ? 0.6 : 0.3))
+            // primary Ember, secondary amber, stabilisers pale, on the same anatomical ids as everywhere else
+            let c = weight >= 1 ? Theme.uiEmber : weight >= 0.5 ? Theme.uiAmber : Theme.uiPale
             for id in structureIds(forTarget: target) { map[id] = c }
             hero[target] = Theme.uiEmber.withAlphaComponent(CGFloat(weight >= 1 ? 1 : weight >= 0.5 ? 0.65 : 0.35))
         }
         sculpture.setTints(map)
+        sculpture.reveal(structures: moverIds(for: exercise))
         heroTints = hero
     }
 
@@ -171,6 +197,7 @@ final class AppModel: ObservableObject {
             hero[series.target] = base.withAlphaComponent(CGFloat(0.2 + 0.8 * min(v / 90, 1)))
         }
         sculpture.setTints(map)
+        sculpture.reveal(structures: Array(map.keys))
         heroTints = hero
     }
 
@@ -187,6 +214,7 @@ final class AppModel: ObservableObject {
             for t in targets(inGroupTrainable: group) { hero[t] = c }
         }
         sculpture.setTints(map)
+        sculpture.reveal(structures: Array(map.keys))
         heroTints = hero
     }
 
@@ -202,12 +230,18 @@ final class AppModel: ObservableObject {
             for t in targets(inGroupTrainable: group) { hero[t] = c }
         }
         sculpture.setTints(map)
+        sculpture.reveal(structures: Array(map.keys))
         heroTints = hero
     }
 
     // MARK: - Selection
 
     func select(_ id: String?, normal: SIMD3<Float>? = nil, fly: Bool = true) {
+        if id != nil && selectedExercise != nil {
+            // tapping a muscle leaves the exercise for that muscle
+            selectedExercise = nil
+            if sculpture.presentation == .exercise { sculpture.presentation = .body }
+        }
         selectedId = id
         paintSelection()
         if let id, fly { sculpture.focus(on: id, normal: normal) }
@@ -228,6 +262,7 @@ final class AppModel: ObservableObject {
         var map: [String: UIColor] = [:]
         for id in ids { map[id] = Theme.uiEmber }
         sculpture.setTints(map)
+        sculpture.reveal(structures: ids.filter { structure($0)?.layer ?? 9 <= 1 })
         sculpture.focus(onIds: ids)
     }
 }

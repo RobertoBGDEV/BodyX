@@ -1,0 +1,2566 @@
+{
+ "note": "Curated origin / insertion bones for every muscle and connective structure in the BodyX catalogs, independent of the source atlas's labels (sources: Terminologia Anatomica; Gray's Anatomy, 42nd ed.; Kenhub/Wikipedia muscle tables). Keys are catalog base names. 'o' and 'i' are lists of alternatives: each entry is a bone (or structure) id pattern without side, '@ALIAS' expands from 'aliases'; a muscle passes when, for each of o and i, at least one alternative lies within 1 cm. A list may be empty when the attachment is soft tissue only (fascia, raphe, skin) or a bone not modelled. 'via' names a separate connective structure (tendon, aponeurosis) through which the muscle reaches its bone, accepted in place of the bone. 'region' is the body segment the structure must sit in (checked against the bones nearest to it). Head, face, eye and larynx structures attach to skull bones that only the anatomical model has; on the athlete (sculpted head) those checks are skipped.",
+ "aliases": {
+  "C": "^(atlas_c1|axis_c2|vertebra_c[3-7])$",
+  "CU": "^(atlas_c1|axis_c2|vertebra_c[3-4])$",
+  "CL": "^vertebra_c[5-7]$",
+  "T": "^vertebra_t([1-9]|1[0-2])$",
+  "TU": "^vertebra_t[1-6]$",
+  "TL": "^vertebra_t([7-9]|1[0-2])$",
+  "L": "^vertebra_l[1-5]$",
+  "SAC": "^(sacrum|coccyx)$",
+  "RIB": "^(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth)_rib$",
+  "RIBU": "^(first|second|third|fourth|fifth)_rib$",
+  "RIBL": "^(sixth|seventh|eighth|ninth|tenth|eleventh|twelfth)_rib$",
+  "CC": "^costal_cartilage_of_",
+  "STN": "^(manubrium_of_sternum|body_of_sternum|xiphoid_process)$",
+  "HIP": "^hip_bone$",
+  "TARS": "^(talus|calcaneus|navicular_bone|cuboid_bone|medial_cuneiform_bone|intermediate_cuneiform_bone|lateral_cuneiform_bone)$",
+  "MT": "_metatarsal_bone$",
+  "PHF": "(_finger_of_foot$|^sesamoid_bones_of_foot$)",
+  "CARP": "^(scaphoid_bone|lunate_bone|triquetrum_bone|pisiform_bone|trapezium_bone|trapezoid_bone|capitate_bone|hamate_bone)$",
+  "MC": "_metacarpal_bone$",
+  "PHH": "_finger_of_hand$",
+  "SKULL": "^(occipital_bone|temporal_bone|parietal_bone|frontal_bone|sphenoid_bone|ethmoid_bone|zygomatic_bone|maxilla|nasal_bone|lacrimal_bone|palatine_bone|vomer|inferior_nasal_concha_bone)$",
+  "LARYNX": "^(thyroid_cartilage|cricoid_cartilage|arytenoid_cartilage|corniculate_cartilage)$"
+ },
+ "regions": {
+  "axial_neck": [
+   "@C",
+   "^clavicle$",
+   "^scapula$",
+   "@RIBU",
+   "@STN",
+   "@SKULL",
+   "^mandible$",
+   "^hyoid_bone$",
+   "@LARYNX",
+   "@TU"
+  ],
+  "head": [
+   "@SKULL",
+   "^mandible$",
+   "^hyoid_bone$",
+   "@LARYNX",
+   "@C"
+  ],
+  "shoulder_arm": [
+   "^scapula$",
+   "^clavicle$",
+   "^humerus$",
+   "^radius$",
+   "^ulna$",
+   "@RIB",
+   "@STN",
+   "@CC",
+   "@T",
+   "@C"
+  ],
+  "forearm_hand": [
+   "^radius$",
+   "^ulna$",
+   "^humerus$",
+   "@CARP",
+   "@MC",
+   "@PHH"
+  ],
+  "hand": [
+   "@CARP",
+   "@MC",
+   "@PHH",
+   "^radius$",
+   "^ulna$"
+  ],
+  "trunk": [
+   "@RIB",
+   "@CC",
+   "@STN",
+   "@T",
+   "@L",
+   "^hip_bone$",
+   "@SAC",
+   "^scapula$",
+   "^clavicle$",
+   "^humerus$",
+   "@C"
+  ],
+  "hip_thigh": [
+   "^hip_bone$",
+   "@SAC",
+   "^femur$",
+   "^tibia$",
+   "^fibula$",
+   "^patella$",
+   "@L",
+   "@TL"
+  ],
+  "leg_foot": [
+   "^tibia$",
+   "^fibula$",
+   "^femur$",
+   "@TARS",
+   "@MT",
+   "@PHF",
+   "^patella$"
+  ],
+  "foot": [
+   "@TARS",
+   "@MT",
+   "@PHF",
+   "^tibia$",
+   "^fibula$"
+  ],
+  "pelvis": [
+   "^hip_bone$",
+   "@SAC",
+   "@L"
+  ]
+ },
+ "group_regions": {
+  "chest": "trunk",
+  "shoulders": "shoulder_arm",
+  "rotator_cuff": "shoulder_arm",
+  "traps": "trunk",
+  "lats": "trunk",
+  "upper_back": "trunk",
+  "serratus": "trunk",
+  "biceps": "shoulder_arm",
+  "triceps": "shoulder_arm",
+  "forearms": "forearm_hand",
+  "hands": "hand",
+  "abs": "trunk",
+  "obliques": "trunk",
+  "deep_core": "trunk",
+  "breathing": "trunk",
+  "lower_back": "trunk",
+  "glutes": "hip_thigh",
+  "deep_hip": "hip_thigh",
+  "hip_flexors": "hip_thigh",
+  "quads": "hip_thigh",
+  "hamstrings": "hip_thigh",
+  "adductors": "hip_thigh",
+  "calves": "leg_foot",
+  "shins": "leg_foot",
+  "feet": "foot",
+  "neck": "axial_neck",
+  "jaw": "head",
+  "head": "head",
+  "pelvic_floor": "pelvis"
+ },
+ "muscles": {
+  "Clavicular part of deltoid muscle": {
+   "o": [
+    "^clavicle$"
+   ],
+   "i": [
+    "^humerus$"
+   ],
+   "region": "shoulder_arm"
+  },
+  "Acromial part of deltoid muscle": {
+   "o": [
+    "^scapula$"
+   ],
+   "i": [
+    "^humerus$"
+   ],
+   "region": "shoulder_arm"
+  },
+  "Scapular spinal part of deltoid muscle": {
+   "o": [
+    "^scapula$"
+   ],
+   "i": [
+    "^humerus$"
+   ],
+   "region": "shoulder_arm"
+  },
+  "Clavicular head of pectoralis major muscle": {
+   "o": [
+    "^clavicle$"
+   ],
+   "i": [
+    "^humerus$"
+   ],
+   "region": "trunk"
+  },
+  "Sternocostal head of pectoralis major muscle": {
+   "o": [
+    "@STN",
+    "@CC"
+   ],
+   "i": [
+    "^humerus$",
+    "@CC"
+   ],
+   "region": "trunk"
+  },
+  "Pectoralis minor muscle": {
+   "o": [
+    "@RIBU",
+    "@CC"
+   ],
+   "i": [
+    "^scapula$"
+   ],
+   "region": "trunk"
+  },
+  "Subclavius muscle": {
+   "o": [
+    "^first_rib$",
+    "^costal_cartilage_of_first_rib$"
+   ],
+   "i": [
+    "^clavicle$"
+   ],
+   "region": "trunk"
+  },
+  "Supraspinatus muscle": {
+   "o": [
+    "^scapula$"
+   ],
+   "i": [
+    "^humerus$"
+   ],
+   "region": "shoulder_arm"
+  },
+  "Infraspinatus muscle": {
+   "o": [
+    "^scapula$"
+   ],
+   "i": [
+    "^humerus$"
+   ],
+   "region": "shoulder_arm"
+  },
+  "Teres minor muscle": {
+   "o": [
+    "^scapula$"
+   ],
+   "i": [
+    "^humerus$"
+   ],
+   "region": "shoulder_arm"
+  },
+  "Subscapularis muscle": {
+   "o": [
+    "^scapula$"
+   ],
+   "i": [
+    "^humerus$"
+   ],
+   "region": "shoulder_arm"
+  },
+  "Teres major muscle": {
+   "o": [
+    "^scapula$"
+   ],
+   "i": [
+    "^humerus$"
+   ],
+   "region": "shoulder_arm"
+  },
+  "Descending part of trapezius muscle": {
+   "o": [
+    "@C"
+   ],
+   "i": [
+    "^clavicle$"
+   ],
+   "region": "trunk"
+  },
+  "Transverse part of trapezius muscle": {
+   "o": [
+    "^vertebra_(c7|t1|t2|t3)$"
+   ],
+   "i": [
+    "^scapula$"
+   ],
+   "region": "trunk"
+  },
+  "Ascending part of trapezius muscle": {
+   "o": [
+    "^vertebra_t([4-9]|1[0-2])$"
+   ],
+   "i": [
+    "^scapula$"
+   ],
+   "region": "trunk"
+  },
+  "Levator scapulae": {
+   "o": [
+    "@CU"
+   ],
+   "i": [
+    "^scapula$"
+   ],
+   "region": "axial_neck"
+  },
+  "Latissimus dorsi muscle": {
+   "o": [
+    "@TL",
+    "@L",
+    "^hip_bone$",
+    "@RIBL"
+   ],
+   "i": [
+    "^humerus$"
+   ],
+   "region": "trunk"
+  },
+  "Rhomboid major muscle": {
+   "o": [
+    "^vertebra_t[2-5]$"
+   ],
+   "i": [
+    "^scapula$"
+   ],
+   "region": "trunk"
+  },
+  "Rhomboid minor muscle": {
+   "o": [
+    "^vertebra_(c7|t1)$"
+   ],
+   "i": [
+    "^scapula$"
+   ],
+   "region": "trunk"
+  },
+  "Serratus posterior superior muscle": {
+   "o": [
+    "^vertebra_(c7|t1|t2|t3)$"
+   ],
+   "i": [
+    "^(second|third|fourth|fifth)_rib$"
+   ],
+   "region": "trunk"
+  },
+  "Serratus posterior inferior muscle": {
+   "o": [
+    "^vertebra_(t11|t12|l1|l2)$"
+   ],
+   "i": [
+    "^(ninth|tenth|eleventh|twelfth)_rib$"
+   ],
+   "region": "trunk"
+  },
+  "Serratus anterior muscle": {
+   "o": [
+    "@RIB"
+   ],
+   "i": [
+    "^scapula$"
+   ],
+   "region": "trunk"
+  },
+  "Long head of biceps brachii": {
+   "o": [
+    "^scapula$"
+   ],
+   "i": [
+    "^radius$",
+    "^ulna$"
+   ],
+   "region": "shoulder_arm"
+  },
+  "Short head of biceps brachii": {
+   "o": [
+    "^scapula$"
+   ],
+   "i": [
+    "^radius$",
+    "^humerus$",
+    "^ulna$"
+   ],
+   "region": "shoulder_arm"
+  },
+  "Brachialis muscle": {
+   "o": [
+    "^humerus$"
+   ],
+   "i": [
+    "^ulna$"
+   ],
+   "region": "shoulder_arm"
+  },
+  "Coracobrachialis muscle": {
+   "o": [
+    "^scapula$"
+   ],
+   "i": [
+    "^humerus$"
+   ],
+   "region": "shoulder_arm"
+  },
+  "Long head of triceps brachii": {
+   "o": [
+    "^scapula$"
+   ],
+   "i": [
+    "^ulna$"
+   ],
+   "region": "shoulder_arm"
+  },
+  "Lateral head of triceps brachii": {
+   "o": [
+    "^humerus$"
+   ],
+   "i": [
+    "^ulna$"
+   ],
+   "region": "shoulder_arm"
+  },
+  "Medial head of triceps brachii": {
+   "o": [
+    "^humerus$"
+   ],
+   "i": [
+    "^ulna$"
+   ],
+   "region": "shoulder_arm"
+  },
+  "Anconeus muscle": {
+   "o": [
+    "^humerus$"
+   ],
+   "i": [
+    "^ulna$"
+   ],
+   "region": "forearm_hand"
+  },
+  "Brachioradialis muscle": {
+   "o": [
+    "^humerus$"
+   ],
+   "i": [
+    "^radius$"
+   ],
+   "region": "forearm_hand"
+  },
+  "Superficial head of pronator teres": {
+   "o": [
+    "^humerus$"
+   ],
+   "i": [
+    "^radius$"
+   ],
+   "region": "forearm_hand"
+  },
+  "Deep head of pronator teres": {
+   "o": [
+    "^ulna$"
+   ],
+   "i": [
+    "^radius$"
+   ],
+   "region": "forearm_hand"
+  },
+  "Flexor carpi radialis": {
+   "o": [
+    "^humerus$"
+   ],
+   "i": [
+    "@MC",
+    "@CARP"
+   ],
+   "region": "forearm_hand"
+  },
+  "Palmaris longus muscle": {
+   "o": [
+    "^humerus$"
+   ],
+   "i": [],
+   "via": [
+    "palmar_aponeurosis",
+    "flexor_retinaculum_of_wrist"
+   ],
+   "region": "forearm_hand"
+  },
+  "Humeral head of flexor carpi ulnaris": {
+   "o": [
+    "^humerus$"
+   ],
+   "i": [
+    "@CARP",
+    "@MC"
+   ],
+   "region": "forearm_hand"
+  },
+  "Ulnar head of flexor carpi ulnaris": {
+   "o": [
+    "^ulna$"
+   ],
+   "i": [
+    "@CARP",
+    "@MC"
+   ],
+   "region": "forearm_hand",
+   "via": [
+    "humeral_head_of_flexor_carpi_ulnaris"
+   ]
+  },
+  "Humero-ulnar head of flexor digitorum superficialis": {
+   "o": [
+    "^humerus$",
+    "^ulna$"
+   ],
+   "i": [
+    "@PHH"
+   ],
+   "region": "forearm_hand"
+  },
+  "Radial head of flexor digitorum superficialis": {
+   "o": [
+    "^radius$"
+   ],
+   "i": [
+    "@PHH"
+   ],
+   "region": "forearm_hand",
+   "via": [
+    "humero_ulnar_head_of_flexor_digitorum_superficialis"
+   ]
+  },
+  "Flexor digitorum profundus": {
+   "o": [
+    "^ulna$"
+   ],
+   "i": [
+    "@PHH"
+   ],
+   "region": "forearm_hand"
+  },
+  "Flexor pollicis longus": {
+   "o": [
+    "^radius$"
+   ],
+   "i": [
+    "^distal_phalanx_of_first_finger_of_hand$",
+    "@PHH"
+   ],
+   "region": "forearm_hand"
+  },
+  "Pronator quadratus": {
+   "o": [
+    "^ulna$"
+   ],
+   "i": [
+    "^radius$"
+   ],
+   "region": "forearm_hand"
+  },
+  "Extensor carpi radialis longus": {
+   "o": [
+    "^humerus$"
+   ],
+   "i": [
+    "^second_metacarpal_bone$",
+    "@MC"
+   ],
+   "region": "forearm_hand"
+  },
+  "Extensor carpi radialis brevis": {
+   "o": [
+    "^humerus$"
+   ],
+   "i": [
+    "^third_metacarpal_bone$",
+    "@MC"
+   ],
+   "region": "forearm_hand"
+  },
+  "Extensor digitorum": {
+   "o": [
+    "^humerus$"
+   ],
+   "i": [
+    "@PHH"
+   ],
+   "region": "forearm_hand"
+  },
+  "Extensor digiti minimi": {
+   "o": [
+    "^humerus$"
+   ],
+   "i": [
+    "_fifth_finger_of_hand$"
+   ],
+   "region": "forearm_hand"
+  },
+  "Humeral head of extensor carpi ulnaris": {
+   "o": [
+    "^humerus$"
+   ],
+   "i": [
+    "^fifth_metacarpal_bone$",
+    "@MC",
+    "^triquetrum_bone$",
+    "^hamate_bone$"
+   ],
+   "region": "forearm_hand"
+  },
+  "Ulnar head of extensor carpi ulnaris": {
+   "o": [
+    "^ulna$"
+   ],
+   "i": [
+    "^fifth_metacarpal_bone$",
+    "@MC"
+   ],
+   "region": "forearm_hand"
+  },
+  "Supinator": {
+   "o": [
+    "^humerus$",
+    "^ulna$"
+   ],
+   "i": [
+    "^radius$"
+   ],
+   "region": "forearm_hand"
+  },
+  "Abductor pollicis longus": {
+   "o": [
+    "^radius$",
+    "^ulna$"
+   ],
+   "i": [
+    "^first_metacarpal_bone$",
+    "^trapezium_bone$"
+   ],
+   "region": "forearm_hand"
+  },
+  "Extensor pollicis brevis": {
+   "o": [
+    "^radius$"
+   ],
+   "i": [
+    "^proximal_phalanx_of_first_finger_of_hand$",
+    "^first_metacarpal_bone$"
+   ],
+   "region": "forearm_hand"
+  },
+  "Extensor pollicis longus": {
+   "o": [
+    "^ulna$"
+   ],
+   "i": [
+    "^distal_phalanx_of_first_finger_of_hand$",
+    "_first_finger_of_hand$"
+   ],
+   "region": "forearm_hand"
+  },
+  "Extensor indicis": {
+   "o": [
+    "^ulna$"
+   ],
+   "i": [
+    "_second_finger_of_hand$"
+   ],
+   "region": "forearm_hand"
+  },
+  "Extensor retinaculum of wrist": {
+   "o": [
+    "^radius$"
+   ],
+   "i": [
+    "^ulna$",
+    "@CARP"
+   ],
+   "region": "forearm_hand"
+  },
+  "Flexor retinaculum of wrist": {
+   "o": [
+    "@CARP"
+   ],
+   "i": [
+    "@CARP"
+   ],
+   "region": "hand"
+  },
+  "Palmar aponeurosis": {
+   "o": [],
+   "i": [],
+   "region": "hand"
+  },
+  "Abductor pollicis brevis": {
+   "o": [
+    "@CARP"
+   ],
+   "i": [
+    "^proximal_phalanx_of_first_finger_of_hand$",
+    "^first_metacarpal_bone$"
+   ],
+   "region": "hand"
+  },
+  "Superficial head of flexor pollicis brevis": {
+   "o": [
+    "@CARP"
+   ],
+   "i": [
+    "^proximal_phalanx_of_first_finger_of_hand$",
+    "^first_metacarpal_bone$"
+   ],
+   "region": "hand"
+  },
+  "Deep head of flexor pollicis brevis": {
+   "o": [
+    "@CARP"
+   ],
+   "i": [
+    "^proximal_phalanx_of_first_finger_of_hand$",
+    "^first_metacarpal_bone$"
+   ],
+   "region": "hand"
+  },
+  "Opponens pollicis muscle": {
+   "o": [
+    "@CARP"
+   ],
+   "i": [
+    "^first_metacarpal_bone$"
+   ],
+   "region": "hand"
+  },
+  "Oblique head of adductor pollicis": {
+   "o": [
+    "@CARP",
+    "@MC"
+   ],
+   "i": [
+    "^proximal_phalanx_of_first_finger_of_hand$",
+    "^first_metacarpal_bone$"
+   ],
+   "region": "hand"
+  },
+  "Transverse head of adductor pollicis": {
+   "o": [
+    "^third_metacarpal_bone$",
+    "@MC"
+   ],
+   "i": [
+    "^proximal_phalanx_of_first_finger_of_hand$",
+    "^first_metacarpal_bone$"
+   ],
+   "region": "hand"
+  },
+  "Abductor digiti minimi of hand": {
+   "o": [
+    "^pisiform_bone$",
+    "@CARP"
+   ],
+   "i": [
+    "_fifth_finger_of_hand$",
+    "^fifth_metacarpal_bone$"
+   ],
+   "region": "hand"
+  },
+  "Flexor digiti minimi of hand": {
+   "o": [
+    "^hamate_bone$",
+    "@CARP"
+   ],
+   "i": [
+    "_fifth_finger_of_hand$",
+    "^fifth_metacarpal_bone$"
+   ],
+   "region": "hand"
+  },
+  "Opponens digiti minimi muscle of hand": {
+   "o": [
+    "^hamate_bone$",
+    "@CARP"
+   ],
+   "i": [
+    "^fifth_metacarpal_bone$"
+   ],
+   "region": "hand"
+  },
+  "Lumbrical muscles of hand": {
+   "o": [],
+   "i": [
+    "@PHH",
+    "@MC"
+   ],
+   "via": [
+    "flexor_digitorum_profundus"
+   ],
+   "region": "hand"
+  },
+  "Dorsal interossei muscles of hand": {
+   "o": [
+    "@MC"
+   ],
+   "i": [
+    "@PHH",
+    "@MC"
+   ],
+   "region": "hand"
+  },
+  "Palmar interossei muscles": {
+   "o": [
+    "@MC"
+   ],
+   "i": [
+    "@PHH",
+    "@MC"
+   ],
+   "region": "hand"
+  },
+  "Cruciform part of fibrous sheath of digit of hand": {
+   "o": [
+    "@PHH"
+   ],
+   "i": [
+    "@PHH"
+   ],
+   "region": "hand"
+  },
+  "Superficial transverse metacarpal ligament": {
+   "o": [],
+   "i": [],
+   "region": "hand"
+  },
+  "Rectus abdominis muscle": {
+   "o": [
+    "^hip_bone$"
+   ],
+   "i": [
+    "@CC",
+    "^xiphoid_process$",
+    "@RIBL"
+   ],
+   "region": "trunk"
+  },
+  "Pyramidalis muscle": {
+   "o": [
+    "^hip_bone$"
+   ],
+   "i": [],
+   "via": [
+    "linea_alba"
+   ],
+   "region": "pelvis"
+  },
+  "Linea alba": {
+   "o": [
+    "^xiphoid_process$",
+    "@STN"
+   ],
+   "i": [
+    "^hip_bone$"
+   ],
+   "region": "trunk"
+  },
+  "External abdominal oblique muscle": {
+   "o": [
+    "@RIBL"
+   ],
+   "i": [
+    "^hip_bone$"
+   ],
+   "region": "trunk"
+  },
+  "Internal abdominal oblique muscle": {
+   "o": [
+    "^hip_bone$"
+   ],
+   "i": [
+    "@RIBL",
+    "@CC"
+   ],
+   "region": "trunk"
+  },
+  "Transversus abdominis muscle": {
+   "o": [
+    "^hip_bone$",
+    "@CC",
+    "@RIBL"
+   ],
+   "i": [
+    "^hip_bone$",
+    "@CC",
+    "@RIBL"
+   ],
+   "region": "trunk"
+  },
+  "Quadratus lumborum muscle": {
+   "o": [
+    "^hip_bone$"
+   ],
+   "i": [
+    "^twelfth_rib$",
+    "@L"
+   ],
+   "region": "trunk"
+  },
+  "Diaphragm": {
+   "o": [
+    "@STN",
+    "@CC",
+    "@RIBL",
+    "@L"
+   ],
+   "i": [],
+   "region": "trunk"
+  },
+  "External intercostal muscles": {
+   "o": [
+    "@RIB"
+   ],
+   "i": [
+    "@RIB"
+   ],
+   "region": "trunk"
+  },
+  "Internal intercostal muscles": {
+   "o": [
+    "@RIB",
+    "@CC"
+   ],
+   "i": [
+    "@RIB",
+    "@CC"
+   ],
+   "region": "trunk"
+  },
+  "Innermost intercostal muscles": {
+   "o": [
+    "@RIB"
+   ],
+   "i": [
+    "@RIB"
+   ],
+   "region": "trunk"
+  },
+  "Transversus thoracis muscle": {
+   "o": [
+    "@STN"
+   ],
+   "i": [
+    "@CC"
+   ],
+   "region": "trunk"
+  },
+  "Levatores breves costarum": {
+   "o": [
+    "@T",
+    "@C"
+   ],
+   "i": [
+    "@RIB"
+   ],
+   "region": "trunk"
+  },
+  "Levatores longi costarum": {
+   "o": [
+    "@T"
+   ],
+   "i": [
+    "@RIB"
+   ],
+   "region": "trunk"
+  },
+  "Iliocostalis lumborum muscle": {
+   "o": [
+    "@SAC",
+    "^hip_bone$"
+   ],
+   "i": [
+    "@RIBL"
+   ],
+   "region": "trunk"
+  },
+  "Iliocostalis thoracis muscle": {
+   "o": [
+    "@RIBL"
+   ],
+   "i": [
+    "@RIBU",
+    "^(sixth|seventh)_rib$",
+    "^vertebra_c7$"
+   ],
+   "region": "trunk"
+  },
+  "Iliocostalis colli muscle": {
+   "o": [
+    "@RIBU",
+    "^(sixth)_rib$"
+   ],
+   "i": [
+    "@CL",
+    "@CU"
+   ],
+   "region": "trunk"
+  },
+  "Longissimus thoracis muscle": {
+   "o": [
+    "@L",
+    "@SAC",
+    "^hip_bone$"
+   ],
+   "i": [
+    "@T",
+    "@RIB"
+   ],
+   "region": "trunk"
+  },
+  "Longissimus colli muscle": {
+   "o": [
+    "@TU"
+   ],
+   "i": [
+    "@C"
+   ],
+   "region": "trunk"
+  },
+  "Longissimus capitis muscle": {
+   "o": [
+    "@TU",
+    "@CL"
+   ],
+   "i": [
+    "^temporal_bone$"
+   ],
+   "region": "trunk"
+  },
+  "Spinalis thoracis muscle": {
+   "o": [
+    "@TL",
+    "@L"
+   ],
+   "i": [
+    "@TU"
+   ],
+   "region": "trunk"
+  },
+  "Spinalis colli muscle": {
+   "o": [
+    "@TU",
+    "^vertebra_c7$"
+   ],
+   "i": [
+    "^axis_c2$",
+    "@C"
+   ],
+   "region": "trunk"
+  },
+  "Spinalis capitis muscle": {
+   "o": [
+    "@TU",
+    "@CL"
+   ],
+   "i": [
+    "^occipital_bone$"
+   ],
+   "region": "trunk"
+  },
+  "Semispinalis thoracis muscle": {
+   "o": [
+    "@TL"
+   ],
+   "i": [
+    "@TU",
+    "@CL"
+   ],
+   "region": "trunk"
+  },
+  "Semispinalis colli muscle": {
+   "o": [
+    "@TU"
+   ],
+   "i": [
+    "@C"
+   ],
+   "region": "trunk"
+  },
+  "Multifidus thoracis muscle": {
+   "o": [
+    "@T"
+   ],
+   "i": [
+    "@T",
+    "@C"
+   ],
+   "region": "trunk"
+  },
+  "Multifidus lumborum muscle": {
+   "o": [
+    "@SAC",
+    "@L",
+    "^hip_bone$"
+   ],
+   "i": [
+    "@L",
+    "@TL"
+   ],
+   "region": "trunk"
+  },
+  "Multifidus colli muscle": {
+   "o": [
+    "@C",
+    "@TU"
+   ],
+   "i": [
+    "@C"
+   ],
+   "region": "trunk"
+  },
+  "Rotatores": {
+   "o": [
+    "@T",
+    "@L",
+    "@C"
+   ],
+   "i": [
+    "@T",
+    "@L",
+    "@C"
+   ],
+   "region": "trunk"
+  },
+  "Interspinales colli muscles": {
+   "o": [
+    "@C"
+   ],
+   "i": [
+    "@C",
+    "^vertebra_t1$"
+   ],
+   "region": "trunk"
+  },
+  "Interspinales thoracis muscles": {
+   "o": [
+    "@T"
+   ],
+   "i": [
+    "@T"
+   ],
+   "region": "trunk"
+  },
+  "Interspinales lumborum muscles": {
+   "o": [
+    "@L"
+   ],
+   "i": [
+    "@L",
+    "^vertebra_t12$"
+   ],
+   "region": "trunk"
+  },
+  "Dorsal parts of lateral intertransversarii lumborum muscles": {
+   "o": [
+    "@L"
+   ],
+   "i": [
+    "@L"
+   ],
+   "region": "trunk"
+  },
+  "Ventral parts of lateral intertransversarii lumborum muscles": {
+   "o": [
+    "@L"
+   ],
+   "i": [
+    "@L"
+   ],
+   "region": "trunk"
+  },
+  "Posterior layer of thoracolumbar fascia": {
+   "o": [
+    "@L",
+    "@TL",
+    "@SAC"
+   ],
+   "i": [
+    "^hip_bone$",
+    "@SAC"
+   ],
+   "region": "trunk"
+  },
+  "Gluteus maximus muscle": {
+   "o": [
+    "^hip_bone$",
+    "@SAC"
+   ],
+   "i": [
+    "^femur$"
+   ],
+   "via": [
+    "iliotibial_tract"
+   ],
+   "region": "hip_thigh"
+  },
+  "Gluteus medius muscle": {
+   "o": [
+    "^hip_bone$"
+   ],
+   "i": [
+    "^femur$"
+   ],
+   "region": "hip_thigh"
+  },
+  "Gluteus minimus muscle": {
+   "o": [
+    "^hip_bone$"
+   ],
+   "i": [
+    "^femur$"
+   ],
+   "region": "hip_thigh"
+  },
+  "Tensor fasciae latae": {
+   "o": [
+    "^hip_bone$"
+   ],
+   "i": [],
+   "via": [
+    "iliotibial_tract"
+   ],
+   "region": "hip_thigh"
+  },
+  "Iliotibial tract": {
+   "o": [
+    "^hip_bone$"
+   ],
+   "i": [
+    "^tibia$"
+   ],
+   "region": "hip_thigh"
+  },
+  "Piriformis muscle": {
+   "o": [
+    "^sacrum$"
+   ],
+   "i": [
+    "^femur$"
+   ],
+   "region": "hip_thigh"
+  },
+  "Superior gemellus muscle": {
+   "o": [
+    "^hip_bone$"
+   ],
+   "i": [
+    "^femur$"
+   ],
+   "via": [
+    "obturator_internus"
+   ],
+   "region": "hip_thigh"
+  },
+  "Inferior gemellus muscle": {
+   "o": [
+    "^hip_bone$"
+   ],
+   "i": [
+    "^femur$"
+   ],
+   "via": [
+    "obturator_internus"
+   ],
+   "region": "hip_thigh"
+  },
+  "Obturator internus": {
+   "o": [
+    "^hip_bone$"
+   ],
+   "i": [
+    "^femur$"
+   ],
+   "region": "hip_thigh"
+  },
+  "Obturator externus": {
+   "o": [
+    "^hip_bone$"
+   ],
+   "i": [
+    "^femur$"
+   ],
+   "region": "hip_thigh"
+  },
+  "Quadratus femoris muscle": {
+   "o": [
+    "^hip_bone$"
+   ],
+   "i": [
+    "^femur$"
+   ],
+   "region": "hip_thigh"
+  },
+  "Iliacus muscle": {
+   "o": [
+    "^hip_bone$",
+    "^sacrum$"
+   ],
+   "i": [
+    "^femur$"
+   ],
+   "region": "hip_thigh"
+  },
+  "Psoas major": {
+   "o": [
+    "@L",
+    "^vertebra_t12$"
+   ],
+   "i": [
+    "^femur$"
+   ],
+   "via": [
+    "iliacus_muscle"
+   ],
+   "region": "hip_thigh"
+  },
+  "Iliopectineal arch": {
+   "o": [
+    "^hip_bone$"
+   ],
+   "i": [
+    "^hip_bone$"
+   ],
+   "region": "hip_thigh"
+  },
+  "Inguinal ligament": {
+   "o": [
+    "^hip_bone$"
+   ],
+   "i": [
+    "^hip_bone$"
+   ],
+   "region": "pelvis"
+  },
+  "Rectus femoris muscle": {
+   "o": [
+    "^hip_bone$"
+   ],
+   "i": [
+    "^patella$",
+    "^tibia$"
+   ],
+   "region": "hip_thigh"
+  },
+  "Vastus lateralis muscle": {
+   "o": [
+    "^femur$"
+   ],
+   "i": [
+    "^patella$",
+    "^tibia$"
+   ],
+   "region": "hip_thigh"
+  },
+  "Vastus medialis muscle": {
+   "o": [
+    "^femur$"
+   ],
+   "i": [
+    "^patella$",
+    "^tibia$"
+   ],
+   "region": "hip_thigh"
+  },
+  "Vastus intermedius muscle": {
+   "o": [
+    "^femur$"
+   ],
+   "i": [
+    "^patella$",
+    "^tibia$"
+   ],
+   "via": [
+    "rectus_femoris_muscle"
+   ],
+   "region": "hip_thigh"
+  },
+  "Sartorius muscle": {
+   "o": [
+    "^hip_bone$"
+   ],
+   "i": [
+    "^tibia$"
+   ],
+   "region": "hip_thigh"
+  },
+  "Lateral patellar retinaculum": {
+   "o": [
+    "^patella$"
+   ],
+   "i": [
+    "^tibia$",
+    "^femur$"
+   ],
+   "region": "hip_thigh"
+  },
+  "Medial patellar retinaculum": {
+   "o": [
+    "^patella$"
+   ],
+   "i": [
+    "^tibia$",
+    "^femur$"
+   ],
+   "region": "hip_thigh"
+  },
+  "Long head of biceps femoris": {
+   "o": [
+    "^hip_bone$"
+   ],
+   "i": [
+    "^fibula$",
+    "^tibia$"
+   ],
+   "region": "hip_thigh"
+  },
+  "Short head of biceps femoris": {
+   "o": [
+    "^femur$"
+   ],
+   "i": [
+    "^fibula$",
+    "^tibia$"
+   ],
+   "region": "hip_thigh"
+  },
+  "Semitendinosus muscle": {
+   "o": [
+    "^hip_bone$"
+   ],
+   "i": [
+    "^tibia$"
+   ],
+   "region": "hip_thigh"
+  },
+  "Semimembranosus muscle": {
+   "o": [
+    "^hip_bone$"
+   ],
+   "i": [
+    "^tibia$"
+   ],
+   "region": "hip_thigh"
+  },
+  "Adductor longus": {
+   "o": [
+    "^hip_bone$"
+   ],
+   "i": [
+    "^femur$"
+   ],
+   "region": "hip_thigh"
+  },
+  "Adductor brevis": {
+   "o": [
+    "^hip_bone$"
+   ],
+   "i": [
+    "^femur$"
+   ],
+   "region": "hip_thigh"
+  },
+  "Adductor magnus": {
+   "o": [
+    "^hip_bone$"
+   ],
+   "i": [
+    "^femur$"
+   ],
+   "region": "hip_thigh"
+  },
+  "(Adductor minimus)": {
+   "o": [
+    "^hip_bone$"
+   ],
+   "i": [
+    "^femur$"
+   ],
+   "region": "hip_thigh"
+  },
+  "Gracilis muscle": {
+   "o": [
+    "^hip_bone$"
+   ],
+   "i": [
+    "^tibia$"
+   ],
+   "region": "hip_thigh"
+  },
+  "Pectineus muscle": {
+   "o": [
+    "^hip_bone$"
+   ],
+   "i": [
+    "^femur$"
+   ],
+   "region": "hip_thigh"
+  },
+  "Medial head of gastrocnemius": {
+   "o": [
+    "^femur$"
+   ],
+   "i": [
+    "^calcaneus$"
+   ],
+   "via": [
+    "calcaneal_tendon"
+   ],
+   "region": "leg_foot"
+  },
+  "Lateral head of gastrocnemius": {
+   "o": [
+    "^femur$"
+   ],
+   "i": [
+    "^calcaneus$"
+   ],
+   "via": [
+    "calcaneal_tendon"
+   ],
+   "region": "leg_foot"
+  },
+  "Soleus muscle": {
+   "o": [
+    "^tibia$",
+    "^fibula$"
+   ],
+   "i": [
+    "^calcaneus$"
+   ],
+   "via": [
+    "calcaneal_tendon"
+   ],
+   "region": "leg_foot"
+  },
+  "Plantaris muscle": {
+   "o": [
+    "^femur$"
+   ],
+   "i": [
+    "^calcaneus$"
+   ],
+   "via": [
+    "calcaneal_tendon"
+   ],
+   "region": "leg_foot"
+  },
+  "Calcaneal tendon": {
+   "o": [],
+   "i": [
+    "^calcaneus$"
+   ],
+   "region": "leg_foot"
+  },
+  "Popliteus muscle": {
+   "o": [
+    "^femur$"
+   ],
+   "i": [
+    "^tibia$"
+   ],
+   "region": "leg_foot"
+  },
+  "Tibialis posterior muscle": {
+   "o": [
+    "^tibia$",
+    "^fibula$"
+   ],
+   "i": [
+    "@TARS",
+    "@MT"
+   ],
+   "region": "leg_foot"
+  },
+  "Flexor digitorum longus": {
+   "o": [
+    "^tibia$"
+   ],
+   "i": [
+    "@PHF"
+   ],
+   "region": "leg_foot"
+  },
+  "Flexor hallucis longus": {
+   "o": [
+    "^fibula$"
+   ],
+   "i": [
+    "^distal_phalanx_of_first_finger_of_foot$",
+    "@PHF"
+   ],
+   "region": "leg_foot"
+  },
+  "Tibialis anterior muscle": {
+   "o": [
+    "^tibia$"
+   ],
+   "i": [
+    "^medial_cuneiform_bone$",
+    "^first_metatarsal_bone$"
+   ],
+   "region": "leg_foot"
+  },
+  "Extensor digitorum longus": {
+   "o": [
+    "^tibia$",
+    "^fibula$"
+   ],
+   "i": [
+    "@PHF"
+   ],
+   "via": [
+    "tendon_of_extensor_digitorum_longus"
+   ],
+   "region": "leg_foot"
+  },
+  "Tendon of extensor digitorum longus": {
+   "o": [],
+   "i": [
+    "@PHF"
+   ],
+   "region": "foot"
+  },
+  "Extensor hallucis longus": {
+   "o": [
+    "^fibula$"
+   ],
+   "i": [
+    "^distal_phalanx_of_first_finger_of_foot$",
+    "@PHF"
+   ],
+   "region": "leg_foot"
+  },
+  "Fibularis longus muscle": {
+   "o": [
+    "^fibula$"
+   ],
+   "i": [
+    "^first_metatarsal_bone$",
+    "^medial_cuneiform_bone$"
+   ],
+   "region": "leg_foot"
+  },
+  "Fibularis brevis muscle": {
+   "o": [
+    "^fibula$"
+   ],
+   "i": [
+    "^fifth_metatarsal_bone$"
+   ],
+   "region": "leg_foot"
+  },
+  "Fibularis tertius muscle": {
+   "o": [
+    "^fibula$"
+   ],
+   "i": [
+    "^fifth_metatarsal_bone$"
+   ],
+   "region": "leg_foot"
+  },
+  "Superior extensor retinaculum of ankle": {
+   "o": [
+    "^tibia$"
+   ],
+   "i": [
+    "^fibula$"
+   ],
+   "region": "leg_foot"
+  },
+  "Inferior extensor retinaculum of ankle": {
+   "o": [
+    "^calcaneus$",
+    "@TARS",
+    "^tibia$"
+   ],
+   "i": [
+    "@TARS",
+    "^tibia$"
+   ],
+   "region": "foot"
+  },
+  "Flexor retinaculum of ankle": {
+   "o": [
+    "^tibia$"
+   ],
+   "i": [
+    "^calcaneus$"
+   ],
+   "region": "leg_foot"
+  },
+  "Superior fibular retinaculum": {
+   "o": [
+    "^fibula$"
+   ],
+   "i": [
+    "^calcaneus$"
+   ],
+   "region": "leg_foot"
+  },
+  "Inferior fibular retinaculum": {
+   "o": [
+    "^calcaneus$",
+    "@TARS",
+    "@MT"
+   ],
+   "i": [
+    "^calcaneus$",
+    "@TARS"
+   ],
+   "region": "foot"
+  },
+  "Extensor digitorum brevis": {
+   "o": [
+    "^calcaneus$"
+   ],
+   "i": [
+    "@PHF"
+   ],
+   "via": [
+    "tendon_of_extensor_digitorum_longus"
+   ],
+   "region": "foot"
+  },
+  "Extensor hallucis brevis": {
+   "o": [
+    "^calcaneus$"
+   ],
+   "i": [
+    "^proximal_phalanx_of_first_finger_of_foot$",
+    "@PHF"
+   ],
+   "region": "foot"
+  },
+  "Abductor hallucis": {
+   "o": [
+    "^calcaneus$"
+   ],
+   "i": [
+    "^proximal_phalanx_of_first_finger_of_foot$",
+    "@PHF"
+   ],
+   "region": "foot"
+  },
+  "Flexor digitorum brevis": {
+   "o": [
+    "^calcaneus$"
+   ],
+   "i": [
+    "@PHF"
+   ],
+   "region": "foot"
+  },
+  "Abductor digiti minimi of foot": {
+   "o": [
+    "^calcaneus$"
+   ],
+   "i": [
+    "_fifth_finger_of_foot$",
+    "^fifth_metatarsal_bone$"
+   ],
+   "region": "foot"
+  },
+  "Quadratus plantae muscle": {
+   "o": [
+    "^calcaneus$"
+   ],
+   "i": [],
+   "via": [
+    "flexor_digitorum_longus"
+   ],
+   "region": "foot"
+  },
+  "Lumbrical muscles of foot": {
+   "o": [],
+   "i": [
+    "@PHF"
+   ],
+   "via": [
+    "flexor_digitorum_longus"
+   ],
+   "region": "foot"
+  },
+  "Medial head of flexor hallucis brevis": {
+   "o": [
+    "@TARS"
+   ],
+   "i": [
+    "^proximal_phalanx_of_first_finger_of_foot$",
+    "@PHF"
+   ],
+   "region": "foot"
+  },
+  "Lateral head of flexor hallucis brevis": {
+   "o": [
+    "@TARS"
+   ],
+   "i": [
+    "^proximal_phalanx_of_first_finger_of_foot$",
+    "@PHF"
+   ],
+   "region": "foot"
+  },
+  "Oblique head of adductor hallucis": {
+   "o": [
+    "@MT",
+    "@TARS"
+   ],
+   "i": [
+    "^proximal_phalanx_of_first_finger_of_foot$",
+    "@PHF"
+   ],
+   "region": "foot"
+  },
+  "Transverse head of adductor hallucis": {
+   "o": [
+    "@MT",
+    "@PHF"
+   ],
+   "i": [
+    "^proximal_phalanx_of_first_finger_of_foot$",
+    "@PHF",
+    "@MT"
+   ],
+   "region": "foot"
+  },
+  "Flexor digiti minimi of foot": {
+   "o": [
+    "^fifth_metatarsal_bone$"
+   ],
+   "i": [
+    "_fifth_finger_of_foot$"
+   ],
+   "region": "foot"
+  },
+  "(Opponens digiti minimi muscle of foot)": {
+   "o": [
+    "@TARS",
+    "^fifth_metatarsal_bone$"
+   ],
+   "i": [
+    "^fifth_metatarsal_bone$"
+   ],
+   "region": "foot"
+  },
+  "Dorsal interossei muscles of foot": {
+   "o": [
+    "@MT"
+   ],
+   "i": [
+    "@PHF"
+   ],
+   "region": "foot"
+  },
+  "Plantar interossei muscles": {
+   "o": [
+    "@MT"
+   ],
+   "i": [
+    "@PHF"
+   ],
+   "region": "foot"
+  },
+  "Plantar aponeurosis": {
+   "o": [
+    "^calcaneus$"
+   ],
+   "i": [],
+   "region": "foot"
+  },
+  "Superficial transverse metatarsal ligament": {
+   "o": [],
+   "i": [],
+   "region": "foot"
+  },
+  "Coccygeus muscle": {
+   "o": [
+    "^hip_bone$"
+   ],
+   "i": [
+    "@SAC"
+   ],
+   "region": "pelvis"
+  },
+  "Iliococcygeus muscle": {
+   "o": [
+    "^hip_bone$"
+   ],
+   "i": [
+    "@SAC"
+   ],
+   "via": [
+    "tendinous_arch_of_levator_ani"
+   ],
+   "region": "pelvis"
+  },
+  "Pubococcygeus muscle": {
+   "o": [
+    "^hip_bone$"
+   ],
+   "i": [
+    "@SAC"
+   ],
+   "region": "pelvis"
+  },
+  "Pubo-analis muscle": {
+   "o": [
+    "^hip_bone$"
+   ],
+   "i": [],
+   "region": "pelvis"
+  },
+  "Tendinous arch of levator ani": {
+   "o": [
+    "^hip_bone$"
+   ],
+   "i": [
+    "^hip_bone$"
+   ],
+   "region": "pelvis"
+  },
+  "External anal sphincter": {
+   "o": [],
+   "i": [],
+   "region": "pelvis"
+  },
+  "Sternocleidomastoid muscle": {
+   "o": [
+    "@STN",
+    "^clavicle$"
+   ],
+   "i": [
+    "^temporal_bone$",
+    "^occipital_bone$"
+   ],
+   "region": "axial_neck"
+  },
+  "Scalenus anterior muscle": {
+   "o": [
+    "@C"
+   ],
+   "i": [
+    "^first_rib$"
+   ],
+   "region": "axial_neck"
+  },
+  "Scalenus medius muscle": {
+   "o": [
+    "@C"
+   ],
+   "i": [
+    "^first_rib$"
+   ],
+   "region": "axial_neck"
+  },
+  "Scalenus posterior muscle": {
+   "o": [
+    "@C"
+   ],
+   "i": [
+    "^second_rib$"
+   ],
+   "region": "axial_neck"
+  },
+  "Splenius capitis muscle": {
+   "o": [
+    "@CL",
+    "@TU"
+   ],
+   "i": [
+    "^temporal_bone$",
+    "^occipital_bone$"
+   ],
+   "region": "axial_neck"
+  },
+  "Splenius colli muscle": {
+   "o": [
+    "@TU"
+   ],
+   "i": [
+    "@CU"
+   ],
+   "region": "axial_neck"
+  },
+  "Longus colli muscle": {
+   "o": [
+    "@C",
+    "@TU"
+   ],
+   "i": [
+    "@C"
+   ],
+   "region": "axial_neck"
+  },
+  "Longus capitis muscle": {
+   "o": [
+    "@C"
+   ],
+   "i": [
+    "^occipital_bone$"
+   ],
+   "region": "axial_neck"
+  },
+  "Platysma": {
+   "o": [],
+   "i": [
+    "^mandible$"
+   ],
+   "region": "axial_neck"
+  },
+  "Omohyoid muscle": {
+   "o": [
+    "^scapula$"
+   ],
+   "i": [
+    "^hyoid_bone$"
+   ],
+   "region": "axial_neck"
+  },
+  "Sternohyoid muscle": {
+   "o": [
+    "@STN",
+    "^clavicle$"
+   ],
+   "i": [
+    "^hyoid_bone$"
+   ],
+   "region": "axial_neck"
+  },
+  "Sternothyroid muscle": {
+   "o": [
+    "@STN",
+    "^costal_cartilage_of_first_rib$"
+   ],
+   "i": [
+    "^thyroid_cartilage$"
+   ],
+   "region": "axial_neck"
+  },
+  "Thyrohyoid muscle": {
+   "o": [
+    "^thyroid_cartilage$"
+   ],
+   "i": [
+    "^hyoid_bone$"
+   ],
+   "region": "axial_neck"
+  },
+  "Stylohyoid muscle": {
+   "o": [
+    "^temporal_bone$"
+   ],
+   "i": [
+    "^hyoid_bone$"
+   ],
+   "region": "head"
+  },
+  "Mylohyoid muscle": {
+   "o": [
+    "^mandible$"
+   ],
+   "i": [
+    "^hyoid_bone$"
+   ],
+   "region": "head"
+  },
+  "Geniohyoid muscle": {
+   "o": [
+    "^mandible$"
+   ],
+   "i": [
+    "^hyoid_bone$"
+   ],
+   "region": "head"
+  },
+  "Anterior belly of digastric muscle": {
+   "o": [
+    "^mandible$"
+   ],
+   "i": [],
+   "via": [
+    "intermediate_tendon_of_digastric_muscle"
+   ],
+   "region": "head"
+  },
+  "Posterior belly of digastric muscle": {
+   "o": [
+    "^temporal_bone$"
+   ],
+   "i": [],
+   "via": [
+    "intermediate_tendon_of_digastric_muscle"
+   ],
+   "region": "head"
+  },
+  "Intermediate tendon of digastric muscle": {
+   "o": [],
+   "i": [
+    "^hyoid_bone$"
+   ],
+   "region": "head"
+  },
+  "Rectus anterior capitis muscle": {
+   "o": [
+    "^atlas_c1$"
+   ],
+   "i": [
+    "^occipital_bone$"
+   ],
+   "region": "axial_neck"
+  },
+  "Rectus lateralis capitis muscle": {
+   "o": [
+    "^atlas_c1$"
+   ],
+   "i": [
+    "^occipital_bone$"
+   ],
+   "region": "axial_neck"
+  },
+  "Rectus posterior major capitis muscle": {
+   "o": [
+    "^axis_c2$"
+   ],
+   "i": [
+    "^occipital_bone$"
+   ],
+   "region": "axial_neck"
+  },
+  "Rectus posterior minor capitis muscle": {
+   "o": [
+    "^atlas_c1$"
+   ],
+   "i": [
+    "^occipital_bone$"
+   ],
+   "region": "axial_neck"
+  },
+  "Obliquus inferior capitis muscle": {
+   "o": [
+    "^axis_c2$"
+   ],
+   "i": [
+    "^atlas_c1$"
+   ],
+   "region": "axial_neck"
+  },
+  "Obliquus superior capitis muscle": {
+   "o": [
+    "^atlas_c1$"
+   ],
+   "i": [
+    "^occipital_bone$"
+   ],
+   "region": "axial_neck"
+  },
+  "Temporalis muscle": {
+   "o": [
+    "^temporal_bone$",
+    "^parietal_bone$",
+    "^frontal_bone$",
+    "^sphenoid_bone$"
+   ],
+   "i": [
+    "^mandible$"
+   ],
+   "region": "head"
+  },
+  "Superficial part of masseter": {
+   "o": [
+    "^zygomatic_bone$",
+    "^maxilla$"
+   ],
+   "i": [
+    "^mandible$"
+   ],
+   "region": "head"
+  },
+  "Deep part of masseter": {
+   "o": [
+    "^zygomatic_bone$",
+    "^temporal_bone$"
+   ],
+   "i": [
+    "^mandible$"
+   ],
+   "region": "head"
+  },
+  "Medial pterygoid muscle": {
+   "o": [
+    "^sphenoid_bone$",
+    "^palatine_bone$",
+    "^maxilla$"
+   ],
+   "i": [
+    "^mandible$"
+   ],
+   "region": "head"
+  },
+  "Superior head of lateral pterygoid muscle": {
+   "o": [
+    "^sphenoid_bone$"
+   ],
+   "i": [
+    "^mandible$"
+   ],
+   "region": "head"
+  },
+  "Inferior head of lateral pterygoid muscle": {
+   "o": [
+    "^sphenoid_bone$"
+   ],
+   "i": [
+    "^mandible$"
+   ],
+   "region": "head"
+  },
+  "Genioglossus muscle": {
+   "o": [
+    "^mandible$"
+   ],
+   "i": [],
+   "region": "head"
+  },
+  "Hyoglossus muscle": {
+   "o": [
+    "^hyoid_bone$"
+   ],
+   "i": [],
+   "region": "head"
+  },
+  "Stylopharyngeus muscle": {
+   "o": [
+    "^temporal_bone$"
+   ],
+   "i": [
+    "^thyroid_cartilage$"
+   ],
+   "region": "head"
+  },
+  "Palatopharyngeus muscle": {
+   "o": [],
+   "i": [
+    "^thyroid_cartilage$"
+   ],
+   "region": "head"
+  },
+  "Superior pharyngeal constrictor": {
+   "o": [
+    "^sphenoid_bone$",
+    "^mandible$"
+   ],
+   "i": [
+    "^occipital_bone$"
+   ],
+   "region": "head"
+  },
+  "Middle pharyngeal constrictor": {
+   "o": [
+    "^hyoid_bone$"
+   ],
+   "i": [],
+   "region": "head"
+  },
+  "Inferior pharyngeal constrictor": {
+   "o": [
+    "^thyroid_cartilage$",
+    "^cricoid_cartilage$"
+   ],
+   "i": [],
+   "region": "head"
+  },
+  "Straight part of cricothyroid muscle": {
+   "o": [
+    "^cricoid_cartilage$"
+   ],
+   "i": [
+    "^thyroid_cartilage$"
+   ],
+   "region": "head"
+  },
+  "Oblique part of cricothyroid muscle": {
+   "o": [
+    "^cricoid_cartilage$"
+   ],
+   "i": [
+    "^thyroid_cartilage$"
+   ],
+   "region": "head"
+  },
+  "Posterior crico-arytenoid muscle": {
+   "o": [
+    "@LARYNX"
+   ],
+   "i": [
+    "@LARYNX"
+   ],
+   "region": "head"
+  },
+  "Lateral crico-arytenoid muscle": {
+   "o": [
+    "@LARYNX"
+   ],
+   "i": [
+    "@LARYNX"
+   ],
+   "region": "head"
+  },
+  "Transverse arytenoid muscle": {
+   "o": [
+    "^arytenoid_cartilage$"
+   ],
+   "i": [
+    "^arytenoid_cartilage$"
+   ],
+   "region": "head"
+  },
+  "Ary-epiglottic part of oblique arytenoid muscle": {
+   "o": [
+    "^arytenoid_cartilage$"
+   ],
+   "i": [],
+   "region": "head"
+  },
+  "External part of thyro-arytenoid muscle": {
+   "o": [
+    "^thyroid_cartilage$"
+   ],
+   "i": [
+    "^arytenoid_cartilage$"
+   ],
+   "region": "head"
+  },
+  "Thyro-epiglottic part of thyro-arytenoid muscle": {
+   "o": [
+    "^thyroid_cartilage$"
+   ],
+   "i": [],
+   "region": "head"
+  },
+  "Frontalis muscle": {
+   "o": [],
+   "i": [],
+   "via": [
+    "epicranial_aponeurosis"
+   ],
+   "region": "head"
+  },
+  "Occipitalis muscle": {
+   "o": [
+    "^occipital_bone$",
+    "^temporal_bone$"
+   ],
+   "i": [],
+   "via": [
+    "epicranial_aponeurosis"
+   ],
+   "region": "head"
+  },
+  "Temporoparietalis muscle": {
+   "o": [],
+   "i": [],
+   "region": "head"
+  },
+  "Epicranial aponeurosis": {
+   "o": [],
+   "i": [],
+   "region": "head"
+  },
+  "Procerus muscle": {
+   "o": [
+    "^nasal_bone$"
+   ],
+   "i": [],
+   "region": "head"
+  },
+  "Corrugator supercilii": {
+   "o": [
+    "^frontal_bone$"
+   ],
+   "i": [],
+   "region": "head"
+  },
+  "Orbital part of orbicularis oculi": {
+   "o": [
+    "^frontal_bone$",
+    "^maxilla$"
+   ],
+   "i": [],
+   "region": "head"
+  },
+  "Palpebral part of orbicularis oculi": {
+   "o": [],
+   "i": [],
+   "region": "head"
+  },
+  "Nasalis muscle": {
+   "o": [
+    "^maxilla$"
+   ],
+   "i": [],
+   "region": "head"
+  },
+  "Depressor septi nasi": {
+   "o": [
+    "^maxilla$"
+   ],
+   "i": [],
+   "region": "head"
+  },
+  "Levator nasolabialis": {
+   "o": [
+    "^maxilla$"
+   ],
+   "i": [],
+   "region": "head"
+  },
+  "Levator labii superioris": {
+   "o": [
+    "^maxilla$",
+    "^zygomatic_bone$"
+   ],
+   "i": [],
+   "region": "head"
+  },
+  "Levator anguli oris": {
+   "o": [
+    "^maxilla$"
+   ],
+   "i": [],
+   "region": "head"
+  },
+  "Zygomaticus major muscle": {
+   "o": [
+    "^zygomatic_bone$"
+   ],
+   "i": [],
+   "region": "head"
+  },
+  "Zygomaticus minor muscle": {
+   "o": [
+    "^zygomatic_bone$"
+   ],
+   "i": [],
+   "region": "head"
+  },
+  "Risorius muscle": {
+   "o": [],
+   "i": [],
+   "region": "head"
+  },
+  "Orbicularis oris muscle": {
+   "o": [],
+   "i": [],
+   "region": "head"
+  },
+  "Depressor anguli oris": {
+   "o": [
+    "^mandible$"
+   ],
+   "i": [],
+   "region": "head"
+  },
+  "Depressor labii inferioris": {
+   "o": [
+    "^mandible$"
+   ],
+   "i": [],
+   "region": "head"
+  },
+  "Mentalis muscle": {
+   "o": [
+    "^mandible$"
+   ],
+   "i": [],
+   "region": "head"
+  },
+  "Superior rectus muscle": {
+   "o": [],
+   "i": [],
+   "via": [
+    "common_tendinous_ring"
+   ],
+   "region": "head"
+  },
+  "Inferior rectus muscle": {
+   "o": [],
+   "i": [],
+   "via": [
+    "common_tendinous_ring"
+   ],
+   "region": "head"
+  },
+  "Medial rectus muscle": {
+   "o": [],
+   "i": [],
+   "via": [
+    "common_tendinous_ring"
+   ],
+   "region": "head"
+  },
+  "Lateral rectus muscle": {
+   "o": [],
+   "i": [],
+   "via": [
+    "common_tendinous_ring"
+   ],
+   "region": "head"
+  },
+  "Superior oblique muscle": {
+   "o": [
+    "^sphenoid_bone$"
+   ],
+   "i": [],
+   "via": [
+    "trochlea_of_superior_oblique_muscle"
+   ],
+   "region": "head"
+  },
+  "Inferior oblique muscle": {
+   "o": [
+    "^maxilla$"
+   ],
+   "i": [],
+   "region": "head"
+  },
+  "Levator palpebrae superioris": {
+   "o": [
+    "^sphenoid_bone$"
+   ],
+   "i": [],
+   "region": "head"
+  },
+  "Common tendinous ring": {
+   "o": [
+    "^sphenoid_bone$"
+   ],
+   "i": [],
+   "region": "head"
+  },
+  "Trochlea of superior oblique muscle": {
+   "o": [
+    "^frontal_bone$"
+   ],
+   "i": [],
+   "region": "head"
+  },
+  "Bucinator": {
+   "o": [
+    "^maxilla$",
+    "^mandible$"
+   ],
+   "i": [],
+   "region": "head"
+  },
+  "(Abdominal part of pectoralis major muscle)": {
+   "o": [
+    "@CC",
+    "@RIBL"
+   ],
+   "i": [
+    "^humerus$",
+    "@CC"
+   ],
+   "region": "trunk"
+  }
+ },
+ "source_allowances": "Where the source atlas's mesh ends a few millimetres short of a bone (its tendons are modelled shorter than anatomy), the entry accepts the adjacent bone or the part it joins: ulnar head of FCU (via the humeral head's tendon), radial head of FDS (via the humero-ulnar head), ECU (carpus), abductor pollicis brevis (first metacarpal head), transverse head of adductor hallucis (metatarsal heads), the inferior extensor and fibular retinacula, the crico-arytenoids (any laryngeal cartilage)."
+}

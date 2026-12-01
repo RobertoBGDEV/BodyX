@@ -20,6 +20,16 @@ struct AtlasView: View {
 
     private var heroAssets: HeroAssets? { app.atlasMode == .hero ? app.hero : nil }
 
+    private var exerciseBinding: Binding<Exercise?> {
+        Binding(get: { app.selectedExercise }, set: { if $0 == nil { app.showExercise(nil) } })
+    }
+
+    /// Exercise mode with nothing chosen yet: the picker.
+    private var exercisePickerBinding: Binding<Bool> {
+        Binding(get: { heroAssets == nil && sculpture.presentation == .exercise && app.selectedExercise == nil && app.selectedId == nil },
+                set: { if !$0 && app.selectedExercise == nil { sculpture.presentation = .body } })
+    }
+
     var body: some View {
         ZStack(alignment: .top) {
             if let hero = heroAssets {
@@ -40,6 +50,10 @@ struct AtlasView: View {
 
             VStack(spacing: 0) {
                 topBar
+                if heroAssets == nil && sculpture.isLoaded {
+                    presentationPicker
+                        .padding(.top, 8)
+                }
                 HStack(alignment: .top) {
                     Spacer()
                     toolColumn
@@ -47,7 +61,8 @@ struct AtlasView: View {
                 .padding(.trailing, 14)
                 .padding(.top, 10)
                 Spacer()
-                if app.selectedId == nil && app.selectedTarget == nil && (heroAssets != nil || sculpture.isLoaded) {
+                if app.selectedId == nil && app.selectedTarget == nil && app.selectedExercise == nil
+                    && sculpture.presentation != .exercise && (heroAssets != nil || sculpture.isLoaded) {
                     groupChips
                         .padding(.bottom, 12)
                 }
@@ -72,6 +87,28 @@ struct AtlasView: View {
                     .presentationCornerRadius(30)
                     .presentationDragIndicator(.visible)
             }
+        }
+        .sheet(item: exerciseBinding) { e in
+            NavigationStack {
+                ExerciseDetailView(exercise: e, embedsSculpture: false)
+                    .toolbar {
+                        ToolbarItem(placement: .topBarLeading) {
+                            Button("Exercises") { app.showExercise(nil) }
+                        }
+                    }
+            }
+            .environmentObject(app)
+            .presentationDetents([.height(330), .medium, .large], selection: $detent)
+            .presentationBackgroundInteraction(.enabled(upThrough: .medium))
+            .presentationCornerRadius(30)
+            .presentationDragIndicator(.visible)
+        }
+        .sheet(isPresented: exercisePickerBinding) {
+            ExercisePicker(title: "Show an exercise") { e in app.showExercise(e) }
+                .environmentObject(app)
+                .presentationDetents([.medium, .large])
+                .presentationBackgroundInteraction(.enabled(upThrough: .medium))
+                .presentationCornerRadius(30)
         }
         .sheet(isPresented: $showSearch) {
             SearchView().environmentObject(app)
@@ -104,8 +141,8 @@ struct AtlasView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text("BodyX").font(Theme.display(32))
                 Text(heroAssets != nil
-                     ? "ATLAS · \(app.hero?.manifest.regions.filter(\.visible).count ?? 0) MUSCLES"
-                     : "ATLAS · \(app.catalog?.structures.filter(\.isSelectable).count ?? 0) STRUCTURES")
+                     ? "STUDIO · \(app.hero?.manifest.regions.filter(\.visible).count ?? 0) MUSCLES"
+                     : "ATLAS · \(app.catalog?.structures.filter { $0.tissue == .muscle }.count ?? 0) MUSCLES")
                     .font(Theme.mono(10, weight: .medium)).tracking(1.8)
                     .foregroundStyle(Theme.secondaryText)
             }
@@ -148,8 +185,34 @@ struct AtlasView: View {
         }
     }
 
+    /// Body · Anatomy · Exercise: three presentations of the same anatomical model.
+    private var presentationPicker: some View {
+        Picker("View", selection: Binding(get: { sculpture.presentation }, set: { p in
+            app.select(nil, fly: false)
+            if p != .exercise { app.showExercise(nil) }
+            sculpture.presentation = p
+        })) {
+            ForEach(SculptureController.Presentation.allCases) { p in
+                if p != .body || sculpture.hasSkin { Text(p.title).tag(p) }
+            }
+        }
+        .pickerStyle(.segmented)
+        .frame(width: 280)
+        .padding(4)
+        .glassSurface(cornerRadius: 14)
+        .accessibilityLabel("View: body, anatomy or exercise")
+    }
+
     private var sculptureTools: some View {
         VStack(spacing: 6) {
+            if sculpture.presentation == .anatomy && sculpture.hasSkin {
+                ToolButton(icon: sculpture.revealAll ? "eye.fill" : "eye", label: sculpture.revealAll ? "Cover with skin" : "Reveal all muscles") {
+                    sculpture.revealAll.toggle()
+                }
+                if !sculpture.userCuts.isEmpty || sculpture.revealAll {
+                    ToolButton(icon: "bandage", label: "Restore skin") { sculpture.restoreSkin() }
+                }
+            }
             if app.hero != nil {
                 ToolButton(icon: "photo.artframe", label: "Studio view") {
                     app.select(nil, fly: false)

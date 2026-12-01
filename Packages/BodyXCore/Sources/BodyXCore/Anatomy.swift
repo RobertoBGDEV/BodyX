@@ -32,10 +32,23 @@ public struct Structure: Codable, Identifiable, Hashable, Sendable {
     public var min: [Float]
     public var max: [Float]
     public var triangles: Int
+    /// Skin patches: the training target whose muscles they cover, and the structures right under them.
+    public var target: String?
+    public var under: [String]?
+    /// Muscles: share of the outer surface that other muscles cover, and those muscles (annotate_cover.py).
+    /// Named as in the JSON; optional, so older packs still decode.
+    public var covered: Double?
+    public var covered_by: [String]?
+
+    /// What steps aside when this structure is selected: the muscles lying over a mostly covered one
+    /// (the medial head of the triceps under the long and lateral heads), so the user sees what they chose.
+    public var stepAside: Set<String> { (covered ?? 0) >= 0.4 ? Set(covered_by ?? []) : [] }
 
     public var centerVector: Vec3 { Vec3(center[0], center[1], center[2]) }
+    /// A removable piece of the body skin (one per training target and side, see make_skin.py).
+    public var isSkinPatch: Bool { tissue == .skin && id.hasPrefix("skin_") }
     public var bounds: AABB { AABB(min: Vec3(min[0], min[1], min[2]), max: Vec3(max[0], max[1], max[2])) }
-    public var isSelectable: Bool { tissue == .muscle || tissue == .connective || tissue == .skin }
+    public var isSelectable: Bool { tissue == .muscle || tissue == .connective }
     /// Name with side, e.g. "Gluteus maximus · Left"
     public var fullName: String { side == .c ? name : "\(name) · \(side.label)" }
     /// Back-facing structures should be approached from behind.

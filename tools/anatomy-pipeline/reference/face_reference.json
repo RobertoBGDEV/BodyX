@@ -1,0 +1,27 @@
+{
+  "about": "Landmarks (pixels) measured on the face turnaround reference (2172x724, five panels). Subject's left = _l. Used by make_head.py (shape fit) and render_photo.py (texture projection).",
+  "image_size": [2172, 724],
+  "panels": {
+    "front":   {"x0": 0,    "x1": 380,  "yaw": 0},
+    "tq_l":    {"x0": 380,  "x1": 798,  "yaw": 35},
+    "profile": {"x0": 798,  "x1": 1260, "yaw": 90},
+    "tq_r":    {"x0": 1260, "x1": 1677, "yaw": -35},
+    "close":   {"x0": 1677, "x1": 2172, "yaw": 0}
+  },
+  "landmarks": {
+    "front": {
+      "eye_r": [145, 298.5], "eye_l": [250, 298.5],
+      "brow_in_r": [177, 274], "brow_out_r": [95, 280], "brow_in_l": [220, 274], "brow_out_l": [295, 282],
+      "nose_tip": [200, 367], "alar_r": [170, 372], "alar_l": [230, 372], "subnasale": [200, 378],
+      "mouth_r": [155, 419], "mouth_l": [246, 419], "lip_top": [200, 407], "lip_bot": [200, 437],
+      "chin": [200, 505], "jaw_r": [90, 450], "jaw_l": [306, 450], "zyg_r": [85, 310], "zyg_l": [306, 310]
+    },
+    "profile": {
+      "eye_l": [102, 300], "glabella": [59, 272], "nasion": [56, 305], "nose_tip": [22, 362], "subnasale": [55, 380],
+      "lip_top": [47, 410], "lip_bot": [50, 428], "pogonion": [57, 470], "chin": [75, 500], "jaw_l": [150, 500], "ear_l": [245, 345]
+    },
+    "tq_l": {"eye_r": [100, 296], "eye_l": [195, 294], "nose_tip": [107, 360], "mouth_r": [102, 415], "mouth_l": [177, 415], "chin": [120, 500], "ear_l": [312, 345]},
+    "tq_r": {"eye_r": [252, 294], "eye_l": [345, 295], "nose_tip": [345, 360], "mouth_r": [270, 415], "mouth_l": [345, 410], "chin": [325, 495], "ear_r": [117, 345]},
+    "close": {"eye_r": [167, 248], "eye_l": [348, 248], "nose_tip": [261, 352], "mouth_r": [187, 467], "mouth_l": [340, 467], "chin": [260, 607], "jaw_r": [75, 500], "jaw_l": [442, 500]}
+  }
+}

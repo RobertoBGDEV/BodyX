@@ -169,6 +169,8 @@ public final class ContentLibrary: @unchecked Sendable {
     public let labsById: [String: ExerciseLab]
     public let studiesById: [String: Study]
     private let targetsByBase: [String: [TrainingTarget]]
+    /// base (parentheses dropped) -> the last target listing it, as the web app builds it
+    private let cutawayTargetByBase: [String: String]
 
     public init(bundle: ContentBundle) {
         self.bundle = bundle
@@ -179,6 +181,11 @@ public final class ContentLibrary: @unchecked Sendable {
         var byBase: [String: [TrainingTarget]] = [:]
         for t in bundle.targets { for b in t.bases { byBase[b, default: []].append(t) } }
         targetsByBase = byBase
+        var cut: [String: String] = [:]
+        for t in bundle.targets {
+            for b in t.bases { cut[b.replacingOccurrences(of: "(", with: "").replacingOccurrences(of: ")", with: "")] = t.id }
+        }
+        cutawayTargetByBase = cut
     }
 
     public static func load(_ data: Data) throws -> ContentLibrary {
@@ -211,6 +218,31 @@ public final class ContentLibrary: @unchecked Sendable {
     public func exercises(forGroup group: String) -> [(exercise: Exercise, role: MuscleRole)] {
         exercises(forTargets: Set(targets(inGroup: group).map(\.id)))
     }
+
+    /// Training target whose skin patch opens over a structure that no skin patch lists (a deep muscle):
+    /// its own target, else the target listing its base, else its group's default target. Same rule as
+    /// the web app (web/viewer.js targetOf) and the pack builder (tools/anatomy-pipeline/regions.py).
+    public func cutawayTarget(for s: Structure) -> String? {
+        if let t = s.target { return t }
+        guard s.tissue == .muscle || s.tissue == .connective else { return nil }
+        if let t = cutawayTargetByBase[s.base] { return t }
+        if s.group == "forearms" && s.tissue == .muscle {
+            let b = s.base.lowercased()
+            let ext = b.contains("extensor") || b.contains("supinator") || b.contains("abductor pollicis longus")
+            return ext ? "forearm_extensors" : "forearm_flexors"
+        }
+        return Self.groupFallback[s.group]
+    }
+
+    /// Default training target per body group (regions.py GROUP_FALLBACK).
+    public static let groupFallback: [String: String] = [
+        "chest": "pec_mid", "shoulders": "delt_side", "traps": "traps_upper", "lats": "lats",
+        "upper_back": "rhomboids", "rotator_cuff": "rotator_cuff", "serratus": "serratus", "biceps": "biceps",
+        "triceps": "triceps_short", "abs": "rectus_abdominis", "obliques": "obliques", "lower_back": "erectors",
+        "glutes": "glute_med", "quads": "vasti", "hamstrings": "hamstrings", "adductors": "adductors",
+        "calves": "deep_calf", "shins": "tibialis_anterior", "neck": "neck_flexors", "deep_hip": "deep_rotators",
+        "hip_flexors": "hip_flexors", "deep_core": "transversus",
+    ]
 
     /// Exercises for a single catalog structure (e.g. a tapped muscle).
     public func exercises(forBase base: String, group: String) -> [(exercise: Exercise, role: MuscleRole)] {

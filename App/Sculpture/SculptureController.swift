@@ -17,6 +17,33 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
     /// Structures with layer <= peelDepth are hidden (0 = everything visible).
     @Published var peelDepth: Int = 0 { didSet { if peelDepth != oldValue { applyVisibility(); Haptics.tick() } } }
     @Published var showBones = true { didSet { applyVisibility() } }
+
+    /// One model, three presentations: the skin-covered body, anatomy exploration with local
+    /// cutaways, and an exercise's muscles revealed by role.
+    enum Presentation: String, CaseIterable, Identifiable {
+        case body, anatomy, exercise
+        var id: String { rawValue }
+        var title: String { rawValue.capitalized }
+    }
+    @Published var presentation: Presentation = .body {
+        didSet {
+            guard presentation != oldValue else { return }
+            if presentation != .anatomy { revealAll = false; peelDepth = 0 }
+            if presentation == .body { userCuts = [] }
+            applyVisibility()
+        }
+    }
+    /// Skin patches opened by tapping in Anatomy mode.
+    @Published private(set) var userCuts: Set<String> = []
+    /// Anatomy mode: the whole skin off.
+    @Published var revealAll = false { didSet { applyVisibility() } }
+    /// Skin patches opened for the current selection or exercise.
+    private var focusCuts: Set<String> = []
+    private var focusStructure: Structure?
+    /// Grey the skin while a muscle or an exercise is shown, so the colour belongs to the anatomy.
+    private var greyBody = false
+    private(set) var planner: CutawayPlanner?
+    var hasSkin: Bool { planner?.hasSkin ?? false }
     @Published private(set) var isolated: Set<String>?
 
     /// Called on tap with the picked structure id (nil = tapped empty space).
@@ -144,7 +171,7 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
 
     // MARK: - Loading
 
-    func load(pack: BXMPack, catalog: AnatomyCatalog) async {
+    func load(pack: BXMPack, catalog: AnatomyCatalog, library: ContentLibrary? = nil) async {
         guard !isLoaded else { return }
         let index = StructureIndex(catalog)
         self.catalog = index
@@ -176,6 +203,13 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
         }
         picker = await pickerTask.value
         hasSculptedHead = structures.contains { $0?.tissue == .skin }
+        // deep muscles open their training target's patch, as on the web (ContentLibrary.cutawayTarget)
+        if let library {
+            planner = CutawayPlanner(structures: catalog.structures, targetOf: { library.cutawayTarget(for: $0) })
+        } else {
+            planner = CutawayPlanner(structures: catalog.structures)
+        }
+        if !(planner?.hasSkin ?? false) { presentation = .anatomy }
         loadProgress = 1
         isLoaded = true
         applyVisibility()
@@ -191,6 +225,11 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
         structures = []
         submeshKinds = []
         hasSculptedHead = false
+        planner = nil
+        userCuts = []
+        focusCuts = []
+        focusStructure = nil
+        greyBody = false
         appliedKeys = []
         indexById = [:]
         picker = nil
@@ -265,34 +304,107 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
         for i in entities.indices {
             guard let s = structures[i] else { continue }
             let tint = tints[s.id]
-            let key = tint.map(MaterialLibrary.key) ?? "-"
+            let isBodySkin = s.tissue == .skin
+            let key = (tint.map(MaterialLibrary.key) ?? "-") + (isBodySkin && greyBody ? "|grey" : "")
             if appliedKeys[i] == key { continue }
             appliedKeys[i] = key
             let kinds = submeshKinds[i]
             let mats: [RealityKit.Material] = kinds.map { kind in
+                if isBodySkin {
+                    if greyBody && (kind == "skin" || kind == "lips" || kind == "face") { return lib.material(kind: kind, tint: Theme.uiSkinGrey) }
+                    return lib.material(kind: kind)
+                }
                 guard let tint, !MaterialLibrary.fixedKinds.contains(kind) else { return lib.material(kind: kind) }
-                if kind == "tendon" { return lib.material(kind: kind, tint: tint.mixed(with: Theme.uiTendon, amount: 0.55)) }
+                // a muscle's tendon takes a paler tint; a structure with no belly (a tendon, ligament or tract
+                // such as the iliotibial tract) the full one
+                if kind == "tendon" && kinds.contains("muscle") { return lib.material(kind: kind, tint: tint.mixed(with: Theme.uiTendon, amount: 0.55)) }
                 return lib.material(kind: kind, tint: tint)
             }
             if !mats.isEmpty { entities[i].model?.materials = mats }
         }
     }
 
+    /// Every skin patch currently opened (selection, exercise, user cutaways, reveal-all).
+    var activeCuts: Set<String> {
+        guard let planner, planner.hasSkin else { return [] }
+        if presentation == .anatomy && revealAll { return Set(planner.patches.map(\.id)) }
+        return userCuts.union(focusCuts)
+    }
+
+    /// Depth actually peeled: a deep selection peels what lies above it (the skin still covers
+    /// everything outside the cutaway).
+    private var effectivePeel: Int {
+        if let s = focusStructure, s.layer > 1, presentation != .anatomy { return s.layer - 1 }
+        return peelDepth
+    }
+
     private func applyVisibility() {
+        let cuts = activeCuts
+        let anyCut = !cuts.isEmpty || !hasSkin
+        // only the anatomy near an open cutaway is drawn; the rest stays under the skin
+        var cutBoxes: [AABB] = []
+        if hasSkin && !(presentation == .anatomy && revealAll) {
+            cutBoxes = cuts.compactMap { id in indexById[id].flatMap { structures[$0]?.bounds.expanded(by: 0.03) } }
+        }
+        let peel = effectivePeel
+        let selected = focusStructure?.id
+        let aside = focusStructure?.stepAside ?? []
         for i in entities.indices {
             guard let s = structures[i] else { continue }
             var visible: Bool
-            switch s.tissue {
-            case .bone: visible = showBones
-            case .eye: visible = peelDepth == 0 || hasSculptedHead
-            case .skin: visible = true
-            default: visible = s.layer == 0 || s.layer > peelDepth
+            if s.isSkinPatch {
+                visible = !cuts.contains(s.id)
+            } else if s.tissue == .skin {
+                visible = true                                       // head
+            } else if s.tissue == .eye {
+                visible = hasSkin || hasSculptedHead || peelDepth == 0
+            } else if !anyCut {
+                visible = false                                      // fully covered: skip the anatomy
+            } else if !cutBoxes.isEmpty && s.id != selected && !cutBoxes.contains(where: { $0.intersects(s.bounds) }) {
+                visible = false
+            } else if s.tissue == .bone {
+                visible = showBones
+            } else {
+                visible = s.layer == 0 || s.layer > peel || s.id == selected
             }
-            if let iso = isolated, s.tissue != .bone {
-                visible = iso.contains(s.id)
+            if aside.contains(s.id) { visible = false }       // over a mostly covered selection: step aside
+            if let iso = isolated {
+                if s.isSkinPatch { visible = false } else if s.tissue != .bone && s.tissue != .eye && s.tissue != .skin { visible = iso.contains(s.id) }
             }
             entities[i].isEnabled = visible
         }
+    }
+
+    // MARK: - Cutaways
+
+    /// Show a structure through the skin: open the patches over it and grey the rest of the body.
+    func reveal(selected id: String?) {
+        focusStructure = id.flatMap { catalog?[$0] }
+        if let s = focusStructure, let planner { focusCuts = planner.patches(over: s) } else { focusCuts = [] }
+        greyBody = focusStructure != nil
+        applyVisibility()
+        applyMaterials()
+    }
+
+    /// Show several structures through the skin (an exercise's movers, both sides).
+    func reveal(structures ids: [String]) {
+        focusStructure = nil
+        focusCuts = planner?.patches(overAll: ids) ?? []
+        greyBody = !ids.isEmpty
+        applyVisibility()
+        applyMaterials()
+    }
+
+    func openCut(_ patchId: String) {
+        userCuts.insert(patchId)
+        applyVisibility()
+    }
+
+    func restoreSkin() {
+        userCuts = []
+        revealAll = false
+        peelDepth = 0
+        applyVisibility()
     }
 
     func isVisible(_ id: String) -> Bool {
@@ -407,10 +519,39 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
         let p = g.location(in: arView)
         guard let ray = arView.ray(through: p) else { return }
         let visible = entities.map(\.isEnabled)
-        let pickable = structures.map { $0.map { $0.tissue != .eye } ?? false }
-        let hit = picker.pick(origin: ray.origin, direction: ray.direction) { i, _ in
-            i < visible.count && visible[i] && pickable[i]
+        let structs = structures
+        let peel = effectivePeel
+        let selected = focusStructure?.id
+        let isolatedSet = isolated
+        let bones = showBones
+        let aside = focusStructure?.stepAside ?? []
+        // The skin never takes the tap: the ray goes through it to the first anatomical structure
+        // shown (or lying under the skin) at the current depth. A bone in front blocks the tap.
+        let anatomy = picker.pick(origin: ray.origin, direction: ray.direction) { i, _ in
+            guard i < structs.count, let s = structs[i] else { return false }
+            if aside.contains(s.id) { return false }
+            if let iso = isolatedSet { return i < visible.count && visible[i] && iso.contains(s.id) }
+            switch s.tissue {
+            case .bone: return bones
+            case .muscle, .connective: return s.layer == 0 || s.layer > peel || s.id == selected
+            default: return false
+            }
         }
+        let head = picker.pick(origin: ray.origin, direction: ray.direction) { i, id in id == "head" && i < visible.count && visible[i] }
+        if presentation == .anatomy && hasSkin && !revealAll {
+            let skin = picker.pick(origin: ray.origin, direction: ray.direction) { i, id in
+                i < visible.count && visible[i] && id.hasPrefix("skin_") && id != "skin_body"
+            }
+            if let sk = skin, sk.distance < (anatomy?.distance ?? .greatestFiniteMagnitude) - 1e-4,
+               sk.distance < (head?.distance ?? .greatestFiniteMagnitude) {
+                Haptics.tick()
+                openCut(sk.id)
+                return
+            }
+        }
+        var hit = anatomy
+        if let h = hit, structs[h.meshIndex]?.tissue == .bone { hit = nil }
+        if let h = hit, let hd = head, hd.distance < h.distance { hit = nil }
         if hit != nil { Haptics.select() }
         onPick?(hit?.id, hit)
     }

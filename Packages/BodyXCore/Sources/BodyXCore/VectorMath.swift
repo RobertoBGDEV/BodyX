@@ -52,6 +52,16 @@ public struct AABB: Codable, Hashable, Sendable {
     public var center: Vec3 { (min + max) * 0.5 }
     public var radius: Float { vlength(max - min) * 0.5 }
 
+    public func intersects(_ o: AABB) -> Bool {
+        min.x <= o.max.x && max.x >= o.min.x && min.y <= o.max.y && max.y >= o.min.y && min.z <= o.max.z && max.z >= o.min.z
+    }
+
+    public func contains(_ p: Vec3) -> Bool {
+        p.x >= min.x && p.x <= max.x && p.y >= min.y && p.y <= max.y && p.z >= min.z && p.z <= max.z
+    }
+
+    public func expanded(by d: Float) -> AABB { AABB(min: min - Vec3(repeating: d), max: max + Vec3(repeating: d)) }
+
     /// Slab test. Returns the entry distance along the ray, or nil when the ray misses.
     public func intersect(origin: Vec3, invDir: Vec3) -> Float? {
         var tmin: Float = 0

@@ -146,4 +146,48 @@ final class ContentTests: XCTestCase {
         XCTAssertEqual(index.search("ohp").first?.key, "ohp")
         XCTAssertTrue(index.search("delts").contains { $0.kind == .group && $0.key == "shoulders" })
     }
+
+    func testCutawaysOpenThePatchesOverAMuscle() throws {
+        func st(_ id: String, _ side: String, _ tissue: String, layer: Int, c: [Float], under: [String]? = nil, target: String? = nil) -> String {
+            let u = under.map { ",\"under\":[" + $0.map { "\"\($0)\"" }.joined(separator: ",") + "]" } ?? ""
+            let t = target.map { ",\"target\":\"\($0)\"" } ?? ""
+            let lo = c.map { $0 - 0.05 }, hi = c.map { $0 + 0.05 }
+            return "{\"id\":\"\(id)\",\"name\":\"\(id)\",\"base\":\"\(id)\",\"side\":\"\(side)\",\"tissue\":\"\(tissue)\",\"group\":\"chest\",\"layer\":\(layer),\"exposure\":1,\"center\":\(c),\"radius\":0.05,\"min\":\(lo),\"max\":\(hi),\"triangles\":10\(u)\(t)}"
+        }
+        let json = "[" + [
+            st("pec_l", "l", "muscle", layer: 1, c: [0.1, 1.3, 0.1]),
+            st("pec_minor_l", "l", "muscle", layer: 2, c: [0.1, 1.32, 0.08]),
+            st("pec_r", "r", "muscle", layer: 1, c: [-0.1, 1.3, 0.1]),
+            st("skin_pec_mid_l", "l", "skin", layer: 0, c: [0.1, 1.3, 0.12], under: ["pec_l"], target: "pec_mid"),
+            st("skin_pec_mid_r", "r", "skin", layer: 0, c: [-0.1, 1.3, 0.12], under: ["pec_r"], target: "pec_mid"),
+            st("skin_body", "c", "skin", layer: 0, c: [0, 1.0, 0.0]),
+        ].joined(separator: ",") + "]"
+        let structures = try JSONDecoder().decode([Structure].self, from: Data(json.utf8))
+        let planner = CutawayPlanner(structures: structures)
+        XCTAssertTrue(planner.hasSkin)
+        XCTAssertEqual(planner.patches(over: structures[0]), ["skin_pec_mid_l"])
+        XCTAssertEqual(planner.patches(over: structures[0], bothSides: true), ["skin_pec_mid_l", "skin_pec_mid_r"])
+        // a deep muscle opens the patch lying over it
+        XCTAssertEqual(planner.patches(over: structures[1]), ["skin_pec_mid_l"])
+        XCTAssertFalse(structures[5].isSelectable)
+        XCTAssertTrue(structures[5].isSkinPatch)
+    }
+
+    /// The target whose patch opens over a deep structure: its own, else the target listing its base,
+    /// else (forearm muscles) extensors or flexors by name, else its group's default (as the web app does).
+    func testCutawayTargetMatchesTheWebRule() throws {
+        func s(_ base: String, _ group: String, _ tissue: String = "muscle", target: String? = nil) throws -> Structure {
+            let t = target.map { ",\"target\":\"\($0)\"" } ?? ""
+            let json = "{\"id\":\"x_l\",\"name\":\"x\",\"base\":\"\(base)\",\"side\":\"l\",\"tissue\":\"\(tissue)\",\"group\":\"\(group)\",\"layer\":2,\"exposure\":0,\"center\":[0,0,0],\"radius\":0,\"min\":[0,0,0],\"max\":[0,0,0],\"triangles\":1\(t)}"
+            return try JSONDecoder().decode(Structure.self, from: Data(json.utf8))
+        }
+        let lib = library()
+        XCTAssertEqual(lib.cutawayTarget(for: try s("Acromial part of deltoid muscle", "chest")), "delt_side")
+        XCTAssertEqual(lib.cutawayTarget(for: try s("Anything", "shoulders", target: "delt_front")), "delt_front")
+        XCTAssertEqual(lib.cutawayTarget(for: try s("Extensor indicis muscle", "forearms")), "forearm_extensors")
+        XCTAssertEqual(lib.cutawayTarget(for: try s("Pronator quadratus muscle", "forearms")), "forearm_flexors")
+        XCTAssertEqual(lib.cutawayTarget(for: try s("Multifidus lumborum muscle", "lower_back")), "erectors")
+        XCTAssertNil(lib.cutawayTarget(for: try s("Lumbrical muscles of hand", "hands")))
+        XCTAssertNil(lib.cutawayTarget(for: try s("Femur", "bone", "bone")))
+    }
 }

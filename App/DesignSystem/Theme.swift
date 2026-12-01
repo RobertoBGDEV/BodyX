@@ -23,6 +23,10 @@ enum Theme {
     static let uiEye = UIColor(hex: 0xEAE8E2)
     // sculpted athlete head, from the character reference sheet palette
     static let uiSkin = UIColor(hex: 0xC9A98F)
+    /// the body skin while a muscle or an exercise is shown (the colour belongs to the anatomy)
+    static let uiSkinGrey = UIColor(hex: 0xB3B5BA)
+    static let uiAmber = UIColor(hex: 0xFFA25C)
+    static let uiPale = UIColor(hex: 0xF1CFB4)
     static let uiHair = UIColor(hex: 0x1B1B1B)
     static let uiBrows = UIColor(hex: 0x241B16)
     static let uiLips = UIColor(hex: 0xB87373)

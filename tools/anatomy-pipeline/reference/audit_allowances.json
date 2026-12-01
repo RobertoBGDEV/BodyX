@@ -1,0 +1,33 @@
+{
+ "note": "Deviations audit_catalog.py accepts, each with the worst value accepted and why. kind 'max' (default): the measured value (overlap: share inside the neighbour beyond the source atlas's) may not exceed limit; kind 'min' (territory: share of taps kept) may not fall below it. Anything worse fails the build. Checks: the geometry audit's (territory, overlap, ...) and the web app audit's, prefixed app_ (app_cutaway: pixels Body mode shows).",
+ "allowances": [
+  {
+   "id": "external_anal_sphincter_l",
+   "check": "app_cutaway",
+   "kind": "min",
+   "limit": 0,
+   "reason": "lies at the perineum under the athlete's shorts, where the skin has no cutaway patch; shown in Anatomy mode"
+  },
+  {
+   "id": "external_anal_sphincter_r",
+   "check": "app_cutaway",
+   "kind": "min",
+   "limit": 0,
+   "reason": "lies at the perineum under the athlete's shorts, where the skin has no cutaway patch; shown in Anatomy mode"
+  },
+  {
+   "id": "ventral_parts_of_lateral_intertransversarii_lumborum_muscles_l",
+   "check": "app_cutaway",
+   "kind": "min",
+   "limit": 500,
+   "reason": "deep between the lumbar transverse processes, under the quadratus lumborum and psoas: Body mode shows about 600 px of it through the back (threshold 640); shown whole in Anatomy mode"
+  },
+  {
+   "id": "ventral_parts_of_lateral_intertransversarii_lumborum_muscles_r",
+   "check": "app_cutaway",
+   "kind": "min",
+   "limit": 500,
+   "reason": "deep between the lumbar transverse processes, under the quadratus lumborum and psoas: Body mode shows about 600 px of it through the back (threshold 640); shown whole in Anatomy mode"
+  }
+ ]
+}
