@@ -42,7 +42,7 @@ public struct Structure: Codable, Identifiable, Hashable, Sendable {
 
     /// What steps aside when this structure is selected: the muscles lying over a mostly covered one
     /// (the medial head of the triceps under the long and lateral heads), so the user sees what they chose.
-    public var stepAside: Set<String> { (covered ?? 0) >= 0.4 ? Set(covered_by ?? []) : [] }
+    public var stepAside: Set<String> { (covered ?? 0) >= 0.35 ? Set(covered_by ?? []) : [] }
 
     public var centerVector: Vec3 { Vec3(center[0], center[1], center[2]) }
     /// A removable piece of the body skin (one per training target and side, see make_skin.py).

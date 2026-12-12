@@ -109,7 +109,7 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
         key.light.intensity = 2600
         key.shadow = DirectionalLightComponent.Shadow(maximumDistance: 5, depthBias: 2)
         lightRig.addChild(key)
-        key.look(at: [0, 0.9, 0], from: [-1.7, 3.2, 2.6], relativeTo: lightRig)
+        key.look(at: [0, 0.9, 0], from: [-2.6, 3.0, 1.3], relativeTo: lightRig)   // rakes across the muscles
 
         let rim = DirectionalLight()
         rim.light.color = .white

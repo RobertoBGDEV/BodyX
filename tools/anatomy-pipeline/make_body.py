@@ -8,8 +8,8 @@ navel, nipples and continuous topology, instead of a skin shrunk over the muscle
      phalanges, femur, tibia, talus, metatarsals), forearms twisted gradually so the palms face
      forward like the anatomy's, then linear-blend skinned.
   3. Fitted to the anatomy: the skin moves along its normals onto the anatomy's outer envelope, but
-     only the envelope's broad shape (smoothed over a few centimetres) plus a fraction of its finer
-     relief, so the muscles show through as on a lean athlete without carved grooves between them.
+     the envelope's broad shape plus most of its finer relief (a 5.5 mm voxel envelope, lightly smoothed),
+     so the muscles and the lines between them show as on a lean, trained athlete.
      Hands and feet keep MakeHuman's shape (only posed); a thin fat layer sits over everything.
   4. Welded to the head: make_head.py cuts the head along the jaw line and lists the base-mesh faces
      it kept (head_faces.json); the body is all the other faces, so its open neck rim follows the
@@ -468,9 +468,17 @@ def diffuse(f, it, fixed=None):
 ENV_TISSUES = set(opt('env-tissues', 'muscle,tendon,connective,bone').split(','))
 body_ids = [k for k in meshes if k in structs and structs[k]['tissue'] in ENV_TISSUES]
 parts_co, parts_tri, off = [], [], 0
+from regions import SPLITS
 for k in body_ids:
-    parts_co.append(neck_fit.lift(AN[k]))
-    parts_tri.append(meshes[k]['indices'] + off)
+    co_k = neck_fit.lift(AN[k])
+    tri_k = meshes[k]['indices']
+    if structs[k]['base'] in SPLITS and opt('six-pack', 1):
+        # the obliques' sheet over the front of the abdomen lies flat over the rectus: a skin following it
+        # would hide the six-pack the rectus shows through it (regions.SPLITS treats it as the rectus too)
+        keep = ~SPLITS[structs[k]['base']][1](co_k)[tri_k].all(1)
+        tri_k = tri_k[keep]
+    parts_co.append(co_k)
+    parts_tri.append(tri_k + off)
     off += len(AN[k])
 ume = bpy.data.meshes.new('union')
 ume.from_pydata(np.vstack(parts_co).tolist(), [], np.vstack(parts_tri).tolist())
@@ -480,7 +488,7 @@ rm = uob.modifiers.new('remesh', 'REMESH')
 rm.mode = 'VOXEL'
 # coarse voxels close the gaps between muscles (a skin bridges them; it does not sink into them),
 # then a smoothing pass rounds what is left: the envelope a skin with a thin fat layer would follow
-rm.voxel_size = opt('voxel', 0.012)
+rm.voxel_size = opt('voxel', 0.0055)
 rm.adaptivity = 0.0
 dg = bpy.context.evaluated_depsgraph_get()
 uev = uob.evaluated_get(dg).to_mesh()
@@ -491,7 +499,7 @@ uob.evaluated_get(dg).to_mesh_clear()
 ee = np.concatenate([etri[:, [0, 1]], etri[:, [1, 2]], etri[:, [2, 0]]])
 ee = np.vstack([ee, ee[:, ::-1]])
 edeg = np.bincount(ee[:, 0], minlength=len(eco)).astype(float)
-for _ in range(opt('env-smooth', 12)):
+for _ in range(opt('env-smooth', 4)):
     for f_ in (0.5, -0.53):
         acc_ = np.zeros_like(eco)
         np.add.at(acc_, ee[:, 0], eco[ee[:, 1]])
@@ -524,7 +532,7 @@ kd_rim.balance()
 d_rim = np.array([kd_rim.find(p_)[2] for p_ in co])
 fit_w *= smooth01((d_rim - 0.01) / 0.10)          # a gentle fade: a steep one pinches the trapezius
 fit_w *= opt('fit', 1.0)
-ALPHA = opt('relief', 0.35)         # share of the envelope's fine relief (muscle separations) kept
+ALPHA = opt('relief', 0.95)         # share of the envelope's fine relief (muscle separations) kept
 FAT = opt('fat', 0.0025)
 throat = (co[:, 2] > neck_fit.Z0 - 0.02) & (np.abs(co[:, 0]) < 0.07)
 groin = (co[:, 2] < 0.96) & (co[:, 2] > 0.70) & (np.abs(co[:, 0]) < 0.11)

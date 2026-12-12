@@ -12,12 +12,15 @@ Stages (--stages, comma separated; default all):
             (needs --zanatomy, --head)
   skin      the pack in <work>/pack: the anatomical model as built, and make_skin.py's athlete (skin,
             cutaway patches, head; needs --head, --body: make_head.py / make_body.py outputs, see README)
+  pose      repose.py: the athlete's relaxed standing pose (skin, muscles and bones move together)
   annotate  annotate_cover.py on both packs: what covers each muscle, the skin over each structure
+  textures  harmonize_face.py + skin_maps.py from the baked textures (--bake): the face matched to the
+            body, occlusion, colour variation and roughness from the final geometry
   audit     the gate (below)
   install   copies the packs into Assets/Anatomy and the tap fixtures into tools/validate/fixtures
             (never touches Assets/Fallback); skipped when the gate fails
-Textures (render_photo.py --bake, install_textures.py) are not rebuilt here: they follow the skin's
-UVs, which these stages keep.
+The baked textures themselves (render_photo.py --bake) are not rebuilt here: they follow the skin's UVs,
+which these stages keep.
 
 The gate, every check over every muscle and connective structure of both packs:
   geometry    audit_catalog.py: curated spec (reference/muscle_attachments.json): attachments,
@@ -51,7 +54,9 @@ ap.add_argument('--head', help='make_head.py output folder')
 ap.add_argument('--body', help='make_body.py output folder')
 ap.add_argument('--model-head', help='head folder build_model.py fits the athlete\'s neck to (default --head)')
 ap.add_argument('--work', default=os.path.join(REPO, 'build', 'pipeline'))
-ap.add_argument('--stages', default='model,skin,annotate,audit,install')
+ap.add_argument('--stages', default='model,skin,pose,annotate,textures,audit,install')
+ap.add_argument('--bake', help='folder with the baked character textures (render_photo.py --bake): skin_ and face_ '
+                'albedo / roughness; the textures stage derives the installed ones from these')
 ap.add_argument('--audit-only', metavar='PACK_DIR', help='only run the gate on a folder holding both packs')
 ap.add_argument('--node-modules', default=os.environ.get('BODYX_NODE_MODULES', os.path.join(REPO, 'node_modules')),
                 help='node_modules with playwright and three (for the web app audit)')
@@ -113,11 +118,31 @@ if 'skin' in stages:
                  os.path.join(work, 'athlete', 'catalog.json'), os.path.join(REPO, 'Content', 'content.json'),
                  args.head, stage_dir, '--body', args.body], os.path.join(work, 'skin.log')):
         sys.exit('make_skin.py failed')
+if 'pose' in stages:
+    # the athlete stands relaxed (arms in, palms toward the thighs); everything in the pack moves together
+    if run(py + [os.path.join(PIPE, 'repose.py'), '--', stage_dir, stage_dir], os.path.join(work, 'pose.log')):
+        sys.exit('repose.py failed')
 if 'annotate' in stages:
     for model, (bxm, cat) in PACK_FILES.items():
         if run(py + [os.path.join(PIPE, 'annotate_cover.py'), '--', os.path.join(stage_dir, bxm), os.path.join(stage_dir, cat)],
                os.path.join(work, 'annotate_%s.log' % model)):
             sys.exit('annotate_cover.py (%s) failed' % model)
+TEXTURES = ('skin_albedo.jpg', 'skin_roughness.jpg', 'face_albedo.jpg', 'face_roughness.jpg')
+if 'textures' in stages:
+    if not (args.bake and args.head and args.body):
+        sys.exit('textures stage needs --bake, --head and --body')
+    tex_in = os.path.join(work, 'tex_in')
+    os.makedirs(tex_in, exist_ok=True)
+    for f in ('skin_albedo.jpg', 'skin_roughness.jpg', 'face_roughness.jpg'):
+        shutil.copy(os.path.join(args.bake, f), os.path.join(tex_in, f))
+    # the face de-lit and matched to the body; then occlusion, variation and roughness from the final geometry
+    if run(py + [os.path.join(REPO, 'tools', 'render', 'harmonize_face.py'), os.path.join(args.bake, 'face_albedo.jpg'),
+                 os.path.join(args.bake, 'skin_albedo.jpg'), args.head, args.body, os.path.join(tex_in, 'face_albedo.jpg')],
+           os.path.join(work, 'harmonize_face.log')):
+        sys.exit('harmonize_face.py failed')
+    if run(py + [os.path.join(REPO, 'tools', 'render', 'skin_maps.py'), '--', stage_dir, tex_in, stage_dir],
+           os.path.join(work, 'skin_maps.log')):
+        sys.exit('skin_maps.py failed')
 
 # ---------------------------------------------------------------- the gate
 results = {}
@@ -182,6 +207,9 @@ if 'install' in stages and not args.audit_only:
     dest = os.path.join(REPO, 'Assets', 'Anatomy')
     for m in PACK_FILES:
         for f in PACK_FILES[m]:
+            shutil.copy(os.path.join(stage_dir, f), os.path.join(dest, f))
+    for f in TEXTURES:
+        if os.path.exists(os.path.join(stage_dir, f)):
             shutil.copy(os.path.join(stage_dir, f), os.path.join(dest, f))
     fx = os.path.join(REPO, 'tools', 'validate', 'fixtures')
     os.makedirs(fx, exist_ok=True)

@@ -105,13 +105,16 @@ final class MaterialLibrary {
             } else {
                 m.baseColor = .init(tint: Theme.uiHair)
             }
-            m.roughness = .init(floatLiteral: 0.9)          // matte: no foil-like glints on the flat cards
-            m.specular = .init(floatLiteral: 0.2)
+            m.roughness = .init(floatLiteral: 0.62)
+            m.specular = .init(floatLiteral: 0.3)
+            // a soft sheen: dark curls catch the light along their turns instead of reading as flat black
+            m.sheen = PhysicallyBasedMaterial.SheenColor(tint: UIColor(red: 0.42, green: 0.33, blue: 0.27, alpha: 1))
             #if compiler(>=6.0)
             if #available(iOS 18.0, *) { m.faceCulling = .none }
             #endif
         case "eyeball":
-            if let tex = eyeTexture { m.baseColor = .init(tint: .white, texture: MaterialParameters.Texture(tex, sampler: clampSampler)) }
+            // the whites a touch warmer and dimmer than the texture: real sclera is never paper-white in a face
+            if let tex = eyeTexture { m.baseColor = .init(tint: UIColor(red: 0.886, green: 0.851, blue: 0.816, alpha: 1), texture: MaterialParameters.Texture(tex, sampler: clampSampler)) }
             m.roughness = .init(floatLiteral: 0.25)
             m.clearcoat = .init(floatLiteral: 1.0)
             m.clearcoatRoughness = .init(floatLiteral: 0.03)

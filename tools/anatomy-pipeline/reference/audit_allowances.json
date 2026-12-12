@@ -28,6 +28,27 @@
    "kind": "min",
    "limit": 500,
    "reason": "deep between the lumbar transverse processes, under the quadratus lumborum and psoas: Body mode shows about 600 px of it through the back (threshold 640); shown whole in Anatomy mode"
+  },
+  {
+   "id": "short_head_of_biceps_brachii_l",
+   "check": "territory",
+   "kind": "min",
+   "limit": 0.64,
+   "reason": "the athlete's thicker long head and brachialis spread over its edges (68% of the source's skin area kept; the right side keeps 76%); a tap on its visible belly selects it (app audit)"
+  },
+  {
+   "id": "thyrohyoid_muscle_l",
+   "check": "app_cutaway",
+   "kind": "min",
+   "limit": 0,
+   "reason": "on the thyroid cartilage at the throat, under the sculpted head's lower edge (the head has no cutaway); shown in Anatomy mode"
+  },
+  {
+   "id": "thyrohyoid_muscle_r",
+   "check": "app_cutaway",
+   "kind": "min",
+   "limit": 0,
+   "reason": "on the thyroid cartilage at the throat, under the sculpted head's lower edge (the head has no cutaway); shown in Anatomy mode"
   }
  ]
 }

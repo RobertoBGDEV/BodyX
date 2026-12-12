@@ -162,7 +162,11 @@ runs the build stages and then every audit, and installs into `Assets/Anatomy` o
 ```bash
 # build (model, skin, annotate) + gate + install; head/body/textures come from the steps above
 python3 tools/build_assets.py --python .venv/bin/python --zanatomy za/Z-Anatomy/Startup.blend \
-  --head build/head --body build/body --work build/pipeline
+  --head build/head --body build/body --bake build/bake --work build/pipeline
+# stages: model, skin, pose (repose.py: the athlete stands relaxed, arms in, palms toward the thighs;
+# skin, muscles and bones move together), annotate, textures (harmonize_face.py: the face de-lit and
+# matched to the body; skin_maps.py: occlusion, colour variation and roughness from the final geometry),
+# audit, install
 # the gate alone, on the installed packs (or any folder holding both)
 python3 tools/build_assets.py --python .venv/bin/python --audit-only Assets/Anatomy
 ```

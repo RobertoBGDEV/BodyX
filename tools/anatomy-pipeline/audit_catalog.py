@@ -253,6 +253,9 @@ if REF:
             P = RM[k]['positions']
             bl = neck_fit.lift(np.c_[P[:, 0], -P[:, 2], P[:, 1]])
             RM[k]['positions'] = np.c_[bl[:, 0], bl[:, 2], -bl[:, 1]]
+    import repose
+    if repose.pose_like(cat, RM, RS):
+        print('reference posed like the pack:', cat['pose'])
     rbones = [k for k, s in RS.items() if s['tissue'] == 'bone' and k in RM and k in M]
     RBP = np.vstack([RM[k]['positions'] for k in rbones])
     RBL = np.concatenate([np.full(len(RM[k]['positions']), i) for i, k in enumerate(rbones)])

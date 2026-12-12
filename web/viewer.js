@@ -39,25 +39,48 @@ const HEAD_KINDS = new Set(['skin', 'lips', 'face']);
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 0.9;
+renderer.toneMapping = params.get('tm') === 'agx' ? THREE.AgXToneMapping : THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = +(params.get('exposure') || (params.get('tm') === 'agx' ? 1.1 : 0.82));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
+// soft shadows from the key light: hair on the forehead, the jaw on the neck, arms on the trunk
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;      // with a wide kernel (shadow.radius): soft edges
 document.body.prepend(renderer.domElement);
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xeef0f3);
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-scene.environmentIntensity = 0.42;
-scene.add(new THREE.HemisphereLight(0xffffff, 0x6d7079, 0.4));
+scene.environmentIntensity = 0.55;
+scene.add(new THREE.HemisphereLight(0xfbf7f2, 0x6f625a, 0.45));
 
 const camera = new THREE.PerspectiveCamera(30, window.innerWidth / window.innerHeight, 0.02, 40);
 const HOME = { target: new THREE.Vector3(0, 0.9, 0), position: new THREE.Vector3(0, 0.98, 4.7) };
 camera.position.copy(HOME.position);
 scene.add(camera);
-const key = new THREE.DirectionalLight(0xffffff, 2.1); key.position.set(-1.7, 2.6, 1.2); camera.add(key);
-const rim = new THREE.DirectionalLight(0xffffff, 1.2); rim.position.set(2.0, 1.6, -4.0); camera.add(rim);
-const fill = new THREE.DirectionalLight(0xdfe6ff, 0.35); fill.position.set(2.5, -0.4, 1.0); camera.add(fill);
+// studio: a warm key high to the left (casts the shadows), a cool fill, a rim from behind
+const key = new THREE.DirectionalLight(0xfff0e2, 2.4); key.position.set(-2.3, 2.5, 0.9); camera.add(key);   // rakes across the muscles
+const keyTarget = new THREE.Object3D(); scene.add(keyTarget); key.target = keyTarget;
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+key.shadow.bias = -0.0004;
+key.shadow.normalBias = 0.006;
+key.shadow.radius = 5;
+key.shadow.blurSamples = 12;
+key.shadow.camera.near = 0.05; key.shadow.camera.far = 12;
+let shadowExtent = 0;
+function fitShadow() {
+  // the shadow map covers what the camera frames: sharp in close-ups, the whole body from afar
+  keyTarget.position.copy(controls.target);
+  const ext = THREE.MathUtils.clamp(camera.position.distanceTo(controls.target) * 0.42, 0.32, 1.25);
+  if (Math.abs(ext - shadowExtent) > 0.01) {
+    shadowExtent = ext;
+    const c = key.shadow.camera;
+    c.left = -ext; c.right = ext; c.top = ext; c.bottom = -ext; c.updateProjectionMatrix();
+  }
+}
+const rim = new THREE.DirectionalLight(0xf4f7ff, 1.3); rim.position.set(2.0, 1.6, -4.0); camera.add(rim);
+const fill = new THREE.DirectionalLight(0xdfe7ff, 0.55); fill.position.set(2.6, 0.2, 1.4); camera.add(fill);
 
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.target.copy(HOME.target);
@@ -102,20 +125,41 @@ const [skinAlb, skinNrm, skinRgh, faceAlb, faceNrm, faceRgh, hairTex, eyeTex] = 
 ]);
 for (const t of [skinAlb, skinNrm, skinRgh, faceAlb, faceNrm, faceRgh]) if (t) t.flipY = true;
 
+// Skin: light scatters under it, so its shading wraps past the terminator and turns red there (red light
+// travels furthest). A wrapped, per-channel diffuse term (the cheap form of pre-integrated skin shading)
+// replaces the Lambert term of three's physical material for the skin and face.
+function skinShading(m) {
+  m.onBeforeCompile = (sh) => {
+    sh.fragmentShader = sh.fragmentShader.replace('#include <lights_physical_pars_fragment>',
+      THREE.ShaderChunk.lights_physical_pars_fragment.replace(
+        'reflectedLight.directDiffuse += irradiance * BRDF_Lambert( material.diffuseColor );',
+        `float skinNL = dot( geometryNormal, directLight.direction );
+        vec3 skinW = vec3( 0.46, 0.20, 0.13 );
+        vec3 skinWrap = clamp( ( vec3( skinNL ) + skinW ) / ( ( 1.0 + skinW ) * ( 1.0 + skinW ) ), 0.0, 1.0 );
+        reflectedLight.directDiffuse += skinWrap * directLight.color * BRDF_Lambert( material.diffuseColor );`));
+  };
+  m.customProgramCacheKey = () => 'bodyx-skin';
+  return m;
+}
+
 function photoreal(kind, opts) {
-  // skin: baked albedo / normal / roughness, a warm sheen standing in for subsurface scattering
+  // skin: baked albedo / normal / roughness, scattering diffuse, a faint warm sheen at grazing angles
   if ((kind === 'skin' && skinAlb) || ((kind === 'face' || kind === 'lips') && faceAlb)) {
     const face = kind !== 'skin';
     if (opts.grey) return null;
-    return new THREE.MeshPhysicalMaterial({
+    return skinShading(new THREE.MeshPhysicalMaterial({
       map: face ? faceAlb : skinAlb, normalMap: face ? faceNrm : skinNrm, roughnessMap: face ? faceRgh : skinRgh,
-      roughness: 1.0, metalness: 0, sheen: 0.35, sheenRoughness: 0.55, sheenColor: new THREE.Color(0.85, 0.42, 0.3),
-      specularIntensity: 0.5, side: opts.patch ? THREE.DoubleSide : THREE.FrontSide,
-    });
+      normalScale: new THREE.Vector2(0.55, 0.55),       // pores: present, not sandpaper at a body's distance
+      roughness: 1.0, metalness: 0, sheen: 0.22, sheenRoughness: 0.6, sheenColor: new THREE.Color(0.85, 0.45, 0.32),
+      specularIntensity: 0.55, side: opts.patch ? THREE.DoubleSide : THREE.FrontSide,
+    }));
   }
   // hair cards: matte (no foil-like glints on the flat ribbons), alpha-tested strands
-  if (kind === 'haircard' && hairTex) return new THREE.MeshStandardMaterial({ map: hairTex, alphaTest: 0.42, side: THREE.DoubleSide, roughness: 0.9, metalness: 0, envMapIntensity: 0.35, color: 0xb8b0aa });
-  if (kind === 'eyeball' && eyeTex) return new THREE.MeshPhysicalMaterial({ map: eyeTex, roughness: 0.25, clearcoat: 1.0, clearcoatRoughness: 0.03 });
+  // alpha-to-coverage: the multisampled edge of each strand fades instead of stair-stepping
+  // and a soft sheen: dark curls catch the light along their turns instead of reading as flat black
+  if (kind === 'haircard' && hairTex) return new THREE.MeshPhysicalMaterial({ map: hairTex, alphaTest: 0.42, alphaToCoverage: true, side: THREE.DoubleSide, roughness: 0.62, metalness: 0, envMapIntensity: 0.45, color: 0xb8b0aa, sheen: 0.7, sheenRoughness: 0.4, sheenColor: new THREE.Color(0.42, 0.33, 0.27), specularIntensity: 0.35 });
+  // the whites a touch warmer and dimmer than the texture: real sclera is never paper-white in a face
+  if (kind === 'eyeball' && eyeTex) return new THREE.MeshPhysicalMaterial({ map: eyeTex, color: 0xe2d9d0, roughness: 0.25, clearcoat: 1.0, clearcoatRoughness: 0.03 });
   if (kind === 'cornea') return new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.08, roughness: 0.02, depthWrite: false });
   if (kind === 'cloth') return new THREE.MeshStandardMaterial({ color: 0x141518, roughness: 0.9, metalness: 0 });
   return null;
@@ -158,6 +202,7 @@ for (const m of pack.meshes) {
   const s = state.byId[m.id] || {};
   const isPatch = s.tissue === 'skin' && m.id.startsWith('skin_');
   const mesh = new THREE.Mesh(m.geometry, m.submeshes.map((sm) => material(sm.material, null, { patch: isPatch })));
+  mesh.castShadow = mesh.receiveShadow = true;
   mesh.name = m.id;
   mesh.userData = { structure: s, kinds: m.submeshes.map((sm) => sm.material), patch: isPatch };
   m.geometry.computeBoundingBox();
@@ -272,7 +317,7 @@ function cutsForState() {
 // lateral heads): those step aside, so the cutaway shows the muscle the user chose. The pack lists what
 // covers each muscle (annotate_cover.py).
 function stepAside(sel) {
-  return new Set(sel && (sel.covered || 0) >= 0.4 ? (sel.covered_by || []) : []);
+  return new Set(sel && (sel.covered || 0) >= 0.35 ? (sel.covered_by || []) : []);
 }
 
 function applyVisibility() {
@@ -591,6 +636,7 @@ function frame(now) {
     if (k >= 1) flight = null;
   }
   controls.update();
+  fitShadow();
   renderer.render(scene, camera);
   frames++;
   if (now - fpsT > 1000) {
@@ -631,7 +677,7 @@ window.__bodyx = {
   // ---- anatomy validation (tools/validate/render_audit.cjs)
   setView(target, position) {
     flight = null;
-    controls.target.set(...target); camera.position.set(...position); controls.update();
+    controls.target.set(...target); camera.position.set(...position); controls.update(); fitShadow();
     renderer.render(scene, camera);
   },
   projectPoints(pts) {

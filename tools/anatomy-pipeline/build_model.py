@@ -241,7 +241,8 @@ if VARIANT == 'athlete':
         if (it['tissue'] == 'eye' or g in ('head', 'jaw')
                 or (cz > 1.545 and 'trapezius' not in b)
                 or (it['tissue'] == 'bone' and cz > 1.50 and not axial)
-                or (g == 'neck' and 'levator scapulae' not in b)):   # the head's skin neck replaces them
+                or (g == 'neck' and cz > 1.50)):   # the neck's own muscles (SCM, scalenes, splenius, strap
+                                                    # muscles) shape the skin's neck; those in the head go
             continue
         kept.append(it)
     print('athlete: dropped', len(items) - len(kept), 'head structures')
@@ -488,10 +489,19 @@ for _, it in hard:
     it['exposure'] = 0.0
 
 # ---------------------------------------------------------------- athlete bulk
-BULK = {'chest': 0.013, 'shoulders': 0.016, 'traps': 0.016, 'lats': 0.011, 'upper_back': 0.007, 'rotator_cuff': 0.005,
-        'serratus': 0.005, 'biceps': 0.013, 'triceps': 0.013, 'forearms': 0.007, 'abs': 0.006, 'obliques': 0.004,
-        'lower_back': 0.007, 'glutes': 0.012, 'quads': 0.015, 'hamstrings': 0.012, 'adductors': 0.008, 'calves': 0.012,
-        'shins': 0.005, 'neck': 0.0, 'deep_hip': 0.004}
+# metres of thickening per group: a trained, athletic man (broad capped shoulders, full chest, wide lats,
+# thick arms and thighs), not a bodybuilder. The atlas's donor is a slim adult.
+BULK = {'chest': 0.024, 'shoulders': 0.026, 'traps': 0.021, 'lats': 0.023, 'upper_back': 0.012, 'rotator_cuff': 0.008,
+        'serratus': 0.010, 'biceps': 0.020, 'triceps': 0.021, 'forearms': 0.012, 'abs': 0.014, 'obliques': 0.007,
+        'lower_back': 0.011, 'glutes': 0.016, 'quads': 0.022, 'hamstrings': 0.017, 'adductors': 0.012, 'calves': 0.017,
+        'shins': 0.007, 'neck': 0.0, 'deep_hip': 0.005}
+BULK = {k: v * float(sys.argv[sys.argv.index('--bulk-scale') + 1]) if '--bulk-scale' in sys.argv else v for k, v in BULK.items()}
+# thin straps barely thicken with training (a thick sartorius would cover the adductor longus)
+BULK_BASE = {'Sartorius muscle': 0.007, 'Gracilis muscle': 0.007}
+
+
+def bulk_of(it):
+    return BULK_BASE.get(it['base'], BULK.get(group_of(it), 0.0))
 
 
 def bulk_muscle(it, gain):
@@ -590,7 +600,7 @@ def athlete_bulk_field(items, cell=0.006, depth=0.03, sig_gain=0.015, sig_dir=0.
             continue                       # deep muscles take the gain of the muscles over them
         g = 0.0
         if it['tissue'] == 'muscle':
-            g = BULK.get(group_of(it), 0.0) * (1.0 if it['layer'] == 1 else 0.55)
+            g = bulk_of(it) * (1.0 if it['layer'] == 1 else 0.55)
         val = np.full(len(co), g) * (belly_weight(it, co) if g > 0 else 1.0)
         if (tend == 1).any():
             val[np.unique(tri[tend == 1].ravel())] = 0.0     # tendons anchor the field
@@ -632,7 +642,7 @@ if VARIANT == 'athlete':
         for it in items:
             if it['tissue'] != 'muscle' or it.get('layer', 9) > 2:
                 continue
-            g = BULK.get(group_of(it), 0.0) * (1.0 if it['layer'] == 1 else 0.55)
+            g = bulk_of(it) * (1.0 if it['layer'] == 1 else 0.55)
             if g > 0:
                 bulk_muscle(it, g)
                 n_bulk += 1

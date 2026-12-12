@@ -111,6 +111,9 @@ report = {'muscles': {}, 'order': [], 'failures': []}
 rng = np.random.default_rng(0)
 
 
+ALLOW = {(a['id'], a['check']): a for a in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'reference', 'audit_allowances.json')))['allowances']}
+
+
 def fail(msg):
     report['failures'].append(msg)
 
@@ -196,14 +199,17 @@ if REF and SKIN_P is not None:
     import neck_fit
     rhdr, RM = bxm_py.read(REF)
     rcat = {s['id']: s for s in json.load(open(opt('reference-catalog')))['structures']}
+    for k in RM:                                     # lifted at the neck like the athlete, then posed like it
+        P = RM[k]['positions']
+        bl = neck_fit.lift(np.c_[P[:, 0], -P[:, 2], P[:, 1]])
+        RM[k]['positions'] = np.c_[bl[:, 0], bl[:, 2], -bl[:, 1]]
+    import repose
+    repose.pose_like(cat, RM, rcat)
     rP, rT, rown, off = [], [], [], 0
     for k, s in rcat.items():
         if s['tissue'] not in ('muscle', 'connective') or k not in RM:
             continue
         P = RM[k]['positions']
-        bl = np.c_[P[:, 0], -P[:, 2], P[:, 1]]
-        bl = neck_fit.lift(bl)
-        P = np.c_[bl[:, 0], bl[:, 2], -bl[:, 1]]
         rP.append(P)
         rT.append(RM[k]['indices'] + off)
         rown += [k] * len(RM[k]['indices'])
@@ -245,9 +251,16 @@ if REF and SKIN_P is not None:
                  'took_from': sorted(((w, round(n / max(len(got), 1), 3)) for w, n in stolen.items()), key=lambda x: -x[1])[:3]}
             terr[k] = t
             report['muscles'][k]['territory'] = t
-            if len(ref_rays) >= 30 and keep < 0.8:
-                fail('%s: keeps only %.0f%% of its skin territory in the source anatomy; taken by %s' % (
-                    k, 100 * keep, ', '.join('%s %.0f%%' % (w, 100 * f) for w, f in t['taken_by'][:2])))
+            # as audit_catalog.py: below 70 % fails, 70-80 % warns (a sculpted belly redistributes the surface
+            # between neighbouring heads: the athlete's brachialis shows between biceps and triceps), and an
+            # accepted deviation (reference/audit_allowances.json) holds down to its limit
+            msg = '%s: keeps only %.0f%% of its skin territory in the source anatomy; taken by %s' % (
+                k, 100 * keep, ', '.join('%s %.0f%%' % (w, 100 * f) for w, f in t['taken_by'][:2]))
+            allow = ALLOW.get((k, 'territory'))
+            if len(ref_rays) >= 30 and keep < 0.7 and not (allow and keep >= allow['limit']):
+                fail(msg)
+            elif len(ref_rays) >= 30 and keep < 0.8:
+                print('warn ' + msg + (' (accepted: %s)' % allow['reason'] if allow and keep < 0.7 else ''))
     report['territory_rays'] = len(pairs)
 
 
