@@ -29,6 +29,17 @@ targets:
       - path: Shared
       - path: Assets/Anatomy
         buildPhase: resources
+      - path: Assets/Obsidian
+        buildPhase: resources
+      - path: Assets/Fallback/Obsidian-Muscle-Study
+        type: folder
+        buildPhase: resources
+      - path: Assets/Fallback/Obsidian-V2
+        type: folder
+        buildPhase: resources
+      - path: Assets/Fallback/Obsidian-V1
+        type: folder
+        buildPhase: resources
       - path: Assets/Hero
         buildPhase: resources
       - path: Content

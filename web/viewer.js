@@ -7,13 +7,25 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { OBSIDIAN_ROLES, sculptureSurface, mineral, lightSculpture } from './obsidian.js';
 import { loadBXM } from './bxm.js';
 
 const params = new URLSearchParams(location.search);
-const ASSETS = params.get('assets') || '../Assets/Anatomy/';
+const CLASSIC = '../Assets/Anatomy/';
 const CONTENT = params.get('content') || '../Content/content.json';
 const MODEL = params.get('model') === 'anatomical' ? 'anatomical' : 'athlete';
-const PACK = MODEL === 'athlete' ? { bxm: 'body_athlete.bxm', catalog: 'catalog_athlete.json' } : { bxm: 'body.bxm', catalog: 'catalog.json' };
+const OBSIDIAN = MODEL === 'athlete' && !params.has('assets') && params.get('look') !== 'classic';
+const obsidianArchive = {
+  'muscle-study': '../Assets/Fallback/Obsidian-Muscle-Study/',
+  'obsidian-v2': '../Assets/Fallback/Obsidian-V2/',
+  'obsidian-v1': '../Assets/Fallback/Obsidian-V1/',
+};
+const sculptureLook = params.get('look');
+const ASSETS = params.get('assets') || (OBSIDIAN
+  ? (Object.hasOwn(obsidianArchive, sculptureLook) ? obsidianArchive[sculptureLook] : '../Assets/Obsidian/')
+  : CLASSIC);
+document.documentElement.classList.toggle('obsidian', OBSIDIAN);
+const PACK = OBSIDIAN ? {bxm:'body_obsidian.bxm',catalog:'catalog_obsidian.json'} : MODEL === 'athlete' ? { bxm: 'body_athlete.bxm', catalog: 'catalog_athlete.json' } : { bxm: 'body.bxm', catalog: 'catalog.json' };
 
 const GROUP_NAMES = {
   chest: 'Chest', shoulders: 'Shoulders', biceps: 'Biceps', triceps: 'Triceps', forearms: 'Forearms', abs: 'Abs', obliques: 'Obliques',
@@ -31,12 +43,12 @@ const GROUP_FALLBACK = {
 };
 const COLORS = { muscle: 0xa6a9b0, tendon: 0xdad6cc, connective: 0xdad6cc, bone: 0xd8d3c6, eye: 0xc4c6cb, ember: 0xff5a1f,
   skin: 0xc29b80, skinGrey: 0xb3b5ba, hair: 0x1b1b1b, brows: 0x241b16, lips: 0xb87373, sclera: 0xece8e2, iris: 0x3b2a21, pupil: 0x0a0a0a };
-const ROLE_COLORS = { primary: 0xff5a1f, secondary: 0xffa25c, stabilizer: 0xf1cfb4 };
+const ROLE_COLORS = OBSIDIAN ? OBSIDIAN_ROLES : { primary: 0xff5a1f, secondary: 0xffa25c, stabilizer: 0xf1cfb4 };
 const ROUGHNESS = { bone: 0.72, eye: 0.3, skin: 0.58, muscle: 0.52, hair: 0.6, brows: 0.7, lips: 0.45, sclera: 0.25, iris: 0.2, pupil: 0.1 };
-const FIXED_KINDS = new Set(['hair', 'brows', 'lips', 'sclera', 'iris', 'pupil', 'haircard', 'eyeball', 'cornea', 'cloth']); // keep their own look on the greyed body
+const FIXED_KINDS = new Set(['hair', 'brows', 'lips', 'sclera', 'iris', 'pupil', 'haircard', 'eyeball', 'cornea', 'cloth', 'groom', 'undercoat', 'lidmargin', 'ocularfilm']); // keep their own look on the greyed body
 const HEAD_KINDS = new Set(['skin', 'lips', 'face']);
 
-const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+const renderer = new THREE.WebGLRenderer({ alpha: OBSIDIAN, antialias: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -53,6 +65,12 @@ scene.add(new THREE.HemisphereLight(0xffffff, 0x6d7079, 0.4));
 
 const camera = new THREE.PerspectiveCamera(30, window.innerWidth / window.innerHeight, 0.02, 40);
 const HOME = { target: new THREE.Vector3(0, 0.9, 0), position: new THREE.Vector3(0, 0.98, 4.7) };
+function fitHome() {
+  if (!OBSIDIAN) return;
+  HOME.position.set(.83,1.025,innerWidth < 800 ? 4.30 : 3.88);
+  HOME.target.set(0,.91,0);
+}
+fitHome();
 camera.position.copy(HOME.position);
 scene.add(camera);
 const key = new THREE.DirectionalLight(0xffffff, 2.1); key.position.set(-1.7, 2.6, 1.2); camera.add(key);
@@ -81,13 +99,17 @@ const state = {
 };
 
 // ---------------------------------------------------------------- loading
+const packPromise = loadBXM(ASSETS + PACK.bxm);
+const usesScan = packPromise.then(({ header }) => header.meshes.some(m => m.id === 'head' && m.submeshes.some(s => s.material === 'groom')));
 const tl = new THREE.TextureLoader();
-const [albedo, normal] = await Promise.all([tl.loadAsync(ASSETS + 'fibre_albedo.png'), tl.loadAsync(ASSETS + 'fibre_normal.png')]);
-for (const t of [albedo, normal]) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); }
-albedo.colorSpace = THREE.SRGBColorSpace;
+const fibrePath = OBSIDIAN ? CLASSIC : ASSETS;
+const [albedo, normal] = await Promise.all([OBSIDIAN ? null : tl.loadAsync(fibrePath + 'fibre_albedo.png'), tl.loadAsync(fibrePath + 'fibre_normal.png')]);
+for (const t of [albedo, normal].filter(Boolean)) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); }
+if (albedo) albedo.colorSpace = THREE.SRGBColorSpace;
 
 // photoreal character textures (baked by tools/render/render_photo.py --bake; optional, older packs lack them)
 async function optionalTexture(name, srgb = true) {
+  if (OBSIDIAN) return null;
   try {
     const t = await tl.loadAsync(ASSETS + name);
     t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
@@ -95,36 +117,135 @@ async function optionalTexture(name, srgb = true) {
     return t;
   } catch { return null; }
 }
-const [skinAlb, skinNrm, skinRgh, faceAlb, faceNrm, faceRgh, hairTex, eyeTex] = await Promise.all([
+const hasOcularFilm = packPromise.then(({ header }) => header.meshes.some(m => m.id === 'eyes' && m.submeshes.some(s => s.material === 'ocularfilm')));
+const scanTexture = (name, srgb = true) => usesScan.then(enabled => enabled ? optionalTexture(name, srgb) : null);
+const [skinAlb, skinNrm, skinRgh, faceAlb, faceNrm, faceRgh, hairTex, eyeTex, shortsTex, groomTex, scalpTex, faceAO, lidTex, scalpNormal, refinedSkin] = await Promise.all([
   optionalTexture('skin_albedo.jpg'), optionalTexture('skin_normal.png', false), optionalTexture('skin_roughness.jpg', false),
   optionalTexture('face_albedo.jpg'), optionalTexture('face_normal.png', false), optionalTexture('face_roughness.jpg', false),
   optionalTexture('hair_strands.png'), optionalTexture('eye_brown.png'),
+  MODEL === 'athlete' ? optionalTexture('shorts-knit.png') : null,
+  scanTexture('groom_albedo.png'),
+  scanTexture('scalp_albedo.jpg'),
+  scanTexture('face_occlusion.jpg', false),
+  scanTexture('lid_margin.png'),
+  scanTexture('scalp_normal.png', false), hasOcularFilm,
 ]);
 for (const t of [skinAlb, skinNrm, skinRgh, faceAlb, faceNrm, faceRgh]) if (t) t.flipY = true;
 
+// Keep the athlete's softbox directions consistent as the camera moves in for a face or cutaway.
+if (shortsTex) {
+  const lightTarget = new THREE.Object3D();
+  camera.add(lightTarget);
+  key.target = fill.target = rim.target = lightTarget;
+  key.position.set(-2.1, 2.7, 3.3);
+  fill.position.set(2.4, 0.7, 1.8);
+  fill.intensity = 0.78;
+  rim.position.set(1.8, 1.5, -2.6);
+  rim.intensity = 0.85;
+}
+
+if (groomTex) {
+  document.querySelector('.credit').innerHTML = 'Anatomy: Z-Anatomy / BodyParts3D (CC BY-SA). Body: MakeHuman (CC0). Skin detail: Microsoft Rocketbox (MIT). Adapted head scan: Lee Perry-Smith / Infinite-Realities (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>).';
+  scene.add(new THREE.HemisphereLight(0xfff6ee, 0xe2cebd, 0.26));
+  key.intensity = 1.54;
+  key.color.setHex(0xfff3e6);
+  fill.position.set(1.65, -0.25, 2.8);
+  fill.intensity = 1.12;
+  fill.color.setHex(0xe6efff);
+  rim.intensity = 0.65;
+}
+
 function photoreal(kind, opts) {
+  if (kind === 'ocularfilm') return new THREE.MeshPhysicalMaterial({
+    color: 0x948074, roughness: 0.052, ior: 1.376, clearcoat: 0.95, clearcoatRoughness: 0.045,
+    transparent: true, opacity: 0.10, depthWrite: false,
+  });
+  if (kind === 'lidmargin') return new THREE.MeshStandardMaterial({map: lidTex, roughness: 0.37, side: THREE.DoubleSide});
+  if (kind === 'groom' || kind === 'undercoat') {
+    const fibre = kind === 'groom';
+    return new THREE.MeshPhysicalMaterial({
+      map: fibre ? groomTex : scalpTex, color: 0xffffff,
+      side: THREE.DoubleSide, roughness: fibre ? 0.53 : 0.78,
+      metalness: 0, specularIntensity: fibre ? 0.28 : 0.12,
+      normalMap: fibre ? null : scalpNormal, normalScale: new THREE.Vector2(0.48, 0.48),
+    });
+  }
   // skin: baked albedo / normal / roughness, a warm sheen standing in for subsurface scattering
   if ((kind === 'skin' && skinAlb) || ((kind === 'face' || kind === 'lips') && faceAlb)) {
     const face = kind !== 'skin';
     if (opts.grey) return null;
-    return new THREE.MeshPhysicalMaterial({
+    const skin = new THREE.MeshPhysicalMaterial({
       map: face ? faceAlb : skinAlb, normalMap: face ? faceNrm : skinNrm, roughnessMap: face ? faceRgh : skinRgh,
-      roughness: 1.0, metalness: 0, sheen: 0.35, sheenRoughness: 0.55, sheenColor: new THREE.Color(0.85, 0.42, 0.3),
-      specularIntensity: 0.5, side: opts.patch ? THREE.DoubleSide : THREE.FrontSide,
+      roughness: 1.0, metalness: 0, sheen: shortsTex ? 0.12 : 0.35, sheenRoughness: 0.55, sheenColor: new THREE.Color(0.85, 0.42, 0.3),
+      ior: groomTex ? 1.44 : 1.5,
+      aoMap: face && opts.grey !== true ? faceAO : null, aoMapIntensity: 0.63,
+      normalScale: new THREE.Vector2(1, 1).multiplyScalar(face && groomTex ? 0.48 : 1),
+      specularIntensity: face && groomTex ? 0.38 : 0.5, side: opts.patch ? THREE.DoubleSide : THREE.FrontSide,
     });
+    if (refinedSkin) {
+      skin.sheen = 0.055;
+      skin.specularIntensity = face ? 0.32 : 0.34;
+      skin.normalScale.setScalar(face ? 0.54 : 0.62);
+      // Wavelength-dependent diffuse wrap approximates short-range skin scattering in one pass.
+      const diffuse = 'reflectedLight.directDiffuse += irradiance * BRDF_Lambert( material.diffuseColor );';
+      const wrapped = `
+        vec3 width = vec3(0.26, 0.13, 0.065);
+        vec3 wrappedNL = saturate((dot(geometryNormal, directLight.direction) + width) / (1.0 + width));
+        vec3 skinLight = mix(vec3(dotNL), wrappedNL / (1.0 + width), 0.64);
+        reflectedLight.directDiffuse += directLight.color * skinLight * BRDF_Lambert(material.diffuseColor);
+      `;
+      skin.onBeforeCompile = shader => {
+        shader.fragmentShader = shader.fragmentShader.replace('#include <lights_physical_pars_fragment>',
+          THREE.ShaderChunk.lights_physical_pars_fragment.replace(diffuse, wrapped));
+      };
+      skin.customProgramCacheKey = () => 'bodyx-skin-wrap';
+    }
+    return skin;
   }
   // hair cards: matte (no foil-like glints on the flat ribbons), alpha-tested strands
+  if (kind === 'haircard' && hairTex && shortsTex) return new THREE.MeshPhysicalMaterial({
+    map: hairTex, alphaTest: 0.34, alphaToCoverage: true, side: THREE.DoubleSide,
+    roughness: 0.68, metalness: 0, specularIntensity: 0.34, envMapIntensity: 0.7,
+  });
   if (kind === 'haircard' && hairTex) return new THREE.MeshStandardMaterial({ map: hairTex, alphaTest: 0.42, side: THREE.DoubleSide, roughness: 0.9, metalness: 0, envMapIntensity: 0.35, color: 0xb8b0aa });
-  if (kind === 'eyeball' && eyeTex) return new THREE.MeshPhysicalMaterial({ map: eyeTex, roughness: 0.25, clearcoat: 1.0, clearcoatRoughness: 0.03 });
+  if (kind === 'eyeball' && eyeTex) return new THREE.MeshPhysicalMaterial({
+    map: eyeTex, roughness: groomTex ? 0.23 : 0.25, clearcoat: refinedSkin ? 0.42 : (groomTex ? 0.24 : 1),
+    clearcoatRoughness: refinedSkin ? 0.055 : (groomTex ? 0.09 : 0.03), envMapIntensity: groomTex ? 0.32 : 1,
+    ior: groomTex ? 1.38 : 1.5, specularIntensity: groomTex ? 0.40 : 1,
+  });
   if (kind === 'cornea') return new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.08, roughness: 0.02, depthWrite: false });
-  if (kind === 'cloth') return new THREE.MeshStandardMaterial({ color: 0x141518, roughness: 0.9, metalness: 0 });
+  if (kind === 'cloth') return new THREE.MeshStandardMaterial({ color: shortsTex ? 0xffffff : 0x141518, map: shortsTex, roughness: 0.86, metalness: 0 });
   return null;
 }
 
+const atlas = OBSIDIAN ? (await packPromise).header.obsidian : null;
+const sculpture = atlas ? sculptureSurface(atlas) : null;
+if (sculpture) {
+  lightSculpture(scene,camera,key,fill,rim);
+  document.querySelector('.credit').innerHTML = 'BodyX · <a href="../LICENSE-ANATOMY.md">Sculpture credits and licence</a>';
+  const archive = $('studio');
+  const previous = sculptureLook === 'obsidian-v1' ? ['classic', 'Previous athlete']
+    : sculptureLook === 'obsidian-v2' ? ['obsidian-v1', 'Obsidian V1'] : sculptureLook === 'muscle-study' ? ['obsidian-v2', 'Obsidian V2'] : ['muscle-study', 'Obsidian Muscle Study'];
+  archive.href = '?look=' + previous[0];
+  archive.title = previous[1];
+  archive.setAttribute('aria-label','Open ' + archive.title);
+  const contours = $('contours');
+  contours.hidden = false;
+  contours.onclick = () => {
+    const enabled = contours.getAttribute('aria-pressed') !== 'true';
+    contours.setAttribute('aria-pressed', String(enabled));
+    sculpture.setContours(enabled);
+  };
+}
 const matCache = new Map();
 function material(kind, tint, opts = {}) {
   const k = kind + '|' + (tint ?? '-') + '|' + (opts.grey ? 'g' : '') + (opts.patch ? 'p' : '');
   if (matCache.has(k)) return matCache.get(k);
+  if (sculpture) {
+    const m = kind === 'obsidian' ? sculpture.shell : mineral(kind,tint,normal,atlas.version);
+    matCache.set(k,m);
+    return m;
+  }
   if (tint == null) {
     const pr = photoreal(kind, opts);
     if (pr) { matCache.set(k, pr); return pr; }
@@ -146,7 +267,7 @@ function material(kind, tint, opts = {}) {
 }
 
 const [pack, catalog, content] = await Promise.all([
-  loadBXM(ASSETS + PACK.bxm),
+  packPromise,
   fetch(ASSETS + PACK.catalog).then((r) => r.json()),
   fetch(CONTENT).then((r) => r.json()).catch(() => null),
 ]);
@@ -165,6 +286,28 @@ for (const m of pack.meshes) {
   state.meshes.push(mesh);
   state.meshById[m.id] = mesh;
   if (isPatch) state.patches.push(mesh);
+}
+if (groomTex && state.meshById.head && state.meshById.eyes) {
+  // The atlas is static. Cache one head-sized shadow map for the eyelid, nose and hair contacts.
+  const head = state.meshById.head;
+  const eyes = state.meshById.eyes;
+  const focus = new THREE.Object3D();
+  focus.position.fromArray(state.byId.head.center);
+  scene.add(focus, key);
+  key.target = focus;
+  key.position.copy(focus.position).add(new THREE.Vector3(-0.44, 0.50, 0.82));
+  key.castShadow = true;
+  const size = innerWidth < 600 ? 512 : 1024;
+  key.shadow.mapSize.set(size, size);
+  Object.assign(key.shadow.camera, { left: -0.19, right: 0.19, top: 0.19, bottom: -0.19, near: 0.55, far: 1.55 });
+  key.shadow.camera.updateProjectionMatrix();
+  key.shadow.normalBias = 0.00032;
+  key.shadow.bias = -0.00006;
+  head.castShadow = head.receiveShadow = eyes.receiveShadow = true;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.autoUpdate = false;
+  renderer.shadowMap.needsUpdate = true;
 }
 state.hasSkin = state.patches.length > 0;
 if (!state.hasSkin) state.mode = 'anatomy';
@@ -234,14 +377,17 @@ function paint() {
   const ex = state.mode === 'exercise' && state.exercise ? exerciseById[state.exercise] : null;
   const roleOf = {};
   if (ex) for (const m of ex.muscles) for (const id of structuresOfTarget[m.target] || []) roleOf[id] = m.role;
+  const targetRoles = Object.fromEntries(ex ? ex.muscles.map(m => [m.target,m.role]) : []);
+  sculpture?.update(sel?.id, mirror, roleOf, targetRoles);
   const grey = !!sel || !!ex;
   for (const mesh of state.meshes) {
     const s = mesh.userData.structure;
     let tint = null;
-    if (sel && s.id === sel.id) tint = COLORS.ember;
-    else if (mirror && s.id === mirror) tint = 0xe9a27f;
+    if (sel && s.id === sel.id) tint = ROLE_COLORS.primary;
+    else if (mirror && s.id === mirror) tint = OBSIDIAN ? ROLE_COLORS.secondary : 0xe9a27f;
     else if (roleOf[s.id]) tint = ROLE_COLORS[roleOf[s.id]];
     mesh.material = mesh.userData.kinds.map((k) => {
+      if (sculpture) return material(k,tint);
       if (FIXED_KINDS.has(k)) return material(k);
       if (mesh.userData.patch || s.id === 'head') return material(k, null, { grey: grey && HEAD_KINDS.has(k), patch: mesh.userData.patch });
       // a muscle's tendon takes a paler tint; a structure with no belly (a tendon, ligament or tract
@@ -257,9 +403,9 @@ function cutsForState() {
   if (state.mode === 'anatomy' && state.revealAll) { for (const p of state.patches) cuts.add(p.name); return cuts; }
   for (const c of state.cuts) cuts.add(c);
   const sel = state.selected && state.byId[state.selected];
-  if (sel) for (const c of patchesOver(sel)) cuts.add(c);
+  if (sel && (!sculpture || state.mode === 'anatomy' || state.isolate || !sculpture.contains(sel.id))) for (const c of patchesOver(sel)) cuts.add(c);
   const ex = state.mode === 'exercise' && state.exercise ? exerciseById[state.exercise] : null;
-  if (ex) {
+  if (ex && (!sculpture || state.exerciseCut)) {
     for (const m of ex.muscles) {
       if (m.role === 'stabilizer') continue;
       for (const id of structuresOfTarget[m.target] || []) for (const c of patchesOver(state.byId[id], true)) cuts.add(c);
@@ -322,8 +468,9 @@ function focusBox(min, max, normal, scale = 1.9) {
   dir.normalize();
   const fit = (radius * scale) / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
   const dist = THREE.MathUtils.clamp(fit, 0.22, 3.4);
-  const target = c.clone().add(new THREE.Vector3(0, -dist * 0.12, 0));      // keep the subject above the sheet
-  flyTo(target, c.clone().add(dir.multiplyScalar(dist)).add(new THREE.Vector3(0, -dist * 0.12, 0)));
+  const lift = OBSIDIAN ? 0 : -dist * .12;
+  const target = c.clone().add(new THREE.Vector3(0, lift, 0));      // keep the subject above the sheet
+  flyTo(target, target.clone().add(dir.multiplyScalar(dist)));
 }
 function resetView() { flyTo(HOME.target, HOME.position); }
 
@@ -378,6 +525,13 @@ function exerciseSheet(e) {
     const i = el('span', 'key'); i.append(el('i', 'dot ' + role), document.createTextNode(label)); legend.append(i);
   }
   sheet.append(legend);
+  if (sculpture) {
+    const row = el('div','row');
+    const cut = el('button',null,state.exerciseCut ? 'Show surface' : 'Open cutaways');
+    cut.setAttribute('aria-pressed',String(!!state.exerciseCut));
+    cut.onclick = () => { state.exerciseCut = !state.exerciseCut; render(); exerciseSheet(e); };
+    row.append(cut); sheet.append(row);
+  }
   const ul = el('ul');
   for (const m of [...e.muscles].sort((a, b) => rank[a.role] - rank[b.role])) {
     const t = targets[m.target]; if (!t) continue;
@@ -433,7 +587,7 @@ function select(id, normal) {
 
 function startExercise(id) {
   setMode('exercise', true);
-  state.exercise = id;
+  state.exercise = id; state.exerciseCut = false; state.isolate = false;
   state.selected = null;
   render();
   const e = exerciseById[id];
@@ -444,7 +598,13 @@ function startExercise(id) {
   }
   if (!box.isEmpty()) {
     const back = e.muscles.filter((m) => m.role === 'primary').some((m) => ['lats', 'hamstrings', 'glute_max', 'traps_upper', 'traps_mid', 'erectors', 'triceps_long', 'delt_rear', 'gastrocnemius'].includes(m.target));
-    focusBox(box.min.toArray(), box.max.toArray(), new THREE.Vector3(0.25, 0.1, back ? -1 : 1), 1.25);
+    if (sculpture) {
+      const center=box.getCenter(new THREE.Vector3());
+      const mobile = innerWidth < 800;
+      const target=new THREE.Vector3(0,center.y < .90 ? .66 : (mobile ? 1.26 : 1.20),0);
+      const distance = mobile ? 3.22 : 2.52;
+      flyTo(target,target.clone().add(new THREE.Vector3(.38,.05,back ? -distance : distance)));
+    } else focusBox(box.min.toArray(), box.max.toArray(), new THREE.Vector3(0.25, 0.1, back ? -1 : 1), 1.25);
   }
   exerciseSheet(e);
 }
@@ -454,7 +614,7 @@ function setMode(mode, silent = false) {
   state.mode = mode;
   if (mode !== 'exercise') state.exercise = null;
   if (mode !== 'anatomy') { state.revealAll = false; state.peel = 0; $('peel').value = 0; }
-  if (mode === 'body') state.cuts.clear();
+  if (mode === 'body' || (sculpture && mode === 'exercise')) state.cuts.clear();
   for (const b of document.querySelectorAll('#modes button')) b.setAttribute('aria-pressed', b.dataset.mode === mode);
   if (silent) return;
   state.selected = null;
@@ -468,7 +628,7 @@ function updateChrome() {
   $('bones').setAttribute('aria-pressed', state.bones);
   $('restore').hidden = !(state.mode === 'anatomy' && (state.cuts.size || state.revealAll));
   const tissueCount = catalog.structures.filter((s) => s.tissue === 'muscle').length;
-  $('count').textContent = `${MODEL === 'athlete' ? 'ATHLETE' : 'ANATOMICAL'} · ${tissueCount} MUSCLES`;
+  $('count').textContent = `${OBSIDIAN ? 'OBSIDIAN' : MODEL === 'athlete' ? 'ATHLETE' : 'ANATOMICAL'} · ${tissueCount} MUSCLES`;
 }
 
 // ---------------------------------------------------------------- picking: the actual muscle under the finger
@@ -510,6 +670,16 @@ function muscleUnder() {
 }
 function pick(x, y) {
   rayFrom(x, y);
+  if (sculpture && state.mode !== 'anatomy' && !state.isolate && !cutsForState().size) {
+    const hit = raycaster.intersectObjects([...state.patches, state.meshById.head, state.meshById.eyes].filter(m=>m.visible), false)[0];
+    if (hit?.object.userData.patch) {
+      const id = atlas.regions[Math.floor(hit.uv.y * atlas.rows)]?.id;
+      if (id) {
+        if (state.mode === 'exercise') setMode('body',true);
+        select(id,hit.face.normal); return;
+      }
+    }
+  }
   // in Anatomy mode a tap on closed skin opens a cutaway instead of selecting
   if (state.mode === 'anatomy' && state.hasSkin && !state.revealAll) {
     const skinHit = raycaster.intersectObjects(state.patches.filter((p) => p.visible), false)[0];
@@ -563,7 +733,7 @@ search.addEventListener('input', () => {
   const exHits = (content?.exercises || []).filter((e) => e.name.toLowerCase().includes(q)).slice(0, 6);
   for (const s of hits) {
     const b = el('button', null, s.name); b.append(el('small', null, GROUP_NAMES[s.group] || s.group));
-    b.onclick = () => { results.style.display = 'none'; search.value = ''; setMode(state.hasSkin ? 'body' : 'anatomy', true); select(s.id); };
+    b.onclick = () => { results.style.display = 'none'; search.value = ''; setMode(state.mode === 'anatomy' || !state.hasSkin ? 'anatomy' : 'body', true); select(s.id); };
     results.append(b);
   }
   for (const e of exHits) {
@@ -575,12 +745,26 @@ search.addEventListener('input', () => {
 });
 
 window.addEventListener('resize', () => {
+  const atHome = camera.position.distanceTo(HOME.position) < .03 && controls.target.distanceTo(HOME.target) < .02;
+  fitHome();
+  if (OBSIDIAN && atHome) camera.position.copy(HOME.position);
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
 });
 
 // ---------------------------------------------------------------- loop + diagnostics
+function frameInspector() {
+  if (!sculpture) return;
+  const open = sheet.classList.contains('open');
+  const wide = innerWidth >= 800;
+  if (open) camera.setViewOffset(innerWidth,innerHeight,wide ? Math.min(174,innerWidth*.16) : 0,wide ? 0 : innerHeight*.063,innerWidth,innerHeight);
+  else if (!wide) camera.setViewOffset(innerWidth,innerHeight,0,-innerHeight*.035,innerWidth,innerHeight);
+  else camera.clearViewOffset();
+}
+frameInspector();
+new MutationObserver(frameInspector).observe(sheet,{attributes:true,attributeFilter:['class']});
+window.addEventListener('resize',frameInspector);
 let frames = 0, fpsT = performance.now(), fps = 0;
 function frame(now) {
   if (flight) {
@@ -602,6 +786,8 @@ function frame(now) {
 }
 render();
 setMode(state.mode, true);
+const initialExercise = params.get('exercise');
+if (initialExercise && exerciseById[initialExercise]) startExercise(initialExercise);
 updateChrome();
 requestAnimationFrame(frame);
 

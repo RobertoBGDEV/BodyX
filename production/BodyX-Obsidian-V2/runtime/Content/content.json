@@ -1,0 +1,4447 @@
+{
+ "version": 1,
+ "targets": [
+  {
+   "id": "pec_upper",
+   "name": "Upper chest",
+   "anatomical": "Clavicular head of pectoralis major",
+   "group": "chest",
+   "bases": [
+    "Clavicular head of pectoralis major muscle"
+   ],
+   "note": null
+  },
+  {
+   "id": "pec_mid",
+   "name": "Mid & lower chest",
+   "anatomical": "Sternocostal head of pectoralis major",
+   "group": "chest",
+   "bases": [
+    "Sternocostal head of pectoralis major muscle",
+    "(Abdominal part of pectoralis major muscle)"
+   ],
+   "note": null
+  },
+  {
+   "id": "pec_minor",
+   "name": "Pec minor",
+   "anatomical": "Pectoralis minor",
+   "group": "chest",
+   "bases": [
+    "Pectoralis minor muscle"
+   ],
+   "note": null
+  },
+  {
+   "id": "delt_front",
+   "name": "Front delt",
+   "anatomical": "Clavicular (anterior) part of deltoid",
+   "group": "shoulders",
+   "bases": [
+    "Clavicular part of deltoid muscle"
+   ],
+   "note": null
+  },
+  {
+   "id": "delt_side",
+   "name": "Side delt",
+   "anatomical": "Acromial (lateral) part of deltoid",
+   "group": "shoulders",
+   "bases": [
+    "Acromial part of deltoid muscle"
+   ],
+   "note": null
+  },
+  {
+   "id": "delt_rear",
+   "name": "Rear delt",
+   "anatomical": "Spinal (posterior) part of deltoid",
+   "group": "shoulders",
+   "bases": [
+    "Scapular spinal part of deltoid muscle"
+   ],
+   "note": null
+  },
+  {
+   "id": "rotator_cuff",
+   "name": "Rotator cuff",
+   "anatomical": "Supraspinatus · infraspinatus · teres minor · subscapularis",
+   "group": "rotator_cuff",
+   "bases": [
+    "Supraspinatus muscle",
+    "Infraspinatus muscle",
+    "Teres minor muscle",
+    "Subscapularis muscle"
+   ],
+   "note": null
+  },
+  {
+   "id": "traps_upper",
+   "name": "Upper traps",
+   "anatomical": "Descending trapezius · levator scapulae",
+   "group": "traps",
+   "bases": [
+    "Descending part of trapezius muscle",
+    "Levator scapulae"
+   ],
+   "note": null
+  },
+  {
+   "id": "traps_mid",
+   "name": "Mid traps",
+   "anatomical": "Transverse trapezius",
+   "group": "traps",
+   "bases": [
+    "Transverse part of trapezius muscle"
+   ],
+   "note": null
+  },
+  {
+   "id": "traps_lower",
+   "name": "Lower traps",
+   "anatomical": "Ascending trapezius",
+   "group": "traps",
+   "bases": [
+    "Ascending part of trapezius muscle"
+   ],
+   "note": null
+  },
+  {
+   "id": "lats",
+   "name": "Lats",
+   "anatomical": "Latissimus dorsi",
+   "group": "lats",
+   "bases": [
+    "Latissimus dorsi muscle"
+   ],
+   "note": null
+  },
+  {
+   "id": "teres_major",
+   "name": "Teres major",
+   "anatomical": "Teres major",
+   "group": "upper_back",
+   "bases": [
+    "Teres major muscle"
+   ],
+   "note": null
+  },
+  {
+   "id": "rhomboids",
+   "name": "Rhomboids",
+   "anatomical": "Rhomboid major · minor",
+   "group": "upper_back",
+   "bases": [
+    "Rhomboid major muscle",
+    "Rhomboid minor muscle"
+   ],
+   "note": null
+  },
+  {
+   "id": "serratus",
+   "name": "Serratus anterior",
+   "anatomical": "Serratus anterior",
+   "group": "serratus",
+   "bases": [
+    "Serratus anterior muscle"
+   ],
+   "note": null
+  },
+  {
+   "id": "biceps",
+   "name": "Biceps",
+   "anatomical": "Biceps brachii (long & short heads)",
+   "group": "biceps",
+   "bases": [
+    "Long head of biceps brachii",
+    "Short head of biceps brachii"
+   ],
+   "note": null
+  },
+  {
+   "id": "brachialis",
+   "name": "Brachialis",
+   "anatomical": "Brachialis · coracobrachialis",
+   "group": "biceps",
+   "bases": [
+    "Brachialis muscle",
+    "Coracobrachialis muscle"
+   ],
+   "note": null
+  },
+  {
+   "id": "brachioradialis",
+   "name": "Brachioradialis",
+   "anatomical": "Brachioradialis",
+   "group": "forearms",
+   "bases": [
+    "Brachioradialis muscle"
+   ],
+   "note": null
+  },
+  {
+   "id": "forearm_flexors",
+   "name": "Forearm flexors",
+   "anatomical": "Wrist & finger flexors",
+   "group": "forearms",
+   "bases": [
+    "Flexor carpi radialis",
+    "Palmaris longus muscle",
+    "Humeral head of flexor carpi ulnaris",
+    "Ulnar head of flexor carpi ulnaris",
+    "Humero-ulnar head of flexor digitorum superficialis",
+    "Radial head of flexor digitorum superficialis",
+    "Flexor digitorum profundus"
+   ],
+   "note": null
+  },
+  {
+   "id": "forearm_extensors",
+   "name": "Forearm extensors",
+   "anatomical": "Wrist & finger extensors",
+   "group": "forearms",
+   "bases": [
+    "Extensor carpi radialis longus",
+    "Extensor carpi radialis brevis",
+    "Extensor digitorum",
+    "Extensor digiti minimi",
+    "Humeral head of extensor carpi ulnaris",
+    "Ulnar head of extensor carpi ulnaris",
+    "Supinator"
+   ],
+   "note": null
+  },
+  {
+   "id": "triceps_long",
+   "name": "Triceps long head",
+   "anatomical": "Long head of triceps brachii",
+   "group": "triceps",
+   "bases": [
+    "Long head of triceps brachii"
+   ],
+   "note": "Crosses the shoulder too, so overhead work trains it at long length."
+  },
+  {
+   "id": "triceps_short",
+   "name": "Triceps lateral & medial",
+   "anatomical": "Lateral and medial heads of triceps · anconeus",
+   "group": "triceps",
+   "bases": [
+    "Lateral head of triceps brachii",
+    "Medial head of triceps brachii",
+    "Anconeus muscle"
+   ],
+   "note": null
+  },
+  {
+   "id": "rectus_abdominis",
+   "name": "Abs",
+   "anatomical": "Rectus abdominis · pyramidalis",
+   "group": "abs",
+   "bases": [
+    "Rectus abdominis muscle",
+    "Pyramidalis muscle"
+   ],
+   "note": null
+  },
+  {
+   "id": "obliques",
+   "name": "Obliques",
+   "anatomical": "External & internal abdominal obliques",
+   "group": "obliques",
+   "bases": [
+    "External abdominal oblique muscle",
+    "Internal abdominal oblique muscle"
+   ],
+   "note": null
+  },
+  {
+   "id": "transversus",
+   "name": "Transversus abdominis",
+   "anatomical": "Transversus abdominis",
+   "group": "deep_core",
+   "bases": [
+    "Transversus abdominis muscle"
+   ],
+   "note": null
+  },
+  {
+   "id": "quadratus_lumborum",
+   "name": "Quadratus lumborum",
+   "anatomical": "Quadratus lumborum",
+   "group": "deep_core",
+   "bases": [
+    "Quadratus lumborum muscle"
+   ],
+   "note": null
+  },
+  {
+   "id": "erectors",
+   "name": "Spinal erectors",
+   "anatomical": "Iliocostalis · longissimus · spinalis",
+   "group": "lower_back",
+   "bases": [
+    "Iliocostalis lumborum muscle",
+    "Iliocostalis thoracis muscle",
+    "Iliocostalis colli muscle",
+    "Longissimus thoracis muscle",
+    "Longissimus colli muscle",
+    "Longissimus capitis muscle",
+    "Spinalis thoracis muscle",
+    "Spinalis colli muscle",
+    "Spinalis capitis muscle"
+   ],
+   "note": null
+  },
+  {
+   "id": "multifidus",
+   "name": "Multifidus",
+   "anatomical": "Multifidus",
+   "group": "lower_back",
+   "bases": [
+    "Multifidus lumborum muscle",
+    "Multifidus thoracis muscle",
+    "Multifidus colli muscle"
+   ],
+   "note": null
+  },
+  {
+   "id": "glute_max",
+   "name": "Glute max",
+   "anatomical": "Gluteus maximus",
+   "group": "glutes",
+   "bases": [
+    "Gluteus maximus muscle"
+   ],
+   "note": null
+  },
+  {
+   "id": "glute_med",
+   "name": "Glute med & min",
+   "anatomical": "Gluteus medius · minimus · tensor fasciae latae",
+   "group": "glutes",
+   "bases": [
+    "Gluteus medius muscle",
+    "Gluteus minimus muscle",
+    "Tensor fasciae latae"
+   ],
+   "note": null
+  },
+  {
+   "id": "deep_rotators",
+   "name": "Deep hip rotators",
+   "anatomical": "Piriformis · gemelli · obturators · quadratus femoris",
+   "group": "deep_hip",
+   "bases": [
+    "Piriformis muscle",
+    "Superior gemellus muscle",
+    "Inferior gemellus muscle",
+    "Obturator internus",
+    "Obturator externus",
+    "Quadratus femoris muscle"
+   ],
+   "note": null
+  },
+  {
+   "id": "hip_flexors",
+   "name": "Hip flexors",
+   "anatomical": "Iliacus · psoas major",
+   "group": "hip_flexors",
+   "bases": [
+    "Iliacus muscle",
+    "Psoas major"
+   ],
+   "note": null
+  },
+  {
+   "id": "rectus_femoris",
+   "name": "Rectus femoris",
+   "anatomical": "Rectus femoris",
+   "group": "quads",
+   "bases": [
+    "Rectus femoris muscle"
+   ],
+   "note": "The only quad that also crosses the hip."
+  },
+  {
+   "id": "vasti",
+   "name": "Vasti",
+   "anatomical": "Vastus lateralis · medialis · intermedius",
+   "group": "quads",
+   "bases": [
+    "Vastus lateralis muscle",
+    "Vastus medialis muscle",
+    "Vastus intermedius muscle"
+   ],
+   "note": null
+  },
+  {
+   "id": "sartorius",
+   "name": "Sartorius",
+   "anatomical": "Sartorius",
+   "group": "quads",
+   "bases": [
+    "Sartorius muscle"
+   ],
+   "note": null
+  },
+  {
+   "id": "hamstrings",
+   "name": "Hamstrings",
+   "anatomical": "Biceps femoris · semitendinosus · semimembranosus",
+   "group": "hamstrings",
+   "bases": [
+    "Long head of biceps femoris",
+    "Short head of biceps femoris",
+    "Semitendinosus muscle",
+    "Semimembranosus muscle"
+   ],
+   "note": null
+  },
+  {
+   "id": "adductors",
+   "name": "Adductors",
+   "anatomical": "Adductor magnus · longus · brevis · gracilis · pectineus",
+   "group": "adductors",
+   "bases": [
+    "Adductor magnus",
+    "Adductor longus",
+    "Adductor brevis",
+    "(Adductor minimus)",
+    "Gracilis muscle",
+    "Pectineus muscle"
+   ],
+   "note": null
+  },
+  {
+   "id": "gastrocnemius",
+   "name": "Gastrocnemius",
+   "anatomical": "Medial & lateral heads of gastrocnemius",
+   "group": "calves",
+   "bases": [
+    "Medial head of gastrocnemius",
+    "Lateral head of gastrocnemius"
+   ],
+   "note": null
+  },
+  {
+   "id": "soleus",
+   "name": "Soleus",
+   "anatomical": "Soleus",
+   "group": "calves",
+   "bases": [
+    "Soleus muscle"
+   ],
+   "note": "Works hardest when the knee is bent."
+  },
+  {
+   "id": "deep_calf",
+   "name": "Deep calf",
+   "anatomical": "Tibialis posterior · long toe flexors · popliteus",
+   "group": "calves",
+   "bases": [
+    "Tibialis posterior muscle",
+    "Flexor digitorum longus",
+    "Flexor hallucis longus",
+    "Popliteus muscle",
+    "Plantaris muscle"
+   ],
+   "note": null
+  },
+  {
+   "id": "tibialis_anterior",
+   "name": "Tibialis anterior",
+   "anatomical": "Tibialis anterior · long toe extensors",
+   "group": "shins",
+   "bases": [
+    "Tibialis anterior muscle",
+    "Extensor digitorum longus",
+    "Extensor hallucis longus"
+   ],
+   "note": null
+  },
+  {
+   "id": "fibularis",
+   "name": "Fibularis",
+   "anatomical": "Fibularis longus · brevis · tertius",
+   "group": "shins",
+   "bases": [
+    "Fibularis longus muscle",
+    "Fibularis brevis muscle",
+    "Fibularis tertius muscle"
+   ],
+   "note": null
+  },
+  {
+   "id": "neck_flexors",
+   "name": "Neck flexors",
+   "anatomical": "Sternocleidomastoid · scalenes",
+   "group": "neck",
+   "bases": [
+    "Sternocleidomastoid muscle",
+    "Scalenus anterior muscle",
+    "Scalenus medius muscle",
+    "Scalenus posterior muscle"
+   ],
+   "note": null
+  },
+  {
+   "id": "neck_extensors",
+   "name": "Neck extensors",
+   "anatomical": "Splenius capitis · colli",
+   "group": "neck",
+   "bases": [
+    "Splenius capitis muscle",
+    "Splenius colli muscle"
+   ],
+   "note": null
+  }
+ ],
+ "exercises": [
+  {
+   "id": "barbell-bench-press",
+   "name": "Barbell Bench Press",
+   "aliases": [
+    "bench",
+    "flat bench"
+   ],
+   "equipment": [
+    "barbell",
+    "bench"
+   ],
+   "pattern": "horizontal_push",
+   "mechanic": "compound",
+   "level": "intermediate",
+   "muscles": [
+    {
+     "target": "pec_mid",
+     "role": "primary"
+    },
+    {
+     "target": "pec_upper",
+     "role": "secondary"
+    },
+    {
+     "target": "delt_front",
+     "role": "secondary"
+    },
+    {
+     "target": "triceps_short",
+     "role": "secondary"
+    },
+    {
+     "target": "triceps_long",
+     "role": "secondary"
+    },
+    {
+     "target": "serratus",
+     "role": "stabilizer"
+    }
+   ],
+   "cues": [
+    "Shoulder blades pinned back and down",
+    "Bar touches the lower chest, forearms vertical",
+    "Drive feet into the floor"
+   ],
+   "summary": "The heaviest horizontal press; the sternocostal chest does most of the work, triceps finish it.",
+   "lab": "bench-press"
+  },
+  {
+   "id": "incline-dumbbell-press",
+   "name": "Incline Dumbbell Press",
+   "aliases": [
+    "incline press"
+   ],
+   "equipment": [
+    "dumbbells",
+    "bench"
+   ],
+   "pattern": "incline_push",
+   "mechanic": "compound",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "pec_upper",
+     "role": "primary"
+    },
+    {
+     "target": "pec_mid",
+     "role": "secondary"
+    },
+    {
+     "target": "delt_front",
+     "role": "secondary"
+    },
+    {
+     "target": "triceps_short",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Bench at 15–30°",
+    "Elbows about 45° from the torso",
+    "Lower until a deep chest stretch"
+   ],
+   "summary": "A low incline shifts work toward the clavicular (upper) chest without handing the lift to the front delts.",
+   "lab": null
+  },
+  {
+   "id": "dumbbell-bench-press",
+   "name": "Dumbbell Bench Press",
+   "aliases": [],
+   "equipment": [
+    "dumbbells",
+    "bench"
+   ],
+   "pattern": "horizontal_push",
+   "mechanic": "compound",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "pec_mid",
+     "role": "primary"
+    },
+    {
+     "target": "pec_upper",
+     "role": "secondary"
+    },
+    {
+     "target": "delt_front",
+     "role": "secondary"
+    },
+    {
+     "target": "triceps_short",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Let the dumbbells travel slightly wider than a bar",
+    "Control the stretch at the bottom"
+   ],
+   "summary": "Freer path and a deeper stretch than the barbell version.",
+   "lab": null
+  },
+  {
+   "id": "cable-fly",
+   "name": "Cable Fly",
+   "aliases": [],
+   "equipment": [
+    "cable"
+   ],
+   "pattern": "horizontal_adduction",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "pec_mid",
+     "role": "primary"
+    },
+    {
+     "target": "pec_upper",
+     "role": "secondary"
+    },
+    {
+     "target": "delt_front",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Soft, fixed elbows",
+    "Hug a barrel; squeeze hands together"
+   ],
+   "summary": "Constant tension through the whole arc, including the stretched position.",
+   "lab": null
+  },
+  {
+   "id": "low-to-high-cable-fly",
+   "name": "Low-to-High Cable Fly",
+   "aliases": [],
+   "equipment": [
+    "cable"
+   ],
+   "pattern": "horizontal_adduction",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "pec_upper",
+     "role": "primary"
+    },
+    {
+     "target": "delt_front",
+     "role": "secondary"
+    },
+    {
+     "target": "pec_mid",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Pulleys low, hands finish at chin height"
+   ],
+   "summary": "Line of pull matches the upward-running upper chest fibres.",
+   "lab": null
+  },
+  {
+   "id": "push-up",
+   "name": "Push-Up",
+   "aliases": [
+    "pushup",
+    "press-up"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "pattern": "horizontal_push",
+   "mechanic": "compound",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "pec_mid",
+     "role": "primary"
+    },
+    {
+     "target": "delt_front",
+     "role": "secondary"
+    },
+    {
+     "target": "triceps_short",
+     "role": "secondary"
+    },
+    {
+     "target": "serratus",
+     "role": "secondary"
+    },
+    {
+     "target": "rectus_abdominis",
+     "role": "stabilizer"
+    },
+    {
+     "target": "transversus",
+     "role": "stabilizer"
+    }
+   ],
+   "cues": [
+    "Body in one straight line",
+    "Push the floor away at the top to spread the shoulder blades"
+   ],
+   "summary": "A press that also trains the serratus and trunk.",
+   "lab": null
+  },
+  {
+   "id": "chest-dip",
+   "name": "Chest Dip",
+   "aliases": [
+    "dips"
+   ],
+   "equipment": [
+    "dip_bars"
+   ],
+   "pattern": "vertical_push",
+   "mechanic": "compound",
+   "level": "intermediate",
+   "muscles": [
+    {
+     "target": "pec_mid",
+     "role": "primary"
+    },
+    {
+     "target": "triceps_short",
+     "role": "primary"
+    },
+    {
+     "target": "delt_front",
+     "role": "secondary"
+    },
+    {
+     "target": "triceps_long",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Lean the torso forward",
+    "Descend until the shoulder is just below the elbow"
+   ],
+   "summary": "Biases the lower chest; demanding on the front of the shoulder.",
+   "lab": null
+  },
+  {
+   "id": "machine-chest-press",
+   "name": "Machine Chest Press",
+   "aliases": [],
+   "equipment": [
+    "machine"
+   ],
+   "pattern": "horizontal_push",
+   "mechanic": "compound",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "pec_mid",
+     "role": "primary"
+    },
+    {
+     "target": "delt_front",
+     "role": "secondary"
+    },
+    {
+     "target": "triceps_short",
+     "role": "secondary"
+    },
+    {
+     "target": "pec_upper",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Handles at mid-chest",
+    "Full stretch, controlled lockout"
+   ],
+   "summary": "Stable pressing that lets you push close to failure safely.",
+   "lab": null
+  },
+  {
+   "id": "overhead-press",
+   "name": "Overhead Press",
+   "aliases": [
+    "ohp",
+    "military press",
+    "press militar",
+    "shoulder press"
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "pattern": "vertical_push",
+   "mechanic": "compound",
+   "level": "intermediate",
+   "muscles": [
+    {
+     "target": "delt_front",
+     "role": "primary"
+    },
+    {
+     "target": "delt_side",
+     "role": "primary"
+    },
+    {
+     "target": "triceps_short",
+     "role": "secondary"
+    },
+    {
+     "target": "triceps_long",
+     "role": "secondary"
+    },
+    {
+     "target": "pec_upper",
+     "role": "secondary"
+    },
+    {
+     "target": "traps_upper",
+     "role": "stabilizer"
+    },
+    {
+     "target": "serratus",
+     "role": "stabilizer"
+    },
+    {
+     "target": "traps_lower",
+     "role": "stabilizer"
+    },
+    {
+     "target": "rectus_abdominis",
+     "role": "stabilizer"
+    },
+    {
+     "target": "glute_max",
+     "role": "stabilizer"
+    }
+   ],
+   "cues": [
+    "Glutes tight, ribs down",
+    "Head back, then through once the bar passes",
+    "Shrug up at lockout"
+   ],
+   "summary": "The classic standing press: front delt leads, side delt and triceps finish overhead.",
+   "lab": "overhead-press"
+  },
+  {
+   "id": "seated-dumbbell-press",
+   "name": "Seated Dumbbell Shoulder Press",
+   "aliases": [],
+   "equipment": [
+    "dumbbells",
+    "bench"
+   ],
+   "pattern": "vertical_push",
+   "mechanic": "compound",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "delt_front",
+     "role": "primary"
+    },
+    {
+     "target": "delt_side",
+     "role": "secondary"
+    },
+    {
+     "target": "triceps_short",
+     "role": "secondary"
+    },
+    {
+     "target": "pec_upper",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Back supported, elbows slightly forward"
+   ],
+   "summary": "More stable than standing, so load can go up; dumbbells raise front-delt activity.",
+   "lab": null
+  },
+  {
+   "id": "arnold-press",
+   "name": "Arnold Press",
+   "aliases": [],
+   "equipment": [
+    "dumbbells"
+   ],
+   "pattern": "vertical_push",
+   "mechanic": "compound",
+   "level": "intermediate",
+   "muscles": [
+    {
+     "target": "delt_front",
+     "role": "primary"
+    },
+    {
+     "target": "delt_side",
+     "role": "secondary"
+    },
+    {
+     "target": "triceps_short",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Rotate palms from facing you to facing forward as you press"
+   ],
+   "summary": "A press with a long front-delt range.",
+   "lab": null
+  },
+  {
+   "id": "cable-lateral-raise",
+   "name": "Cable Lateral Raise",
+   "aliases": [
+    "side raise",
+    "lateral raise"
+   ],
+   "equipment": [
+    "cable"
+   ],
+   "pattern": "abduction",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "delt_side",
+     "role": "primary"
+    },
+    {
+     "target": "traps_upper",
+     "role": "secondary"
+    },
+    {
+     "target": "delt_front",
+     "role": "secondary"
+    },
+    {
+     "target": "serratus",
+     "role": "stabilizer"
+    },
+    {
+     "target": "rotator_cuff",
+     "role": "stabilizer"
+    }
+   ],
+   "cues": [
+    "Pulley at hand height or lower, cable behind the body",
+    "Lead with the elbow"
+   ],
+   "summary": "Keeps tension at the bottom of the arc where dumbbells go slack.",
+   "lab": null
+  },
+  {
+   "id": "dumbbell-lateral-raise",
+   "name": "Dumbbell Lateral Raise",
+   "aliases": [
+    "side raise"
+   ],
+   "equipment": [
+    "dumbbells"
+   ],
+   "pattern": "abduction",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "delt_side",
+     "role": "primary"
+    },
+    {
+     "target": "traps_upper",
+     "role": "secondary"
+    },
+    {
+     "target": "delt_front",
+     "role": "secondary"
+    },
+    {
+     "target": "rotator_cuff",
+     "role": "stabilizer"
+    },
+    {
+     "target": "serratus",
+     "role": "stabilizer"
+    }
+   ],
+   "cues": [
+    "Slight forward lean",
+    "Raise to shoulder height, pinkies not higher than thumbs"
+   ],
+   "summary": "The go-to builder for shoulder width.",
+   "lab": "lateral-raise"
+  },
+  {
+   "id": "front-raise",
+   "name": "Front Raise",
+   "aliases": [],
+   "equipment": [
+    "dumbbells"
+   ],
+   "pattern": "flexion",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "delt_front",
+     "role": "primary"
+    },
+    {
+     "target": "pec_upper",
+     "role": "secondary"
+    },
+    {
+     "target": "serratus",
+     "role": "stabilizer"
+    }
+   ],
+   "cues": [
+    "Raise to eye level, no swing"
+   ],
+   "summary": "Direct front-delt work; most pressers do not need much of it.",
+   "lab": null
+  },
+  {
+   "id": "upright-row",
+   "name": "Wide-Grip Upright Row",
+   "aliases": [],
+   "equipment": [
+    "barbell"
+   ],
+   "pattern": "abduction",
+   "mechanic": "compound",
+   "level": "intermediate",
+   "muscles": [
+    {
+     "target": "delt_side",
+     "role": "primary"
+    },
+    {
+     "target": "traps_upper",
+     "role": "primary"
+    },
+    {
+     "target": "biceps",
+     "role": "secondary"
+    },
+    {
+     "target": "brachioradialis",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Hands outside shoulder width",
+    "Stop when elbows reach shoulder height"
+   ],
+   "summary": "Side delts and upper traps together.",
+   "lab": null
+  },
+  {
+   "id": "reverse-pec-deck",
+   "name": "Reverse Pec Deck",
+   "aliases": [
+    "rear delt fly"
+   ],
+   "equipment": [
+    "machine"
+   ],
+   "pattern": "horizontal_abduction",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "delt_rear",
+     "role": "primary"
+    },
+    {
+     "target": "traps_mid",
+     "role": "secondary"
+    },
+    {
+     "target": "rhomboids",
+     "role": "secondary"
+    },
+    {
+     "target": "rotator_cuff",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Arms about 90° from the torso",
+    "Sweep wide, do not squeeze the shoulder blades early"
+   ],
+   "summary": "The most direct rear-delt exercise.",
+   "lab": null
+  },
+  {
+   "id": "face-pull",
+   "name": "Face Pull",
+   "aliases": [],
+   "equipment": [
+    "cable",
+    "rope"
+   ],
+   "pattern": "horizontal_pull",
+   "mechanic": "compound",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "delt_rear",
+     "role": "primary"
+    },
+    {
+     "target": "traps_mid",
+     "role": "primary"
+    },
+    {
+     "target": "rotator_cuff",
+     "role": "secondary"
+    },
+    {
+     "target": "rhomboids",
+     "role": "secondary"
+    },
+    {
+     "target": "traps_lower",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Pull to the eyebrows, thumbs back",
+    "Finish in external rotation"
+   ],
+   "summary": "Rear delts, mid traps and external rotators in one move.",
+   "lab": null
+  },
+  {
+   "id": "cable-external-rotation",
+   "name": "Cable External Rotation",
+   "aliases": [],
+   "equipment": [
+    "cable"
+   ],
+   "pattern": "external_rotation",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "rotator_cuff",
+     "role": "primary"
+    },
+    {
+     "target": "delt_rear",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Towel under the elbow, rotate out slowly"
+   ],
+   "summary": "Strengthens infraspinatus and teres minor.",
+   "lab": null
+  },
+  {
+   "id": "pull-up",
+   "name": "Pull-Up",
+   "aliases": [
+    "pullup",
+    "dominada"
+   ],
+   "equipment": [
+    "pull_up_bar"
+   ],
+   "pattern": "vertical_pull",
+   "mechanic": "compound",
+   "level": "intermediate",
+   "muscles": [
+    {
+     "target": "lats",
+     "role": "primary"
+    },
+    {
+     "target": "teres_major",
+     "role": "secondary"
+    },
+    {
+     "target": "biceps",
+     "role": "secondary"
+    },
+    {
+     "target": "brachialis",
+     "role": "secondary"
+    },
+    {
+     "target": "brachioradialis",
+     "role": "secondary"
+    },
+    {
+     "target": "rhomboids",
+     "role": "secondary"
+    },
+    {
+     "target": "traps_lower",
+     "role": "secondary"
+    },
+    {
+     "target": "rectus_abdominis",
+     "role": "stabilizer"
+    }
+   ],
+   "cues": [
+    "Start from a dead hang, pull the shoulder blades down first",
+    "Drive elbows to the ribs"
+   ],
+   "summary": "Bodyweight vertical pull; the lats lead, arm flexors finish.",
+   "lab": "pull-up"
+  },
+  {
+   "id": "chin-up",
+   "name": "Chin-Up",
+   "aliases": [
+    "chinup"
+   ],
+   "equipment": [
+    "pull_up_bar"
+   ],
+   "pattern": "vertical_pull",
+   "mechanic": "compound",
+   "level": "intermediate",
+   "muscles": [
+    {
+     "target": "lats",
+     "role": "primary"
+    },
+    {
+     "target": "biceps",
+     "role": "primary"
+    },
+    {
+     "target": "brachialis",
+     "role": "secondary"
+    },
+    {
+     "target": "teres_major",
+     "role": "secondary"
+    },
+    {
+     "target": "rhomboids",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Palms facing you, shoulder-width"
+   ],
+   "summary": "Supinated grip: similar lat work, more biceps than a pull-up.",
+   "lab": null
+  },
+  {
+   "id": "lat-pulldown",
+   "name": "Lat Pulldown",
+   "aliases": [],
+   "equipment": [
+    "cable",
+    "machine"
+   ],
+   "pattern": "vertical_pull",
+   "mechanic": "compound",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "lats",
+     "role": "primary"
+    },
+    {
+     "target": "teres_major",
+     "role": "secondary"
+    },
+    {
+     "target": "biceps",
+     "role": "secondary"
+    },
+    {
+     "target": "rhomboids",
+     "role": "secondary"
+    },
+    {
+     "target": "traps_lower",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Grip a little wider than shoulders",
+    "Pull to the upper chest, slight lean back"
+   ],
+   "summary": "Scalable vertical pull; grip width matters less than full range.",
+   "lab": null
+  },
+  {
+   "id": "straight-arm-pulldown",
+   "name": "Straight-Arm Pulldown",
+   "aliases": [],
+   "equipment": [
+    "cable"
+   ],
+   "pattern": "shoulder_extension",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "lats",
+     "role": "primary"
+    },
+    {
+     "target": "teres_major",
+     "role": "secondary"
+    },
+    {
+     "target": "triceps_long",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Arms long, sweep the bar to the thighs"
+   ],
+   "summary": "Lats without the biceps.",
+   "lab": null
+  },
+  {
+   "id": "barbell-row",
+   "name": "Barbell Row",
+   "aliases": [
+    "bent-over row"
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "pattern": "horizontal_pull",
+   "mechanic": "compound",
+   "level": "intermediate",
+   "muscles": [
+    {
+     "target": "lats",
+     "role": "primary"
+    },
+    {
+     "target": "rhomboids",
+     "role": "primary"
+    },
+    {
+     "target": "traps_mid",
+     "role": "primary"
+    },
+    {
+     "target": "delt_rear",
+     "role": "secondary"
+    },
+    {
+     "target": "biceps",
+     "role": "secondary"
+    },
+    {
+     "target": "brachialis",
+     "role": "secondary"
+    },
+    {
+     "target": "erectors",
+     "role": "stabilizer"
+    },
+    {
+     "target": "hamstrings",
+     "role": "stabilizer"
+    },
+    {
+     "target": "glute_max",
+     "role": "stabilizer"
+    }
+   ],
+   "cues": [
+    "Hinge to about 45°",
+    "Row to the lower ribs"
+   ],
+   "summary": "Heavy horizontal pull that also loads the hinge.",
+   "lab": null
+  },
+  {
+   "id": "chest-supported-row",
+   "name": "Chest-Supported Row",
+   "aliases": [],
+   "equipment": [
+    "dumbbells",
+    "bench"
+   ],
+   "pattern": "horizontal_pull",
+   "mechanic": "compound",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "traps_mid",
+     "role": "primary"
+    },
+    {
+     "target": "rhomboids",
+     "role": "primary"
+    },
+    {
+     "target": "lats",
+     "role": "primary"
+    },
+    {
+     "target": "delt_rear",
+     "role": "secondary"
+    },
+    {
+     "target": "biceps",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Chest on an incline bench",
+    "Pull the elbows back, pause"
+   ],
+   "summary": "Upper-back focus with no lower-back fatigue.",
+   "lab": null
+  },
+  {
+   "id": "seated-cable-row",
+   "name": "Seated Cable Row",
+   "aliases": [],
+   "equipment": [
+    "cable"
+   ],
+   "pattern": "horizontal_pull",
+   "mechanic": "compound",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "lats",
+     "role": "primary"
+    },
+    {
+     "target": "rhomboids",
+     "role": "primary"
+    },
+    {
+     "target": "traps_mid",
+     "role": "secondary"
+    },
+    {
+     "target": "biceps",
+     "role": "secondary"
+    },
+    {
+     "target": "delt_rear",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Tall chest, elbows close"
+   ],
+   "summary": "Smooth, constant-tension row.",
+   "lab": null
+  },
+  {
+   "id": "single-arm-dumbbell-row",
+   "name": "Single-Arm Dumbbell Row",
+   "aliases": [],
+   "equipment": [
+    "dumbbells",
+    "bench"
+   ],
+   "pattern": "horizontal_pull",
+   "mechanic": "compound",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "lats",
+     "role": "primary"
+    },
+    {
+     "target": "rhomboids",
+     "role": "secondary"
+    },
+    {
+     "target": "traps_mid",
+     "role": "secondary"
+    },
+    {
+     "target": "biceps",
+     "role": "secondary"
+    },
+    {
+     "target": "delt_rear",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Pull the elbow toward the hip"
+   ],
+   "summary": "Long range of motion for each lat.",
+   "lab": null
+  },
+  {
+   "id": "barbell-shrug",
+   "name": "Barbell Shrug",
+   "aliases": [
+    "shrug"
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "pattern": "elevation",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "traps_upper",
+     "role": "primary"
+    },
+    {
+     "target": "forearm_flexors",
+     "role": "stabilizer"
+    }
+   ],
+   "cues": [
+    "Straight up, no rolling",
+    "Pause at the top"
+   ],
+   "summary": "Direct upper-trap work.",
+   "lab": null
+  },
+  {
+   "id": "prone-y-raise",
+   "name": "Prone Y-Raise",
+   "aliases": [],
+   "equipment": [
+    "dumbbells",
+    "bench"
+   ],
+   "pattern": "scapular_upward_rotation",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "traps_lower",
+     "role": "primary"
+    },
+    {
+     "target": "traps_mid",
+     "role": "secondary"
+    },
+    {
+     "target": "delt_side",
+     "role": "secondary"
+    },
+    {
+     "target": "serratus",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Thumbs up, arms in a Y"
+   ],
+   "summary": "Targets the often-weak lower traps.",
+   "lab": null
+  },
+  {
+   "id": "back-extension",
+   "name": "Back Extension",
+   "aliases": [],
+   "equipment": [
+    "hyperextension_bench"
+   ],
+   "pattern": "hip_extension",
+   "mechanic": "compound",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "erectors",
+     "role": "primary"
+    },
+    {
+     "target": "glute_max",
+     "role": "primary"
+    },
+    {
+     "target": "hamstrings",
+     "role": "secondary"
+    },
+    {
+     "target": "multifidus",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Hinge at the hips, spine neutral"
+   ],
+   "summary": "Trains the posterior chain through a full hip range.",
+   "lab": null
+  },
+  {
+   "id": "barbell-curl",
+   "name": "Barbell Curl",
+   "aliases": [
+    "curl"
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "pattern": "elbow_flexion",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "biceps",
+     "role": "primary"
+    },
+    {
+     "target": "brachialis",
+     "role": "primary"
+    },
+    {
+     "target": "brachioradialis",
+     "role": "secondary"
+    },
+    {
+     "target": "forearm_flexors",
+     "role": "stabilizer"
+    }
+   ],
+   "cues": [
+    "Elbows pinned, no hip swing"
+   ],
+   "summary": "The heaviest curl.",
+   "lab": null
+  },
+  {
+   "id": "incline-dumbbell-curl",
+   "name": "Incline Dumbbell Curl",
+   "aliases": [],
+   "equipment": [
+    "dumbbells",
+    "bench"
+   ],
+   "pattern": "elbow_flexion",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "biceps",
+     "role": "primary"
+    },
+    {
+     "target": "brachialis",
+     "role": "secondary"
+    },
+    {
+     "target": "brachioradialis",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Arms hang behind the torso",
+    "Curl without moving the elbow forward"
+   ],
+   "summary": "Starts the biceps at a long length (shoulder extended).",
+   "lab": null
+  },
+  {
+   "id": "preacher-curl",
+   "name": "Preacher Curl",
+   "aliases": [],
+   "equipment": [
+    "ez_bar",
+    "bench"
+   ],
+   "pattern": "elbow_flexion",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "biceps",
+     "role": "primary"
+    },
+    {
+     "target": "brachialis",
+     "role": "primary"
+    },
+    {
+     "target": "brachioradialis",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Full stretch at the bottom, no bounce"
+   ],
+   "summary": "Hardest at the bottom, where the biceps is long.",
+   "lab": null
+  },
+  {
+   "id": "hammer-curl",
+   "name": "Hammer Curl",
+   "aliases": [],
+   "equipment": [
+    "dumbbells"
+   ],
+   "pattern": "elbow_flexion",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "brachioradialis",
+     "role": "primary"
+    },
+    {
+     "target": "brachialis",
+     "role": "primary"
+    },
+    {
+     "target": "biceps",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Neutral grip, thumbs up"
+   ],
+   "summary": "Neutral grip shifts work to brachialis and brachioradialis.",
+   "lab": null
+  },
+  {
+   "id": "rope-pushdown",
+   "name": "Rope Pushdown",
+   "aliases": [
+    "triceps pushdown"
+   ],
+   "equipment": [
+    "cable",
+    "rope"
+   ],
+   "pattern": "elbow_extension",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "triceps_short",
+     "role": "primary"
+    },
+    {
+     "target": "triceps_long",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Elbows at your sides",
+    "Spread the rope at the bottom"
+   ],
+   "summary": "Lateral and medial heads do most of the work.",
+   "lab": null
+  },
+  {
+   "id": "overhead-cable-extension",
+   "name": "Overhead Cable Extension",
+   "aliases": [],
+   "equipment": [
+    "cable",
+    "rope"
+   ],
+   "pattern": "elbow_extension",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "triceps_long",
+     "role": "primary"
+    },
+    {
+     "target": "triceps_short",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Elbows by the ears",
+    "Let the hands travel deep behind the head"
+   ],
+   "summary": "Trains the long head at a long length; grew the triceps more than pushdowns in a 2023 trial.",
+   "lab": null
+  },
+  {
+   "id": "close-grip-bench-press",
+   "name": "Close-Grip Bench Press",
+   "aliases": [],
+   "equipment": [
+    "barbell",
+    "bench"
+   ],
+   "pattern": "horizontal_push",
+   "mechanic": "compound",
+   "level": "intermediate",
+   "muscles": [
+    {
+     "target": "triceps_short",
+     "role": "primary"
+    },
+    {
+     "target": "pec_mid",
+     "role": "primary"
+    },
+    {
+     "target": "triceps_long",
+     "role": "secondary"
+    },
+    {
+     "target": "delt_front",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Hands shoulder-width",
+    "Elbows tucked"
+   ],
+   "summary": "Heavy triceps loading.",
+   "lab": null
+  },
+  {
+   "id": "skull-crusher",
+   "name": "EZ-Bar Skull Crusher",
+   "aliases": [],
+   "equipment": [
+    "ez_bar",
+    "bench"
+   ],
+   "pattern": "elbow_extension",
+   "mechanic": "isolation",
+   "level": "intermediate",
+   "muscles": [
+    {
+     "target": "triceps_long",
+     "role": "primary"
+    },
+    {
+     "target": "triceps_short",
+     "role": "primary"
+    }
+   ],
+   "cues": [
+    "Lower the bar behind the head, not to the forehead"
+   ],
+   "summary": "Long-head friendly when the bar goes behind the head.",
+   "lab": null
+  },
+  {
+   "id": "wrist-curl",
+   "name": "Wrist Curl",
+   "aliases": [],
+   "equipment": [
+    "dumbbells"
+   ],
+   "pattern": "wrist_flexion",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "forearm_flexors",
+     "role": "primary"
+    }
+   ],
+   "cues": [
+    "Forearms on a bench, full range"
+   ],
+   "summary": "Direct flexor work for grip and forearm size.",
+   "lab": null
+  },
+  {
+   "id": "reverse-wrist-curl",
+   "name": "Reverse Wrist Curl",
+   "aliases": [],
+   "equipment": [
+    "dumbbells"
+   ],
+   "pattern": "wrist_extension",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "forearm_extensors",
+     "role": "primary"
+    },
+    {
+     "target": "brachioradialis",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Palms down, slow lowering"
+   ],
+   "summary": "Balances the extensors.",
+   "lab": null
+  },
+  {
+   "id": "farmers-carry",
+   "name": "Farmer's Carry",
+   "aliases": [
+    "farmer walk"
+   ],
+   "equipment": [
+    "dumbbells"
+   ],
+   "pattern": "carry",
+   "mechanic": "compound",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "forearm_flexors",
+     "role": "primary"
+    },
+    {
+     "target": "traps_upper",
+     "role": "primary"
+    },
+    {
+     "target": "obliques",
+     "role": "secondary"
+    },
+    {
+     "target": "quadratus_lumborum",
+     "role": "secondary"
+    },
+    {
+     "target": "glute_med",
+     "role": "stabilizer"
+    },
+    {
+     "target": "transversus",
+     "role": "stabilizer"
+    }
+   ],
+   "cues": [
+    "Tall posture, short quick steps"
+   ],
+   "summary": "Grip, traps and trunk stability in one.",
+   "lab": null
+  },
+  {
+   "id": "cable-crunch",
+   "name": "Cable Crunch",
+   "aliases": [],
+   "equipment": [
+    "cable",
+    "rope"
+   ],
+   "pattern": "spinal_flexion",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "rectus_abdominis",
+     "role": "primary"
+    },
+    {
+     "target": "obliques",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Curl the ribs to the pelvis; hips stay still"
+   ],
+   "summary": "Loadable ab flexion.",
+   "lab": null
+  },
+  {
+   "id": "hanging-leg-raise",
+   "name": "Hanging Leg Raise",
+   "aliases": [],
+   "equipment": [
+    "pull_up_bar"
+   ],
+   "pattern": "hip_flexion",
+   "mechanic": "compound",
+   "level": "intermediate",
+   "muscles": [
+    {
+     "target": "rectus_abdominis",
+     "role": "primary"
+    },
+    {
+     "target": "hip_flexors",
+     "role": "primary"
+    },
+    {
+     "target": "obliques",
+     "role": "secondary"
+    },
+    {
+     "target": "forearm_flexors",
+     "role": "stabilizer"
+    },
+    {
+     "target": "lats",
+     "role": "stabilizer"
+    }
+   ],
+   "cues": [
+    "Tilt the pelvis up at the top"
+   ],
+   "summary": "Abs and hip flexors together.",
+   "lab": null
+  },
+  {
+   "id": "plank",
+   "name": "Plank",
+   "aliases": [],
+   "equipment": [
+    "bodyweight"
+   ],
+   "pattern": "anti_extension",
+   "mechanic": "isometric",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "rectus_abdominis",
+     "role": "primary"
+    },
+    {
+     "target": "transversus",
+     "role": "primary"
+    },
+    {
+     "target": "obliques",
+     "role": "secondary"
+    },
+    {
+     "target": "glute_max",
+     "role": "stabilizer"
+    },
+    {
+     "target": "serratus",
+     "role": "stabilizer"
+    },
+    {
+     "target": "delt_front",
+     "role": "stabilizer"
+    }
+   ],
+   "cues": [
+    "Squeeze glutes, ribs down"
+   ],
+   "summary": "Anti-extension bracing.",
+   "lab": null
+  },
+  {
+   "id": "side-plank",
+   "name": "Side Plank",
+   "aliases": [],
+   "equipment": [
+    "bodyweight"
+   ],
+   "pattern": "anti_lateral_flexion",
+   "mechanic": "isometric",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "obliques",
+     "role": "primary"
+    },
+    {
+     "target": "quadratus_lumborum",
+     "role": "primary"
+    },
+    {
+     "target": "glute_med",
+     "role": "secondary"
+    },
+    {
+     "target": "transversus",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Hips high, body straight"
+   ],
+   "summary": "Lateral trunk stability.",
+   "lab": null
+  },
+  {
+   "id": "pallof-press",
+   "name": "Pallof Press",
+   "aliases": [],
+   "equipment": [
+    "cable"
+   ],
+   "pattern": "anti_rotation",
+   "mechanic": "isometric",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "obliques",
+     "role": "primary"
+    },
+    {
+     "target": "transversus",
+     "role": "primary"
+    },
+    {
+     "target": "rectus_abdominis",
+     "role": "secondary"
+    },
+    {
+     "target": "quadratus_lumborum",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Press out and resist the twist"
+   ],
+   "summary": "Anti-rotation core work.",
+   "lab": null
+  },
+  {
+   "id": "ab-wheel-rollout",
+   "name": "Ab Wheel Rollout",
+   "aliases": [],
+   "equipment": [
+    "ab_wheel"
+   ],
+   "pattern": "anti_extension",
+   "mechanic": "compound",
+   "level": "intermediate",
+   "muscles": [
+    {
+     "target": "rectus_abdominis",
+     "role": "primary"
+    },
+    {
+     "target": "obliques",
+     "role": "secondary"
+    },
+    {
+     "target": "lats",
+     "role": "secondary"
+    },
+    {
+     "target": "transversus",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Keep the lower back from sagging"
+   ],
+   "summary": "Hard eccentric loading for the abs.",
+   "lab": null
+  },
+  {
+   "id": "dead-bug",
+   "name": "Dead Bug",
+   "aliases": [],
+   "equipment": [
+    "bodyweight"
+   ],
+   "pattern": "anti_extension",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "transversus",
+     "role": "primary"
+    },
+    {
+     "target": "rectus_abdominis",
+     "role": "secondary"
+    },
+    {
+     "target": "hip_flexors",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Lower back stays on the floor"
+   ],
+   "summary": "Motor-control drill for the deep core.",
+   "lab": null
+  },
+  {
+   "id": "back-squat",
+   "name": "Back Squat",
+   "aliases": [
+    "squat",
+    "sentadilla"
+   ],
+   "equipment": [
+    "barbell",
+    "rack"
+   ],
+   "pattern": "squat",
+   "mechanic": "compound",
+   "level": "intermediate",
+   "muscles": [
+    {
+     "target": "vasti",
+     "role": "primary"
+    },
+    {
+     "target": "glute_max",
+     "role": "primary"
+    },
+    {
+     "target": "adductors",
+     "role": "primary"
+    },
+    {
+     "target": "rectus_femoris",
+     "role": "secondary"
+    },
+    {
+     "target": "erectors",
+     "role": "stabilizer"
+    },
+    {
+     "target": "hamstrings",
+     "role": "stabilizer"
+    },
+    {
+     "target": "soleus",
+     "role": "stabilizer"
+    },
+    {
+     "target": "rectus_abdominis",
+     "role": "stabilizer"
+    }
+   ],
+   "cues": [
+    "Brace, then sit between the hips",
+    "Knees track over the toes",
+    "Drive up through the mid-foot"
+   ],
+   "summary": "Quads, glutes and adductor magnus drive the lift; depth increases glute involvement.",
+   "lab": "back-squat"
+  },
+  {
+   "id": "front-squat",
+   "name": "Front Squat",
+   "aliases": [],
+   "equipment": [
+    "barbell",
+    "rack"
+   ],
+   "pattern": "squat",
+   "mechanic": "compound",
+   "level": "advanced",
+   "muscles": [
+    {
+     "target": "vasti",
+     "role": "primary"
+    },
+    {
+     "target": "glute_max",
+     "role": "secondary"
+    },
+    {
+     "target": "adductors",
+     "role": "secondary"
+    },
+    {
+     "target": "rectus_femoris",
+     "role": "secondary"
+    },
+    {
+     "target": "erectors",
+     "role": "secondary"
+    },
+    {
+     "target": "rectus_abdominis",
+     "role": "stabilizer"
+    }
+   ],
+   "cues": [
+    "Elbows high, torso upright"
+   ],
+   "summary": "More upright torso, more quad bias.",
+   "lab": null
+  },
+  {
+   "id": "leg-press",
+   "name": "Leg Press",
+   "aliases": [],
+   "equipment": [
+    "machine"
+   ],
+   "pattern": "squat",
+   "mechanic": "compound",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "vasti",
+     "role": "primary"
+    },
+    {
+     "target": "glute_max",
+     "role": "secondary"
+    },
+    {
+     "target": "adductors",
+     "role": "secondary"
+    },
+    {
+     "target": "rectus_femoris",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Lower until the hips start to tuck, then press"
+   ],
+   "summary": "Heavy leg work with low spinal load.",
+   "lab": null
+  },
+  {
+   "id": "bulgarian-split-squat",
+   "name": "Bulgarian Split Squat",
+   "aliases": [],
+   "equipment": [
+    "dumbbells",
+    "bench"
+   ],
+   "pattern": "lunge",
+   "mechanic": "compound",
+   "level": "intermediate",
+   "muscles": [
+    {
+     "target": "vasti",
+     "role": "primary"
+    },
+    {
+     "target": "glute_max",
+     "role": "primary"
+    },
+    {
+     "target": "adductors",
+     "role": "secondary"
+    },
+    {
+     "target": "rectus_femoris",
+     "role": "secondary"
+    },
+    {
+     "target": "glute_med",
+     "role": "stabilizer"
+    }
+   ],
+   "cues": [
+    "Rear foot on a bench",
+    "Lean forward slightly for more glute"
+   ],
+   "summary": "Unilateral squat with a long glute stretch.",
+   "lab": null
+  },
+  {
+   "id": "walking-lunge",
+   "name": "Walking Lunge",
+   "aliases": [],
+   "equipment": [
+    "dumbbells"
+   ],
+   "pattern": "lunge",
+   "mechanic": "compound",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "vasti",
+     "role": "primary"
+    },
+    {
+     "target": "glute_max",
+     "role": "primary"
+    },
+    {
+     "target": "adductors",
+     "role": "secondary"
+    },
+    {
+     "target": "glute_med",
+     "role": "secondary"
+    },
+    {
+     "target": "rectus_femoris",
+     "role": "secondary"
+    },
+    {
+     "target": "hamstrings",
+     "role": "stabilizer"
+    }
+   ],
+   "cues": [
+    "Long steps, back knee kisses the floor"
+   ],
+   "summary": "Quads and glutes with balance demand.",
+   "lab": null
+  },
+  {
+   "id": "step-up",
+   "name": "Step-Up",
+   "aliases": [],
+   "equipment": [
+    "dumbbells",
+    "box"
+   ],
+   "pattern": "lunge",
+   "mechanic": "compound",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "vasti",
+     "role": "primary"
+    },
+    {
+     "target": "glute_max",
+     "role": "primary"
+    },
+    {
+     "target": "glute_med",
+     "role": "stabilizer"
+    }
+   ],
+   "cues": [
+    "Drive through the front heel, do not push off the back foot"
+   ],
+   "summary": "Simple unilateral leg strength.",
+   "lab": null
+  },
+  {
+   "id": "leg-extension",
+   "name": "Leg Extension",
+   "aliases": [],
+   "equipment": [
+    "machine"
+   ],
+   "pattern": "knee_extension",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "rectus_femoris",
+     "role": "primary"
+    },
+    {
+     "target": "vasti",
+     "role": "primary"
+    }
+   ],
+   "cues": [
+    "Lean back a little to stretch rectus femoris",
+    "Pause at the top"
+   ],
+   "summary": "The only quad exercise that loads rectus femoris fully.",
+   "lab": null
+  },
+  {
+   "id": "romanian-deadlift",
+   "name": "Romanian Deadlift",
+   "aliases": [
+    "rdl",
+    "peso muerto rumano"
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "pattern": "hip_hinge",
+   "mechanic": "compound",
+   "level": "intermediate",
+   "muscles": [
+    {
+     "target": "hamstrings",
+     "role": "primary"
+    },
+    {
+     "target": "glute_max",
+     "role": "primary"
+    },
+    {
+     "target": "erectors",
+     "role": "secondary"
+    },
+    {
+     "target": "adductors",
+     "role": "secondary"
+    },
+    {
+     "target": "forearm_flexors",
+     "role": "stabilizer"
+    },
+    {
+     "target": "traps_upper",
+     "role": "stabilizer"
+    },
+    {
+     "target": "lats",
+     "role": "stabilizer"
+    }
+   ],
+   "cues": [
+    "Soft knees, push the hips back",
+    "Bar slides down the thighs",
+    "Stop when the hamstrings are fully stretched"
+   ],
+   "summary": "Hamstrings and glutes loaded at long lengths.",
+   "lab": "romanian-deadlift"
+  },
+  {
+   "id": "deadlift",
+   "name": "Conventional Deadlift",
+   "aliases": [
+    "deadlift",
+    "peso muerto"
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "pattern": "hip_hinge",
+   "mechanic": "compound",
+   "level": "advanced",
+   "muscles": [
+    {
+     "target": "glute_max",
+     "role": "primary"
+    },
+    {
+     "target": "hamstrings",
+     "role": "primary"
+    },
+    {
+     "target": "erectors",
+     "role": "primary"
+    },
+    {
+     "target": "vasti",
+     "role": "secondary"
+    },
+    {
+     "target": "adductors",
+     "role": "secondary"
+    },
+    {
+     "target": "traps_upper",
+     "role": "secondary"
+    },
+    {
+     "target": "lats",
+     "role": "secondary"
+    },
+    {
+     "target": "forearm_flexors",
+     "role": "secondary"
+    },
+    {
+     "target": "rectus_abdominis",
+     "role": "stabilizer"
+    },
+    {
+     "target": "quadratus_lumborum",
+     "role": "stabilizer"
+    }
+   ],
+   "cues": [
+    "Bar over mid-foot",
+    "Push the floor away, then drive the hips through"
+   ],
+   "summary": "Whole posterior chain under heavy load.",
+   "lab": null
+  },
+  {
+   "id": "good-morning",
+   "name": "Good Morning",
+   "aliases": [],
+   "equipment": [
+    "barbell"
+   ],
+   "pattern": "hip_hinge",
+   "mechanic": "compound",
+   "level": "advanced",
+   "muscles": [
+    {
+     "target": "hamstrings",
+     "role": "primary"
+    },
+    {
+     "target": "erectors",
+     "role": "primary"
+    },
+    {
+     "target": "glute_max",
+     "role": "primary"
+    }
+   ],
+   "cues": [
+    "Bar on the upper back, hinge with soft knees"
+   ],
+   "summary": "Hinge with the load far from the hips.",
+   "lab": null
+  },
+  {
+   "id": "hip-thrust",
+   "name": "Barbell Hip Thrust",
+   "aliases": [
+    "hip thrust"
+   ],
+   "equipment": [
+    "barbell",
+    "bench"
+   ],
+   "pattern": "hip_extension",
+   "mechanic": "compound",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "glute_max",
+     "role": "primary"
+    },
+    {
+     "target": "hamstrings",
+     "role": "secondary"
+    },
+    {
+     "target": "vasti",
+     "role": "secondary"
+    },
+    {
+     "target": "glute_med",
+     "role": "secondary"
+    },
+    {
+     "target": "adductors",
+     "role": "secondary"
+    },
+    {
+     "target": "erectors",
+     "role": "stabilizer"
+    }
+   ],
+   "cues": [
+    "Shoulders on the bench, chin tucked",
+    "Lock out with a posterior pelvic tilt"
+   ],
+   "summary": "Glute max peaks at full hip extension.",
+   "lab": "hip-thrust"
+  },
+  {
+   "id": "kettlebell-swing",
+   "name": "Kettlebell Swing",
+   "aliases": [],
+   "equipment": [
+    "kettlebell"
+   ],
+   "pattern": "hip_hinge",
+   "mechanic": "compound",
+   "level": "intermediate",
+   "muscles": [
+    {
+     "target": "glute_max",
+     "role": "primary"
+    },
+    {
+     "target": "hamstrings",
+     "role": "primary"
+    },
+    {
+     "target": "erectors",
+     "role": "secondary"
+    },
+    {
+     "target": "rectus_abdominis",
+     "role": "stabilizer"
+    },
+    {
+     "target": "forearm_flexors",
+     "role": "stabilizer"
+    },
+    {
+     "target": "delt_front",
+     "role": "stabilizer"
+    }
+   ],
+   "cues": [
+    "Hike the bell back, snap the hips"
+   ],
+   "summary": "Explosive hip extension.",
+   "lab": null
+  },
+  {
+   "id": "seated-leg-curl",
+   "name": "Seated Leg Curl",
+   "aliases": [],
+   "equipment": [
+    "machine"
+   ],
+   "pattern": "knee_flexion",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "hamstrings",
+     "role": "primary"
+    },
+    {
+     "target": "gastrocnemius",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Lean forward to stretch the hamstrings more"
+   ],
+   "summary": "Trains the hamstrings at long lengths; grew them more than lying curls in a 2021 trial.",
+   "lab": null
+  },
+  {
+   "id": "lying-leg-curl",
+   "name": "Lying Leg Curl",
+   "aliases": [],
+   "equipment": [
+    "machine"
+   ],
+   "pattern": "knee_flexion",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "hamstrings",
+     "role": "primary"
+    },
+    {
+     "target": "gastrocnemius",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Hips pinned down"
+   ],
+   "summary": "Knee-flexion work with the hip extended.",
+   "lab": null
+  },
+  {
+   "id": "nordic-curl",
+   "name": "Nordic Curl",
+   "aliases": [],
+   "equipment": [
+    "bodyweight"
+   ],
+   "pattern": "knee_flexion",
+   "mechanic": "isolation",
+   "level": "advanced",
+   "muscles": [
+    {
+     "target": "hamstrings",
+     "role": "primary"
+    },
+    {
+     "target": "gastrocnemius",
+     "role": "secondary"
+    },
+    {
+     "target": "glute_max",
+     "role": "stabilizer"
+    }
+   ],
+   "cues": [
+    "Lower as slowly as you can"
+   ],
+   "summary": "Very hard eccentric hamstring work.",
+   "lab": null
+  },
+  {
+   "id": "cable-hip-abduction",
+   "name": "Cable Hip Abduction",
+   "aliases": [],
+   "equipment": [
+    "cable"
+   ],
+   "pattern": "hip_abduction",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "glute_med",
+     "role": "primary"
+    },
+    {
+     "target": "glute_max",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Slight forward lean, lead with the heel"
+   ],
+   "summary": "Direct glute medius work.",
+   "lab": null
+  },
+  {
+   "id": "hip-adduction-machine",
+   "name": "Hip Adduction Machine",
+   "aliases": [],
+   "equipment": [
+    "machine"
+   ],
+   "pattern": "hip_adduction",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "adductors",
+     "role": "primary"
+    }
+   ],
+   "cues": [
+    "Open wide, squeeze in"
+   ],
+   "summary": "Direct adductor work.",
+   "lab": null
+  },
+  {
+   "id": "standing-calf-raise",
+   "name": "Standing Calf Raise",
+   "aliases": [
+    "calf raise"
+   ],
+   "equipment": [
+    "machine"
+   ],
+   "pattern": "plantar_flexion",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "gastrocnemius",
+     "role": "primary"
+    },
+    {
+     "target": "soleus",
+     "role": "primary"
+    },
+    {
+     "target": "deep_calf",
+     "role": "secondary"
+    },
+    {
+     "target": "fibularis",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Full stretch at the bottom, pause"
+   ],
+   "summary": "Straight knee: gastrocnemius plus soleus.",
+   "lab": null
+  },
+  {
+   "id": "seated-calf-raise",
+   "name": "Seated Calf Raise",
+   "aliases": [],
+   "equipment": [
+    "machine"
+   ],
+   "pattern": "plantar_flexion",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "soleus",
+     "role": "primary"
+    },
+    {
+     "target": "gastrocnemius",
+     "role": "secondary"
+    },
+    {
+     "target": "deep_calf",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Knees bent 90°"
+   ],
+   "summary": "Bent knee shifts work to the soleus.",
+   "lab": null
+  },
+  {
+   "id": "tibialis-raise",
+   "name": "Tibialis Raise",
+   "aliases": [],
+   "equipment": [
+    "bodyweight"
+   ],
+   "pattern": "dorsiflexion",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "tibialis_anterior",
+     "role": "primary"
+    }
+   ],
+   "cues": [
+    "Back against a wall, lift the toes"
+   ],
+   "summary": "Shin strength for the ankles and knees.",
+   "lab": null
+  },
+  {
+   "id": "neck-curl",
+   "name": "Plate Neck Curl",
+   "aliases": [],
+   "equipment": [
+    "plate",
+    "bench"
+   ],
+   "pattern": "neck_flexion",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "neck_flexors",
+     "role": "primary"
+    }
+   ],
+   "cues": [
+    "Light load, slow range"
+   ],
+   "summary": "Direct neck-flexor training.",
+   "lab": null
+  },
+  {
+   "id": "neck-extension",
+   "name": "Prone Neck Extension",
+   "aliases": [],
+   "equipment": [
+    "plate",
+    "bench"
+   ],
+   "pattern": "neck_extension",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "neck_extensors",
+     "role": "primary"
+    },
+    {
+     "target": "traps_upper",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Light load, chin tucked"
+   ],
+   "summary": "Direct neck-extensor training.",
+   "lab": null
+  },
+  {
+   "id": "hanging-knee-raise",
+   "name": "Hanging Knee Raise",
+   "aliases": [],
+   "equipment": [
+    "pull_up_bar"
+   ],
+   "pattern": "hip_flexion",
+   "mechanic": "compound",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "hip_flexors",
+     "role": "primary"
+    },
+    {
+     "target": "rectus_abdominis",
+     "role": "secondary"
+    },
+    {
+     "target": "forearm_flexors",
+     "role": "stabilizer"
+    }
+   ],
+   "cues": [
+    "Knees to chest, no swing"
+   ],
+   "summary": "Easier version of the leg raise.",
+   "lab": null
+  }
+ ],
+ "labs": [
+  {
+   "id": "overhead-press",
+   "axisLabel": "Shoulder elevation",
+   "unit": "°",
+   "phases": [
+    {
+     "id": "start",
+     "name": "Start",
+     "start": 0,
+     "end": 30,
+     "focus": 15,
+     "caption": "Bar at the chin",
+     "notes": [
+      {
+       "target": "delt_front",
+       "text": "initiates the press through shoulder flexion."
+      },
+      {
+       "target": "pec_upper",
+       "text": "assists the first degrees of flexion."
+      },
+      {
+       "target": "delt_side",
+       "text": "is barely involved yet."
+      },
+      {
+       "target": "triceps_short",
+       "text": "are quiet; the elbow is still bent."
+      }
+     ]
+    },
+    {
+     "id": "press",
+     "name": "Press",
+     "start": 30,
+     "end": 120,
+     "focus": 75,
+     "caption": "Passing the forehead",
+     "notes": [
+      {
+       "target": "delt_front",
+       "text": "hits its peak drive."
+      },
+      {
+       "target": "delt_side",
+       "text": "climbs fast as the arm rises."
+      },
+      {
+       "target": "triceps_short",
+       "text": "start extending the elbow."
+      },
+      {
+       "target": "pec_upper",
+       "text": "gives a moderate assist."
+      }
+     ]
+    },
+    {
+     "id": "lockout",
+     "name": "Lockout",
+     "start": 120,
+     "end": 180,
+     "focus": 150,
+     "caption": "Biceps by the ears",
+     "notes": [
+      {
+       "target": "delt_side",
+       "text": "finishes elevation and holds the bar."
+      },
+      {
+       "target": "triceps_short",
+       "text": "lock out the elbows."
+      },
+      {
+       "target": "delt_front",
+       "text": "stays on to stabilise overhead."
+      },
+      {
+       "target": "serratus",
+       "text": "and the traps rotate the shoulder blades upward."
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "x": [
+     0,
+     30,
+     60,
+     90,
+     120,
+     150,
+     180
+    ],
+    "series": [
+     {
+      "target": "delt_front",
+      "values": [
+       32,
+       70,
+       86,
+       85,
+       78,
+       70,
+       63
+      ]
+     },
+     {
+      "target": "delt_side",
+      "values": [
+       10,
+       18,
+       35,
+       55,
+       70,
+       78,
+       79
+      ]
+     },
+     {
+      "target": "triceps_short",
+      "values": [
+       8,
+       15,
+       25,
+       33,
+       45,
+       56,
+       62
+      ]
+     },
+     {
+      "target": "pec_upper",
+      "values": [
+       22,
+       20,
+       18,
+       17,
+       16,
+       17,
+       18
+      ]
+     },
+     {
+      "target": "traps_upper",
+      "values": [
+       9,
+       12,
+       14,
+       17,
+       21,
+       25,
+       30
+      ]
+     },
+     {
+      "target": "serratus",
+      "values": [
+       8,
+       10,
+       13,
+       16,
+       21,
+       26,
+       31
+      ]
+     },
+     {
+      "target": "delt_rear",
+      "values": [
+       12,
+       13,
+       14,
+       14,
+       14,
+       14,
+       13
+      ]
+     }
+    ],
+    "method": "synthesised",
+    "confidence": "moderate"
+   },
+   "share": [
+    {
+     "target": "delt_front",
+     "low": 40,
+     "high": 50
+    },
+    {
+     "target": "delt_side",
+     "low": 30,
+     "high": 40
+    },
+    {
+     "target": "triceps_short",
+     "low": 10,
+     "high": 20
+    },
+    {
+     "target": "pec_upper",
+     "low": 5,
+     "high": 10
+    },
+    {
+     "target": "traps_upper",
+     "low": 3,
+     "high": 6
+    },
+    {
+     "target": "serratus",
+     "low": 2,
+     "high": 5
+    },
+    {
+     "target": "delt_rear",
+     "low": 0,
+     "high": 5
+    }
+   ],
+   "shareConfidence": "low",
+   "evidence": {
+    "grade": "B",
+    "studies": [
+     "saeterbakken-2013",
+     "coratella-2022"
+    ],
+    "summary": "Deltoid EMG is high throughout the press. Dumbbells raise front-delt activity, the standing barbell raises triceps activity, and pressing behind the neck shifts work to the side and rear delts."
+   }
+  },
+  {
+   "id": "bench-press",
+   "axisLabel": "Rep progress",
+   "unit": "%",
+   "phases": [
+    {
+     "id": "bottom",
+     "name": "Bottom",
+     "start": 0,
+     "end": 25,
+     "focus": 10,
+     "caption": "Bar on the chest",
+     "notes": [
+      {
+       "target": "pec_mid",
+       "text": "is stretched and drives the first push."
+      },
+      {
+       "target": "delt_front",
+       "text": "helps move the arm forward."
+      },
+      {
+       "target": "triceps_short",
+       "text": "are still low."
+      }
+     ]
+    },
+    {
+     "id": "drive",
+     "name": "Drive",
+     "start": 25,
+     "end": 70,
+     "focus": 45,
+     "caption": "Mid-press",
+     "notes": [
+      {
+       "target": "pec_mid",
+       "text": "stays near its peak."
+      },
+      {
+       "target": "triceps_short",
+       "text": "ramp up as the elbows open."
+      },
+      {
+       "target": "pec_upper",
+       "text": "assists, more with an incline."
+      }
+     ]
+    },
+    {
+     "id": "lockout",
+     "name": "Lockout",
+     "start": 70,
+     "end": 100,
+     "focus": 88,
+     "caption": "Arms straight",
+     "notes": [
+      {
+       "target": "triceps_short",
+       "text": "peak to lock the elbows."
+      },
+      {
+       "target": "serratus",
+       "text": "protracts the shoulder blades a little."
+      },
+      {
+       "target": "pec_mid",
+       "text": "tapers off."
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "x": [
+     0,
+     20,
+     40,
+     60,
+     80,
+     100
+    ],
+    "series": [
+     {
+      "target": "pec_mid",
+      "values": [
+       80,
+       88,
+       82,
+       70,
+       55,
+       40
+      ]
+     },
+     {
+      "target": "pec_upper",
+      "values": [
+       50,
+       55,
+       52,
+       45,
+       38,
+       30
+      ]
+     },
+     {
+      "target": "delt_front",
+      "values": [
+       55,
+       62,
+       60,
+       55,
+       48,
+       40
+      ]
+     },
+     {
+      "target": "triceps_short",
+      "values": [
+       30,
+       40,
+       55,
+       70,
+       82,
+       85
+      ]
+     },
+     {
+      "target": "triceps_long",
+      "values": [
+       20,
+       28,
+       38,
+       48,
+       55,
+       58
+      ]
+     },
+     {
+      "target": "serratus",
+      "values": [
+       15,
+       18,
+       22,
+       26,
+       32,
+       38
+      ]
+     }
+    ],
+    "method": "synthesised",
+    "confidence": "moderate"
+   },
+   "share": [
+    {
+     "target": "pec_mid",
+     "low": 35,
+     "high": 45
+    },
+    {
+     "target": "delt_front",
+     "low": 15,
+     "high": 25
+    },
+    {
+     "target": "triceps_short",
+     "low": 15,
+     "high": 25
+    },
+    {
+     "target": "pec_upper",
+     "low": 10,
+     "high": 15
+    },
+    {
+     "target": "triceps_long",
+     "low": 5,
+     "high": 10
+    }
+   ],
+   "shareConfidence": "low",
+   "evidence": {
+    "grade": "B",
+    "studies": [
+     "lauver-2016",
+     "rodriguez-ridao-2020"
+    ],
+    "summary": "Flat pressing drives the sternocostal chest hardest. Around 30° of incline shifts activity toward the upper chest; steeper inclines hand more of the lift to the front delt."
+   }
+  },
+  {
+   "id": "back-squat",
+   "axisLabel": "Rep progress (hole → standing)",
+   "unit": "%",
+   "phases": [
+    {
+     "id": "hole",
+     "name": "Hole",
+     "start": 0,
+     "end": 30,
+     "focus": 10,
+     "caption": "Deepest point",
+     "notes": [
+      {
+       "target": "vasti",
+       "text": "are at their longest and working hard."
+      },
+      {
+       "target": "glute_max",
+       "text": "and adductor magnus drive the hips out of the hole."
+      },
+      {
+       "target": "erectors",
+       "text": "hold the torso angle."
+      }
+     ]
+    },
+    {
+     "id": "drive",
+     "name": "Drive",
+     "start": 30,
+     "end": 70,
+     "focus": 50,
+     "caption": "Through the sticking point",
+     "notes": [
+      {
+       "target": "vasti",
+       "text": "carry most of the load."
+      },
+      {
+       "target": "glute_max",
+       "text": "keeps extending the hip."
+      },
+      {
+       "target": "adductors",
+       "text": "taper as the hip opens."
+      }
+     ]
+    },
+    {
+     "id": "lockout",
+     "name": "Lockout",
+     "start": 70,
+     "end": 100,
+     "focus": 90,
+     "caption": "Standing tall",
+     "notes": [
+      {
+       "target": "glute_max",
+       "text": "finishes hip extension."
+      },
+      {
+       "target": "vasti",
+       "text": "drop off as the knee straightens."
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "x": [
+     0,
+     20,
+     40,
+     60,
+     80,
+     100
+    ],
+    "series": [
+     {
+      "target": "vasti",
+      "values": [
+       85,
+       90,
+       82,
+       68,
+       50,
+       30
+      ]
+     },
+     {
+      "target": "glute_max",
+      "values": [
+       60,
+       65,
+       55,
+       45,
+       38,
+       30
+      ]
+     },
+     {
+      "target": "adductors",
+      "values": [
+       55,
+       58,
+       50,
+       40,
+       30,
+       20
+      ]
+     },
+     {
+      "target": "rectus_femoris",
+      "values": [
+       45,
+       50,
+       48,
+       42,
+       35,
+       25
+      ]
+     },
+     {
+      "target": "erectors",
+      "values": [
+       50,
+       52,
+       50,
+       45,
+       40,
+       35
+      ]
+     },
+     {
+      "target": "hamstrings",
+      "values": [
+       20,
+       25,
+       28,
+       26,
+       22,
+       15
+      ]
+     }
+    ],
+    "method": "synthesised",
+    "confidence": "moderate"
+   },
+   "share": [
+    {
+     "target": "vasti",
+     "low": 35,
+     "high": 45
+    },
+    {
+     "target": "glute_max",
+     "low": 20,
+     "high": 30
+    },
+    {
+     "target": "adductors",
+     "low": 15,
+     "high": 25
+    },
+    {
+     "target": "rectus_femoris",
+     "low": 5,
+     "high": 10
+    },
+    {
+     "target": "erectors",
+     "low": 5,
+     "high": 10
+    }
+   ],
+   "shareConfidence": "low",
+   "evidence": {
+    "grade": "B",
+    "studies": [
+     "caterisano-2002",
+     "plotkin-2023",
+     "contreras-2015"
+    ],
+    "summary": "Deeper squats raise glute max involvement. Over 9 weeks, squats and hip thrusts grew the glutes similarly, while squats grew the quads and adductors more."
+   }
+  },
+  {
+   "id": "romanian-deadlift",
+   "axisLabel": "Rep progress (stretch → standing)",
+   "unit": "%",
+   "phases": [
+    {
+     "id": "stretch",
+     "name": "Stretch",
+     "start": 0,
+     "end": 30,
+     "focus": 10,
+     "caption": "Bar below the knees",
+     "notes": [
+      {
+       "target": "hamstrings",
+       "text": "are at their longest and most loaded."
+      },
+      {
+       "target": "erectors",
+       "text": "hold the spine neutral."
+      },
+      {
+       "target": "adductors",
+       "text": "help start hip extension."
+      }
+     ]
+    },
+    {
+     "id": "drive",
+     "name": "Drive",
+     "start": 30,
+     "end": 75,
+     "focus": 55,
+     "caption": "Hips moving forward",
+     "notes": [
+      {
+       "target": "glute_max",
+       "text": "take over as the hip opens."
+      },
+      {
+       "target": "hamstrings",
+       "text": "keep pulling the pelvis back."
+      }
+     ]
+    },
+    {
+     "id": "lockout",
+     "name": "Lockout",
+     "start": 75,
+     "end": 100,
+     "focus": 90,
+     "caption": "Standing",
+     "notes": [
+      {
+       "target": "glute_max",
+       "text": "finishes hip extension."
+      },
+      {
+       "target": "forearm_flexors",
+       "text": "still hold the bar."
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "x": [
+     0,
+     20,
+     40,
+     60,
+     80,
+     100
+    ],
+    "series": [
+     {
+      "target": "hamstrings",
+      "values": [
+       78,
+       85,
+       80,
+       65,
+       48,
+       30
+      ]
+     },
+     {
+      "target": "glute_max",
+      "values": [
+       45,
+       60,
+       72,
+       75,
+       65,
+       50
+      ]
+     },
+     {
+      "target": "erectors",
+      "values": [
+       70,
+       72,
+       70,
+       65,
+       55,
+       40
+      ]
+     },
+     {
+      "target": "adductors",
+      "values": [
+       50,
+       52,
+       45,
+       35,
+       25,
+       15
+      ]
+     },
+     {
+      "target": "forearm_flexors",
+      "values": [
+       60,
+       60,
+       60,
+       58,
+       58,
+       56
+      ]
+     },
+     {
+      "target": "traps_upper",
+      "values": [
+       28,
+       30,
+       30,
+       32,
+       34,
+       36
+      ]
+     }
+    ],
+    "method": "synthesised",
+    "confidence": "low"
+   },
+   "share": [
+    {
+     "target": "hamstrings",
+     "low": 35,
+     "high": 45
+    },
+    {
+     "target": "glute_max",
+     "low": 25,
+     "high": 35
+    },
+    {
+     "target": "erectors",
+     "low": 15,
+     "high": 20
+    },
+    {
+     "target": "adductors",
+     "low": 5,
+     "high": 10
+    }
+   ],
+   "shareConfidence": "low",
+   "evidence": {
+    "grade": "C",
+    "studies": [
+     "maeo-2021"
+    ],
+    "summary": "Direct EMG data for the RDL is thin, so this curve is built from hinge biomechanics. The key training finding: hamstrings loaded at long lengths (as here) grew more than when trained short."
+   }
+  },
+  {
+   "id": "pull-up",
+   "axisLabel": "Rep progress (hang → chin over bar)",
+   "unit": "%",
+   "phases": [
+    {
+     "id": "hang",
+     "name": "Hang",
+     "start": 0,
+     "end": 25,
+     "focus": 8,
+     "caption": "Dead hang",
+     "notes": [
+      {
+       "target": "traps_lower",
+       "text": "pull the shoulder blades down first."
+      },
+      {
+       "target": "lats",
+       "text": "start the pull from full stretch."
+      }
+     ]
+    },
+    {
+     "id": "pull",
+     "name": "Pull",
+     "start": 25,
+     "end": 75,
+     "focus": 50,
+     "caption": "Elbows driving down",
+     "notes": [
+      {
+       "target": "lats",
+       "text": "reach peak drive."
+      },
+      {
+       "target": "teres_major",
+       "text": "works with the lats."
+      },
+      {
+       "target": "biceps",
+       "text": "ramp up as the elbows bend."
+      }
+     ]
+    },
+    {
+     "id": "top",
+     "name": "Top",
+     "start": 75,
+     "end": 100,
+     "focus": 90,
+     "caption": "Chin over the bar",
+     "notes": [
+      {
+       "target": "biceps",
+       "text": "and brachialis finish the elbow bend."
+      },
+      {
+       "target": "rhomboids",
+       "text": "squeeze the shoulder blades together."
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "x": [
+     0,
+     20,
+     40,
+     60,
+     80,
+     100
+    ],
+    "series": [
+     {
+      "target": "lats",
+      "values": [
+       55,
+       75,
+       85,
+       80,
+       70,
+       60
+      ]
+     },
+     {
+      "target": "teres_major",
+      "values": [
+       45,
+       60,
+       68,
+       64,
+       55,
+       48
+      ]
+     },
+     {
+      "target": "biceps",
+      "values": [
+       25,
+       40,
+       55,
+       68,
+       75,
+       78
+      ]
+     },
+     {
+      "target": "brachialis",
+      "values": [
+       30,
+       45,
+       58,
+       65,
+       70,
+       72
+      ]
+     },
+     {
+      "target": "traps_lower",
+      "values": [
+       50,
+       55,
+       50,
+       45,
+       42,
+       40
+      ]
+     },
+     {
+      "target": "rhomboids",
+      "values": [
+       30,
+       40,
+       50,
+       58,
+       65,
+       70
+      ]
+     }
+    ],
+    "method": "synthesised",
+    "confidence": "moderate"
+   },
+   "share": [
+    {
+     "target": "lats",
+     "low": 35,
+     "high": 45
+    },
+    {
+     "target": "biceps",
+     "low": 12,
+     "high": 18
+    },
+    {
+     "target": "teres_major",
+     "low": 8,
+     "high": 12
+    },
+    {
+     "target": "brachialis",
+     "low": 8,
+     "high": 12
+    },
+    {
+     "target": "rhomboids",
+     "low": 5,
+     "high": 10
+    },
+    {
+     "target": "traps_lower",
+     "low": 5,
+     "high": 10
+    }
+   ],
+   "shareConfidence": "low",
+   "evidence": {
+    "grade": "B",
+    "studies": [
+     "youdas-2010",
+     "andersen-2014"
+    ],
+    "summary": "The lats are highly active in every pull-up variant; a supinated (chin-up) grip adds biceps. Grip width changes lat activation only modestly."
+   }
+  },
+  {
+   "id": "hip-thrust",
+   "axisLabel": "Rep progress (bottom → lockout)",
+   "unit": "%",
+   "phases": [
+    {
+     "id": "bottom",
+     "name": "Bottom",
+     "start": 0,
+     "end": 30,
+     "focus": 10,
+     "caption": "Hips down",
+     "notes": [
+      {
+       "target": "vasti",
+       "text": "hold the knee angle."
+      },
+      {
+       "target": "glute_max",
+       "text": "starts the drive."
+      }
+     ]
+    },
+    {
+     "id": "drive",
+     "name": "Drive",
+     "start": 30,
+     "end": 70,
+     "focus": 50,
+     "caption": "Hips rising",
+     "notes": [
+      {
+       "target": "glute_max",
+       "text": "climbs steeply."
+      },
+      {
+       "target": "glute_med",
+       "text": "keeps the knees from caving."
+      }
+     ]
+    },
+    {
+     "id": "lockout",
+     "name": "Lockout",
+     "start": 70,
+     "end": 100,
+     "focus": 92,
+     "caption": "Full hip extension",
+     "notes": [
+      {
+       "target": "glute_max",
+       "text": "peaks, short and fully contracted."
+      },
+      {
+       "target": "hamstrings",
+       "text": "assist hip extension."
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "x": [
+     0,
+     20,
+     40,
+     60,
+     80,
+     100
+    ],
+    "series": [
+     {
+      "target": "glute_max",
+      "values": [
+       35,
+       50,
+       65,
+       80,
+       92,
+       95
+      ]
+     },
+     {
+      "target": "hamstrings",
+      "values": [
+       25,
+       30,
+       35,
+       38,
+       40,
+       40
+      ]
+     },
+     {
+      "target": "vasti",
+      "values": [
+       40,
+       42,
+       40,
+       35,
+       30,
+       28
+      ]
+     },
+     {
+      "target": "glute_med",
+      "values": [
+       25,
+       30,
+       38,
+       45,
+       50,
+       52
+      ]
+     },
+     {
+      "target": "adductors",
+      "values": [
+       25,
+       28,
+       30,
+       30,
+       28,
+       25
+      ]
+     },
+     {
+      "target": "erectors",
+      "values": [
+       30,
+       32,
+       35,
+       38,
+       40,
+       40
+      ]
+     }
+    ],
+    "method": "synthesised",
+    "confidence": "moderate"
+   },
+   "share": [
+    {
+     "target": "glute_max",
+     "low": 50,
+     "high": 60
+    },
+    {
+     "target": "hamstrings",
+     "low": 10,
+     "high": 15
+    },
+    {
+     "target": "vasti",
+     "low": 10,
+     "high": 15
+    },
+    {
+     "target": "glute_med",
+     "low": 5,
+     "high": 10
+    },
+    {
+     "target": "adductors",
+     "low": 5,
+     "high": 10
+    }
+   ],
+   "shareConfidence": "low",
+   "evidence": {
+    "grade": "B",
+    "studies": [
+     "contreras-2015",
+     "plotkin-2023"
+    ],
+    "summary": "Hip thrusts show higher glute EMG than squats, yet over 9 weeks both grew the glutes similarly. High activation alone does not guarantee more growth."
+   }
+  },
+  {
+   "id": "lateral-raise",
+   "axisLabel": "Shoulder abduction",
+   "unit": "°",
+   "phases": [
+    {
+     "id": "bottom",
+     "name": "Bottom",
+     "start": 0,
+     "end": 30,
+     "focus": 10,
+     "caption": "Arms at the sides",
+     "notes": [
+      {
+       "target": "rotator_cuff",
+       "text": "supraspinatus starts the motion."
+      },
+      {
+       "target": "delt_side",
+       "text": "takes over quickly."
+      }
+     ]
+    },
+    {
+     "id": "mid",
+     "name": "Mid",
+     "start": 30,
+     "end": 70,
+     "focus": 50,
+     "caption": "Halfway up",
+     "notes": [
+      {
+       "target": "delt_side",
+       "text": "climbs toward its peak."
+      },
+      {
+       "target": "delt_front",
+       "text": "assists, more with a forward arc."
+      }
+     ]
+    },
+    {
+     "id": "top",
+     "name": "Top",
+     "start": 70,
+     "end": 100,
+     "focus": 90,
+     "caption": "Shoulder height",
+     "notes": [
+      {
+       "target": "delt_side",
+       "text": "peaks."
+      },
+      {
+       "target": "traps_upper",
+       "text": "and serratus rotate the shoulder blade for the last degrees."
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "x": [
+     0,
+     20,
+     40,
+     60,
+     80,
+     100
+    ],
+    "series": [
+     {
+      "target": "delt_side",
+      "values": [
+       30,
+       50,
+       70,
+       85,
+       92,
+       95
+      ]
+     },
+     {
+      "target": "delt_front",
+      "values": [
+       20,
+       28,
+       35,
+       40,
+       42,
+       45
+      ]
+     },
+     {
+      "target": "delt_rear",
+      "values": [
+       15,
+       20,
+       25,
+       30,
+       32,
+       34
+      ]
+     },
+     {
+      "target": "traps_upper",
+      "values": [
+       10,
+       18,
+       28,
+       40,
+       55,
+       65
+      ]
+     },
+     {
+      "target": "serratus",
+      "values": [
+       10,
+       15,
+       22,
+       30,
+       38,
+       45
+      ]
+     },
+     {
+      "target": "rotator_cuff",
+      "values": [
+       40,
+       45,
+       45,
+       42,
+       40,
+       38
+      ]
+     }
+    ],
+    "method": "synthesised",
+    "confidence": "low"
+   },
+   "share": [
+    {
+     "target": "delt_side",
+     "low": 45,
+     "high": 55
+    },
+    {
+     "target": "traps_upper",
+     "low": 10,
+     "high": 20
+    },
+    {
+     "target": "delt_front",
+     "low": 10,
+     "high": 15
+    },
+    {
+     "target": "rotator_cuff",
+     "low": 10,
+     "high": 15
+    },
+    {
+     "target": "serratus",
+     "low": 5,
+     "high": 10
+    },
+    {
+     "target": "delt_rear",
+     "low": 5,
+     "high": 8
+    }
+   ],
+   "shareConfidence": "low",
+   "evidence": {
+    "grade": "C",
+    "studies": [],
+    "summary": "Built from shoulder-abduction mechanics: the side delt dominates, and upper traps and serratus rise near the top as the shoulder blade rotates. No single trial isolates this curve."
+   }
+  }
+ ],
+ "studies": [
+  {
+   "id": "saeterbakken-2013",
+   "authors": "Saeterbakken AH, Fimland MS",
+   "year": 2013,
+   "title": "Effects of body position and loading modality on muscle activity and strength in shoulder presses",
+   "journal": "Journal of Strength and Conditioning Research",
+   "design": "Crossover EMG + 1RM, 15 trained men",
+   "finding": "Dumbbells raised front-delt EMG versus the barbell; the standing barbell press raised triceps EMG."
+  },
+  {
+   "id": "coratella-2022",
+   "authors": "Coratella G, Tornatore G, Longo S, et al.",
+   "year": 2022,
+   "title": "Front vs back and barbell vs machine overhead press: an electromyographic analysis and implications for resistance training",
+   "journal": "Frontiers in Physiology",
+   "design": "EMG, competitive bodybuilders",
+   "finding": "Free-barbell presses excited the deltoids more than a machine; behind-the-neck shifted work to the side and rear delts."
+  },
+  {
+   "id": "lauver-2016",
+   "authors": "Lauver JD, Cayot TE, Scheuermann BW",
+   "year": 2016,
+   "title": "Influence of bench angle on upper extremity muscular activation during bench press exercise",
+   "journal": "European Journal of Sport Science",
+   "design": "EMG across bench angles",
+   "finding": "Moderate inclines increased clavicular-head activity; steeper inclines raised anterior-deltoid involvement."
+  },
+  {
+   "id": "rodriguez-ridao-2020",
+   "authors": "Rodríguez-Ridao D, Antequera-Vique JA, Martín-Fuentes I, Muyor JM",
+   "year": 2020,
+   "title": "Effect of Five Bench Inclinations on the Electromyographic Activity of the Pectoralis Major, Anterior Deltoid, and Triceps Brachii during the Bench Press Exercise",
+   "journal": "International Journal of Environmental Research and Public Health",
+   "design": "EMG at 0–60° inclines",
+   "finding": "Around 30° maximised upper-chest activity; higher angles shifted work to the front delt."
+  },
+  {
+   "id": "caterisano-2002",
+   "authors": "Caterisano A, Moss RF, Pellinger TK, et al.",
+   "year": 2002,
+   "title": "The effect of back squat depth on the EMG activity of 4 superficial hip and thigh muscles",
+   "journal": "Journal of Strength and Conditioning Research",
+   "design": "EMG at partial, parallel and full depth",
+   "finding": "Gluteus maximus contributed more as squat depth increased."
+  },
+  {
+   "id": "contreras-2015",
+   "authors": "Contreras B, Vigotsky AD, Schoenfeld BJ, Beardsley C, Cronin J",
+   "year": 2015,
+   "title": "A Comparison of Gluteus Maximus, Biceps Femoris, and Vastus Lateralis Electromyographic Activity in the Back Squat and Barbell Hip Thrust Exercises",
+   "journal": "Journal of Applied Biomechanics",
+   "design": "EMG, trained women",
+   "finding": "The hip thrust produced higher glute max and biceps femoris EMG than the back squat."
+  },
+  {
+   "id": "plotkin-2023",
+   "authors": "Plotkin DL, Rodas MA, Vigotsky AD, et al.",
+   "year": 2023,
+   "title": "Hip thrust and back squat training elicit similar gluteus muscle hypertrophy and transfer similarly to the deadlift",
+   "journal": "Frontiers in Physiology",
+   "design": "9-week randomised training study",
+   "finding": "Despite higher hip-thrust EMG, glute growth was similar; squats grew the quads and adductors more."
+  },
+  {
+   "id": "maeo-2021",
+   "authors": "Maeo S, Huang M, Wu Y, et al.",
+   "year": 2021,
+   "title": "Greater Hamstrings Muscle Hypertrophy but Similar Damage Protection after Training at Long versus Short Muscle Lengths",
+   "journal": "Medicine & Science in Sports & Exercise",
+   "design": "12-week within-subject trial",
+   "finding": "Seated leg curls (hamstrings long) produced more hamstring growth than lying leg curls."
+  },
+  {
+   "id": "maeo-2023",
+   "authors": "Maeo S, Wu Y, Huang M, et al.",
+   "year": 2023,
+   "title": "Triceps brachii hypertrophy is substantially greater after elbow extension training performed in the overhead versus neutral arm position",
+   "journal": "European Journal of Sport Science",
+   "design": "12-week within-subject trial",
+   "finding": "Overhead extensions grew the triceps, especially the long head, more than pushdowns."
+  },
+  {
+   "id": "youdas-2010",
+   "authors": "Youdas JW, Amundson CL, Cicero KS, et al.",
+   "year": 2010,
+   "title": "Surface electromyographic activation patterns and elbow joint motion during a pull-up, chin-up, or perfect-pullup rotational exercise",
+   "journal": "Journal of Strength and Conditioning Research",
+   "design": "EMG across pull-up variants",
+   "finding": "Lats were highly active in all variants; the chin-up recruited the biceps more."
+  },
+  {
+   "id": "andersen-2014",
+   "authors": "Andersen V, Fimland MS, Wiik E, Skoglund A, Saeterbakken AH",
+   "year": 2014,
+   "title": "Effects of grip width on muscle strength and activation in the lat pull-down",
+   "journal": "Journal of Strength and Conditioning Research",
+   "design": "EMG + strength across grip widths",
+   "finding": "Grip width changed lat activation only modestly; medium and wide grips were similar."
+  },
+  {
+   "id": "schoenfeld-2017",
+   "authors": "Schoenfeld BJ, Ogborn D, Krieger JW",
+   "year": 2017,
+   "title": "Dose-response relationship between weekly resistance training volume and increases in muscle mass: A systematic review and meta-analysis",
+   "journal": "Journal of Sports Sciences",
+   "design": "Meta-analysis",
+   "finding": "More weekly sets were associated with more growth; 10+ sets per muscle per week outperformed lower volumes."
+  },
+  {
+   "id": "pedrosa-2022",
+   "authors": "Pedrosa GF, Lima FV, Schoenfeld BJ, et al.",
+   "year": 2022,
+   "title": "Partial range of motion training elicits favorable improvements in muscular adaptations when carried out at long muscle lengths",
+   "journal": "European Journal of Sport Science",
+   "design": "Training study, knee extension",
+   "finding": "Partial reps at long quad lengths grew the quads as well as or better than full reps."
+  }
+ ]
+}

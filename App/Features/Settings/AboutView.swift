@@ -39,7 +39,8 @@ struct AboutView: View {
                     Link("Z-Anatomy", destination: URL(string: "https://github.com/Z-Anatomy/Models-of-human-anatomy")!)
                     Link("BodyParts3D", destination: URL(string: "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html")!)
                     Text("Muscle definitions are adapted from Wikipedia (CC BY-SA 3.0) via Z-Anatomy.")
-                    Text("The athlete's body and head are built from the MakeHuman base mesh (CC0). Fine skin detail is derived from Microsoft Rocketbox (MIT licence, © 2020 Microsoft).")
+                    Text("The athlete’s body uses the MakeHuman base mesh (CC0). The head adapts the Infinite 3D Head Scan by Lee Perry-Smith (CC BY 3.0). Body skin detail incorporates the head scan and textures from Microsoft Rocketbox (MIT licence, © 2020 Microsoft).")
+                    Link("Infinite head scan and attribution", destination: URL(string: "https://github.com/mrdoob/three.js/tree/r180/examples/models/gltf/LeePerrySmith")!)
                     Link("Microsoft Rocketbox", destination: URL(string: "https://github.com/microsoft/Microsoft-Rocketbox")!)
                 }
                 .font(.system(size: 14))

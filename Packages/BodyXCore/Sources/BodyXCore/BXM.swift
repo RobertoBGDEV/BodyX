@@ -48,6 +48,17 @@ public struct BXMHeader: Codable, Sendable {
     public var version: Int
     public var bounds: Bounds
     public var meshes: [Mesh]
+    public struct SurfaceAtlas: Codable, Sendable {
+        public struct Region: Codable, Sendable {
+            public var id: String?
+            public var target: String?
+        }
+        public var regions: [Region]
+        public var rows: Int
+        public var distanceScale: Float
+        public var version: Int?
+    }
+    public var obsidian: SurfaceAtlas?
     public var fibre: Fibre?
 }
 

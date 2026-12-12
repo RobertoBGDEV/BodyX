@@ -36,6 +36,7 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
     /// Skin patches opened by tapping in Anatomy mode.
     @Published private(set) var userCuts: Set<String> = []
     /// Anatomy mode: the whole skin off.
+    @Published var exerciseCutaway = false { didSet { applyVisibility() } }
     @Published var revealAll = false { didSet { applyVisibility() } }
     /// Skin patches opened for the current selection or exercise.
     private var focusCuts: Set<String> = []
@@ -62,6 +63,8 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
     private var indexById: [String: Int] = [:]
     private var picker: MeshPicker?
     private var materials: MaterialLibrary?
+    private var obsidian: ObsidianPalette?
+    private var mineralFinish = false
     private(set) var catalog: StructureIndex?
 
     private(set) var orbit = OrbitState.fullBody
@@ -175,7 +178,10 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
         guard !isLoaded else { return }
         let index = StructureIndex(catalog)
         self.catalog = index
-        let lib = MaterialLibrary()
+        mineralFinish = pack.header.obsidian != nil
+        obsidian = pack.header.obsidian.flatMap { ObsidianPalette(field: $0) }
+        arView.environment.background = .color(mineralFinish ? UIColor(hex: 0x121619) : Theme.uiBackground)
+        let lib = MaterialLibrary(photographic: !mineralFinish, athleticCast: (pack.header.obsidian?.version ?? 1) >= 2)
         materials = lib
         let meshes = pack.meshes
         let pickerTask = Task.detached(priority: .userInitiated) { MeshPicker(meshes: meshes) }
@@ -221,7 +227,10 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
     /// Removes the current sculpture so another model variant can be loaded.
     func unload() {
         for e in entities { e.removeFromParent() }
+        obsidian = nil
+        mineralFinish = false
         entities = []
+        exerciseCutaway = false
         structures = []
         submeshKinds = []
         hasSculptedHead = false
@@ -301,15 +310,23 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
 
     private func applyMaterials() {
         guard let lib = materials else { return }
+        let paletteChanged = obsidian?.update(tints) ?? false
         for i in entities.indices {
             guard let s = structures[i] else { continue }
             let tint = tints[s.id]
             let isBodySkin = s.tissue == .skin
             let key = (tint.map(MaterialLibrary.key) ?? "-") + (isBodySkin && greyBody ? "|grey" : "")
-            if appliedKeys[i] == key { continue }
+            if appliedKeys[i] == key && !(paletteChanged && s.isSkinPatch) { continue }
             appliedKeys[i] = key
             let kinds = submeshKinds[i]
             let mats: [RealityKit.Material] = kinds.map { kind in
+                if mineralFinish {
+                    if kind == "obsidian", let obsidian { return obsidian.material }
+                    if isBodySkin || s.tissue == .eye { return lib.material(kind: kind) }
+                    if let tint { return lib.material(kind: kind, tint: tint) }
+                    let neutral: UInt32 = kind == "bone" ? 0x777D81 : kind == "muscle" ? 0x383C40 : 0x555A5C
+                    return lib.material(kind: "mineral", tint: UIColor(hex: neutral))
+                }
                 if isBodySkin {
                     if greyBody && (kind == "skin" || kind == "lips" || kind == "face") { return lib.material(kind: kind, tint: Theme.uiSkinGrey) }
                     return lib.material(kind: kind)
@@ -328,6 +345,11 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
     var activeCuts: Set<String> {
         guard let planner, planner.hasSkin else { return [] }
         if presentation == .anatomy && revealAll { return Set(planner.patches.map(\.id)) }
+        if let obsidian, isolated == nil {
+            if presentation == .exercise { return exerciseCutaway ? focusCuts : [] }
+            if presentation == .body, let id = focusStructure?.id,
+               obsidian.field.regions.contains(where: { $0.id == id }) { return [] }
+        }
         return userCuts.union(focusCuts)
     }
 

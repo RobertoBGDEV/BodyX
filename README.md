@@ -1,16 +1,16 @@
 # BodyX
 
-A skin-covered athlete you can explore. Turn him around and tap anywhere: the tap goes through the skin to the actual muscle underneath. The skin opens over it, the muscle turns orange, the rest of the body turns grey, and a sheet lists the exercises that train it. Switch to **Anatomy** to open the skin wherever you tap and peel down to the deep muscles, or to **Exercise** to see every muscle a lift uses, coloured by role.
+Obsidian is an interactive graphite sculpture. White inlays follow the projected muscle boundaries. Tap a muscle in Body mode to select it, open a local cutaway or peel layers in Anatomy, and select an exercise to see its primary, secondary and stabilizing muscles. The previous scan-based athlete remains available in the model menu and at `web/?look=classic`.
 
 Native iPhone app (SwiftUI + RealityKit), with a web version of the same experience (three.js, phones and desktop).
 
 | | |
 |---|---|
-| **Character** | One model for everything. The skin is MakeHuman's full-body mesh (CC0): posed onto the anatomy's own joints with MakeHuman's rig (palms forward, like the anatomy), fitted to the muscles' overall shape (without carving between them), with real hands, feet, navel and nipples, and welded edge to edge to the head along the jaw line (`make_body.py`). The head is fitted to the face turnaround photos: landmarks and the profile set its shape and the depth of the eyes, and the photos, aligned by optical flow, become its skin texture. The neck and head carriage are fitted to the photos too (`neck_fit.py`), and the face carries small left/right differences (no real face is mirror-symmetric). Real photographed skin micro-detail (pores, fine lines, gloss) comes from a Microsoft Rocketbox head (MIT), registered to our head in 3D and carried over in texture space, with the source's own folds and wrinkles filtered out (`skin_detail.py`); the body gets a tile of the same pores. Eyes: a smaller warm-brown iris, a dark pupil, lashes rooted on the lid margins, a wet line on the lower lid. Hair is hundreds of separate ringlet curls with drifting radius and pitch, split tips, frizz and strays: tens of thousands of strands in the studio renders, alpha-tested hair cards on phones. |
+| **Character** | Obsidian uses a sculpted athletic shell, swept solid hair and a distance field registered to the underlying muscle bellies. The scan-based and earlier fallback packs remain available. |
 | **Muscles** | 319 individual muscles (plus tendons, aponeuroses and bones) with stable ids, names, left/right and layers, from Z-Anatomy / BodyParts3D. Each one carries its fibre direction. |
-| **Body · Anatomy · Exercise** | **Body:** the skin-covered character; selecting a muscle cuts the skin away over exactly that muscle. **Anatomy:** tap the skin to open local cutaways, reveal everything, peel layers, isolate. **Exercise:** the movers of a lift revealed and coloured primary / secondary / stabiliser. |
+| **Body · Anatomy · Exercise** | Select the surface, open anatomical layers and cutaways, or inspect exercise activation by role. |
 | **Links** | Muscle → its training target → ranked exercises; exercise → its targets → the actual muscles (both sides). 43 training targets, 70 exercises, 7 Exercise Labs, 13 cited studies. |
-| **Phones** | Body mode draws about 300k triangles in 87 draw calls. A cutaway only draws the anatomy near it. The pack is 15 MB. |
+| **Phones** | The default sculpture draws 272,731 triangles in 74 calls in the web viewer. A shared activation palette updates all exterior patches. |
 | **Studio view** | A pre-rendered 36-angle turntable of the statue (Military Press board style), with a pixel-exact muscle map under every frame. See [docs/HERO_PIPELINE.md](docs/HERO_PIPELINE.md). |
 | **App** | Atlas · Library · Train (SwiftData log, rest timer, Live Activity) · Progress (weekly volume / recovery painted on the body) · Ask (on-device Apple Intelligence where available) · AR placement · widget |
 
@@ -56,11 +56,11 @@ In Xcode, select the **BodyX** target, then **Signing & Capabilities**, and pick
 
 ```bash
 python3 -m http.server 8000      # from the repo root
-# open http://localhost:8000/web/              (skin-covered athlete: Body · Anatomy · Exercise)
+# open http://localhost:8000/web/              (Obsidian: Body · Anatomy · Exercise)
 #      http://localhost:8000/web/hero.html     (studio view)  ·  /web/?model=anatomical  (full écorché)
 ```
 
-The preview loads the same `Assets/Anatomy/body.bxm` the app ships. Tap a muscle to fly in, use DEPTH to peel layers, and search by name.
+The default viewer loads `Assets/Obsidian/body_obsidian.bxm`. The previous athlete is available at `/web/?look=classic`, and `/web/?model=anatomical` opens the full atlas.
 
 ## Repository map
 
@@ -81,6 +81,8 @@ docs/PLAN.md            Product plan and research
 ```
 
 ## Rebuild the sculpture
+
+The commands below generate the anatomical atlas and the earlier MakeHuman athlete. Use a staging directory for those builds to preserve the fitted scan in the active athlete pack. The scan-based release includes its editable Blender master and packed PBR maps.
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install bpy numpy pillow scipy

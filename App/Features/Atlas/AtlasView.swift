@@ -67,6 +67,7 @@ struct AtlasView: View {
                         .padding(.bottom, 12)
                 }
             }
+            .environment(\.colorScheme, showingObsidian ? .dark : .light)
         }
         .sheet(isPresented: sheetBinding) {
             if let id = app.selectedId {
@@ -136,15 +137,17 @@ struct AtlasView: View {
 
     // MARK: - Pieces
 
+    private var showingObsidian: Bool { app.variant.isObsidian && heroAssets == nil }
+
     private var topBar: some View {
         HStack(alignment: .center) {
             VStack(alignment: .leading, spacing: 2) {
-                Text("BodyX").font(Theme.display(32))
+                Text("BodyX").font(showingObsidian ? .system(size: 30, weight: .bold) : Theme.display(32))
                 Text(heroAssets != nil
                      ? "STUDIO · \(app.hero?.manifest.regions.filter(\.visible).count ?? 0) MUSCLES"
-                     : "ATLAS · \(app.catalog?.structures.filter { $0.tissue == .muscle }.count ?? 0) MUSCLES")
+                     : "\(showingObsidian ? "OBSIDIAN" : "ATLAS") · \(app.catalog?.structures.filter { $0.tissue == .muscle }.count ?? 0) MUSCLES")
                     .font(Theme.mono(10, weight: .medium)).tracking(1.8)
-                    .foregroundStyle(Theme.secondaryText)
+                    .foregroundStyle(showingObsidian ? Color(white: 0.74) : Theme.secondaryText)
             }
             Spacer()
             Button { showSearch = true } label: {
@@ -160,7 +163,7 @@ struct AtlasView: View {
             .glassCapsule()
             .accessibilityLabel("About and credits")
         }
-        .foregroundStyle(Theme.ink)
+        .foregroundStyle(showingObsidian ? Color.white : Theme.ink)
         .padding(.horizontal, 18)
         .padding(.top, 8)
     }
@@ -179,7 +182,7 @@ struct AtlasView: View {
             }
             .padding(6)
             .glassSurface(cornerRadius: 28)
-            .foregroundStyle(Theme.ink)
+            .foregroundStyle(showingObsidian ? Color.white : Theme.ink)
         } else {
             sculptureTools
         }
@@ -211,6 +214,11 @@ struct AtlasView: View {
                 }
                 if !sculpture.userCuts.isEmpty || sculpture.revealAll {
                     ToolButton(icon: "bandage", label: "Restore skin") { sculpture.restoreSkin() }
+                }
+            }
+            if showingObsidian && sculpture.presentation == .exercise && app.selectedExercise != nil {
+                ToolButton(icon: "square.3.layers.3d", label: sculpture.exerciseCutaway ? "Show surface" : "Open cutaways") {
+                    sculpture.exerciseCutaway.toggle()
                 }
             }
             if app.hero != nil {
@@ -261,7 +269,7 @@ struct AtlasView: View {
         }
         .padding(6)
         .glassSurface(cornerRadius: 28)
-        .foregroundStyle(Theme.ink)
+        .foregroundStyle(showingObsidian ? Color.white : Theme.ink)
     }
 
     private var groupChips: some View {
@@ -276,7 +284,7 @@ struct AtlasView: View {
                             .padding(.horizontal, 14).padding(.vertical, 10)
                     }
                     .glassCapsule()
-                    .foregroundStyle(Theme.ink)
+                    .foregroundStyle(showingObsidian ? Color.white : Theme.ink)
                 }
             }
             .padding(.horizontal, 16)

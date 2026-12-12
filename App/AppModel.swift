@@ -36,6 +36,7 @@ final class AppModel: ObservableObject {
     func showExercise(_ e: Exercise?) {
         selectedId = nil
         selectedExercise = e
+        sculpture.exerciseCutaway = false
         guard let e else {
             sculpture.reveal(structures: [])
             sculpture.clearTints()
@@ -77,16 +78,34 @@ final class AppModel: ObservableObject {
 
     /// Which sculpture is shown: the sculpted athlete (default) or the full anatomical écorché.
     enum ModelVariant: String, CaseIterable, Identifiable {
-        case athlete, anatomical
+        case obsidian, muscleStudy, obsidianV2, obsidianV1, athlete, anatomical
+        var isObsidian: Bool { self == .obsidian || archiveDirectory != nil }
         var id: String { rawValue }
-        var title: String { self == .athlete ? "Sculpted athlete" : "Anatomical" }
-        var subtitle: String { self == .athlete ? "Realistic head, stronger build" : "Every structure, skull and face muscles" }
-        var bxm: String { self == .athlete ? "body_athlete" : "body" }
-        var catalogName: String { self == .athlete ? "catalog_athlete" : "catalog" }
+        var archiveDirectory: String? {
+            switch self {
+            case .muscleStudy: return "Obsidian-Muscle-Study"
+            case .obsidianV2: return "Obsidian-V2"
+            case .obsidianV1: return "Obsidian-V1"
+            default: return nil
+            }
+        }
+        var title: String {
+            switch self {
+            case .obsidian: return "Obsidian Athletic Upper Body"
+            case .muscleStudy: return "Obsidian Muscle Study"
+            case .obsidianV2: return "Obsidian V2"
+            case .obsidianV1: return "Obsidian V1"
+            case .athlete: return "Previous athlete"
+            case .anatomical: return "Anatomical"
+            }
+        }
+        var subtitle: String { isObsidian ? "Graphite sculpture with anatomical inlays" : self == .athlete ? "Scan-based portrait and skin" : "Every structure, skull and face muscles" }
+        var bxm: String { isObsidian ? "body_obsidian" : self == .athlete ? "body_athlete" : "body" }
+        var catalogName: String { isObsidian ? "catalog_obsidian" : self == .athlete ? "catalog_athlete" : "catalog" }
     }
 
     @Published private(set) var variant: ModelVariant =
-        ModelVariant(rawValue: UserDefaults.standard.string(forKey: "modelVariant") ?? "") ?? .athlete
+        ModelVariant(rawValue: UserDefaults.standard.string(forKey: "modelVariant") ?? "") ?? .obsidian
 
     func switchModel(to v: ModelVariant) async {
         guard v != variant else { return }
@@ -103,8 +122,9 @@ final class AppModel: ObservableObject {
         guard catalog == nil else { return }
         do {
             let bundle = Bundle.main
-            guard let catURL = bundle.url(forResource: variant.catalogName, withExtension: "json"),
-                  let bxmURL = bundle.url(forResource: variant.bxm, withExtension: "bxm"),
+            let assetDirectory = variant.archiveDirectory
+            guard let catURL = bundle.url(forResource: variant.catalogName, withExtension: "json", subdirectory: assetDirectory),
+                  let bxmURL = bundle.url(forResource: variant.bxm, withExtension: "bxm", subdirectory: assetDirectory),
                   let contentURL = bundle.url(forResource: "content", withExtension: "json") else {
                 throw NSError(domain: "BodyX", code: 1, userInfo: [NSLocalizedDescriptionKey: "Missing bundled anatomy or content files."])
             }
@@ -175,7 +195,12 @@ final class AppModel: ObservableObject {
         var hero: [String: UIColor] = [:]
         for (target, weight) in library.emphasis(for: exercise) {
             // primary Ember, secondary amber, stabilisers pale, on the same anatomical ids as everywhere else
-            let c = weight >= 1 ? Theme.uiEmber : weight >= 0.5 ? Theme.uiAmber : Theme.uiPale
+            let c: UIColor
+            if variant.isObsidian {
+                c = UIColor(hex: weight >= 1 ? 0xFF620F : weight >= 0.5 ? 0xD97D36 : 0x986A36)
+            } else {
+                c = weight >= 1 ? Theme.uiEmber : weight >= 0.5 ? Theme.uiAmber : Theme.uiPale
+            }
             for id in structureIds(forTarget: target) { map[id] = c }
             hero[target] = Theme.uiEmber.withAlphaComponent(CGFloat(weight >= 1 ? 1 : weight >= 0.5 ? 0.65 : 0.35))
         }

@@ -1,0 +1,66 @@
+html.obsidian {
+  color-scheme: dark;
+  --plaster:#101316; --ink:#f0f1ed; --secondary:#a6acac; --ember:#ff681d;
+  --amber:#da884b; --pale:#a37547; --glass:rgba(26,29,32,.94);
+  --rule:rgba(226,231,226,.16); --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+.obsidian body {
+  background:radial-gradient(ellipse at 49% 41%,#292e32 0,#1a1e21 29%,#101316 63%,#0b0d0f 100%);
+  font-family:Inter,"Helvetica Neue",Arial,sans-serif;
+}
+.obsidian .glass {border:1px solid var(--rule);box-shadow:0 5px 22px #0003;backdrop-filter:blur(12px)}
+.obsidian header {top:max(20px,env(safe-area-inset-top));left:28px;right:28px;pointer-events:none}
+.obsidian header>* {pointer-events:auto}
+.obsidian .brand {display:flex;align-items:center;gap:15px}
+.obsidian .brand h1 {font:750 29px/.98 Inter,"Helvetica Neue",Arial,sans-serif;letter-spacing:-1.9px}
+.obsidian .brand small {border-left:1px solid #5b5f5d;padding-left:15px;font:500 10px/1.5 var(--mono);letter-spacing:1.6px}
+.obsidian .search,.obsidian #sheet .filter {border-radius:5px;background-color:#1c2023;color:var(--ink);border:1px solid var(--rule)}
+.obsidian .search {width:min(245px,23vw);height:39px}
+.obsidian #results {border-radius:7px;background:#1b1f22}
+.obsidian #modes {top:18px;border-radius:7px;padding:3px;gap:2px}
+.obsidian #modes button {height:33px;padding:0 16px;border-radius:4px;font-size:13px;font-weight:570;color:#b2b8b8}
+.obsidian #modes button[aria-pressed=true] {background:#e3e4dd;color:#151819}
+.obsidian .tools {right:25px;top:calc(50% - 88px);border-radius:7px;padding:4px;gap:2px}
+.obsidian .tools button,.obsidian .tools a {width:35px;height:35px;border-radius:4px}
+.obsidian .tools button[aria-pressed=true] {background:#394044;color:#f1f0e9}
+.obsidian .tools button:hover,.obsidian .tools a:hover,.obsidian #sheet .linkrow:hover,.obsidian #results button:hover {background:#363b3d}
+.obsidian .peel,.obsidian #restore {border-radius:5px;top:84px}
+.obsidian .peel {left:26px}
+.obsidian #sheet {text-align:left;left:auto;right:75px;bottom:25px;width: min(320px,30vw);border-radius:8px;max-height:67vh;padding:21px;scrollbar-width:thin;scrollbar-color:#606465 transparent}
+.obsidian #sheet h2 {font:550 27px/1.04 Inter,Arial,sans-serif;letter-spacing:-1px;margin:8px 22px 8px 0}
+.obsidian #sheet .eyebrow,.obsidian #sheet .label {font:500 10px/1.4 var(--mono);letter-spacing:1.25px}
+.obsidian #sheet .close {color:var(--ink);background:#353a3d;right:10px;top:10px;border-radius:4px;width:25px;height:25px}
+.obsidian #sheet .row button {border:1px solid var(--rule);background:#34393c;border-radius:4px;color:#f3f2ee}
+.obsidian #sheet li {border-top:1px solid #ffffff16}
+.obsidian #sheet p,.obsidian #sheet ul.cues li {font-size:13px;line-height:1.45;color:#c7cccc}
+.obsidian #sheet .badge {border-radius:3px;font:600 10px/1.5 var(--mono);padding:1px 5px}
+.obsidian .badge.primary,.obsidian .badge.secondary,.obsidian .badge.stabilizer {color:#191714}
+.obsidian .legend {gap:10px;color:#c3c8c8;font-size:11px}
+.obsidian .legend .dot {width:7px;height:7px;border-radius:1px}
+.obsidian .credit {right:25px;bottom:16px;font:10px/1.45 var(--mono);color:#8f9797}
+.obsidian a {color:inherit}
+.obsidian .view-help {display:block;position:fixed;bottom:16px;left:27px;margin:0;font:10px/1.45 var(--mono);color:#9fa7a8;pointer-events:none}
+.view-help {display:none}
+.obsidian #diagnostics {bottom:38px;border-radius:4px}
+.obsidian #loading {font:600 24px Inter,Arial,sans-serif;background:#121517}
+@media(max-width:799px){
+  .obsidian header {left:15px;right:15px;top:max(14px,env(safe-area-inset-top))}
+  .obsidian .brand {display:block}
+  .obsidian .brand h1 {font-size:25px}
+  .obsidian .brand small {display:block;font-size:8px;border:0;padding:4px 0 0;letter-spacing:1.4px}
+  .obsidian .search {width:42vw;height:35px;font-size:12px}
+  .obsidian #modes {top:68px}
+  .obsidian #modes button {height:30px;padding:0 14px}
+  .obsidian .tools {right:9px;top:124px;padding:2px}
+  .obsidian .tools button,.obsidian .tools a {width:30px;height:30px}
+  .obsidian .tools svg {width:16px;height:16px}
+  .obsidian .peel {left:9px;top:116px;font-size:9px;padding:7px 8px}
+  .obsidian .peel input {width:58px}
+  .obsidian #restore {top:155px;font-size:11px}
+  .obsidian #sheet {left:9px;right:9px;bottom:max(9px,env(safe-area-inset-bottom));width:auto;max-height:31vh;padding:14px 16px}
+  .obsidian #sheet h2 {font-size:24px}
+  .obsidian .credit {display:block;bottom:9px;right:10px;max-width:48vw;font-size:8px}
+  .obsidian .view-help {left:12px;bottom:9px;font-size:8px;max-width:48vw}
+}
+
+#contours[hidden] {display:none}
