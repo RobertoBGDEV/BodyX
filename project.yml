@@ -42,6 +42,14 @@ targets:
         buildPhase: resources
       - path: Assets/Hero
         buildPhase: resources
+      # the clay athlete pack (tools/muscle/clay_pack.py); optional, and the app lists the variant only when
+      # the files are bundled
+      - path: Assets/ClayStudio/body_clay.bxm
+        optional: true
+        buildPhase: resources
+      - path: Assets/ClayStudio/catalog_clay.json
+        optional: true
+        buildPhase: resources
       - path: Content
         buildPhase: resources
     dependencies:

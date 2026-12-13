@@ -13,7 +13,7 @@ struct AboutView: View {
             List {
                 Section("Model") {
                     Picker("Sculpture", selection: Binding(get: { app.variant }, set: { v in Task { await app.switchModel(to: v) } })) {
-                        ForEach(AppModel.ModelVariant.allCases) { v in
+                        ForEach(AppModel.ModelVariant.available) { v in
                             VStack(alignment: .leading) {
                                 Text(v.title)
                                 Text(v.subtitle).font(.footnote).foregroundStyle(.secondary)

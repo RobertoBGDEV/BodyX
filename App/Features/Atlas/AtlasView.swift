@@ -249,7 +249,7 @@ struct AtlasView: View {
                 sculpture.showBones.toggle()
             }
             Menu {
-                ForEach(AppModel.ModelVariant.allCases) { v in
+                ForEach(AppModel.ModelVariant.available) { v in
                     Button {
                         Task { await app.switchModel(to: v) }
                     } label: {

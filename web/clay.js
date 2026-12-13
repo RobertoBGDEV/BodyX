@@ -2,14 +2,36 @@
 // clay-mannequin references. Tap a muscle, pick a group, or pick an exercise: the worked muscles glow
 // (primary ember, secondary amber, stabiliser pale), feathered across their borders.
 //
-// Query parameters: assets (folder with surface.bxm, surface_labels.json/.bin), catalog, content.
+// Two bodies can carry the same muscle labels: the anatomical build (Assets/Clay, grown from the atlas by
+// tools/muscle) and a studio-sculpted body (Assets/ClayStudio, an external model labelled by
+// tools/muscle/ai_surface.py). The studio body is used when it is installed; the switch shows when both are.
+//
+// Query parameters: body (studio | anatomical), assets (folder with surface.bxm, surface_labels.json/.bin;
+// overrides body), catalog, content.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { parseBXM } from './bxm.js';
 
 const params = new URLSearchParams(location.search);
-const ASSETS = params.get('assets') || '../Assets/Clay/';
+const BODIES = { studio: '../Assets/ClayStudio/', anatomical: '../Assets/Clay/' };
+const studioHere = !params.get('assets') &&
+  await fetch(BODIES.studio + 'surface_labels.json', { method: 'HEAD' }).then((r) => r.ok).catch(() => false);
+const BODY = params.get('body') === 'anatomical' || !studioHere ? 'anatomical' : 'studio';
+const ASSETS = params.get('assets') || BODIES[BODY];
+if (studioHere) {
+  const sw = document.getElementById('bodies');
+  sw.hidden = false;
+  for (const b of sw.querySelectorAll('button')) {
+    b.setAttribute('aria-pressed', String(b.dataset.body === BODY));
+    b.addEventListener('click', () => {
+      if (b.dataset.body === BODY) return;
+      const q = new URLSearchParams(location.search);
+      q.set('body', b.dataset.body);
+      location.search = q.toString();
+    });
+  }
+}
 const CATALOG = params.get('catalog') || '../Assets/Anatomy/catalog.json';
 const CONTENT = params.get('content') || '../Content/content.json';
 const ROLE_COLOR = { primary: new THREE.Color(0xff5a1f), secondary: new THREE.Color(0xffa25c), stabilizer: new THREE.Color(0xf1cfb4) };

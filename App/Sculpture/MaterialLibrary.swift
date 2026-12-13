@@ -73,7 +73,7 @@ final class MaterialLibrary {
 
     /// kind: "muscle", "tendon", "connective", "bone", "eye", or one of the sculpted head's
     /// materials: "skin", "hair", "brows", "lips", "sclera", "iris", "pupil", and the photoreal
-    /// character's "face", "haircard", "eyeball", "cornea", "cloth".
+    /// character's "face", "haircard", "eyeball", "cornea", "cloth"; "clay" for the clay athlete.
     func material(kind: String, tint: UIColor? = nil, opacity: Float = 1) -> RealityKit.Material {
         let key = "\(kind)|\(tint.map(MaterialLibrary.key) ?? "-")|\(opacity)"
         if let m = cache[key] { return m }
@@ -185,6 +185,11 @@ final class MaterialLibrary {
         case "pupil":
             m.baseColor = .init(tint: Theme.uiPupil)
             m.roughness = .init(floatLiteral: 0.1)
+        case "clay":
+            // the clay athlete: matte warm white; a highlight tints the whole muscle
+            m.baseColor = .init(tint: tint ?? UIColor(hex: 0xDCDAD6))
+            m.roughness = .init(floatLiteral: 0.62)
+            m.specular = .init(floatLiteral: 0.3)
         case "tendon", "connective":
             m.baseColor = .init(tint: tint ?? Theme.uiTendon, texture: albedoTexture)
             m.roughness = .init(floatLiteral: 0.36)

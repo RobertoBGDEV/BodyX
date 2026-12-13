@@ -61,6 +61,13 @@ TRIS = opt('tris', 400000)
 OUTLIER = opt('outlier', 0.0025)
 DSMOOTH = opt('dsmooth', 3)
 FILL = opt('fill', 0.0)            # radius (m) of the ball that fills narrow trenches in the displacement
+# larger balls round the joints, where big bellies meet over thin tendons (zone:radius, comma separated;
+# zones: hips, knees, elbows, shoulders, back): the lateral glute hollow, the knee and elbow pinches, the
+# crease round the rear deltoid
+FILL_ZONES = [(z.split(':')[0], float(z.split(':')[1])) for z in opt('fill-zones', '').split(',') if z]
+# extra Taubin iterations over the final mesh round the same joints (zone:iterations): the hip's ripples.
+# Zones: hips, knees, elbows, shoulders, back
+FINAL_ZONES = [(z.split(':')[0], int(z.split(':')[1])) for z in opt('final-zones', '').split(',') if z]
 LABEL_SMOOTH = opt('label-smooth', 20)
 LABEL_MIN = opt('label-min', 150)
 PICK = opt('pick', 'near')
@@ -78,6 +85,9 @@ neck_ring = None
 SKIN_RELAX = opt('skin-relax', 15)
 FINAL_SMOOTH = opt('final-smooth', 10)
 CROTCH = opt('crotch', 0)          # Laplacian iterations that smooth the base skin's genital bulge into a mound
+# Laplacian iterations over the base skin's deep hollow behind each hip: projecting out of it, neighbouring
+# rays cross (the normals turn fast there) and the untangled folds show as ripples across the glute
+HIP_RELAX = opt('hip-relax', 0)
 HEAD_SMOOTH = opt('head-smooth', 30)       # Taubin iterations on the subdivided head hull (--head hull)
 HEAD_MODE = opt('head', 'egg')              # egg: mannequin egg joined to the neck; hull: the older hull egg
 HEAD_TILT = opt('head-tilt', 25.0)          # degrees the egg's long axis leans back from vertical
@@ -286,6 +296,20 @@ if CROTCH > 0:
     for _ in range(CROTCH):
         SP = SP + 0.5 * cw[:, None] * ((A_ @ SP) / np.maximum(deg_, 1)[:, None] - SP)
     log('crotch: %d vertices smoothed (%d iterations)' % ((cw > 0).sum(), CROTCH))
+if HIP_RELAX > 0:
+    hw = np.zeros(len(SP))
+    for s_, sx in (('l', 1.0), ('r', -1.0)):
+        Xf = M['femur_' + s_]['positions']
+        c = Xf[Xf[:, 1] >= np.percentile(Xf[:, 1], 95)].mean(0) + np.array([0.03 * sx, -0.04, -0.05])
+        r = np.sqrt(((SP[:, 0] - c[0]) / 0.11) ** 2 + ((SP[:, 1] - c[1]) / 0.14) ** 2 + ((SP[:, 2] - c[2]) / 0.12) ** 2)
+        hw = np.maximum(hw, np.clip((1 - r) * 2.0, 0, 1))
+    hw = np.where(handfoot, 0.0, hw)
+    Eu_ = np.unique(np.sort(np.concatenate([ST[:, [0, 1]], ST[:, [1, 2]], ST[:, [2, 0]]]), 1), axis=0)
+    A_ = coo_matrix((np.ones(2 * len(Eu_)), (np.concatenate([Eu_[:, 0], Eu_[:, 1]]), np.concatenate([Eu_[:, 1], Eu_[:, 0]]))), shape=(len(SP), len(SP))).tocsr()
+    deg_ = np.asarray(A_.sum(1)).ravel()
+    for _ in range(HIP_RELAX):
+        SP = SP + 0.5 * hw[:, None] * ((A_ @ SP) / np.maximum(deg_, 1)[:, None] - SP)
+    log('hip hollows: %d vertices smoothed (%d iterations)' % ((hw > 0).sum(), HIP_RELAX))
 SPc, STc, nh = cap_holes(SP, ST)
 if signed_volume(SPc, STc) < 0:
     STc = STc[:, ::-1]
@@ -647,31 +671,71 @@ for _ in range(8):
     if not out.any():
         break
     D = np.where(out, Ds, D)
+def _ball(V, sign, R, rows, cand):
+    """Dilation (sign +1: max of V + o) or erosion (-1: min of V - o) of the displacement over a ball of
+    radius R (o = the ball's height offset), at `rows`, from neighbours in `cand` facing the same way."""
+    out = V.copy()
+    tree = cKDTree(P[cand])
+    for c0 in range(0, len(rows), 4000):
+        idx = rows[c0:c0 + 4000]
+        sd = cKDTree(P[idx]).sparse_distance_matrix(tree, R, output_type='ndarray')
+        ii, jj = idx[sd['i']], cand[sd['j']]
+        ok = np.einsum('ij,ij->i', N[ii], N[jj]) > 0.7
+        ii, jj = ii[ok], jj[ok]
+        o = np.sqrt(np.maximum(R ** 2 - sd['v'][ok] ** 2, 0)) - R
+        if sign > 0:
+            np.maximum.at(out, ii, V[jj] + o)
+        else:
+            np.minimum.at(out, ii, V[jj] - o)
+    return out
+
+
+_body = np.nonzero(~hfmask)[0]     # hands and feet are dense (MakeHuman fingers) and keep D = 0 anyway
 if FILL > 0:
     # fill narrow trenches: a ball of radius FILL rolled over the displacement field from outside (closing of
     # the height field). Deep, narrow valleys between big muscles (rectus femoris / vastus lateralis, the
     # infraspinatus / lat step) otherwise project as ripples; the grooves below re-carve the borders softly
-    _body = np.nonzero(~hfmask)[0]     # hands and feet are dense (MakeHuman fingers) and keep D = 0 anyway
-    _tree = cKDTree(P[_body])
-
-    def _ball(V, sign):     # sign +1: dilation (max of V + o), -1: erosion (min of V - o), o = ball height offset
-        out = V.copy()
-        for c0 in range(0, len(_body), 5000):
-            idx = _body[c0:c0 + 5000]
-            sd = cKDTree(P[idx]).sparse_distance_matrix(_tree, FILL, output_type='ndarray')
-            ii, jj = idx[sd['i']], _body[sd['j']]
-            ok = np.einsum('ij,ij->i', N[ii], N[jj]) > 0.7
-            ii, jj = ii[ok], jj[ok]
-            o = np.sqrt(np.maximum(FILL ** 2 - sd['v'][ok] ** 2, 0)) - FILL
-            if sign > 0:
-                np.maximum.at(out, ii, V[jj] + o)
-            else:
-                np.minimum.at(out, ii, V[jj] - o)
-        return out
-    Dc = _ball(_ball(D, 1), -1)
+    Dc = _ball(_ball(D, 1, FILL, _body, _body), -1, FILL, _body, _body)
     log('fill: ball %.0f mm, %d vertices raised > 2 mm (max %.1f mm)' % (FILL * 1e3, ((Dc - D) > 0.002).sum(), (Dc - D).max() * 1e3))
     D = np.where(hfmask, D, Dc)
-    del _tree, Dc
+    del Dc
+def _end(k, top):
+    X = M[k]['positions']
+    a = X[:, 1]
+    return X[a >= np.percentile(a, 95)].mean(0) if top else X[a <= np.percentile(a, 5)].mean(0)
+
+
+# joint zones (centre, radius): the lateral hip behind the trochanter, the knee, the elbow
+ZC = {'hips': [(_end('femur_' + s_, True) + np.array([0.025 * sx, -0.02, -0.05]), 0.17) for s_, sx in (('l', 1), ('r', -1))],
+      'knees': [(_end('femur_' + s_, False) + np.array([0, 0.03, 0]), 0.11) for s_ in 'lr'],
+      'elbows': [(_end('humerus_' + s_, False), 0.10) for s_ in 'lr'],
+      # the rear and side deltoid where it meets the infraspinatus, teres and trapezius
+      'shoulders': [(_end('humerus_' + s_, True) + np.array([-0.03 * sx, -0.01, -0.06]), 0.13) for s_, sx in (('l', 1), ('r', -1))],
+      # the upper back between and over the shoulder blades (small muscles under the trapezius)
+      'back': [(np.array([0.0, _end('humerus_l', True)[1] - 0.12, M['scapula_l']['positions'][:, 2].min() - 0.02]), 0.24)]}
+
+
+def zone_weight(X, zn):
+    w = np.zeros(len(X))
+    for c, rz in ZC[zn]:
+        tz = np.clip((np.linalg.norm(X - c, axis=1) - 0.55 * rz) / (0.45 * rz), 0, 1)
+        w = np.maximum(w, 1 - tz * tz * (3 - 2 * tz))
+    return w
+
+
+if FILL_ZONES:
+    for zn, R in FILL_ZONES:
+        for c, rz in ZC[zn]:
+            dz = np.linalg.norm(P[_body] - c, axis=1)
+            rows, cand = _body[dz < rz], _body[dz < rz + 2 * R]
+            if not len(rows):
+                continue
+            Dc = _ball(_ball(D, 1, R, cand, _body), -1, R, rows, cand)
+            tz = np.clip((np.linalg.norm(P[rows] - c, axis=1) - 0.55 * rz) / (0.45 * rz), 0, 1)
+            w = 1 - tz * tz * (3 - 2 * tz)
+            up = (Dc[rows] - D[rows]) * w
+            D[rows] += up
+            log('fill zone %s: ball %.0f mm over %d vertices, %d raised > 2 mm (max %.1f mm)' % (zn, R * 1e3, len(rows), (up > 0.002).sum(), up.max() * 1e3))
 keep = smooth(hfmask.astype(float), 12)         # hands and feet keep their sculpted shape, blended at the joints
 D = smooth(D, DSMOOTH) * (1 - np.clip(keep * 1.5, 0, 1))
 if '--debug' in argv:
@@ -827,6 +891,12 @@ if FINAL_SMOOTH > 0:
         for lam in (0.5, -0.53):
             P = P + lam * _wf * ((_Af @ P) / _df[:, None] - P)
     log('final Taubin smoothing: %d iterations' % FINAL_SMOOTH)
+    for zn, it in FINAL_ZONES:
+        _wz = _wf * zone_weight(P, zn)[:, None]
+        for _ in range(it):
+            for lam in (0.5, -0.53):
+                P = P + lam * _wz * ((_Af @ P) / _df[:, None] - P)
+        log('final Taubin smoothing, zone %s: %d more iterations over %d vertices' % (zn, it, int((_wz[:, 0] > 0.01).sum())))
 
 # ---------------------------------------------------------------- labels and grooves
 N = normals(P, T)

@@ -1,48 +1,170 @@
 {
-  "_doc": "Per-muscle shape overrides for rebuild.py. dips: [t, width, depth, carve_mm] along the fibre coordinate t (0 = origin, 1 = insertion): growth is reduced by `depth` (0-1) around t and the surface is carved inward by carve_mm there (tendinous intersections, notches). Keep depth modest (0.25-0.4): with bodybuilder growth the rectus thickens 20-30 mm, so 0.85 opens 20 mm trenches. label_over (skin.py): muscles that show through this sheet and take the surface label where they lie within 15 mm under it.",
-  "rectus_abdominis_muscle": {
-    "dips": [
-      [
-        0.4,
-        0.03,
-        0.32,
-        1.5
-      ],
-      [
-        0.63,
-        0.03,
-        0.32,
-        1.5
-      ],
-      [
-        0.84,
-        0.03,
-        0.28,
-        1.2
-      ]
-    ]
-  },
-  "external_abdominal_oblique_muscle": {
-    "label_over": [
-      "rectus_abdominis_muscle"
-    ]
-  },
-  "internal_abdominal_oblique_muscle": {
-    "label_over": [
-      "rectus_abdominis_muscle"
-    ]
-  },
-  "transversus_abdominis_muscle": {
-    "label_over": [
-      "rectus_abdominis_muscle"
-    ]
-  },
-  "latissimus_dorsi_muscle": {
-    "label_over": [
-      "longissimus_thoracis_muscle",
-      "iliocostalis_lumborum_muscle",
-      "iliocostalis_thoracis_muscle",
-      "spinalis_thoracis_muscle"
-    ]
-  }
+ "_doc": "Per-muscle shape overrides for rebuild.py. dips: [t, width, depth, carve_mm] along the fibre coordinate t (0 = origin, 1 = insertion): growth is reduced by `depth` (0-1) around t and the surface is carved inward by carve_mm there (tendinous intersections, notches). Keep depth modest (0.25-0.4): with bodybuilder growth the rectus thickens 20-30 mm, so 0.85 opens 20 mm trenches. label_over (skin.py): muscles that show through this sheet and take the surface label where they lie within 15 mm under it. peak (rebuild.py): where along the fibres the belly is fullest, 0 = origin .. 1 = insertion (default 0.5); a base id's entry wins over its family's (family = the name without its head/part prefix, e.g. deltoid_muscle). Values follow the usual surface-anatomy descriptions of where each belly lies; they are shape choices, not measurements. dcap (rebuild.py): this muscle's own limit (m) on how far its surface may rise over its floor (default --dcap).",
+ "rectus_abdominis_muscle": {
+  "dips": [
+   [
+    0.4,
+    0.03,
+    0.32,
+    1.5
+   ],
+   [
+    0.63,
+    0.03,
+    0.32,
+    1.5
+   ],
+   [
+    0.84,
+    0.03,
+    0.28,
+    1.2
+   ]
+  ]
+ },
+ "external_abdominal_oblique_muscle": {
+  "label_over": [
+   "rectus_abdominis_muscle"
+  ]
+ },
+ "internal_abdominal_oblique_muscle": {
+  "label_over": [
+   "rectus_abdominis_muscle"
+  ]
+ },
+ "transversus_abdominis_muscle": {
+  "label_over": [
+   "rectus_abdominis_muscle"
+  ]
+ },
+ "latissimus_dorsi_muscle": {
+  "label_over": [
+   "longissimus_thoracis_muscle",
+   "iliocostalis_lumborum_muscle",
+   "iliocostalis_thoracis_muscle",
+   "spinalis_thoracis_muscle"
+  ],
+  "peak": 0.62,
+  "dcap": 0.065
+ },
+ "biceps_brachii": {
+  "peak": 0.62
+ },
+ "long_head_of_triceps_brachii": {
+  "peak": 0.42
+ },
+ "lateral_head_of_triceps_brachii": {
+  "peak": 0.4
+ },
+ "medial_head_of_triceps_brachii": {
+  "peak": 0.62
+ },
+ "brachialis_muscle": {
+  "peak": 0.6
+ },
+ "deltoid_muscle": {
+  "peak": 0.42
+ },
+ "coracobrachialis_muscle": {
+  "peak": 0.45
+ },
+ "brachioradialis_muscle": {
+  "peak": 0.3
+ },
+ "extensor_carpi_radialis_longus": {
+  "peak": 0.28
+ },
+ "extensor_carpi_radialis_brevis": {
+  "peak": 0.32
+ },
+ "extensor_digitorum": {
+  "peak": 0.33
+ },
+ "extensor_digiti_minimi": {
+  "peak": 0.35
+ },
+ "extensor_carpi_ulnaris": {
+  "peak": 0.35
+ },
+ "flexor_carpi_radialis": {
+  "peak": 0.32
+ },
+ "palmaris_longus_muscle": {
+  "peak": 0.3
+ },
+ "flexor_carpi_ulnaris": {
+  "peak": 0.35
+ },
+ "flexor_digitorum_superficialis": {
+  "peak": 0.38
+ },
+ "superficial_head_of_pronator_teres": {
+  "peak": 0.42
+ },
+ "flexor_digitorum_profundus": {
+  "peak": 0.4
+ },
+ "descending_part_of_trapezius_muscle": {
+  "peak": 0.6
+ },
+ "pectoralis_major_muscle": {
+  "peak": 0.55
+ },
+ "rectus_femoris_muscle": {
+  "peak": 0.45
+ },
+ "vastus_lateralis_muscle": {
+  "peak": 0.42
+ },
+ "vastus_medialis_muscle": {
+  "peak": 0.74
+ },
+ "vastus_intermedius_muscle": {
+  "peak": 0.5
+ },
+ "adductor_longus": {
+  "peak": 0.35
+ },
+ "adductor_magnus": {
+  "peak": 0.4
+ },
+ "adductor_brevis": {
+  "peak": 0.4
+ },
+ "gracilis_muscle": {
+  "peak": 0.35
+ },
+ "sartorius_muscle": {
+  "peak": 0.4
+ },
+ "semitendinosus_muscle": {
+  "peak": 0.38
+ },
+ "semimembranosus_muscle": {
+  "peak": 0.62
+ },
+ "long_head_of_biceps_femoris": {
+  "peak": 0.5
+ },
+ "short_head_of_biceps_femoris": {
+  "peak": 0.6
+ },
+ "medial_head_of_gastrocnemius": {
+  "peak": 0.36
+ },
+ "lateral_head_of_gastrocnemius": {
+  "peak": 0.3
+ },
+ "soleus_muscle": {
+  "peak": 0.55
+ },
+ "tibialis_anterior_muscle": {
+  "peak": 0.35
+ },
+ "fibularis_longus_muscle": {
+  "peak": 0.35
+ },
+ "extensor_digitorum_longus": {
+  "peak": 0.4
+ }
 }

@@ -1,17 +1,34 @@
 #!/usr/bin/env bash
 # Rebuild the clay athlete end to end and install it for web/clay.html:
-#   1. rebuild.py: every visible muscle regrown to the 'mass' preset (tools/muscle/data/build_presets.json)
-#   2. skin.py: the clay surface derived from those muscles, with per-vertex muscle labels for the highlight
-#   3. copy surface.bxm + surface_labels.{json,bin} to Assets/Clay/
-# Usage: tools/muscle/build_clay.sh <python-with-bpy> [workdir]      (about 6 minutes, 8 GB RAM)
+#   1. rebuild.py: every visible muscle regrown to the 'mass3' preset (tools/muscle/data/build_presets.json):
+#      soft growth cap, smoothed floor height, belly peaks per muscle (tools/muscle/data/muscle_specs.json)
+#   2. skin.py: the clay surface derived from those muscles, with per-vertex muscle labels for the highlight;
+#      larger fills and extra smoothing round the hips, knees, elbows, shoulders and upper back
+#   3. pose.py: the relaxed standing pose (palms toward the thighs, soft elbows, curled fingers, toes out)
+#   4. copy surface.bxm + surface_labels.{json,bin} to Assets/Clay/
+#   5. with a studio model (GLB/OBJ, e.g. from 3D AI Studio): ai_surface.py carries the muscle labels onto it
+#      and installs it to Assets/ClayStudio/ (check the model's licence before shipping it)
+# Usage: tools/muscle/build_clay.sh <python-with-bpy> [workdir] [studio-model.glb]
+#        (about 12 minutes and 10 GB RAM, plus about 8 minutes for a studio model)
 set -euo pipefail
 PY=${1:?usage: build_clay.sh <python-with-bpy> [workdir]}
 WORK=${2:-$(mktemp -d)}
 HERE=$(cd "$(dirname "$0")" && pwd)
 REPO=$(cd "$HERE/../.." && pwd)
-"$PY" "$HERE/rebuild.py" -- "$WORK/pack" --muscles @"$HERE/data/full_order.txt" --preset mass --mirror --dcap 0.05
+"$PY" "$HERE/rebuild.py" -- "$WORK/pack" --muscles @"$HERE/data/full_order.txt" --preset mass3 --mirror --dcap 0.05 \
+  --soft --hsig 2.0,3.0
 "$PY" "$HERE/skin.py" -- "$WORK/pack" "$WORK/skin" --inset 0.009 --blur 2.0 --close-trunk 0.02 --close-limb 0.012 \
-  --groove-depth 0.0025 --groove-width 0.005 --label-smooth 80 --fill 0.02 --dsmooth 70 --crotch 80 --final-smooth 20
+  --groove-depth 0.0025 --groove-width 0.005 --label-smooth 80 --fill 0.02 \
+  --fill-zones hips:0.045,knees:0.03,elbows:0.03,shoulders:0.03 --final-zones hips:40,back:30 --hip-relax 60 \
+  --nsmooth 80 --dsmooth 70 --crotch 80 --final-smooth 20
+"$PY" "$HERE/pose.py" -- "$WORK/skin" "$WORK/pack" "$WORK/posed"
+"$PY" "$HERE/review/measure.py" "$WORK/posed" "$WORK/pack/catalog.json" --json "$WORK/posed/girths.json" || true
 mkdir -p "$REPO/Assets/Clay"
-cp "$WORK/skin/surface.bxm" "$WORK/skin/surface_labels.json" "$WORK/skin/surface_labels.bin" "$REPO/Assets/Clay/"
+cp "$WORK/posed/surface.bxm" "$WORK/posed/surface_labels.json" "$WORK/posed/surface_labels.bin" "$REPO/Assets/Clay/"
 echo "installed $REPO/Assets/Clay (work files in $WORK)"
+if [ -n "${3:-}" ]; then
+  "$PY" "$HERE/ai_surface.py" -- "$3" "$WORK/posed" "$WORK/studio"
+  mkdir -p "$REPO/Assets/ClayStudio"
+  cp "$WORK/studio/surface.bxm" "$WORK/studio/surface_labels.json" "$WORK/studio/surface_labels.bin" "$REPO/Assets/ClayStudio/"
+  echo "installed $REPO/Assets/ClayStudio"
+fi

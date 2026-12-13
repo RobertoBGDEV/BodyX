@@ -50,6 +50,14 @@ BASES = [b.strip() for b in BASES]
 CONFORM = '--no-conform' not in argv
 DCAP = opt('dcap', 0.035)     # most a muscle's surface may rise over its floor (m); the mass build uses 0.05
 HMAX = opt('hmax', 0.06)
+SOFT = '--soft' in argv       # saturate growth smoothly at DCAP (tanh) instead of clipping it flat
+HSIG = tuple(float(x) for x in opt('hsig', '1.0,1.5').split(','))   # smoothing of the floor height (stations, around)
+PEAKS = '--no-peaks' not in argv   # muscle_specs.json 'peak': where along the fibres the belly is fullest
+
+
+def spec_of(b):
+    """Per-muscle spec: the base id's own entry, else its family's (both deltoid parts share one)."""
+    return SPECS.get(b) or SPECS.get(ml.family(b)) or {}
 MIRROR = '--mirror' in argv   # build the left side only, the right side is its exact mirror image
 if MIRROR:
     SIDES = ['l']
@@ -94,7 +102,8 @@ for side in SIDES:
         fk = next((k for k in (b, fam, pack.S[sid].get('group')) if k in FACTORS), None)
         factor = float(FACTORS[fk]['factor'] if isinstance(FACTORS.get(fk), dict) else FACTORS[fk]) if fk else FACTOR
         target = v_atlas * factor
-        prof = ml.belly_profile(tf, ts)
+        pk = float(spec_of(b).get('peak', 0.5)) if PEAKS else 0.5
+        prof = ml.belly_profile(tf, ts, peak=pk)
         bones_side = pack.side_bones(side)
         bidx = np.isin(np.array(pack.bones)[pack.BL], bones_side)
         BPs = pack.BP[bidx]
@@ -124,12 +133,13 @@ for side in SIDES:
         from mathutils.bvhtree import BVHTree as _B
         fbvh = _B.FromPolygons(np.vstack(FPs).tolist(), np.vstack(FTs).tolist())
         H, A = ml.floor_height_ray(G, fbvh, btree, BPs)
-        dips = SPECS.get(b, {}).get('dips', [])
+        dips = spec_of(b).get('dips', [])
         carve = None
         if dips:
             mult, carve = ml.dip_profile(ts, dips)
             prof = prof * mult
-        growfn = lambda g: ml.grow_floor(G, prof, H, A, g, hmax=HMAX, dcap=DCAP, carve=carve)
+        dcap_b = float(spec_of(b).get('dcap', DCAP))     # a broad sheet (the lat) may rise further than a belly
+        growfn = lambda g: ml.grow_floor(G, prof, H, A, g, hmax=HMAX, dcap=dcap_b, carve=carve, soft=SOFT, hsig=HSIG)
         g, v0, vg = ml.solve_growth_fn(G, ts, growfn, target)
         o_b = [bb for bb in info.get('origin_bones', []) if bb in pack.M]
         i_b = [bb for bb in info.get('insertion_bones', []) if bb in pack.M]
@@ -160,13 +170,13 @@ for side in SIDES:
             Pw, Tw2, inv = ml.weld(pack.M[sid]['positions'], To)
             if len(Pw) != len(P):
                 return None
-            pv = np.sin(np.pi * np.clip(t, 0, 1)) ** 0.6 * np.clip(1.0 - tv, 0, 1)
+            pv = np.sin(np.pi * ml.peak_warp(t, pk)) ** 0.6 * np.clip(1.0 - tv, 0, 1)
             if dips:
                 pv = pv * ml.dip_profile(t, dips)[0]
             Hm, Nv, E = ml.mesh_floor_height(Pw, Tw2, fbvh)
             vol = lambda X: abs(ml.volume(X, Tw2))
             vA = vol(Pw)
-            gfun = lambda gg: ml.inflate(Pw, E, pv, Hm, Nv, gg)
+            gfun = lambda gg: ml.inflate(Pw, E, pv, Hm, Nv, gg, hmax=HMAX, dcap=dcap_b, soft=SOFT)
             lo_, hi_ = 0.0, 0.25
             while vol(gfun(hi_)) < target and hi_ < 4.0:
                 hi_ *= 2

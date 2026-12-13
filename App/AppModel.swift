@@ -76,10 +76,12 @@ final class AppModel: ObservableObject {
 
     enum AppTab: Hashable { case atlas, library, train, progress, ask }
 
-    /// Which sculpture is shown: the sculpted athlete (default) or the full anatomical écorché.
+    /// Which sculpture is shown: the sculpted athlete (default) or the full anatomical écorché, or the clay
+    /// athlete when its pack is bundled (tools/muscle/clay_pack.py into Assets/ClayStudio).
     enum ModelVariant: String, CaseIterable, Identifiable {
-        case obsidian, muscleStudy, obsidianV2, obsidianV1, athlete, anatomical
-        var isObsidian: Bool { self == .obsidian || archiveDirectory != nil }
+        case clay, obsidian, muscleStudy, obsidianV2, obsidianV1, athlete, anatomical
+        var isObsidian: Bool { self == .obsidian || self == .muscleStudy || self == .obsidianV2 || self == .obsidianV1 }
+        var isClay: Bool { self == .clay }
         var id: String { rawValue }
         var archiveDirectory: String? {
             switch self {
@@ -91,6 +93,7 @@ final class AppModel: ObservableObject {
         }
         var title: String {
             switch self {
+            case .clay: return "Clay athlete"
             case .obsidian: return "Obsidian Athletic Upper Body"
             case .muscleStudy: return "Obsidian Muscle Study"
             case .obsidianV2: return "Obsidian V2"
@@ -99,13 +102,25 @@ final class AppModel: ObservableObject {
             case .anatomical: return "Anatomical"
             }
         }
-        var subtitle: String { isObsidian ? "Graphite sculpture with anatomical inlays" : self == .athlete ? "Scan-based portrait and skin" : "Every structure, skull and face muscles" }
-        var bxm: String { isObsidian ? "body_obsidian" : self == .athlete ? "body_athlete" : "body" }
-        var catalogName: String { isObsidian ? "catalog_obsidian" : self == .athlete ? "catalog_athlete" : "catalog" }
+        var subtitle: String {
+            isClay ? "Sculpted clay body, every surface muscle" : isObsidian ? "Graphite sculpture with anatomical inlays"
+                : self == .athlete ? "Scan-based portrait and skin" : "Every structure, skull and face muscles"
+        }
+        var bxm: String { isClay ? "body_clay" : isObsidian ? "body_obsidian" : self == .athlete ? "body_athlete" : "body" }
+        var catalogName: String { isClay ? "catalog_clay" : isObsidian ? "catalog_obsidian" : self == .athlete ? "catalog_athlete" : "catalog" }
+        /// The variant's pack and catalog are in the app bundle.
+        var isBundled: Bool {
+            Bundle.main.url(forResource: bxm, withExtension: "bxm", subdirectory: archiveDirectory) != nil
+                && Bundle.main.url(forResource: catalogName, withExtension: "json", subdirectory: archiveDirectory) != nil
+        }
+        /// The variants this build can show (the clay athlete only when its pack is bundled).
+        static var available: [ModelVariant] { allCases.filter { !$0.isClay || $0.isBundled } }
+        /// The clay athlete when bundled, else the obsidian sculpture.
+        static var preferred: ModelVariant { ModelVariant.clay.isBundled ? .clay : .obsidian }
     }
 
     @Published private(set) var variant: ModelVariant =
-        ModelVariant(rawValue: UserDefaults.standard.string(forKey: "modelVariant") ?? "") ?? .obsidian
+        ModelVariant(rawValue: UserDefaults.standard.string(forKey: "modelVariant") ?? "").flatMap { $0.isClay && !$0.isBundled ? nil : $0 } ?? .preferred
 
     func switchModel(to v: ModelVariant) async {
         guard v != variant else { return }

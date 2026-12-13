@@ -366,11 +366,20 @@ def orient_outward(P, T):
 
 
 # ---------------------------------------------------------------- athletic shaping
-def belly_profile(tf, ts, floor=0.0):
-    """1 in the fleshy belly, 0 in the tendon; smooth, with a gentle peak mid-belly."""
+def peak_warp(t, peak=0.5):
+    """Remap t in [0, 1] so that 0.5 lands on `peak`: a sine over the result peaks there (the belly of
+    the gastrocnemius sits high, the teardrop of the vastus medialis low, the biceps' toward the elbow)."""
+    t = np.clip(t, 0, 1)
+    if abs(peak - 0.5) < 1e-3:
+        return t
+    return t ** (np.log(0.5) / np.log(np.clip(peak, 0.12, 0.88)))
+
+
+def belly_profile(tf, ts, floor=0.0, peak=0.5, power=0.6):
+    """1 in the fleshy belly, 0 in the tendon; smooth, with a gentle peak at `peak` along the fibres."""
     b = np.clip(1.0 - tf, 0, 1)
     b = gaussian_filter1d(b, 1.2, mode='nearest')
-    w = np.sin(np.clip(ts, 0, 1) * np.pi) ** 0.6
+    w = np.sin(peak_warp(ts, peak) * np.pi) ** power
     return np.clip(np.maximum(b * w, floor), 0, 1)
 
 
@@ -459,7 +468,7 @@ def floor_height_ray(G, floor_bvh, bone_tree, BP, reach=0.08, miss=0.012):
     return H, -U
 
 
-def grow_floor(G, prof, H, A, g, hmax=0.06, radial=0.25, dcap=0.035, carve=None):
+def grow_floor(G, prof, H, A, g, hmax=0.06, radial=0.25, dcap=0.035, carve=None, soft=False, hsig=(1.0, 1.5)):
     """Hypertrophy as a thickening of the muscle layer over its floor: every point moves away from the
     floor by g x its height above it. Free edges (lying on the floor) stay thin; borders shared with a
     part of the same muscle (high above the floor on both sides) rise together, so no groove opens."""
@@ -470,8 +479,12 @@ def grow_floor(G, prof, H, A, g, hmax=0.06, radial=0.25, dcap=0.035, carve=None)
     dv = (1 - radial) * A + radial * rh
     dv = gaussian_filter(dv, sigma=(1.0, 2.0, 0), mode=('nearest', 'wrap', 'nearest'))
     dv /= np.maximum(np.linalg.norm(dv, axis=2, keepdims=True), 1e-9)
-    h = gaussian_filter(np.clip(H, 0, hmax), sigma=(1.0, 1.5), mode=('nearest', 'wrap'))
-    d = np.minimum(g * prof[:, None] * h, dcap)
+    h = gaussian_filter(np.clip(H, 0, hmax), sigma=tuple(hsig), mode=('nearest', 'wrap'))
+    if soft:
+        # saturate smoothly: a hard cap flattens a big belly into a plateau with a crease round it
+        d = dcap * np.tanh(g * prof[:, None] * h / dcap)
+    else:
+        d = np.minimum(g * prof[:, None] * h, dcap)
     if carve is not None:   # inward notches (tendinous intersections), only where the muscle has thickness
         d = d - carve[:, None] * np.clip(H / 0.008, 0, 1)
     return G + d[..., None] * dv
@@ -524,8 +537,8 @@ def mesh_floor_height(P, T, floor_bvh, reach=0.08, miss=0.006):
     return H, Nv, E
 
 
-def inflate(P, E, prof_v, H, Nv, g, hmax=0.06, dcap=0.035):
-    d = np.minimum(g * prof_v * np.clip(H, 0, hmax), dcap)
+def inflate(P, E, prof_v, H, Nv, g, hmax=0.06, dcap=0.035, soft=False):
+    d = dcap * np.tanh(g * prof_v * np.clip(H, 0, hmax) / dcap) if soft else np.minimum(g * prof_v * np.clip(H, 0, hmax), dcap)
     d = lap_smooth(d, E, 6)
     return P + d[:, None] * Nv
 

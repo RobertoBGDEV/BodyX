@@ -559,7 +559,8 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
             default: return false
             }
         }
-        let head = picker.pick(origin: ray.origin, direction: ray.direction) { i, id in id == "head" && i < visible.count && visible[i] }
+        // the sculpted head, and the clay athlete's unlabelled skin (head, hands, feet), block a tap behind them
+        let head = picker.pick(origin: ray.origin, direction: ray.direction) { i, id in (id == "head" || id == "clay_body") && i < visible.count && visible[i] }
         if presentation == .anatomy && hasSkin && !revealAll {
             let skin = picker.pick(origin: ray.origin, direction: ray.direction) { i, id in
                 i < visible.count && visible[i] && id.hasPrefix("skin_") && id != "skin_body"

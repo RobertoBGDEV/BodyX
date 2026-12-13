@@ -286,3 +286,30 @@ Known issues, next:
 - Light striation remains on the upper trapezius at grazing light.
 - iOS: the same highlight needs a RealityKit `CustomMaterial` (vertex colour plus emissive). It is not started,
   because it needs Xcode to verify.
+
+### Shape rework, natural pose and the studio body (December 13)
+
+- **Muscle shapes**: the `mass2`/`mass3` presets, soft growth (`--soft`, a tanh cap instead of a hard clamp),
+  wider floor smoothing (`--hsig 2.0,3.0`) and a belly peak per muscle (`peak` in `muscle_specs.json`, e.g.
+  biceps 0.62, vastus medialis 0.74, gastrocnemius 0.30-0.36). Joints no longer look like beads on a
+  string, and thighs and calves taper into the knee and ankle instead of ballooning.
+- **Clay surface**: `skin.py` gained zone fills (`--fill-zones`), zone smoothing (`--final-zones`) and
+  `--hip-relax` (smooths the deep hollow of the base skin behind the hip before projection). Together they
+  removed the stripes across the glutes.
+- **Pose**: `tools/muscle/pose.py` turns the anatomical position into a relaxed stance. Palms face the
+  thighs (pronation 78°), elbows soften (10°), the fingers curl in a cascade (DIP ≈ 2/3 PIP) and close
+  toward the middle finger, and the toes turn out 7°.
+- **Measurements**: `tools/muscle/review/measure.py` gives convex-hull girths and McCallum ratios. The
+  anatomical build stays top-heavy: waist 0.61-0.64 and hips 0.75 of the chest, against 0.70 and 0.85.
+  The base-skin envelope limits how far volume factors can move these.
+- **Studio body**: an image-to-3D model from 3D AI Studio (Prism 3.1) reads better than the anatomical
+  build. `tools/muscle/ai_surface.py` makes it a clay surface with our labels:
+  - it imports, orients, fits and decimates the model;
+  - non-rigid ICP draws our labelled surface onto it (about 1 mm median distance);
+  - it transfers the labels, then a majority vote cleans speckle.
+  - An optional concavity watershed (`--snap`) moves label borders into the model's own grooves. It is
+    off by default because it left flecks.
+  `web/clay.html` loads it from `Assets/ClayStudio/` when present, with a Studio / Anatomical switch.
+- **Licence**: 3D AI Studio grants a worldwide, perpetual, transferable commercial licence (copy, distribute,
+  commercial use) for output generated while a paid plan is active. Free-plan output is for personal,
+  non-commercial use only. The studio body was generated under a paid plan.
