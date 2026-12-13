@@ -41,7 +41,11 @@ public struct SearchIndex: Sendable {
         "groin": ["adductor", "adductors"], "inner": ["adductor", "adductors"], "tfl": ["tensor", "iliotibial"],
         "itb": ["iliotibial"], "shin": ["tibialis", "shins"], "arch": ["foot", "intrinsics", "short"],
         "foot": ["foot", "feet", "intrinsics"], "kegel": ["pelvic", "floor"], "kegels": ["pelvic", "floor"],
-        "psoas": ["psoas", "hip", "flexors"], "piriformis": ["piriformis", "rotators"]
+        "psoas": ["psoas", "hip", "flexors"], "piriformis": ["piriformis", "rotators"],
+        "breath": ["breathing", "diaphragm"], "breathe": ["breathing", "diaphragm"], "lungs": ["breathing", "diaphragm"],
+        "respiratory": ["breathing", "diaphragm"], "imt": ["inspiratory"], "ribs": ["intercostal", "serratus"],
+        "swallow": ["hyoid", "throat"], "swallowing": ["hyoid", "throat"], "throat": ["hyoid"],
+        "spine": ["erector", "multifidus", "spine"], "posture": ["neck", "spine", "rhomboid"]
     ]
 
     public init(catalog: AnatomyCatalog?, library: ContentLibrary?) {

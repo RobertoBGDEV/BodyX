@@ -25,17 +25,32 @@ by the muscle that lies under it:
                the right side is the mirror of the left. Trunk labels the atlas would only reshuffle
                (aponeuroses over the abdomen and sacrum) keep their previous muscle.
   5. deep      (--deep) region muscles that do not reach the skin are carried into the studio body by
-               the skin displacement field and kept 3 mm under the skin (deep.bxm), for an x-ray view.
+               the skin displacement field (smoothed over the clay skin, and symmetric) and kept 3 mm under
+               the skin (deep.bxm), for an x-ray view.
+
+Regions run one after the other, each starting from the last one's output (studio dir) and keeping its deep
+meshes: --region lower (hips to toes), then --region trunk (chest, abdomen, back and neck, above y 1.02).
+The trunk pass differs where the atlas and the living body differ:
+  - rays go level, toward the spine and ribs at the point's height (axis rays); skin facing up keeps its normal
+  - the external oblique's aponeurosis over the rectus abdominis, and the latissimus dorsi's (the thoracolumbar
+    fascia) over the lumbar erector spinae, are seen through (`over`): a ray that enters one of these sheets,
+    leaves it within 12 mm and meets the muscle beneath within 10 mm names that muscle
+  - the pectoralis major's three heads are re-divided in the atlas's own frontal proportions (atlas_split):
+    the atlas head meshes leave the clavicular head a sliver under the clavicle on a bigger chest
+  - the neck (up to y 1.50 in front and 1.555 behind) is the clay neck, 2-4 cm outside the atlas muscles: gaps
+    and hits on throat or head muscles are filled from neighbours; only skull and jaw hits keep 'head'
+  - arm, leg and head meshes stay in the scene as blockers; their skin keeps its labels
+  - muscles left with under 60 skin vertices a side (scaleni, spinalis) are removed and drawn in x-ray only
 
   python studio_muscles.py -- <atlas dir> <clay ref dir> <registered dir> <studio dir> <out dir>
-        [--region lower] [--deep] [--no-snap] [--band 0.025] [--space clay|studio]
+        [--region lower|trunk] [--deep] [--no-snap] [--band 0.025] [--space clay|studio]
 
   atlas dir       Assets/Anatomy (body.bxm, catalog.json)
   clay ref dir    the posed clay surface the studio body was registered from (surface.bxm)
   registered dir  ai_surface.py's <out>/registered (the clay surface drawn onto the studio body)
   studio dir      ai_surface.py's <out>: the studio surface with the labels carried from the clay build (not
                   Assets/ClayStudio, which already holds this script's output; the same inputs give the
-                  same labels byte for byte)
+                  same labels byte for byte); for a later region, the earlier region's out dir
   out dir         surface.bxm + surface_labels.{json,bin} (the region relabelled), studio_muscles.json
                   (per-muscle figures), deep.bxm + deep.json with --deep
 """
@@ -51,7 +66,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'anatomy-pipeline'))
 sys.path.insert(0, HERE)
 import bxm_py  # noqa: E402
-from pose import Rig, LEG_GROUPS  # noqa: E402
+from pose import Rig, LEG_GROUPS, ARM_BONES as pose_arm_bones  # noqa: E402
 
 T0 = time.time()
 
@@ -71,6 +86,9 @@ SEGMENTS = {
              'sesamoid_bones_of_foot'),
     'trunk': ('rib', 'costal_cartilage', 'thoracic_vertebra', 'sternum', 'xiphoid', 'manubrium'),
 }
+# smoothing steps for the skin displacement that carries the deep muscles inside (a spread of about 2 cm on the
+# clay mesh, whose edges are 3 mm)
+FIELD_SMOOTH = 100
 # thin sheets the rays pass through (the muscle under them names the skin)
 SEE_THROUGH = ('iliotibial_tract', 'retinaculum', 'aponeurosis', 'transverse_metatarsal_ligament',
                'inguinal_ligament', 'thoracolumbar_fascia', 'linea_alba', 'tendon_of_extensor_digitorum_longus',
@@ -80,10 +98,51 @@ SEE_THROUGH = ('iliotibial_tract', 'retinaculum', 'aponeurosis', 'transverse_met
 DEEP = ('tibialis_posterior', 'plantaris', 'popliteus', 'lumbrical', 'quadratus_plantae', 'plantar_interossei',
         'adductor_hallucis', 'lateral_head_of_flexor_hallucis_brevis', 'opponens_digiti_minimi')
 SUBCUTANEOUS = 0.022   # a bone this close under the (clay) skin shows through it
+TRUNK_GROUPS = {'chest', 'abs', 'obliques', 'deep_core', 'lats', 'lower_back', 'upper_back', 'serratus', 'traps',
+                'breathing', 'neck'}
+# trunk muscles that never reach the skin of a living body: under the big sheets (pectoralis major, trapezius,
+# latissimus, external oblique), inside the chest and abdomen, deep in the grooves beside the spine, or deep in
+# the neck. The other trunk muscles of layer 1 and 2 may name the skin where nothing covers them (the rectus
+# abdominis under its sheath, teres major, the erector columns under the thoracolumbar fascia, the scalenes and
+# omohyoid in the triangle behind the collarbone).
+DEEP_TRUNK = ('pectoralis_minor', 'subclavius', 'rhomboid', 'serratus_posterior', 'intercostal', 'levatores',
+              'transversus_thoracis', 'diaphragm', 'transversus_abdominis', 'quadratus_lumborum',
+              'internal_abdominal_oblique', 'pyramidalis', 'multifidus', 'rotatores', 'interspinales',
+              'intertransversarii', 'semispinalis', 'longissimus_capitis', 'longissimus_colli', 'spinalis_capitis',
+              'spinalis_colli', 'iliocostalis_colli', 'splenius_colli', 'longus_capitis', 'longus_colli',
+              'rectus_anterior_capitis', 'rectus_lateralis_capitis', 'obliquus_inferior_capitis',
+              'obliquus_superior_capitis', 'rectus_posterior', 'digastric', 'mylohyoid', 'stylohyoid', 'geniohyoid',
+              'thyrohyoid', 'sternothyroid')
+# the skull and jaw: a ray from the neck that reaches them left the neck (the skin keeps its head label)
+HEAD_BONES = ('frontal_bone', 'parietal_bone', 'occipital_bone', 'temporal_bone', 'sphenoid_bone', 'ethmoid_bone',
+              'zygomatic_bone', 'maxilla', 'mandible', 'nasal', 'vomer', 'lacrimal_bone', 'palatine_bone', 'concha',
+              'incus', 'malleus', 'stapes', 'canine', 'molar', 'premola', 'inciso', 'alar_cartilage')
 REGIONS = {
     # skin to relabel: below the iliac crest (y in the pack frame) or already labelled with a leg group
-    'lower': dict(y_max=1.02, groups=LEG_GROUPS),
+    'lower': dict(y_max=1.02, groups=LEG_GROUPS, max_layer=1, deep=DEEP, sheets=SEE_THROUGH),
+    # skin labelled with a trunk group, bare skin over the trunk's bones, and the neck (the head label reaches
+    # down to the collarbones on the clay and studio bodies): below a line from the chin (y 1.50, the mandible's
+    # lower border) to the base of the skull (y 1.555, the occipital bone's lowest point). The arms and legs keep
+    # their labels: a ray that reaches one of their muscles leaves the skin as it was.
+    'trunk': dict(y_min=1.02, groups=TRUNK_GROUPS, max_layer=2, deep=DEEP_TRUNK, sheets=SEE_THROUGH + ('platysma',),
+                  neck=(1.50, 1.555), keep_others=True, axis=True, min_skin=60,
+                  # the atlas draws the external oblique's aponeurosis over the whole rectus abdominis (the front
+                  # of the rectus sheath) and the latissimus' over the lumbar erector spinae (the thoracolumbar
+                  # fascia), as thick as their muscle: the muscle under them names the skin; for the latissimus
+                  # only below T12 (y 1.15), higher up its fibres are muscle over the erectors
+                  over=(('external_abdominal_oblique', ('rectus_abdominis',), 9.9),
+                        ('latissimus_dorsi', ('iliocostalis', 'longissimus', 'spinalis'), 1.15)),
+                  # the parts of pectoralis major keep the atlas's front-view proportions (atlas_split)
+                  split=((('clavicular_head_of_pectoralis_major_muscle', 'sternocostal_head_of_pectoralis_major_muscle',
+                           'abdominal_part_of_pectoralis_major_muscle'), (0, 0, -1)),)),
 }
+
+
+def neck_line(X, front, back):
+    """The neck's top edge at each point: the chin's height in front (z > 0), the skull base's behind
+    (z < -0.03), blended between."""
+    t = np.clip(-X[:, 2] / 0.03, 0, 1)
+    return front + t * (back - front)
 
 
 # ---- mesh helpers ---------------------------------------------------------------------------------------
@@ -194,10 +253,13 @@ def cone(n, deg, k):
     return out
 
 
-def project(O, D0, sel, meshes, depth=0.12, spread=9.0, nring=6):
+def project(O, D0, sel, meshes, depth=0.12, spread=9.0, nring=6, over=()):
     """Rays from O[sel] along D0[sel] (inward unit directions) and a cone around them; returns per vertex
     the voted structure index (-1: nothing hit), the first hit's depth and the iliotibial-style sheet hit.
-    meshes: list of (id, P, T, kind), kind 'muscle' | 'block' (bone, tendon) | 'sheet'."""
+    meshes: list of (id, P, T, kind), kind 'muscle' | 'block' (bone, tendon) | 'sheet'.
+    over: (sheet, under, y_max) rules for muscles whose atlas mesh carries their flat tendon (aponeurosis): a ray
+    that enters `sheet` below height y_max, leaves it within 12 mm and meets one of `under` within 10 mm more
+    names that muscle."""
     import bpy  # noqa: F401  (loads mathutils)
     from mathutils.bvhtree import BVHTree
     from mathutils import Vector
@@ -215,6 +277,22 @@ def project(O, D0, sel, meshes, depth=0.12, spread=9.0, nring=6):
     solid = [(i, m) for i, m in enumerate(meshes) if m[3] in ('muscle', 'block')]
     sheet = [(i, m) for i, m in enumerate(meshes) if m[3] == 'sheet']
     tree, owner = bvh(solid)
+    through = {}
+    for sk, under, ymax in over:
+        us = {i for i, m in solid if any(u in m[0] for u in under)}
+        for i, m in solid:
+            if sk in m[0]:
+                through[i] = (us, ymax)
+
+    def under_sheet(m, loc, dv):
+        us, ymax = through[m]
+        if loc[1] >= ymax:
+            return m
+        l2, _, f2, _ = tree.ray_cast(loc + dv * 1e-5, dv, 0.012)
+        if f2 is None or owner[f2] != m:
+            return m
+        l3, _, f3, _ = tree.ray_cast(l2 + dv * 1e-5, dv, 0.010)
+        return owner[f3] if f3 is not None and owner[f3] in us else m
     stree, sowner = bvh(sheet) if sheet else (None, None)
     idx = np.nonzero(sel)[0]
     dirs = cone(D0[idx], spread, nring)
@@ -233,6 +311,8 @@ def project(O, D0, sel, meshes, depth=0.12, spread=9.0, nring=6):
                 votes[a, K] += wgt
                 continue
             m = owner[fi]
+            if m in through:
+                m = under_sheet(m, loc, dv)
             votes[a, m] += wgt
             if r == 0:
                 first[a] = dist
@@ -284,6 +364,92 @@ def inward_directions(O, N, bones, sigma=0.015):
             d = closest_on_segment(O, *ax) - O
             d /= np.linalg.norm(d, axis=1, keepdims=True) + 1e-12
         D += W[:, s:s + 1] * d
+    return D / (np.linalg.norm(D, axis=1, keepdims=True) + 1e-12)
+
+
+def atlas_split(L, Q, meshes, parts, view, label_of, region, nbin=16, step=0.002):
+    """Within the skin a muscle's parts cover together on the left side (`region`), each point takes the part
+    the atlas shows at the same place in a projection along `view`: positions are measured across the group
+    (u, 0..1) and, in each of `nbin` columns, up the group (t, 0..1), so the parts keep the atlas's proportions
+    however unevenly the built body grew them (the inflated chest gave the clavicular head of pectoralis major
+    half its share). Other muscles in front of the parts hide them, as on the atlas."""
+    import bpy  # noqa: F401
+    from mathutils.bvhtree import BVHTree
+    from mathutils import Vector
+    pid = [i for i, m in enumerate(meshes) if any(m[0] == p + '_l' for p in parts)]
+    occ = [i for i, m in enumerate(meshes) if m[3] in ('muscle', 'block') or i in pid]
+    Ps, Ts, owner, off = [], [], [], 0
+    for i in occ:
+        Ps.append(meshes[i][1])
+        Ts.append(meshes[i][2] + off)
+        owner.append(np.full(len(meshes[i][2]), i))
+        off += len(meshes[i][1])
+    tree = BVHTree.FromPolygons(np.vstack(Ps).tolist(), np.vstack(Ts).tolist(), epsilon=0.0)
+    owner = np.concatenate(owner)
+    view = np.asarray(view, float)
+    ax = [a for a in range(3) if view[a] == 0]                 # the projection plane's axes (across, up)
+    Pp = np.vstack([meshes[i][1] for i in pid])
+    lo, hi = Pp.min(0), Pp.max(0)
+    start = (hi if view.sum() < 0 else lo) - view * 0.3
+    hits = []
+    for a in np.arange(lo[ax[0]], hi[ax[0]], step):
+        for b in np.arange(lo[ax[1]], hi[ax[1]], step):
+            o = start.copy()
+            o[ax[0]], o[ax[1]] = a, b
+            _, _, fi, _ = tree.ray_cast(Vector(o), Vector(view), 1.0)
+            if fi is not None and owner[fi] in pid:
+                hits.append((a, b, owner[fi]))
+    H = np.array(hits)
+
+    def normalise(U, V):
+        u = (U - np.percentile(U, 1)) / (np.percentile(U, 99) - np.percentile(U, 1))
+        cb = np.clip((u * nbin).astype(int), 0, nbin - 1)
+        t = np.zeros(len(V))
+        for c in range(nbin):
+            m = cb == c
+            if m.sum() > 3:
+                v0, v1 = np.percentile(V[m], [1, 99])
+                t[m] = (V[m] - v0) / max(v1 - v0, 1e-6)
+        return np.stack([np.clip(u, 0, 1), np.clip(t, 0, 1)], 1)
+    A_ = normalise(H[:, 0], H[:, 1])
+    idx = np.nonzero(region)[0]
+    S_ = normalise(Q[idx, ax[0]], Q[idx, ax[1]])
+    _, j = cKDTree(A_).query(S_, k=7)
+    own = H[j, 2].astype(int)
+    out = L.copy()
+    for r, v in enumerate(idx):
+        vals, cnts = np.unique(own[r], return_counts=True)
+        out[v] = label_of(meshes[vals[cnts.argmax()]][0])
+    share = {meshes[i][0]: round(float((H[:, 2] == i).mean()), 3) for i in pid}
+    got = {meshes[i][0]: round(float(np.mean([out[v] == label_of(meshes[i][0]) for v in idx])), 3) for i in pid}
+    log('split %s: atlas view shares %s; skin shares now %s' % ('/'.join(parts), share, got))
+    return out
+
+
+AXIS_BONES = ('vertebra', 'atlas_c1', 'axis_c2', 'rib', 'costal_cartilage', 'sternum', 'xiphoid', 'manubrium',
+              'sacrum')
+
+
+def axis_directions(O, N, bones, lo=0.55, hi=0.85):
+    """Inward ray directions for the trunk and neck: level (horizontal) toward the trunk's axis, the centre of
+    its bones at the point's height (spine, ribs and sternum; the cervical spine in the neck), so a muscle keeps
+    its height on the skin however much the body around it grew (on the built chest, rays against the normal fan
+    downward off the bulge and the upper chest shrank to half the atlas's share). Skin that faces up (the tops of
+    the shoulders) keeps the normal."""
+    pts = np.vstack([B for k, B in bones.items() if any(b in k for b in AXIS_BONES)])
+    edges = np.arange(0.90, 1.66, 0.01)
+    cen = []
+    for y in edges:
+        s = pts[np.abs(pts[:, 1] - y) < 0.015]
+        cen.append(s[:, [0, 2]].mean(0) if len(s) > 20 else [np.nan, np.nan])
+    cen = np.array(cen)
+    ok = ~np.isnan(cen[:, 0])
+    cx = np.interp(O[:, 1], edges[ok], cen[ok, 0])
+    cz = np.interp(O[:, 1], edges[ok], cen[ok, 1])
+    D = np.stack([cx - O[:, 0], np.zeros(len(O)), cz - O[:, 2]], 1)
+    D /= np.linalg.norm(D, axis=1, keepdims=True) + 1e-12
+    w = np.clip((np.abs(N[:, 1]) - lo) / (hi - lo), 0, 1)[:, None]
+    D = (1 - w) * D - w * N
     return D / (np.linalg.norm(D, axis=1, keepdims=True) + 1e-12)
 
 
@@ -484,7 +650,9 @@ class SkinField:
 def main():
     argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
     ATLAS, REF, REG, STUDIO, OUT = argv[:5]
-    region = REGIONS[argv[argv.index('--region') + 1] if '--region' in argv else 'lower']
+    rname = argv[argv.index('--region') + 1] if '--region' in argv else 'lower'
+    region = REGIONS[rname]
+    others = region.get('keep_others', False)
     space = argv[argv.index('--space') + 1] if '--space' in argv else 'clay'
     os.makedirs(OUT, exist_ok=True)
 
@@ -514,29 +682,39 @@ def main():
         % (fit.sum(), len(P)))
     warp = Warp({k: v for k, v in pbones.items() if not any(a in k for a in ARM_BONES)}, P, R, fit)
 
-    # structures for the projection: everything below the chest that is not an arm
+    def kind_of(k, s):
+        if any(t in k for t in region['sheets']):
+            return 'sheet'
+        if s['tissue'] != 'muscle':
+            return 'block'
+        if s.get('group') in region['groups']:
+            deep = s.get('layer', 1) > region['max_layer'] or any(t in k for t in region['deep'])
+        else:
+            deep = s.get('layer', 1) > 1 or any(t in k for t in DEEP)
+        return 'deep' if deep else 'muscle'
+
+    # structures for the projection: for the lower body everything below the chest that is not an arm; for the
+    # trunk everything (the arms, legs and head stop the rays that reach them)
     meshes = []
     for k, m in M.items():
         s = CS.get(k)
-        if s is None or s['tissue'] == 'eye' or s.get('group') in ARM_GROUPS or any(a in k for a in ARM_BONES):
+        if s is None or s['tissue'] == 'eye':
             continue
-        if s['min'][1] > region['y_max'] + 0.15:
+        if not others and (s.get('group') in ARM_GROUPS or any(a in k for a in ARM_BONES)):
+            continue
+        if 'y_max' in region and s['min'][1] > region['y_max'] + 0.15:
             continue
         X = posed(m['positions'].astype(float))
         if space == 'studio':
             X = warp(X)
         T = m['indices'].reshape(-1, 3).astype(np.int64)
-        kind = 'sheet' if any(t in k for t in SEE_THROUGH) else (
-            ('muscle' if s.get('layer', 1) <= 1 and not any(t in k for t in DEEP) else 'deep')
-            if s['tissue'] == 'muscle' else 'block')
-        meshes.append((k, X, T, kind))
+        meshes.append((k, X, T, kind_of(k, s)))
     log('%d structures warped into the studio body (%d muscles, %d sheets)'
         % (len(meshes), sum(m[3] == 'muscle' for m in meshes), sum(m[3] == 'sheet' for m in meshes)))
 
     base = [n.split('#')[0] for n in names]
     gl = np.array([group.get(b) for b in base], object)
     arm = np.isin(gl, list(ARM_GROUPS))
-    sel = ((Q[:, 1] < region['y_max']) & ~arm[L0]) | np.isin(gl, list(region['groups']))[L0]
     A, deg = graph(TQ, len(Q))
     if space == 'studio':
         O, NO = Q, normals(Q, TQ)
@@ -558,9 +736,33 @@ def main():
         for _ in range(12):                               # follow the body, not the sculpt's fine detail
             NO = 0.5 * NO + 0.5 * (A @ NO) / deg[:, None]
     NO /= np.linalg.norm(NO, axis=1, keepdims=True)
-    D0 = inward_directions(O, NO, pbones) if space == 'clay' else -NO
+    neckm = np.zeros(len(Q), bool)
+    if 'y_max' in region:
+        sel = ((Q[:, 1] < region['y_max']) & ~arm[L0]) | np.isin(gl, list(region['groups']))[L0]
+    else:
+        bn = np.array(base, object)
+        top = O[:, 1] < neck_line(O, *region['neck'])
+        bare = np.isin(bn, ['bone', 'none'])[L0] & (O[:, 1] > region['y_min']) & top
+        # bare skin nearest an arm bone (the elbow) is the arm's
+        bk = list(pbones)
+        bt = cKDTree(np.vstack([pbones[k][::2] for k in bk]))
+        bo = np.concatenate([np.full(len(pbones[k][::2]), i) for i, k in enumerate(bk)])
+        armb = np.array([any(a in k for a in pose_arm_bones) for k in bk])
+        ib = np.nonzero(bare)[0]
+        bare[ib[armb[bo[bt.query(O[ib])[1]]]]] = False
+        neck = (bn == 'head')[L0] & top
+        sel = np.isin(gl, list(region['groups']))[L0] | bare | neck
+        neckm = neck
+        log('trunk: %d skin points with a trunk label, %d bare, %d neck (head label below the jaw and skull)'
+            % (np.isin(gl, list(region['groups']))[L0].sum(), bare.sum(), neck.sum()))
+    if space != 'clay':
+        D0 = -NO
+    elif region.get('axis'):
+        D0 = axis_directions(O, NO, pbones)
+    else:
+        D0 = inward_directions(O, NO, pbones)
     log('projecting %d skin points (%s space)' % (sel.sum(), space))
-    idx, votes, first, sheet_hit, sheet_d = project(O, D0, sel, meshes)
+    idx, votes, first, sheet_hit, sheet_d = project(O, D0, sel, meshes, over=region.get('over', ()))
     # the studio body is left-right symmetric (mirror distance ~2 mm): each point also counts the votes of its
     # mirror image (sides swapped), which halves the noise of the correspondence and the rays
     mir = mirror_index(Q)
@@ -585,7 +787,7 @@ def main():
     log('hits on the wrong side swapped to their twin: %d skin points' % wrong.sum())
     # a bone or tendon hit names the skin only where it lies just under it (shin, kneecap, ankle bones,
     # crest of the pelvis, Achilles tendon); deeper, the ray went through a gap between two muscles
-    bone_keys = [k for k in pbones if not any(a in k for a in ARM_BONES)]
+    bone_keys = [k for k in pbones if others or not any(a in k for a in ARM_BONES)]
     bone_pts = np.vstack([pbones[k][::2] for k in bone_keys])
     bone_of = np.concatenate([np.full(len(pbones[k][::2]), i) for i, k in enumerate(bone_keys)])
     d_bone, j_bone = cKDTree(bone_pts).query(O[idx])
@@ -613,6 +815,7 @@ def main():
     L = L0.copy()
     none_ix, bone_ix = label_of('none'), label_of('bone')
     gap = np.zeros(len(Q), bool)
+    keep = np.zeros(len(Q), bool)
     for a, v in enumerate(idx):
         h = hit[a]
         if toe[a]:
@@ -622,6 +825,17 @@ def main():
             gap[v] = True
             continue
         k, _, _, kind = meshes[h]
+        if others and kind == 'block' and any(b in k for b in HEAD_BONES):
+            keep[v] = True                                # the skull or the jaw: the head's skin
+            continue
+        if others and kind == 'muscle' and group.get(k) not in region['groups']:
+            # an arm, leg or head muscle: not ours, except under the neck (the throat's muscles behind the
+            # strap muscles), where the neck muscles around fill the gap
+            if neckm[v]:
+                gap[v] = True
+            else:
+                keep[v] = True
+            continue
         if kind == 'block':
             # skin over a bone or tendon; a sheet in front of it (iliotibial tract) keeps the sheet
             if sheet_hit[a] >= 0 and 'iliotibial' in meshes[sheet_hit[a]][0] and sheet_d[a] < first[a]:
@@ -648,14 +862,21 @@ def main():
         keep = sel & ~lg[L] & ~lg[L0]
         return np.where(keep, L0, L)
     L[gap] = L0[gap]
+    L[keep] = L0[keep]
+    if keep.any():
+        log('rays that reached another region\'s muscle or the skull, skin left as it was: %d' % keep.sum())
     L = trunk_kept(L)
-    gap &= lgroup(L0)
+    # the clay build's head label reaches down the neck: a gap there is filled from the neck muscles around it
+    gap &= lgroup(L0) | neckm
     L = fill(L, A, gap)
     log('gaps between muscles filled from their neighbours: %d skin points' % gap.sum())
     L = majority(L, A, ~sel, rounds=3)
     L, ch = drop_islands(L, A, sel)
     L = majority(L, A, ~sel, rounds=2)
     log('islands merged: %d vertices' % ch)
+    for parts, view in region.get('split', ()):
+        ids_l = [label_of(p_ + '_l') for p_ in parts]
+        L = atlas_split(L, Q, meshes, parts, view, label_of, sel & (Q[:, 0] > MIRROR_X) & np.isin(L, ids_l))
     if '--no-snap' not in argv:
         L = snap_to_grooves(Q, TQ, L, sel, band=float(argv[argv.index('--band') + 1]) if '--band' in argv else 0.025)
         L, ch = drop_islands(L, A, sel)
@@ -675,6 +896,16 @@ def main():
     L[right] = sw[L[src]]
     L = trunk_kept(L)
     log('right side mirrored from the left: %d skin points' % right.sum())
+    if region.get('min_skin'):
+        # a muscle that only shows as a speck (under 60 skin points a side: the scalenus anterior behind the
+        # sternocleidomastoid) is not a highlight: its skin goes to its neighbours and it is drawn in the x-ray view
+        cnt = np.bincount(L, minlength=len(new_names))
+        tiny = [i for i, n in enumerate(new_names) if 0 < cnt[i] < region['min_skin'] and
+                group.get(n.split('#')[0]) in region['groups']]
+        todo = np.isin(L, tiny)
+        L = fill(L, A, todo)
+        log('specks given to their neighbours (drawn in the x-ray view instead): %s'
+            % ', '.join('%s %d' % (new_names[i], cnt[i]) for i in tiny if new_names[i].endswith('_l')))
 
     # write
     _, MS = bxm_py.read(os.path.join(STUDIO, 'surface.bxm'))
@@ -686,15 +917,25 @@ def main():
     out_names = [new_names[i] for i in used]
     L = remap[L]
     meta = json.load(open(os.path.join(STUDIO, 'surface_labels.json')))
+    # an earlier pass (the lower body before the trunk): its report and deep meshes carry over
+    prev = meta.get('studio_muscles')
     meta['labels'] = out_names
     cnt = np.bincount(L, minlength=len(out_names))
     meta['counts'] = {n: int(c) for n, c in zip(out_names, cnt) if c}
     meta['vertices'], meta['triangles'] = int(len(Q)), int(len(TQ))
-    meta['studio_muscles'] = dict(region=argv[argv.index('--region') + 1] if '--region' in argv else 'lower',
-                                  relabelled=int(sel.sum()))
+    if prev:
+        done = prev.get('regions', [prev.get('region')])
+        moved = prev.get('relabelled') if isinstance(prev.get('relabelled'), dict) else {done[0]: prev.get('relabelled')}
+        meta['studio_muscles'] = dict(regions=[r for r in done if r != rname] + [rname],
+                                      relabelled=dict(moved, **{rname: int(sel.sum())}))
+    else:
+        meta['studio_muscles'] = dict(region=rname, relabelled=int(sel.sum()))
     json.dump(meta, open(os.path.join(OUT, 'surface_labels.json'), 'w'))
     L.astype(np.uint16).tofile(os.path.join(OUT, 'surface_labels.bin'))
     rep = {}
+    if prev and os.path.exists(os.path.join(STUDIO, 'studio_muscles.json')):
+        rep = {n: r for n, r in json.load(open(os.path.join(STUDIO, 'studio_muscles.json'))).items()
+               if n not in ('none', 'bone')}
     for i, n in enumerate(out_names):
         c = int((L == i).sum())
         if group.get(n.split('#')[0]) in region['groups'] or n in ('none', 'bone'):
@@ -706,14 +947,51 @@ def main():
     if '--deep' in argv:
         # 5: the muscles that never reach the skin, as meshes inside the studio body
         on_skin = {n.split('#')[0] for n in out_names}
-        # every region muscle that is not on the final skin: the deep ones, and surface-layer ones the studio
-        # body hides (the external anal sphincter between the buttocks)
-        deep = [m for m in meshes if m[3] in ('deep', 'muscle') and m[0] not in on_skin and group.get(m[0]) in region['groups']]
-        disp = SkinField(P, TP, R - P)
+        # every region muscle that is not on the final skin: the deep ones, surface-layer ones the studio body
+        # hides (the external anal sphincter between the buttocks), and muscle sheets the rays see through (the
+        # platysma in the skin of the neck)
+        deep = [m for m in meshes if m[0] not in on_skin and group.get(m[0]) in region['groups'] and (
+            m[3] in ('deep', 'muscle') or (m[3] == 'sheet' and CS[m[0]]['tissue'] == 'muscle'))]
+        # the registration is noisy where the clay and studio shapes differ most (the back of the neck: a 15 mm
+        # spread, up to 6 cm between the two sides), so the skin displacement is smoothed over the clay surface
+        # first, and the field is made symmetric: a point takes the mean of its own displacement and its mirror
+        # twin's (the atlas and both bodies are symmetric), so the left and right meshes stay mirror images
+        Dskin = R - P
+        Gc, gc = graph(TP, len(P))
+        for _ in range(FIELD_SMOOTH):
+            Dskin = 0.5 * Dskin + 0.5 * (Gc @ Dskin) / gc[:, None]
+        skin_field = SkinField(P, TP, Dskin)
+        mir = np.array([-1.0, 1.0, 1.0])
+
+        def field(X):
+            return 0.5 * (skin_field(X) + skin_field(X * mir) * mir)
+
+        def disp(X, n=2500):
+            # the field is smooth: a big mesh (the intercostals, the diaphragm) takes it at n of its points and
+            # interpolates the rest from the 6 nearest
+            if not others or len(X) <= n:
+                return field(X)
+            s = np.unique(np.linspace(0, len(X) - 1, n).astype(int))
+            Ds = field(X[s])
+            d, j = cKDTree(X[s]).query(X, k=6)
+            w = 1.0 / (d + 1e-4)
+            w /= w.sum(1, keepdims=True)
+            return np.einsum('ik,ikj->ij', w, Ds[j])
         NQs = normals(Q, TQ)
         qtree = cKDTree(Q)
         items, ids = [], []
+        if prev and os.path.exists(os.path.join(STUDIO, 'deep.bxm')):
+            _, MD = bxm_py.read(os.path.join(STUDIO, 'deep.bxm'))
+            for k in json.load(open(os.path.join(STUDIO, 'deep.json')))['deep']:
+                if group.get(k) in region['groups'] or k not in MD:
+                    continue
+                d = MD[k]
+                items.append(dict(id=k, P=d['positions'].astype(np.float64), N=d['normals'].astype(np.float64),
+                                  UV=np.zeros((len(d['positions']), 2)), I=d['indices'].astype(np.uint32)))
+                ids.append(k)
+            log('deep: %d meshes kept from the earlier pass' % len(ids))
         for k, X, T, _ in deep:
+            t0 = time.time()
             Y = X + disp(X)
             # anything that pokes through the studio skin (foot edge, perineum: the studio body is slimmer
             # there) is drawn back to 3 mm under it
@@ -724,12 +1002,14 @@ def main():
             N = normals(Y, T)
             items.append(dict(id=k, P=Y, N=N, UV=np.zeros((len(Y), 2)), I=T.astype(np.uint32)))
             ids.append(k)
+            if others:
+                log('  deep %-50s %6d vertices, %4.1f s' % (k, len(X), time.time() - t0))
         for it in items:
             it['T'], it['S'] = bxm_py.tangents(it['P'], it['N'], it['UV'], it['I'].reshape(-1, 3).astype(np.int64))
             it['sub'] = [('muscle', 0, it['I'].size)]
         bxm_py.write(os.path.join(OUT, 'deep.bxm'), items)
-        json.dump(dict(deep=ids, note='lower-body muscles that never reach the skin, warped from the atlas '
-                       'into the studio body (studio_muscles.py --deep); shown in the x-ray view'),
+        json.dump(dict(deep=ids, note='muscles that never reach the skin, warped from the atlas into the studio '
+                       'body (studio_muscles.py --deep, one pass per region); shown in the x-ray view'),
                   open(os.path.join(OUT, 'deep.json'), 'w'), indent=1)
         log('deep: %d muscles -> deep.bxm' % len(ids))
 

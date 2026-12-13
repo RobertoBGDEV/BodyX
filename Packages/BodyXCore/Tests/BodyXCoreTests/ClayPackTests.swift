@@ -115,7 +115,10 @@ final class ClayPackTests: XCTestCase {
         let dataDir = Self.repo.appendingPathComponent("tools/muscle/data")
         let contentURL = Self.repo.appendingPathComponent("Content/content.json")
         let files = (try? FileManager.default.contentsOfDirectory(atPath: dataDir.path)) ?? []
-        struct Reference: Decodable { struct Muscle: Decodable { let base: String; let name: String }; let muscles: [Muscle]? }
+        struct Reference: Decodable {
+            struct Muscle: Decodable { let base: String; let name: String; let no_exercise: String? }
+            let muscles: [Muscle]?
+        }
         let refs = try files.filter { $0.hasSuffix(".json") }.compactMap { f -> [Reference.Muscle]? in
             try? JSONDecoder().decode(Reference.self, from: Data(contentsOf: dataDir.appendingPathComponent(f))).muscles
         }.flatMap { $0 }
@@ -126,6 +129,10 @@ final class ClayPackTests: XCTestCase {
             let shown = catalog.structures.filter { $0.base == m.base && $0.tissue == .muscle }
             guard let s = shown.first else { problems.append("\(m.name): not on the clay body and no deep mesh"); continue }
             if Set(shown.map(\.side)) != [.l, .r] && s.side != .c { problems.append("\(m.name): only one side") }
+            if m.no_exercise != nil {   // shown, but no strength exercise trains it (the platysma)
+                if !library.targets(forBase: m.base).isEmpty { problems.append("\(m.name): marked no_exercise but has a target") }
+                continue
+            }
             if library.targets(forBase: m.base).isEmpty { problems.append("\(m.name): no training target") }
             if library.exercises(forBase: m.base, group: s.group).isEmpty { problems.append("\(m.name): no exercise") }
         }

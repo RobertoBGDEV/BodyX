@@ -40,7 +40,7 @@ const GROUP_FALLBACK = {
   serratus: 'serratus', biceps: 'biceps', triceps: 'triceps_short', abs: 'rectus_abdominis', obliques: 'obliques', lower_back: 'erectors',
   glutes: 'glute_med', quads: 'vasti', hamstrings: 'hamstrings', adductors: 'adductors', calves: 'deep_calf', shins: 'tibialis_anterior',
   neck: 'neck_flexors', deep_hip: 'deep_rotators', hip_flexors: 'hip_flexors', deep_core: 'transversus',
-  feet: 'foot_intrinsics', pelvic_floor: 'pelvic_floor',
+  feet: 'foot_intrinsics', pelvic_floor: 'pelvic_floor', breathing: 'diaphragm',
 };
 const COLORS = { muscle: 0xa6a9b0, tendon: 0xdad6cc, connective: 0xdad6cc, bone: 0xd8d3c6, eye: 0xc4c6cb, ember: 0xff5a1f,
   skin: 0xc29b80, skinGrey: 0xb3b5ba, hair: 0x1b1b1b, brows: 0x241b16, lips: 0xb87373, sclera: 0xece8e2, iris: 0x3b2a21, pupil: 0x0a0a0a };

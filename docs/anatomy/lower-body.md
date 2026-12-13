@@ -21,8 +21,8 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **On the body**: The whole buttock; its lower border makes the gluteal fold
 - **Highlight**: skin, 4448 vertices per side
 - **Target**: Glute max (`glute_max`)
-- **Primary in**: Back Extension [bourne-2017]; Back Squat; Barbell Hip Thrust; Bulgarian Split Squat; Conventional Deadlift; Good Morning; Kettlebell Swing; Romanian Deadlift; Single-Leg Box Squat [distefano-2009, boren-2011]; Single-Leg Romanian Deadlift [distefano-2009]; Step-Up; Walking Lunge
-- **Secondary in**: Cable Hip Abduction [moore-2020]; Clamshell [selkowitz-2013, kim-2026, distefano-2009]; Front Squat; Lateral Band Walk [selkowitz-2013]; Leg Press; Seated Hip External Rotation [hodges-2014]; Side Plank Hip Abduction [boren-2011]
+- **Primary in**: Back Extension [bourne-2017, ekstrom-2008]; Back Squat; Barbell Hip Thrust; Bulgarian Split Squat; Conventional Deadlift; Good Morning; Kettlebell Swing; Romanian Deadlift; Single-Leg Box Squat [distefano-2009, boren-2011]; Single-Leg Romanian Deadlift [distefano-2009]; Step-Up; Walking Lunge
+- **Secondary in**: Bird Dog [ekstrom-2008]; Cable Hip Abduction [moore-2020]; Clamshell [selkowitz-2013, kim-2026, distefano-2009]; Front Squat; Lateral Band Walk [selkowitz-2013]; Leg Press; Seated Hip External Rotation [hodges-2014]; Side Plank Hip Abduction [boren-2011]
 - **Steadies**: Barbell Row; Nordic Curl [bourne-2017]; Overhead Press; Plank
 
 ### Gluteus medius muscle
@@ -315,7 +315,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Highlight**: skin, 2516 vertices per side
 - **Target**: Hamstrings (`hamstrings`)
 - **Primary in**: Conventional Deadlift; Good Morning; Kettlebell Swing; Lying Leg Curl; Nordic Curl [bourne-2017]; Romanian Deadlift; Seated Leg Curl [maeo-2021]; Single-Leg Romanian Deadlift [distefano-2009]
-- **Secondary in**: Back Extension [bourne-2017]; Barbell Hip Thrust
+- **Secondary in**: Back Extension [bourne-2017, ekstrom-2008]; Barbell Hip Thrust
 - **Steadies**: Back Squat; Barbell Row; Walking Lunge
 
 ### Short head of biceps femoris
@@ -328,7 +328,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Highlight**: skin, 534 vertices per side
 - **Target**: Hamstrings (`hamstrings`)
 - **Primary in**: Conventional Deadlift; Good Morning; Kettlebell Swing; Lying Leg Curl; Nordic Curl [bourne-2017]; Romanian Deadlift; Seated Leg Curl [maeo-2021]; Single-Leg Romanian Deadlift [distefano-2009]
-- **Secondary in**: Back Extension [bourne-2017]; Barbell Hip Thrust
+- **Secondary in**: Back Extension [bourne-2017, ekstrom-2008]; Barbell Hip Thrust
 - **Steadies**: Back Squat; Barbell Row; Walking Lunge
 
 ### Semitendinosus muscle
@@ -341,7 +341,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Highlight**: skin, 1142 vertices per side
 - **Target**: Hamstrings (`hamstrings`)
 - **Primary in**: Conventional Deadlift; Good Morning; Kettlebell Swing; Lying Leg Curl; Nordic Curl [bourne-2017]; Romanian Deadlift; Seated Leg Curl [maeo-2021]; Single-Leg Romanian Deadlift [distefano-2009]
-- **Secondary in**: Back Extension [bourne-2017]; Barbell Hip Thrust
+- **Secondary in**: Back Extension [bourne-2017, ekstrom-2008]; Barbell Hip Thrust
 - **Steadies**: Back Squat; Barbell Row; Walking Lunge
 
 ### Semimembranosus muscle
@@ -354,7 +354,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Highlight**: skin, 956 vertices per side
 - **Target**: Hamstrings (`hamstrings`)
 - **Primary in**: Conventional Deadlift; Good Morning; Kettlebell Swing; Lying Leg Curl; Nordic Curl [bourne-2017]; Romanian Deadlift; Seated Leg Curl [maeo-2021]; Single-Leg Romanian Deadlift [distefano-2009]
-- **Secondary in**: Back Extension [bourne-2017]; Barbell Hip Thrust
+- **Secondary in**: Back Extension [bourne-2017, ekstrom-2008]; Barbell Hip Thrust
 - **Steadies**: Back Squat; Barbell Row; Walking Lunge
 
 ## Lower leg
@@ -769,6 +769,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **bourne-2017**: Bourne MN, Williams MD, Opar DA, et al. (2017). Impact of exercise selection on hamstring muscle activation. *British Journal of Sports Medicine*. 45° hip extension selectively worked the long hamstrings; the Nordic curl preferentially recruited the semitendinosus.
 - **distefano-2009**: Distefano LJ, Blackburn JT, Marshall SW, Padua DA (2009). Gluteal muscle activation during common therapeutic exercises. *Journal of Orthopaedic & Sports Physical Therapy*. Side-lying hip abduction gave the highest glute medius activity (81% MVIC); single-leg squats and deadlifts gave the highest glute max activity (59% MVIC).
 - **dumoulin-2018**: Dumoulin C, Cacciari LP, Hay-Smith EJC (2018). Pelvic floor muscle training versus no treatment, or inactive control treatments, for urinary incontinence in women. *Cochrane Database of Systematic Reviews*. Women with stress incontinence who trained the pelvic floor were about eight times more likely to report cure (56% vs 6%).
+- **ekstrom-2008**: Ekstrom RA, Osborn RW, Hauer PL (2008). Surface electromyographic analysis of the low back muscles during rehabilitation exercises. *Journal of Orthopaedic & Sports Physical Therapy*. Prone back extension against resistance drove the multifidus and longissimus above 90% MVIC; bridges, side bridges and arm and leg raises stayed under 50%.
 - **gooding-2016**: Gooding TM, Feger MA, Hart JM, Hertel J (2016). Intrinsic Foot Muscle Activation During Specific Exercises: A T2 Time Magnetic Resonance Imaging Study. *Journal of Athletic Training*. The short foot and toe spread-out raised activation in every plantar intrinsic muscle the most (up to 35%); toe-extension drills less.
 - **haroy-2019**: Harøy J, Clarsen B, Wiger EG, et al. (2019). The Adductor Strengthening Programme prevents groin problems among male football players: a cluster-randomised controlled trial. *British Journal of Sports Medicine*. A programme built on the Copenhagen adduction lowered the risk of groin problems by 41% over a season.
 - **hodges-2014**: Hodges PW, McLean L, Hodder J (2014). Insight into the function of the obturator internus muscle in humans: observations with development and validation of an electromyography recording technique. *Journal of Electromyography and Kinesiology*. Obturator internus was most active in hip extension, then external rotation, then abduction, and often switched on first.

@@ -228,6 +228,17 @@ final class AssetValidationTests: XCTestCase {
         report(problems, "content errors")
     }
 
+    /// Plain words reach the trunk's deeper content: the breathing muscles, the throat, the deep spine.
+    func testSearchFindsTheTrunkContent() throws {
+        let index = SearchIndex(catalog: nil, library: try library())
+        func keys(_ q: String) -> [String] { index.search(q, limit: 8).map(\.key) }
+        XCTAssertTrue(keys("breathe").contains("breathing"), "breathe: \(keys("breathe"))")
+        XCTAssertTrue(keys("diaphragm").contains("diaphragm"), "diaphragm: \(keys("diaphragm"))")
+        XCTAssertTrue(keys("swallow").contains("hyoid"), "swallow: \(keys("swallow"))")
+        XCTAssertTrue(keys("chin tuck").contains("chin-tuck"), "chin tuck: \(keys("chin tuck"))")
+        XCTAssertTrue(keys("deep spine").contains("deep_spine"), "deep spine: \(keys("deep spine"))")
+    }
+
     // MARK: - cutaways
 
     func planner(_ cat: AnatomyCatalog, _ lib: ContentLibrary) -> CutawayPlanner {

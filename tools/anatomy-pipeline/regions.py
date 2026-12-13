@@ -14,6 +14,7 @@ GROUP_FALLBACK = {
     'glutes': 'glute_med', 'quads': 'vasti', 'hamstrings': 'hamstrings', 'adductors': 'adductors',
     'calves': 'deep_calf', 'shins': 'tibialis_anterior', 'neck': 'neck_flexors', 'deep_hip': 'deep_rotators',
     'hip_flexors': 'hip_flexors', 'deep_core': 'transversus', 'feet': 'foot_intrinsics', 'pelvic_floor': 'pelvic_floor',
+    'breathing': 'diaphragm',
 }
 
 # The atlas's oblique meshes include the aponeurosis over the front of the abdomen; on the surface

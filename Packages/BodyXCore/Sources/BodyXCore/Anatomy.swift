@@ -144,7 +144,7 @@ public struct BodyGroup: Identifiable, Hashable, Sendable {
         .init(id: "shins", name: "Shins", region: .front, trainable: true, blurb: "Lift the foot and control the ankle."),
         .init(id: "neck", name: "Neck", region: .both, trainable: true, blurb: "Move and stabilise the head."),
         .init(id: "deep_core", name: "Deep core", region: .both, trainable: true, blurb: "Transversus abdominis and quadratus lumborum brace the trunk."),
-        .init(id: "breathing", name: "Breathing muscles", region: .both, trainable: false, blurb: "Diaphragm and intercostals move the ribs to breathe."),
+        .init(id: "breathing", name: "Breathing muscles", region: .both, trainable: true, blurb: "Diaphragm and intercostals move the ribs to breathe; a breathing trainer loads them."),
         .init(id: "jaw", name: "Jaw", region: .front, trainable: false, blurb: "Chewing muscles that close and grind the jaw."),
         .init(id: "head", name: "Head & face", region: .front, trainable: false, blurb: "Facial expression, eye, tongue and throat muscles."),
         .init(id: "hands", name: "Hands", region: .both, trainable: false, blurb: "Intrinsic muscles that shape the grip."),

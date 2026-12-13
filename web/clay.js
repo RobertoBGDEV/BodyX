@@ -48,6 +48,7 @@ const GROUPS = [
   ['upper_back', 'Upper back'], ['lower_back', 'Lower back'], ['glutes', 'Glutes'], ['quads', 'Quads'],
   ['hamstrings', 'Hamstrings'], ['adductors', 'Adductors'], ['calves', 'Calves'], ['shins', 'Shins'], ['feet', 'Feet'],
   ['hip_flexors', 'Hip flexors'], ['deep_hip', 'Deep hip rotators'], ['pelvic_floor', 'Pelvic floor'], ['neck', 'Neck'],
+  ['deep_core', 'Deep core'], ['breathing', 'Breathing muscles'],
 ];
 const $ = (id) => document.getElementById(id);
 
@@ -331,7 +332,7 @@ function stepTween(dt) {
 
 // ---------------------------------------------------------------- UI
 let mode = 'muscles', current = null;
-const groupsPresent = GROUPS.filter(([g]) => selectable.some((l) => l.s.group === g));
+const groupsPresent = GROUPS.filter(([g]) => [...muscles.values()].some((m) => m.group === g));
 const nDeep = [...muscles.values()].filter((m) => !m.labels.length).length;
 $('count').textContent = nDeep ? `BODYX · ${muscles.size - nDeep} ON THE SURFACE · ${nDeep} DEEP` : `BODYX · ${muscles.size} MUSCLES ON THE SURFACE`;
 
@@ -349,8 +350,12 @@ function selectMuscle(m) {
 function selectGroup(g) {
   current = { kind: 'group', key: g };
   const labels = selectable.filter((l) => l.s.group === g).map((l) => l.i);
-  paint({ primary: labels });   // a group lights its surface; its deep muscles are one tap away in the list
-  const names = [...new Set(selectable.filter((l) => l.s.group === g).map((l) => l.s.name))];
+  // a group lights its surface, and its deep muscles are one tap away in the list; a group with nothing on the
+  // surface (breathing, deep core) shows its deep muscles in the x-ray instead
+  const inGroup = [...muscles.values()].filter((m) => m.group === g);
+  const deepIds = labels.length ? [] : inGroup.flatMap((m) => m.deep || []);
+  paint({ primary: labels }, { primary: deepIds });
+  const names = [...new Set(inGroup.filter((m) => !labels.length || m.labels.length).map((m) => m.name))];
   card(`<h2>${esc(groupName(g))}</h2><p>${names.map(esc).join(', ')}</p>`);
   renderChips(); renderList();
 }

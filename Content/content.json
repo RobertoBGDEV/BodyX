@@ -25,12 +25,13 @@
   {
    "id": "pec_minor",
    "name": "Pec minor",
-   "anatomical": "Pectoralis minor",
+   "anatomical": "Pectoralis minor · subclavius",
    "group": "chest",
    "bases": [
-    "Pectoralis minor muscle"
+    "Pectoralis minor muscle",
+    "Subclavius muscle"
    ],
-   "note": null
+   "note": "Both lie under pectoralis major. The subclavius steadies the collarbone in the same movements; no study has measured it during training."
   },
   {
    "id": "delt_front",
@@ -283,15 +284,10 @@
    "bases": [
     "Iliocostalis lumborum muscle",
     "Iliocostalis thoracis muscle",
-    "Iliocostalis colli muscle",
     "Longissimus thoracis muscle",
-    "Longissimus colli muscle",
-    "Longissimus capitis muscle",
-    "Spinalis thoracis muscle",
-    "Spinalis colli muscle",
-    "Spinalis capitis muscle"
+    "Spinalis thoracis muscle"
    ],
-   "note": null
+   "note": "Their neck parts (the colli and capitis parts) extend the head and neck, so they train with the neck extensors."
   },
   {
    "id": "multifidus",
@@ -545,13 +541,97 @@
   {
    "id": "neck_extensors",
    "name": "Neck extensors",
-   "anatomical": "Splenius capitis · colli",
+   "anatomical": "Splenius · semispinalis colli · neck erectors · suboccipitals",
    "group": "neck",
    "bases": [
     "Splenius capitis muscle",
-    "Splenius colli muscle"
+    "Splenius colli muscle",
+    "Semispinalis colli muscle",
+    "Iliocostalis colli muscle",
+    "Longissimus colli muscle",
+    "Longissimus capitis muscle",
+    "Spinalis colli muscle",
+    "Spinalis capitis muscle",
+    "Rectus posterior major capitis muscle",
+    "Rectus posterior minor capitis muscle",
+    "Obliquus inferior capitis muscle",
+    "Obliquus superior capitis muscle"
    ],
-   "note": null
+   "note": "The neck parts of the erector spinae run from the upper back to the neck and skull. The small suboccipital muscles under the skull fine-tune the head's position; surface EMG cannot reach them."
+  },
+  {
+   "id": "deep_neck_flexors",
+   "name": "Deep neck flexors",
+   "anatomical": "Longus colli · longus capitis · rectus capitis anterior & lateralis",
+   "group": "neck",
+   "bases": [
+    "Longus colli muscle",
+    "Longus capitis muscle",
+    "Rectus anterior capitis muscle",
+    "Rectus lateralis capitis muscle"
+   ],
+   "note": "They hold the neck's curve from the front, on the spine behind the throat. A slow chin nod trains them."
+  },
+  {
+   "id": "hyoid",
+   "name": "Throat (hyoid) muscles",
+   "anatomical": "Digastric · mylohyoid · stylohyoid · geniohyoid · omohyoid · sternohyoid · sternothyroid · thyrohyoid",
+   "group": "neck",
+   "bases": [
+    "Anterior belly of digastric muscle",
+    "Posterior belly of digastric muscle",
+    "Mylohyoid muscle",
+    "Stylohyoid muscle",
+    "Geniohyoid muscle",
+    "Omohyoid muscle",
+    "Sternohyoid muscle",
+    "Sternothyroid muscle",
+    "Thyrohyoid muscle"
+   ],
+   "note": "They lift and lower the hyoid bone and the larynx for swallowing and speech; a resisted chin tuck trains the muscles above the hyoid."
+  },
+  {
+   "id": "deep_spine",
+   "name": "Deep spine muscles",
+   "anatomical": "Rotatores · interspinales · intertransversarii · semispinalis thoracis",
+   "group": "lower_back",
+   "bases": [
+    "Rotatores",
+    "Interspinales colli muscles",
+    "Interspinales thoracis muscles",
+    "Interspinales lumborum muscles",
+    "Dorsal parts of lateral intertransversarii lumborum muscles",
+    "Ventral parts of lateral intertransversarii lumborum muscles",
+    "Semispinalis thoracis muscle"
+   ],
+   "note": "Short muscles between neighbouring vertebrae that steady and sense each segment. Surface EMG cannot record them; they work with the multifidus whenever the spine extends or holds still."
+  },
+  {
+   "id": "diaphragm",
+   "name": "Diaphragm & breathing-in muscles",
+   "anatomical": "Diaphragm · external intercostals · levatores costarum · serratus posterior superior",
+   "group": "breathing",
+   "bases": [
+    "Diaphragm",
+    "External intercostal muscles",
+    "Levatores longi costarum",
+    "Levatores breves costarum",
+    "Serratus posterior superior muscle"
+   ],
+   "note": "The diaphragm draws air in. With the abdominal wall it also raises the pressure inside the abdomen that braces the spine under a heavy load. The serratus posterior superior may mostly sense posture rather than lift the ribs."
+  },
+  {
+   "id": "breathing_out",
+   "name": "Breathing-out muscles",
+   "anatomical": "Internal & innermost intercostals · transversus thoracis · serratus posterior inferior",
+   "group": "breathing",
+   "bases": [
+    "Internal intercostal muscles",
+    "Innermost intercostal muscles",
+    "Transversus thoracis muscle",
+    "Serratus posterior inferior muscle"
+   ],
+   "note": "Breathing out at rest is passive. These muscles, with the abdominal wall, work when you breathe out hard."
   }
  ],
  "exercises": [
@@ -1694,15 +1774,20 @@
     {
      "target": "multifidus",
      "role": "secondary"
+    },
+    {
+     "target": "deep_spine",
+     "role": "secondary"
     }
    ],
    "cues": [
     "Hinge at the hips, spine neutral"
    ],
-   "summary": "Trains the posterior chain through a full hip range; on a 45° bench it favours the long hamstrings.",
+   "summary": "Trains the posterior chain through a full hip range; on a 45° bench it favours the long hamstrings. Extending the spine against resistance drives the multifidus and longissimus close to their maximum.",
    "lab": null,
    "studies": [
-    "bourne-2017"
+    "bourne-2017",
+    "ekstrom-2008"
    ]
   },
   {
@@ -3812,6 +3897,272 @@
    "studies": [
     "dumoulin-2018"
    ]
+  },
+  {
+   "id": "push-up-plus",
+   "name": "Knee Push-Up Plus",
+   "aliases": [
+    "push-up plus",
+    "scapular push-up"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "pattern": "scapular_protraction",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "serratus",
+     "role": "primary"
+    },
+    {
+     "target": "pec_minor",
+     "role": "secondary"
+    },
+    {
+     "target": "pec_mid",
+     "role": "stabilizer"
+    },
+    {
+     "target": "triceps_short",
+     "role": "stabilizer"
+    }
+   ],
+   "cues": [
+    "Knees down, hands under the shoulders, elbows straight",
+    "Let the chest sink between the shoulder blades",
+    "Push the floor away until the upper back rounds slightly"
+   ],
+   "summary": "The \"plus\" is the last push that wraps the shoulder blades around the ribs. Fine-wire EMG found the pec minor working about as hard as the serratus anterior here.",
+   "lab": null,
+   "studies": [
+    "castelein-2016"
+   ]
+  },
+  {
+   "id": "serratus-punch",
+   "name": "Serratus Punch",
+   "aliases": [
+    "supine serratus punch",
+    "scapular punch"
+   ],
+   "equipment": [
+    "dumbbell",
+    "bench"
+   ],
+   "pattern": "scapular_protraction",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "serratus",
+     "role": "primary"
+    },
+    {
+     "target": "pec_minor",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Lie on your back, arm straight up holding a light dumbbell",
+    "Punch toward the ceiling by lifting the shoulder blade",
+    "Lower slowly without bending the elbow"
+   ],
+   "summary": "Reaching up off the bench isolates the serratus anterior: it worked harder than in push-up plus variations, with less help from the pec minor.",
+   "lab": null,
+   "studies": [
+    "castelein-2016"
+   ]
+  },
+  {
+   "id": "bird-dog",
+   "name": "Bird Dog",
+   "aliases": [
+    "quadruped arm and leg raise"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "pattern": "anti_rotation",
+   "mechanic": "isometric",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "multifidus",
+     "role": "primary"
+    },
+    {
+     "target": "erectors",
+     "role": "secondary"
+    },
+    {
+     "target": "deep_spine",
+     "role": "secondary"
+    },
+    {
+     "target": "glute_max",
+     "role": "secondary"
+    },
+    {
+     "target": "obliques",
+     "role": "stabilizer"
+    }
+   ],
+   "cues": [
+    "Hands under the shoulders, knees under the hips",
+    "Reach one arm and the opposite leg out, level with the trunk",
+    "Keep the hips square; hold, then switch"
+   ],
+   "summary": "A low-load hold for the back extensors: in a surface EMG study arm and leg raises on all fours kept the multifidus and longissimus under half of their maximum, far below loaded back extensions.",
+   "lab": null,
+   "studies": [
+    "ekstrom-2008"
+   ]
+  },
+  {
+   "id": "chin-tuck",
+   "name": "Chin Tuck",
+   "aliases": [
+    "craniocervical flexion",
+    "deep neck flexor training"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "pattern": "neck_flexion",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "deep_neck_flexors",
+     "role": "primary"
+    },
+    {
+     "target": "hyoid",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Lie on your back with the head level",
+    "Nod the chin in as if saying yes, without lifting the head",
+    "Hold for 10 seconds; the front of the neck stays soft"
+   ],
+   "summary": "The craniocervical flexion test used as an exercise: deep neck flexor activity rises step by step as the nod deepens.",
+   "lab": null,
+   "studies": [
+    "falla-2003"
+   ]
+  },
+  {
+   "id": "chin-tuck-against-resistance",
+   "name": "Chin Tuck Against Resistance",
+   "aliases": [
+    "CTAR"
+   ],
+   "equipment": [
+    "ball"
+   ],
+   "pattern": "neck_flexion",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "hyoid",
+     "role": "primary"
+    },
+    {
+     "target": "deep_neck_flexors",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Sit tall with a small ball between the chin and the top of the sternum",
+    "Tuck the chin down to squeeze the ball",
+    "Hold, or do slow squeezes"
+   ],
+   "summary": "Squeezing a ball under the chin works the muscles above the hyoid harder than the lying head lift, and feels easier.",
+   "lab": null,
+   "studies": [
+    "yoon-2014"
+   ]
+  },
+  {
+   "id": "inspiratory-muscle-training",
+   "name": "Inspiratory Muscle Training",
+   "aliases": [
+    "IMT",
+    "respiratory muscle training"
+   ],
+   "equipment": [
+    "breathing_trainer"
+   ],
+   "pattern": "breathing",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "diaphragm",
+     "role": "primary"
+    },
+    {
+     "target": "neck_flexors",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Nose clip on, lips sealed around the trainer",
+    "Breathe in hard and fast against the load, filling the lower ribs",
+    "Breathe out slowly; about 30 breaths a session"
+   ],
+   "summary": "Breathing in against a loaded valve. Eight weeks at a high load thickened the diaphragm and raised inspiratory strength in healthy adults; in athletes it improved time trials and endurance.",
+   "lab": null,
+   "studies": [
+    "enright-2006",
+    "hajghanbari-2013"
+   ]
+  },
+  {
+   "id": "expiratory-muscle-training",
+   "name": "Expiratory Muscle Training",
+   "aliases": [
+    "EMT",
+    "EMST"
+   ],
+   "equipment": [
+    "breathing_trainer"
+   ],
+   "pattern": "breathing",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "breathing_out",
+     "role": "primary"
+    },
+    {
+     "target": "rectus_abdominis",
+     "role": "secondary"
+    },
+    {
+     "target": "obliques",
+     "role": "secondary"
+    },
+    {
+     "target": "transversus",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Breathe in fully, then seal the lips around the trainer",
+    "Blow out hard until the valve opens and keep blowing",
+    "Work for 10 to 15 minutes at a moderate load"
+   ],
+   "summary": "Breathing out hard against a valve works the abdominal wall and the muscles that pull the ribs down. Four weeks made the neck and abdominal muscles more resistant to fatigue under a breathing load.",
+   "lab": null,
+   "studies": [
+    "tsukamoto-2024"
+   ]
   }
  ],
  "labs": [
@@ -5381,6 +5732,69 @@
    "journal": "Cochrane Database of Systematic Reviews",
    "design": "Systematic review, 31 trials, 1817 women",
    "finding": "Women with stress incontinence who trained the pelvic floor were about eight times more likely to report cure (56% vs 6%)."
+  },
+  {
+   "id": "castelein-2016",
+   "authors": "Castelein B, Cagnie B, Parlevliet T, Cools A",
+   "year": 2016,
+   "title": "Serratus anterior or pectoralis minor: Which muscle has the upper hand during protraction exercises?",
+   "journal": "Manual Therapy",
+   "design": "Controlled laboratory EMG study, 26 adults; fine-wire electrodes in the pectoralis minor",
+   "finding": "The pec minor worked at 15–29% MVIC and the serratus anterior at 15–43%; the serratus punch favoured the serratus most."
+  },
+  {
+   "id": "ekstrom-2008",
+   "authors": "Ekstrom RA, Osborn RW, Hauer PL",
+   "year": 2008,
+   "title": "Surface electromyographic analysis of the low back muscles during rehabilitation exercises",
+   "journal": "Journal of Orthopaedic & Sports Physical Therapy",
+   "design": "Surface EMG, three groups of about 30 adults aged 21–35",
+   "finding": "Prone back extension against resistance drove the multifidus and longissimus above 90% MVIC; bridges, side bridges and arm and leg raises stayed under 50%."
+  },
+  {
+   "id": "falla-2003",
+   "authors": "Falla D, Jull G, Dall'Alba P, Rainoldi A, Merletti R",
+   "year": 2003,
+   "title": "An electromyographic analysis of the deep cervical flexor muscles in performance of craniocervical flexion",
+   "journal": "Physical Therapy",
+   "design": "EMG from electrodes on the back of the throat, 10 healthy adults",
+   "finding": "Deep neck flexor activity rose in a straight line with each of the five stages of the chin-nod test."
+  },
+  {
+   "id": "yoon-2014",
+   "authors": "Yoon WL, Khoo JK, Rickard Liow SJ",
+   "year": 2014,
+   "title": "Chin tuck against resistance (CTAR): new method for enhancing suprahyoid muscle activity using a Shaker-type exercise",
+   "journal": "Dysphagia",
+   "design": "Crossover surface EMG, 40 healthy adults",
+   "finding": "Squeezing a ball under the chin gave higher peak suprahyoid EMG than the lying head lift (Shaker), and felt less strenuous."
+  },
+  {
+   "id": "enright-2006",
+   "authors": "Enright SJ, Unnithan VB, Heward C, Withnall L, Davies DH",
+   "year": 2006,
+   "title": "Effect of high-intensity inspiratory muscle training on lung volumes, diaphragm thickness, and exercise capacity in subjects who are healthy",
+   "journal": "Physical Therapy",
+   "design": "Randomised controlled trial, 20 healthy adults, 8 weeks at 80% of maximal effort",
+   "finding": "Training thickened the contracted diaphragm and raised inspiratory pressure, lung volumes and exercise capacity; controls did not change."
+  },
+  {
+   "id": "hajghanbari-2013",
+   "authors": "HajGhanbari B, Yamabayashi C, Buna TR, et al.",
+   "year": 2013,
+   "title": "Effects of respiratory muscle training on performance in athletes: a systematic review with meta-analyses",
+   "journal": "Journal of Strength and Conditioning Research",
+   "design": "Systematic review and meta-analysis, 21 randomised trials in athletes",
+   "finding": "Respiratory muscle training improved time trials, endurance time and Yo-Yo test repetitions, and mostly raised inspiratory muscle strength and endurance."
+  },
+  {
+   "id": "tsukamoto-2024",
+   "authors": "Tsukamoto T, Maruyama H",
+   "year": 2024,
+   "title": "Effect of expiratory muscle training on respiratory muscle fatigue in healthy adults: a randomized controlled trial",
+   "journal": "Journal of Physical Therapy Science",
+   "design": "Randomised controlled trial, 31 healthy men, 4 weeks at 50% of maximal expiratory pressure",
+   "finding": "After training, the sternocleidomastoid, rectus abdominis and obliques no longer showed EMG signs of fatigue under an inspiratory load."
   },
   {
    "id": "pedrosa-2022",

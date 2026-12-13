@@ -309,7 +309,9 @@ final class AppModel: ObservableObject {
         for id in ids { map[id] = Theme.uiEmber }
         sculpture.setTints(map)
         sculpture.reveal(structures: ids.filter { structure($0)?.layer ?? 9 <= 1 })
-        sculpture.setXray([])
+        // clay athlete: a group with nothing on the surface (breathing, deep core) shows through the clay
+        let onSurface = ids.contains { (structure($0)?.layer ?? 0) == 0 }
+        sculpture.setXray(variant.isClay && !onSurface ? Set(ids) : [])
         sculpture.focus(onIds: ids)
     }
 }

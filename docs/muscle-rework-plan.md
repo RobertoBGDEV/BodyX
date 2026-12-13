@@ -342,3 +342,46 @@ Known issues, next:
 - **Muscle actions**: `clay_pack.py` replaces the atlas's coarse function labels ("Adductor" for sartorius,
   "Trapezius" for the IT tract) with the reference's actions; the web card reads them from the pack.
 - **Next**: the same pass for the trunk, then the arms and shoulders.
+
+### Trunk and neck: exact muscle regions, deep muscles and exercises (December 13)
+
+- **Every trunk and neck muscle researched**: 73 atlas muscles of the chest, abdomen, back, spine, neck and
+  breathing (`tools/muscle/data/trunk.json`, `docs/anatomy/trunk.md`). Head and jaw muscles are not covered.
+- **Skin regions** (`studio_muscles.py --region trunk`, run after the lower pass on its output). The rules
+  that differ from the legs, each found by probing the atlas against the body:
+  - rays go level, toward the spine and ribs at the point's height;
+  - the atlas's external oblique carries its aponeurosis over the rectus abdominis, and the latissimus
+    carries the thoracolumbar fascia over the lumbar erectors. Both had swallowed the muscle beneath
+    (the six-pack became oblique, and the iliocostalis fell from 1,465 to 39 points). A ray now passes
+    through these sheets when the muscle beneath is right under them;
+  - the pectoralis major's three heads are divided in the atlas's own frontal proportions. Its clavicular
+    head mesh is a strip under the collarbone that left a sliver on the bigger chest; it is now the
+    upper-chest band (18% of the pec's skin);
+  - the clay neck lies 2–4 cm outside the atlas muscles: its gaps are filled from neighbouring muscles.
+    Only skull and jaw hits keep the head label;
+  - muscles with under 60 skin points a side (scalenus anterior and posterior, spinalis thoracis) are
+    shown in x-ray only.
+  19 muscles reach the skin: the three pec heads, serratus anterior, the segmented rectus abdominis,
+  external oblique, the three trapezius parts, latissimus, teres major, iliocostalis, longissimus,
+  levator scapulae, splenius capitis, sternocleidomastoid, scalenus medius, omohyoid and sternohyoid.
+- **Deep muscles**: 54 trunk and neck muscles are x-ray meshes, 107 meshes in all. They include the
+  pectoralis minor, rhomboids, intercostals, diaphragm, transversus abdominis, quadratus lumborum,
+  multifidus and rotatores, the suboccipitals, longus colli and capitis, and the hyoid muscles. The lower
+  pass's 52 deep meshes are kept.
+  The skin displacement that carries them inside is now smoothed over the clay skin and made symmetric.
+  The registration is noisy at the back of the neck, where the spinalis and interspinales colli had
+  smeared 2–3 cm across the midline. The lower deep meshes were rebuilt the same way and moved a few mm.
+- **Exercises**: new targets for the deep neck flexors, the throat (hyoid) muscles, the deep spine
+  muscles, and breathing in and out. Pectoralis minor gains the subclavius; neck extensors gain the
+  suboccipitals, plus the neck parts of the erector spinae (iliocostalis colli, longissimus colli and
+  capitis, spinalis colli and capitis). These extend the head and neck, so they had been wrongly listed
+  under deadlifts and back extensions. Breathing is a trainable group.
+  7 new exercises: push-up plus, serratus punch, bird dog, chin tuck, resisted chin tuck, and inspiratory
+  and expiratory muscle training. 7 new studies, each checked on Europe PMC. The platysma is the one
+  muscle with no exercise: it moves the skin of the neck and face.
+- **Groups with nothing on the skin** (Breathing muscles, Deep core) now have a chip in the web viewer.
+  Selecting one, on the web or in the iOS clay view, shows its muscles through the translucent body.
+  Before, it lit nothing.
+- **Search** understands plain words for the new content: breathe, lungs, ribs, swallow, throat, spine and
+  posture.
+- **Next**: the arms and shoulders (deltoid heads, rotator cuff, arm and forearm muscles, hands).

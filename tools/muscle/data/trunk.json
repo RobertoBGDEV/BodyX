@@ -1,0 +1,763 @@
+{
+ "title": "Trunk and neck muscle reference",
+ "source": "Standard anatomy (origin, insertion, action, innervation as in the major anatomy texts); base names follow the Z-Anatomy / BodyParts3D atlas in Assets/Anatomy (CC BY-SA 4.0). Head and jaw muscles (face, eyes, tongue, throat, chewing) are not covered: no gym exercise trains them.",
+ "regions": [
+  [
+   "chest",
+   "Chest"
+  ],
+  [
+   "abdomen",
+   "Abdomen"
+  ],
+  [
+   "back",
+   "Back and shoulder girdle"
+  ],
+  [
+   "spine",
+   "Spine: erector spinae and the deep back"
+  ],
+  [
+   "neck",
+   "Neck"
+  ],
+  [
+   "breathing",
+   "Breathing"
+  ]
+ ],
+ "muscles": [
+  {
+   "base": "Clavicular head of pectoralis major muscle",
+   "name": "Clavicular head of pectoralis major muscle",
+   "region": "chest",
+   "origin": "Front of the medial half of the clavicle",
+   "insertion": "Lateral lip of the intertubercular (bicipital) groove of the humerus, in front of the sternal fibres",
+   "action": "Flexes the shoulder and draws the arm across the body; turns the arm in. The upper chest of incline pressing",
+   "nerve": "Lateral pectoral nerve (C5–C7)",
+   "surface": "The upper chest under the collarbone, from the sternum out to the deltoid"
+  },
+  {
+   "base": "Sternocostal head of pectoralis major muscle",
+   "name": "Sternocostal head of pectoralis major muscle",
+   "region": "chest",
+   "origin": "Front of the sternum and the upper six costal cartilages",
+   "insertion": "Lateral lip of the intertubercular groove of the humerus (the back layer of the tendon)",
+   "action": "Draws the arm across the body and down to the side, and turns it in: pressing, flyes, dips",
+   "nerve": "Medial and lateral pectoral nerves (C6–T1)",
+   "surface": "The bulk of the chest, beside the sternum down to the sixth rib"
+  },
+  {
+   "base": "(Abdominal part of pectoralis major muscle)",
+   "name": "Abdominal part of pectoralis major",
+   "region": "chest",
+   "origin": "Aponeurosis of the external oblique over the upper rectus sheath",
+   "insertion": "Lateral lip of the intertubercular groove (the deepest, highest fibres of the tendon)",
+   "action": "Draws the arm down and forward: dips, decline pressing, high-to-low cable flyes",
+   "nerve": "Medial pectoral nerve (C8–T1)",
+   "surface": "The lower edge of the chest, just above the upper abdominals"
+  },
+  {
+   "base": "Pectoralis minor muscle",
+   "name": "Pectoralis minor muscle",
+   "region": "chest",
+   "origin": "Ribs 3–5 near their costal cartilages",
+   "insertion": "Coracoid process of the scapula",
+   "action": "Pulls the shoulder blade forward, down and into a forward tilt; lifts the ribs in forced breathing in",
+   "nerve": "Medial pectoral nerve (C8–T1)",
+   "surface": "Deep: under pectoralis major"
+  },
+  {
+   "base": "Subclavius muscle",
+   "name": "Subclavius muscle",
+   "region": "chest",
+   "origin": "First rib where it joins its costal cartilage",
+   "insertion": "Groove on the underside of the middle third of the clavicle",
+   "action": "Holds the collarbone down and in against the sternum, steadying the sternoclavicular joint",
+   "nerve": "Nerve to subclavius (C5–C6)",
+   "surface": "Deep: under the collarbone, behind pectoralis major"
+  },
+  {
+   "base": "Serratus anterior muscle",
+   "name": "Serratus anterior muscle",
+   "region": "chest",
+   "origin": "Outer surfaces of the upper eight or nine ribs, in finger-like slips",
+   "insertion": "Front (rib side) of the medial border of the scapula, most of it at the lower angle",
+   "action": "Pulls the shoulder blade forward around the ribs and turns it upward to raise the arm overhead; holds it flat against the ribs (no winging)",
+   "nerve": "Long thoracic nerve (C5–C7)",
+   "surface": "The saw-tooth slips on the side of the ribs, below the armpit between pectoralis major and latissimus dorsi"
+  },
+  {
+   "base": "Rectus abdominis muscle",
+   "name": "Rectus abdominis muscle",
+   "region": "abdomen",
+   "origin": "Pubic crest and pubic symphysis",
+   "insertion": "Xiphoid process and costal cartilages 5–7",
+   "action": "Flexes the trunk (curls the ribcage toward the pelvis), tilts the pelvis back, braces the abdominal wall",
+   "nerve": "Thoracoabdominal nerves (T7–T11) and subcostal nerve (T12)",
+   "surface": "The \"six-pack\" either side of the midline; its tendinous intersections make the cross grooves"
+  },
+  {
+   "base": "Pyramidalis muscle",
+   "name": "Pyramidalis muscle",
+   "region": "abdomen",
+   "origin": "Pubic crest and symphysis, in front of the rectus abdominis",
+   "insertion": "Linea alba, part way to the navel",
+   "action": "Tenses the linea alba",
+   "nerve": "Subcostal nerve (T12)",
+   "surface": "Deep: a small triangle low in the rectus sheath; absent in some people"
+  },
+  {
+   "base": "External abdominal oblique muscle",
+   "name": "External abdominal oblique muscle",
+   "region": "abdomen",
+   "origin": "Outer surfaces of ribs 5–12, interlocking with serratus anterior and latissimus dorsi",
+   "insertion": "Front half of the iliac crest; through its aponeurosis the linea alba, the pubic tubercle and the inguinal ligament",
+   "action": "Flexes the trunk and turns it to the opposite side; bends it to the same side; compresses the abdomen",
+   "nerve": "Thoracoabdominal nerves (T7–T11) and subcostal nerve (T12)",
+   "surface": "The flank, from the lower ribs down to the hip bone"
+  },
+  {
+   "base": "Internal abdominal oblique muscle",
+   "name": "Internal abdominal oblique muscle",
+   "region": "abdomen",
+   "origin": "Thoracolumbar fascia, front two-thirds of the iliac crest, outer half of the inguinal ligament",
+   "insertion": "Lower borders of ribs 10–12, the linea alba (aponeurosis) and the pubic crest (conjoint tendon)",
+   "action": "Flexes the trunk and turns it to the same side; bends it to the same side; compresses the abdomen",
+   "nerve": "Thoracoabdominal nerves (T7–T11), subcostal nerve (T12), iliohypogastric and ilioinguinal nerves (L1)",
+   "surface": "Deep: under the external oblique"
+  },
+  {
+   "base": "Transversus abdominis muscle",
+   "name": "Transversus abdominis muscle",
+   "region": "abdomen",
+   "origin": "Inner surfaces of costal cartilages 7–12, thoracolumbar fascia, iliac crest, outer third of the inguinal ligament",
+   "insertion": "Linea alba (aponeurosis) and the pubic crest (conjoint tendon)",
+   "action": "Compresses the abdomen and raises the pressure inside it; tightens the thoracolumbar fascia when bracing; helps forced breathing out",
+   "nerve": "Thoracoabdominal nerves (T7–T11), subcostal nerve (T12), iliohypogastric and ilioinguinal nerves (L1)",
+   "surface": "Deep: the innermost layer of the abdominal wall"
+  },
+  {
+   "base": "Quadratus lumborum muscle",
+   "name": "Quadratus lumborum muscle",
+   "region": "abdomen",
+   "origin": "Iliac crest and iliolumbar ligament",
+   "insertion": "Twelfth rib and the transverse processes of L1–L4",
+   "action": "Bends the trunk to the same side and hikes the hip; anchors the twelfth rib in breathing; both sides together extend and steady the lumbar spine",
+   "nerve": "Anterior rami of T12–L4",
+   "surface": "Deep: beside the lumbar spine, in front of the erector spinae"
+  },
+  {
+   "base": "Descending part of trapezius muscle",
+   "name": "Descending part of trapezius muscle",
+   "region": "back",
+   "origin": "External occipital protuberance, inner third of the superior nuchal line, ligamentum nuchae",
+   "insertion": "Outer third of the clavicle",
+   "action": "Lifts the shoulder blade and turns it upward; both sides extend the head and neck; turns the face to the other side",
+   "nerve": "Accessory nerve (CN XI), with proprioceptive fibres from C3–C4",
+   "surface": "The slope from the neck to the shoulder (\"upper traps\")"
+  },
+  {
+   "base": "Transverse part of trapezius muscle",
+   "name": "Transverse part of trapezius muscle",
+   "region": "back",
+   "origin": "Spinous processes of C7–T3 and the ligaments between them",
+   "insertion": "Acromion and the upper lip of the spine of the scapula",
+   "action": "Pulls the shoulder blades together (retraction)",
+   "nerve": "Accessory nerve (CN XI)",
+   "surface": "The upper back between the shoulder blades (\"middle traps\")"
+  },
+  {
+   "base": "Ascending part of trapezius muscle",
+   "name": "Ascending part of trapezius muscle",
+   "region": "back",
+   "origin": "Spinous processes of T4–T12",
+   "insertion": "Medial end of the spine of the scapula",
+   "action": "Draws the shoulder blade down and turns it upward for reaching overhead; helps retract it",
+   "nerve": "Accessory nerve (CN XI)",
+   "surface": "The lower triangle down the middle of the back to T12 (\"lower traps\")"
+  },
+  {
+   "base": "Levator scapulae",
+   "name": "Levator scapulae",
+   "region": "back",
+   "origin": "Transverse processes of C1–C4",
+   "insertion": "Medial border of the scapula from the upper angle to the root of the spine",
+   "action": "Lifts the shoulder blade and turns it downward; bends the neck to the same side",
+   "nerve": "Dorsal scapular nerve (C5) and branches of C3–C4",
+   "surface": "The side of the neck behind the sternocleidomastoid, in front of the trapezius"
+  },
+  {
+   "base": "Rhomboid major muscle",
+   "name": "Rhomboid major muscle",
+   "region": "back",
+   "origin": "Spinous processes of T2–T5",
+   "insertion": "Medial border of the scapula below the root of its spine",
+   "action": "Pulls the shoulder blade toward the spine and up, turns it downward; holds it against the ribs",
+   "nerve": "Dorsal scapular nerve (C4–C5)",
+   "surface": "Deep: under the trapezius"
+  },
+  {
+   "base": "Rhomboid minor muscle",
+   "name": "Rhomboid minor muscle",
+   "region": "back",
+   "origin": "Lower ligamentum nuchae and the spinous processes of C7–T1",
+   "insertion": "Medial border of the scapula at the root of its spine",
+   "action": "Pulls the shoulder blade toward the spine and up, turns it downward",
+   "nerve": "Dorsal scapular nerve (C4–C5)",
+   "surface": "Deep: under the trapezius"
+  },
+  {
+   "base": "Latissimus dorsi muscle",
+   "name": "Latissimus dorsi muscle",
+   "region": "back",
+   "origin": "Spinous processes of T7–T12, thoracolumbar fascia, back of the iliac crest, lower three or four ribs",
+   "insertion": "Floor of the intertubercular groove of the humerus",
+   "action": "Pulls the arm down and back and turns it in (pull-ups, rows, pulldowns); draws the shoulder girdle down; helps forced breathing out",
+   "nerve": "Thoracodorsal nerve (C6–C8)",
+   "surface": "The broad \"wings\" from the back of the armpit down the side of the back to the waist"
+  },
+  {
+   "base": "Teres major muscle",
+   "name": "Teres major muscle",
+   "region": "back",
+   "origin": "Back of the lower angle of the scapula",
+   "insertion": "Medial lip of the intertubercular groove of the humerus",
+   "action": "Pulls the arm down and back and turns it in, with the latissimus",
+   "nerve": "Lower subscapular nerve (C5–C7)",
+   "surface": "The bulge at the outer lower edge of the shoulder blade, at the back of the armpit"
+  },
+  {
+   "base": "Serratus posterior superior muscle",
+   "name": "Serratus posterior superior muscle",
+   "region": "back",
+   "origin": "Lower ligamentum nuchae and the spinous processes of C7–T3",
+   "insertion": "Upper borders of ribs 2–5, beyond their angles",
+   "action": "Traditionally lifts the upper ribs in breathing in; recent work suggests a role mostly in sensing posture",
+   "nerve": "Intercostal nerves (T2–T5)",
+   "surface": "Deep: under the rhomboids"
+  },
+  {
+   "base": "Serratus posterior inferior muscle",
+   "name": "Serratus posterior inferior muscle",
+   "region": "back",
+   "origin": "Spinous processes of T11–L2 through the thoracolumbar fascia",
+   "insertion": "Lower borders of ribs 9–12",
+   "action": "Draws the lower ribs down and back, steadying them against the pull of the diaphragm",
+   "nerve": "Anterior rami of T9–T12",
+   "surface": "Deep: under the latissimus dorsi"
+  },
+  {
+   "base": "Iliocostalis lumborum muscle",
+   "name": "Iliocostalis lumborum muscle",
+   "region": "spine",
+   "origin": "Common erector tendon: sacrum, iliac crest, thoracolumbar fascia",
+   "insertion": "Angles of the lower six to nine ribs and the lumbar transverse processes",
+   "action": "Extends the spine and bends it to the same side; with the other side holds the trunk upright in hinging",
+   "nerve": "Dorsal rami of the lower thoracic and lumbar spinal nerves",
+   "surface": "The outer erector column of the lower back, under the thoracolumbar fascia"
+  },
+  {
+   "base": "Iliocostalis thoracis muscle",
+   "name": "Iliocostalis thoracis muscle",
+   "region": "spine",
+   "origin": "Angles of ribs 7–12",
+   "insertion": "Angles of ribs 1–6 and the transverse process of C7",
+   "action": "Extends the thoracic spine and bends it to the same side; holds the ribs",
+   "nerve": "Dorsal rami of the thoracic spinal nerves",
+   "surface": "Along the angles of the ribs, mostly under the latissimus and trapezius"
+  },
+  {
+   "base": "Iliocostalis colli muscle",
+   "name": "Iliocostalis colli muscle",
+   "region": "spine",
+   "origin": "Angles of ribs 3–6",
+   "insertion": "Transverse processes of C4–C6",
+   "action": "Extends the neck and bends it to the same side",
+   "nerve": "Dorsal rami of the cervical and upper thoracic spinal nerves",
+   "surface": "Deep: at the base of the back of the neck, under the trapezius"
+  },
+  {
+   "base": "Longissimus thoracis muscle",
+   "name": "Longissimus thoracis muscle",
+   "region": "spine",
+   "origin": "Common erector tendon (sacrum, iliac crest, lumbar spinous processes) and the lumbar transverse processes",
+   "insertion": "Transverse processes of the thoracic vertebrae and the lower nine or ten ribs",
+   "action": "Extends the spine and bends it to the same side; the main lumbar extensor in deadlifts and hinges",
+   "nerve": "Dorsal rami of the thoracic and lumbar spinal nerves",
+   "surface": "The thick inner erector column beside the spine in the lower back"
+  },
+  {
+   "base": "Longissimus colli muscle",
+   "name": "Longissimus colli muscle",
+   "region": "spine",
+   "origin": "Transverse processes of T1–T5",
+   "insertion": "Transverse processes of C2–C6",
+   "action": "Extends the neck and bends it to the same side",
+   "nerve": "Dorsal rami of the cervical and upper thoracic spinal nerves",
+   "surface": "Deep: under the splenius and the trapezius"
+  },
+  {
+   "base": "Longissimus capitis muscle",
+   "name": "Longissimus capitis muscle",
+   "region": "spine",
+   "origin": "Transverse processes of T1–T5 and the articular processes of C4–C7",
+   "insertion": "Mastoid process of the temporal bone",
+   "action": "Extends the head; turns and tilts it to the same side",
+   "nerve": "Dorsal rami of the cervical spinal nerves",
+   "surface": "Deep: under the splenius and the sternocleidomastoid"
+  },
+  {
+   "base": "Spinalis thoracis muscle",
+   "name": "Spinalis thoracis muscle",
+   "region": "spine",
+   "origin": "Spinous processes of T11–L2",
+   "insertion": "Spinous processes of T1–T8",
+   "action": "Extends the thoracic spine",
+   "nerve": "Dorsal rami of the thoracic spinal nerves",
+   "surface": "The narrow strip right beside the spinous processes in the middle of the back"
+  },
+  {
+   "base": "Spinalis colli muscle",
+   "name": "Spinalis colli muscle",
+   "region": "spine",
+   "origin": "Ligamentum nuchae and the spinous processes of C7–T2",
+   "insertion": "Spinous process of C2 (sometimes C3–C4)",
+   "action": "Extends the neck",
+   "nerve": "Dorsal rami of the cervical spinal nerves",
+   "surface": "Deep: often small or absent"
+  },
+  {
+   "base": "Spinalis capitis muscle",
+   "name": "Spinalis capitis muscle",
+   "region": "spine",
+   "origin": "Spinous processes of C7–T1 (usually blended with semispinalis capitis)",
+   "insertion": "Occipital bone between the nuchal lines",
+   "action": "Extends the head",
+   "nerve": "Dorsal rami of the cervical spinal nerves",
+   "surface": "Deep: in the back of the neck"
+  },
+  {
+   "base": "Semispinalis thoracis muscle",
+   "name": "Semispinalis thoracis muscle",
+   "region": "spine",
+   "origin": "Transverse processes of T6–T10",
+   "insertion": "Spinous processes of C6–T4",
+   "action": "Extends the upper back and turns it to the opposite side",
+   "nerve": "Dorsal rami of the thoracic spinal nerves",
+   "surface": "Deep: under the erector spinae"
+  },
+  {
+   "base": "Semispinalis colli muscle",
+   "name": "Semispinalis colli muscle",
+   "region": "spine",
+   "origin": "Transverse processes of T1–T6",
+   "insertion": "Spinous processes of C2–C5",
+   "action": "Extends the neck and turns it to the opposite side; holds the cervical curve",
+   "nerve": "Dorsal rami of the cervical spinal nerves",
+   "surface": "Deep: under the semispinalis capitis and splenius"
+  },
+  {
+   "base": "Multifidus lumborum muscle",
+   "name": "Multifidus lumborum muscle",
+   "region": "spine",
+   "origin": "Back of the sacrum, the posterior superior iliac spine, the mamillary processes of L1–L5",
+   "insertion": "Spinous processes two to four levels above",
+   "action": "Holds each lumbar segment steady; extends the low back; small rotation to the opposite side",
+   "nerve": "Medial branches of the lumbar dorsal rami (one level each)",
+   "surface": "Deep: fills the groove beside the lumbar spine under the erector spinae and the thoracolumbar fascia"
+  },
+  {
+   "base": "Multifidus thoracis muscle",
+   "name": "Multifidus thoracis muscle",
+   "region": "spine",
+   "origin": "Transverse processes of T1–T12",
+   "insertion": "Spinous processes two to four levels above",
+   "action": "Holds each thoracic segment steady; extends and turns the spine",
+   "nerve": "Medial branches of the thoracic dorsal rami",
+   "surface": "Deep: against the vertebrae, under the erector spinae"
+  },
+  {
+   "base": "Multifidus colli muscle",
+   "name": "Multifidus colli muscle",
+   "region": "spine",
+   "origin": "Articular processes of C4–C7",
+   "insertion": "Spinous processes of C2–C5",
+   "action": "Holds each neck segment steady; extends the neck",
+   "nerve": "Medial branches of the cervical dorsal rami",
+   "surface": "Deep: against the cervical vertebrae"
+  },
+  {
+   "base": "Rotatores",
+   "name": "Rotatores",
+   "region": "spine",
+   "origin": "Transverse process of each vertebra (mostly thoracic)",
+   "insertion": "Lamina and base of the spinous process one or two vertebrae above",
+   "action": "Hold and sense the position of each segment; a little rotation",
+   "nerve": "Medial branches of the dorsal rami",
+   "surface": "Deep: the innermost layer against the vertebrae"
+  },
+  {
+   "base": "Interspinales colli muscles",
+   "name": "Interspinales colli muscles",
+   "region": "spine",
+   "origin": "Spinous process of each cervical vertebra",
+   "insertion": "Spinous process of the vertebra above",
+   "action": "Extend the neck segment by segment; sense position",
+   "nerve": "Dorsal rami of the cervical spinal nerves",
+   "surface": "Deep: between the spinous processes of the neck"
+  },
+  {
+   "base": "Interspinales thoracis muscles",
+   "name": "Interspinales thoracis muscles",
+   "region": "spine",
+   "origin": "Spinous processes at the top and bottom of the thoracic spine (T1–T2, T11–T12)",
+   "insertion": "Spinous process of the vertebra above",
+   "action": "Extend the spine segment by segment; sense position",
+   "nerve": "Dorsal rami of the thoracic spinal nerves",
+   "surface": "Deep: between the spinous processes; often absent in the mid thorax"
+  },
+  {
+   "base": "Interspinales lumborum muscles",
+   "name": "Interspinales lumborum muscles",
+   "region": "spine",
+   "origin": "Spinous process of each lumbar vertebra",
+   "insertion": "Spinous process of the vertebra above",
+   "action": "Extend the low back segment by segment; sense position",
+   "nerve": "Dorsal rami of the lumbar spinal nerves",
+   "surface": "Deep: between the lumbar spinous processes"
+  },
+  {
+   "base": "Dorsal parts of lateral intertransversarii lumborum muscles",
+   "name": "Lateral intertransversarii lumborum (dorsal parts)",
+   "region": "spine",
+   "origin": "Accessory process of each lumbar vertebra",
+   "insertion": "Transverse process of the vertebra above",
+   "action": "Bend the lumbar spine to the side segment by segment; sense position",
+   "nerve": "Dorsal rami of the lumbar spinal nerves",
+   "surface": "Deep: between the lumbar transverse processes"
+  },
+  {
+   "base": "Ventral parts of lateral intertransversarii lumborum muscles",
+   "name": "Lateral intertransversarii lumborum (ventral parts)",
+   "region": "spine",
+   "origin": "Transverse process of each lumbar vertebra",
+   "insertion": "Transverse process of the vertebra above",
+   "action": "Bend the lumbar spine to the side segment by segment",
+   "nerve": "Ventral rami of the lumbar spinal nerves",
+   "surface": "Deep: between the lumbar transverse processes"
+  },
+  {
+   "base": "Sternocleidomastoid muscle",
+   "name": "Sternocleidomastoid muscle",
+   "region": "neck",
+   "origin": "Sternal head: front of the manubrium; clavicular head: inner third of the clavicle",
+   "insertion": "Mastoid process and the outer half of the superior nuchal line",
+   "action": "One side tilts the head to the same side and turns the face to the other; both flex the neck and push the head forward; lift the sternum in forced breathing in",
+   "nerve": "Accessory nerve (CN XI), with sensory fibres from C2–C3",
+   "surface": "The strap from behind the ear down to the top of the sternum"
+  },
+  {
+   "base": "Platysma",
+   "name": "Platysma",
+   "region": "neck",
+   "origin": "Fascia over the upper pectoralis major and deltoid",
+   "insertion": "Lower border of the mandible, the skin of the lower face and the corner of the mouth",
+   "action": "Tenses the skin of the neck; draws the corners of the mouth and the lower lip down",
+   "nerve": "Cervical branch of the facial nerve (CN VII)",
+   "surface": "A thin sheet in the skin of the front of the neck, over everything else: drawn in the x-ray view",
+   "no_exercise": "A muscle of facial expression in the skin of the neck; no strength exercise trains it"
+  },
+  {
+   "base": "Splenius capitis muscle",
+   "name": "Splenius capitis muscle",
+   "region": "neck",
+   "origin": "Lower half of the ligamentum nuchae and the spinous processes of C7–T3",
+   "insertion": "Mastoid process and the outer part of the superior nuchal line",
+   "action": "Extends the head and neck; turns and tilts the head to the same side",
+   "nerve": "Dorsal rami of the middle cervical spinal nerves",
+   "surface": "The back of the neck between the trapezius and the sternocleidomastoid"
+  },
+  {
+   "base": "Splenius colli muscle",
+   "name": "Splenius colli muscle",
+   "region": "neck",
+   "origin": "Spinous processes of T3–T6",
+   "insertion": "Transverse processes of C1–C3",
+   "action": "Extends the neck and turns it to the same side",
+   "nerve": "Dorsal rami of the lower cervical spinal nerves",
+   "surface": "Deep: under the splenius capitis and the levator scapulae"
+  },
+  {
+   "base": "Scalenus anterior muscle",
+   "name": "Scalenus anterior muscle",
+   "region": "neck",
+   "origin": "Transverse processes of C3–C6 (front tubercles)",
+   "insertion": "Scalene tubercle of the first rib",
+   "action": "Lifts the first rib in breathing in; bends the neck forward and to the same side",
+   "nerve": "Anterior rami of C4–C6",
+   "surface": "Low in the side of the neck, mostly behind the sternocleidomastoid"
+  },
+  {
+   "base": "Scalenus medius muscle",
+   "name": "Scalenus medius muscle",
+   "region": "neck",
+   "origin": "Transverse processes of C2–C7 (back tubercles)",
+   "insertion": "Upper surface of the first rib, behind the groove for the subclavian artery",
+   "action": "Lifts the first rib in breathing in; bends the neck to the same side",
+   "nerve": "Anterior rami of C3–C8",
+   "surface": "The floor of the hollow above the collarbone, between the sternocleidomastoid and the trapezius"
+  },
+  {
+   "base": "Scalenus posterior muscle",
+   "name": "Scalenus posterior muscle",
+   "region": "neck",
+   "origin": "Transverse processes of C4–C6 (back tubercles)",
+   "insertion": "Outer surface of the second rib",
+   "action": "Lifts the second rib in breathing in; bends the neck to the same side",
+   "nerve": "Anterior rami of C6–C8",
+   "surface": "Low in the side of the neck, behind the scalenus medius"
+  },
+  {
+   "base": "Longus colli muscle",
+   "name": "Longus colli muscle",
+   "region": "neck",
+   "origin": "Front of the vertebral bodies of T1–T3 and C5–C7, and the transverse processes of C3–C6",
+   "insertion": "Front of the atlas, the vertebral bodies of C2–C4 and the transverse processes of C5–C6",
+   "action": "Flexes the neck and holds its curve: the main deep neck flexor",
+   "nerve": "Anterior rami of C2–C6",
+   "surface": "Deep: on the front of the spine, behind the throat"
+  },
+  {
+   "base": "Longus capitis muscle",
+   "name": "Longus capitis muscle",
+   "region": "neck",
+   "origin": "Transverse processes of C3–C6 (front tubercles)",
+   "insertion": "Basilar part of the occipital bone",
+   "action": "Flexes the head on the neck (nodding)",
+   "nerve": "Anterior rami of C1–C3",
+   "surface": "Deep: on the front of the upper spine, behind the throat"
+  },
+  {
+   "base": "Rectus anterior capitis muscle",
+   "name": "Rectus capitis anterior",
+   "region": "neck",
+   "origin": "Lateral mass of the atlas",
+   "insertion": "Basilar part of the occipital bone, in front of the foramen magnum",
+   "action": "Flexes the head at the atlanto-occipital joint",
+   "nerve": "Anterior rami of C1–C2",
+   "surface": "Deep: between the atlas and the skull"
+  },
+  {
+   "base": "Rectus lateralis capitis muscle",
+   "name": "Rectus capitis lateralis",
+   "region": "neck",
+   "origin": "Transverse process of the atlas",
+   "insertion": "Jugular process of the occipital bone",
+   "action": "Tilts the head to the same side",
+   "nerve": "Anterior rami of C1–C2",
+   "surface": "Deep: between the atlas and the skull"
+  },
+  {
+   "base": "Rectus posterior major capitis muscle",
+   "name": "Rectus capitis posterior major",
+   "region": "neck",
+   "origin": "Spinous process of the axis (C2)",
+   "insertion": "Outer part of the inferior nuchal line of the occipital bone",
+   "action": "Extends the head and turns it to the same side",
+   "nerve": "Suboccipital nerve (dorsal ramus of C1)",
+   "surface": "Deep: under the base of the skull (suboccipital)"
+  },
+  {
+   "base": "Rectus posterior minor capitis muscle",
+   "name": "Rectus capitis posterior minor",
+   "region": "neck",
+   "origin": "Posterior tubercle of the atlas",
+   "insertion": "Inner part of the inferior nuchal line",
+   "action": "Extends the head; senses its position",
+   "nerve": "Suboccipital nerve (dorsal ramus of C1)",
+   "surface": "Deep: under the base of the skull (suboccipital)"
+  },
+  {
+   "base": "Obliquus inferior capitis muscle",
+   "name": "Obliquus capitis inferior",
+   "region": "neck",
+   "origin": "Spinous process of the axis (C2)",
+   "insertion": "Transverse process of the atlas",
+   "action": "Turns the head (the atlas on the axis) to the same side",
+   "nerve": "Suboccipital nerve (dorsal ramus of C1)",
+   "surface": "Deep: under the base of the skull (suboccipital)"
+  },
+  {
+   "base": "Obliquus superior capitis muscle",
+   "name": "Obliquus capitis superior",
+   "region": "neck",
+   "origin": "Transverse process of the atlas",
+   "insertion": "Occipital bone between the superior and inferior nuchal lines",
+   "action": "Extends the head and tilts it to the same side",
+   "nerve": "Suboccipital nerve (dorsal ramus of C1)",
+   "surface": "Deep: under the base of the skull (suboccipital)"
+  },
+  {
+   "base": "Anterior belly of digastric muscle",
+   "name": "Anterior belly of digastric muscle",
+   "region": "neck",
+   "origin": "Digastric fossa on the inner side of the mandible near the midline",
+   "insertion": "Intermediate tendon, held to the hyoid by a fibrous sling",
+   "action": "Opens the jaw; lifts the hyoid in swallowing",
+   "nerve": "Nerve to mylohyoid (mandibular nerve, CN V3)",
+   "surface": "Under the chin, beneath the platysma: drawn in the x-ray view"
+  },
+  {
+   "base": "Posterior belly of digastric muscle",
+   "name": "Posterior belly of digastric muscle",
+   "region": "neck",
+   "origin": "Mastoid notch of the temporal bone",
+   "insertion": "Intermediate tendon, held to the hyoid by a fibrous sling",
+   "action": "Lifts and draws back the hyoid; helps open the jaw",
+   "nerve": "Facial nerve (CN VII)",
+   "surface": "Deep: below the ear, behind the angle of the jaw"
+  },
+  {
+   "base": "Mylohyoid muscle",
+   "name": "Mylohyoid muscle",
+   "region": "neck",
+   "origin": "Mylohyoid line of the mandible",
+   "insertion": "Body of the hyoid and a midline seam",
+   "action": "Forms the floor of the mouth; lifts the hyoid and the tongue in swallowing",
+   "nerve": "Nerve to mylohyoid (mandibular nerve, CN V3)",
+   "surface": "Deep: the floor of the mouth, above the digastric"
+  },
+  {
+   "base": "Stylohyoid muscle",
+   "name": "Stylohyoid muscle",
+   "region": "neck",
+   "origin": "Styloid process of the temporal bone",
+   "insertion": "Body of the hyoid",
+   "action": "Lifts and draws back the hyoid in swallowing",
+   "nerve": "Facial nerve (CN VII)",
+   "surface": "Deep: beside the posterior belly of the digastric"
+  },
+  {
+   "base": "Geniohyoid muscle",
+   "name": "Geniohyoid muscle",
+   "region": "neck",
+   "origin": "Inferior mental spine on the inner side of the mandible",
+   "insertion": "Front of the body of the hyoid",
+   "action": "Draws the hyoid forward and up; helps open the jaw",
+   "nerve": "C1 fibres carried by the hypoglossal nerve",
+   "surface": "Deep: above the mylohyoid"
+  },
+  {
+   "base": "Omohyoid muscle",
+   "name": "Omohyoid muscle",
+   "region": "neck",
+   "origin": "Upper border of the scapula near the suprascapular notch (lower belly)",
+   "insertion": "Lower border of the body of the hyoid (upper belly); an intermediate tendon is held down toward the clavicle",
+   "action": "Lowers and steadies the hyoid after swallowing and in speech",
+   "nerve": "Ansa cervicalis (C1–C3)",
+   "surface": "Thin: its lower belly crosses the hollow above the collarbone"
+  },
+  {
+   "base": "Sternohyoid muscle",
+   "name": "Sternohyoid muscle",
+   "region": "neck",
+   "origin": "Back of the manubrium and the inner end of the clavicle",
+   "insertion": "Lower border of the body of the hyoid",
+   "action": "Lowers the hyoid after swallowing",
+   "nerve": "Ansa cervicalis (C1–C3)",
+   "surface": "A thin strap beside the midline of the front of the neck"
+  },
+  {
+   "base": "Sternothyroid muscle",
+   "name": "Sternothyroid muscle",
+   "region": "neck",
+   "origin": "Back of the manubrium",
+   "insertion": "Oblique line of the thyroid cartilage",
+   "action": "Lowers the larynx",
+   "nerve": "Ansa cervicalis (C2–C3)",
+   "surface": "Deep: under the sternohyoid"
+  },
+  {
+   "base": "Thyrohyoid muscle",
+   "name": "Thyrohyoid muscle",
+   "region": "neck",
+   "origin": "Oblique line of the thyroid cartilage",
+   "insertion": "Greater horn and body of the hyoid",
+   "action": "Lowers the hyoid, or lifts the larynx when the hyoid is held",
+   "nerve": "C1 fibres carried by the hypoglossal nerve",
+   "surface": "Deep: under the omohyoid and sternohyoid"
+  },
+  {
+   "base": "Diaphragm",
+   "name": "Diaphragm",
+   "region": "breathing",
+   "origin": "Xiphoid process, inner surfaces of the lower six ribs and costal cartilages, bodies of L1–L3 (the crura) and the arcuate ligaments",
+   "insertion": "Its own central tendon",
+   "action": "The main muscle of breathing in: contracts and flattens to draw air into the lungs; with the abdominal wall raises the pressure inside the abdomen when bracing under a load",
+   "nerve": "Phrenic nerve (C3–C5)",
+   "surface": "Deep: the dome under the lungs"
+  },
+  {
+   "base": "External intercostal muscles",
+   "name": "External intercostal muscles",
+   "region": "breathing",
+   "origin": "Lower border of each rib",
+   "insertion": "Upper border of the rib below (fibres run down and forward)",
+   "action": "Lift the ribs in breathing in; stiffen the chest wall",
+   "nerve": "Intercostal nerves (T1–T11)",
+   "surface": "Deep: between the ribs, under the chest and back muscles"
+  },
+  {
+   "base": "Internal intercostal muscles",
+   "name": "Internal intercostal muscles",
+   "region": "breathing",
+   "origin": "Lower border of each rib, inside the externals",
+   "insertion": "Upper border of the rib below (fibres run down and back)",
+   "action": "Draw the ribs down in forced breathing out; the parts beside the sternum help breathing in",
+   "nerve": "Intercostal nerves (T1–T11)",
+   "surface": "Deep: between the ribs, inside the external intercostals"
+  },
+  {
+   "base": "Innermost intercostal muscles",
+   "name": "Innermost intercostal muscles",
+   "region": "breathing",
+   "origin": "Inner surface of each rib",
+   "insertion": "Inner surface of the rib below",
+   "action": "Draw the ribs down in forced breathing out",
+   "nerve": "Intercostal nerves (T1–T11)",
+   "surface": "Deep: the inner layer between the ribs"
+  },
+  {
+   "base": "Transversus thoracis muscle",
+   "name": "Transversus thoracis muscle",
+   "region": "breathing",
+   "origin": "Back of the lower sternum and the xiphoid process",
+   "insertion": "Inner surfaces of costal cartilages 2–6",
+   "action": "Draws the costal cartilages down in forced breathing out",
+   "nerve": "Intercostal nerves (T2–T6)",
+   "surface": "Deep: on the inner side of the front of the chest wall"
+  },
+  {
+   "base": "Levatores longi costarum",
+   "name": "Levatores costarum longi",
+   "region": "breathing",
+   "origin": "Transverse processes of T7–T11",
+   "insertion": "The rib two levels below, between its tubercle and angle",
+   "action": "Lift the ribs; a little extension and side bending of the spine",
+   "nerve": "Dorsal rami of the thoracic spinal nerves",
+   "surface": "Deep: beside the thoracic spine, under the erector spinae"
+  },
+  {
+   "base": "Levatores breves costarum",
+   "name": "Levatores costarum breves",
+   "region": "breathing",
+   "origin": "Transverse processes of C7–T11",
+   "insertion": "The rib just below, between its tubercle and angle",
+   "action": "Lift the ribs; a little extension and side bending of the spine",
+   "nerve": "Dorsal rami of the thoracic spinal nerves",
+   "surface": "Deep: beside the thoracic spine, under the erector spinae"
+  }
+ ]
+}

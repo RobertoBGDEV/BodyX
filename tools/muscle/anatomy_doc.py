@@ -6,9 +6,12 @@ Writes the per-muscle reference for one body region (docs/anatomy/<region>.md) f
   Assets/ClayStudio/studio_muscles.json  skin vertices per muscle on the studio body (studio_muscles.py)
   Assets/ClayStudio/deep.json            muscles drawn as x-ray meshes (studio_muscles.py --deep)
 
-  python3 tools/muscle/anatomy_doc.py lower_body docs/anatomy/lower-body.md
+  python3 tools/muscle/anatomy_doc.py lower_body docs/anatomy/lower-body.md [studio dir]
+  python3 tools/muscle/anatomy_doc.py trunk docs/anatomy/trunk.md
 
-Fails if a muscle in the reference has no training target, no exercise, or no highlight on the studio body.
+Fails if a muscle in the reference has no highlight on the studio body, or no training target or exercise
+(unless the reference gives a reason no exercise trains it: `no_exercise`, e.g. the platysma). A reference file
+may list its own sections (`regions`).
 """
 import json
 import os
@@ -26,9 +29,9 @@ def slug(s):
 
 def main():
     region, out = sys.argv[1], sys.argv[2]
+    studio = sys.argv[3] if len(sys.argv) > 3 else os.path.join(REPO, 'Assets', 'ClayStudio')
     ref = json.load(open(os.path.join(REPO, 'tools', 'muscle', 'data', region + '.json')))
     content = json.load(open(os.path.join(REPO, 'Content', 'content.json')))
-    studio = os.path.join(REPO, 'Assets', 'ClayStudio')
     skin = json.load(open(os.path.join(studio, 'studio_muscles.json')))
     deep = set(json.load(open(os.path.join(studio, 'deep.json')))['deep'])
     studies = {s['id']: s for s in content['studies']}
@@ -55,7 +58,7 @@ def main():
              '- **Exercises** come from the muscle\'s training target in `Content/content.json`: primary movers first, then '
              'secondary; stabiliser roles are listed last.', '']
     n_skin = n_deep = 0
-    for key, title in REGIONS:
+    for key, title in ref.get('regions') or REGIONS:
         rows = [m for m in ref['muscles'] if m['region'] == key]
         if not rows:
             continue
@@ -64,10 +67,13 @@ def main():
             base = m['base'].strip('()')
             sid = slug(base) + '_l'
             t = target_of.get(base)
-            if sid in skin:
-                hl = 'skin, %d vertices per side' % skin[sid]['vertices']
+            # a muscle drawn in segments (the rectus abdominis between its tendinous intersections) counts them all;
+            # a midline muscle (the diaphragm) has no side
+            parts = [r['vertices'] for k, r in skin.items() if k == sid or k.startswith(sid + '#') or k == slug(base)]
+            if parts:
+                hl = 'skin, %d vertices per side' % sum(parts) if slug(base) not in skin else 'skin, %d vertices' % sum(parts)
                 n_skin += 1
-            elif sid in deep:
+            elif sid in deep or slug(base) in deep:
                 hl = 'x-ray (deep mesh)'
                 n_deep += 1
             else:
@@ -80,6 +86,9 @@ def main():
                       '- **Nerve**: %s' % m['nerve'],
                       '- **On the body**: %s' % m['surface'],
                       '- **Highlight**: %s' % hl]
+            if m.get('no_exercise'):
+                lines += ['- **Training**: none. %s' % m['no_exercise'], '']
+                continue
             if t is None:
                 problems.append('%s: no training target' % m['name'])
                 lines += ['- **Target**: none', '']
