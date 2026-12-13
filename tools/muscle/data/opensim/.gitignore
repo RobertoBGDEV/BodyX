@@ -1,0 +1,3 @@
+# Third-party OpenSim models stay out of git (the repo is public and their licences are only partly verified,
+# see ../opensim_notes.md). Fetch them with ./fetch.sh.
+*.osim

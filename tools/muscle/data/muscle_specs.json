@@ -1,0 +1,48 @@
+{
+  "_doc": "Per-muscle shape overrides for rebuild.py. dips: [t, width, depth, carve_mm] along the fibre coordinate t (0 = origin, 1 = insertion): growth is reduced by `depth` (0-1) around t and the surface is carved inward by carve_mm there (tendinous intersections, notches). Keep depth modest (0.25-0.4): with bodybuilder growth the rectus thickens 20-30 mm, so 0.85 opens 20 mm trenches. label_over (skin.py): muscles that show through this sheet and take the surface label where they lie within 15 mm under it.",
+  "rectus_abdominis_muscle": {
+    "dips": [
+      [
+        0.4,
+        0.03,
+        0.32,
+        1.5
+      ],
+      [
+        0.63,
+        0.03,
+        0.32,
+        1.5
+      ],
+      [
+        0.84,
+        0.03,
+        0.28,
+        1.2
+      ]
+    ]
+  },
+  "external_abdominal_oblique_muscle": {
+    "label_over": [
+      "rectus_abdominis_muscle"
+    ]
+  },
+  "internal_abdominal_oblique_muscle": {
+    "label_over": [
+      "rectus_abdominis_muscle"
+    ]
+  },
+  "transversus_abdominis_muscle": {
+    "label_over": [
+      "rectus_abdominis_muscle"
+    ]
+  },
+  "latissimus_dorsi_muscle": {
+    "label_over": [
+      "longissimus_thoracis_muscle",
+      "iliocostalis_lumborum_muscle",
+      "iliocostalis_thoracis_muscle",
+      "spinalis_thoracis_muscle"
+    ]
+  }
+}

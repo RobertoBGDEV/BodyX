@@ -1,0 +1,288 @@
+# BodyX character rework: analysis and plan (v2)
+
+Status: proposal. Nothing in this document has been built yet. Revised 2026-12-12.
+
+**What changed from v1**
+- **Defaults:** work can start without waiting on every decision (section 3).
+- **Look:** a concrete target style taken from your references, with numbers (section 2).
+- **Muscle build:** six muscle *archetypes* instead of one vague "generator", plus a muscle spec format (section 4).
+- **Data:** real anatomical truth sources for attachments and muscle volumes (Holzbaur 2007, Handsfield 2014, OpenSim) instead of eyeballing.
+- **Surface:** derived by projecting one fixed, CC0 topology onto the muscles, so UVs and selection regions stay stable across every iteration.
+- **Quality:** measurable pass/fail criteria for every muscle and every group (section 5).
+- **Highlight:** a concrete web and iOS implementation, including the iOS shader path (section 8).
+- **Delivery:** effort ranges, and what you'll see after each phase (section 7).
+
+---
+
+## 1. Diagnosis
+
+The character looks wrong because every version is a **surface inflated, smoothed and painted over a scanned donor's slim average anatomy**. No version has ever modelled a muscle as a muscle (origin, belly, tendon, insertion, fibre direction). The surface can't show what the layer underneath doesn't have.
+
+| Generation | Built from | Fails because |
+|---|---|---|
+| Atlas | Z-Anatomy / BodyParts3D scans, decimated | Slim donor, scan noise, no tendon shaping or fibres; looks like a diagram |
+| Sculpted athlete | Atlas + a smooth outward "bulk field" + MakeHuman skin fitted to a voxel envelope + photo head | Uniform inflation looks swollen, not trained; the envelope erases borders between muscles; the head reads pasted on |
+| Obsidian (`0bf6f0c`) | Athlete re-surfaced in graphite, museum-cast head, muscle outlines projected as white lines | Fused stubby arms, mitten hands, long narrow torso, ragged orange edges, lines instead of real borders, a statue head in a gym app |
+
+What is worth keeping: the 320-muscle semantic catalog and IDs, the tap/cutaway/exercise logic, the curated attachment truth (`muscle_attachments.json`, which bone each of 258 muscles attaches to), the validation gate, `repose.py`, the skin-map tools and both viewers.
+
+## 2. Target look (from your seven references)
+
+Two styles, one model:
+
+| | **Clay athlete** (Body and Exercise modes) | **Écorché** (Anatomy mode) |
+|---|---|---|
+| Seen in | Lateral raise, seated bench, standing curl | Squat, standing curl with fibres |
+| Surface | Smooth pale clay, light grey to warm white, matte (roughness about 0.55), faint subsurface warmth, very soft micro-noise | Individual muscles with fibre striation (normal map from each muscle's fibre field), white tendons and aponeuroses |
+| Definition | Muscle borders read as soft valleys, not lines; lean but unflexed | Every border is a real gap between objects |
+| Selection | Clean orange (`#FF5A1F`) region with a feathered 6–12 mm edge, a soft inner gradient and a gentle rim glow; the rest stays clay | The selected muscle saturates; the others desaturate |
+| Head | Neutral mannequin head, no hair, no likeness | Écorché face or the same mannequin head |
+| Lighting | Large soft key, cool rim, dark or neutral background | The same, for consistency |
+
+Proportions: adopt the measured targets the Obsidian work already validated against ANSUR II (176.7 cm, deltoid breadth 54.6 cm, waist 31.7 cm, ratio 1.72), but fix the long torso and short arms by building them on the skeleton (phase 2).
+
+The references are web and stock images, so they serve as style and proportion targets only. They are never shipped or traced.
+
+## 3. Defaults I'll use unless you say otherwise
+
+These let the work start now; each one can be reversed cheaply.
+
+1. **Look:** clay athlete plus écorché. Obsidian and photoreal stay as selectable alternates, not deleted.
+2. **Head:** neutral mannequin head. This removes the open likeness-rights questions and the uncanny valley.
+3. **Who sculpts:** I build everything with approval gates. Your hand edits are optional and never lost (sculpt deltas, section 4.4).
+4. **Environment:** phases 1–3 here in the cloud (scripted work). Move look-development to your desktop if you set it up (section 9).
+5. **Repo:** new work goes into new files and an `out/` folder until you decide the merge (section 11). Nothing gets committed without your instruction.
+
+## 4. Architecture: muscle first, surface derived
+
+```
+skeleton + armature (proportions fixed here)
+  └─ muscles, one object each, built from a spec by an archetype generator
+       └─ + optional sculpt delta (hand refinement, preserved on rebuild)
+            └─ derived surface = smooth union of muscles + fat-thickness map,
+               projected onto one fixed CC0 topology (stable UVs and region IDs)
+                 ├─ clay athlete (Body / Exercise): selection = region on the surface
+                 └─ écorché (Anatomy): the muscle objects themselves, fibre-mapped
+```
+
+### 4.1 Truth sources (anatomy is looked up, not guessed)
+
+| Need | Source | Licence / use |
+|---|---|---|
+| Names, IDs, which bone | Existing catalog + `muscle_attachments.json` | Already ours / CC BY-SA |
+| *Where* on the bone (attachment areas) | Contact patches of the atlas muscles on the atlas bones (computable now), cross-checked with the OpenSim full-body model's attachment points (Rajagopal 2016) | Atlas CC BY-SA; the OpenSim software is Apache 2.0, but the model files' licence must be checked before we derive from them |
+| Muscle size | Upper limb: Holzbaur 2007 (MRI, 32 muscles, deltoid about 15% of arm volume). Lower limb: Handsfield 2014 (MRI, 35 muscles, scales with height and mass). Trunk: literature per muscle | Numbers only, cited in the spec |
+| Proportions | ANSUR II (already used) | Numbers only |
+| Hands, feet, base topology | MakeHuman / MPFB2 core assets | CC0 (plugin code GPL; some extra material packs CC BY) |
+
+### 4.2 Muscle archetypes (six generators cover almost every visible muscle)
+
+| Archetype | Examples | Built as |
+|---|---|---|
+| Fusiform | Biceps heads, brachioradialis, rectus femoris, gastrocnemius heads | Belly lofted along a curved centreline; cross-sections (superellipse width/depth) at 6–10 stations; tendons taper to attachment areas |
+| Pennate / multipennate | Deltoid heads, vastus lateralis/medialis, soleus | Central tendon sheet plus fibres angled at the pennation angle; the surface follows the fibre ends |
+| Fan / convergent | Pectoralis major (3 heads), gluteus medius, temporalis | Wide origin line converging on a narrow insertion; fibre field interpolates between them; twisting insertion (pec) supported |
+| Sheet | Latissimus dorsi, external oblique, trapezius, serratus slips | Thin surface laid on the ribs and fascia by shrinkwrap with a thickness map; aponeurosis regions flagged |
+| Strap | Sartorius, gracilis, rectus abdominis | Long flat band; rectus carries the tendinous intersections (the six-pack) as real grooves |
+| Multi-belly / complex | Erector spinae, forearm groups, hand and foot intrinsics | A composite of the above; usually last |
+
+Every generated muscle is wrapped against the skeleton (no bone poke-through) and relaxed against already-frozen neighbours, so shared borders meet cleanly without gaps or overlaps.
+
+### 4.3 Muscle spec (one small file per muscle, version-controlled)
+
+```yaml
+id: sternocostal_head_of_pectoralis_major_muscle   # existing semantic id (L/R mirrored)
+archetype: fan
+origin:   {bone: sternum + costal_cartilage_2-6, area: from_atlas_contact}
+insertion: {bone: humerus, area: lateral_lip_bicipital_groove, twist_deg: 180}
+fibres: converge_to_insertion
+volume_target_cm3: {population: 290, training_factor: 1.45, source: "..."}
+sections: [...]          # station: width, depth, superellipse exponent
+neighbours: [clavicular_head..., deltoid_anterior, serratus_anterior]
+surface_read: "lower border is a crisp fold over the ribs; upper fibres blend into the clavicular head"
+delta: deltas/pec_major_sternal.npz   # optional hand refinement
+```
+
+### 4.4 Sculpt deltas: hand edits survive rebuilds
+
+A hand refinement (yours or mine in Blender sculpt mode, or yours in Nomad) is stored as a displacement field relative to the generated muscle, in the muscle's own (origin→insertion, cross-section) coordinates. When a spec changes and the generator re-runs, the delta is reapplied. This fixes the handoff's "manual edits don't survive a rebuild" problem at the root.
+
+### 4.5 The derived surface
+
+1. **Union:** blend all superficial muscles, tendons and bony landmarks (clavicle, acromion, elbow, patella, ankle) into one signed-distance field. Blender's VDB tools do this: a smooth minimum with a small radius at muscle borders gives soft valleys instead of hard seams.
+2. **Fat layer:** add a thickness map (thin over shins, sternum and back of the hand; thicker over the lower abdomen and flanks). One number per region, tunable per look.
+3. **Projection:** shrink one fixed CC0 base topology (MakeHuman/MPFB) onto that surface. Because the topology never changes, the UVs, the skin textures, the per-muscle selection regions and the cutaway patches stay stable across every iteration. This is the big fix over v1, where the surface was rebuilt with new topology each time.
+4. **Selection regions:** for each muscle, bake which part of the surface lies over it (the existing ray-projection logic), plus a distance-to-edge value for the soft highlight edge.
+
+### 4.6 Deep muscles (about 250 not rebuilt in the first pass)
+
+They stay as atlas meshes, but are warped from the old skeleton to the new one (a smooth deformation driven by matching bone landmarks), so they still sit inside the new muscles and keep their IDs, cutaways and exercise links.
+
+## 5. Quality bar (pass/fail)
+
+| Check | Per muscle | Tool |
+|---|---|---|
+| Attachment | Origin and insertion areas within 2 mm of the right bone region (today's audit allows 1 cm) | Extend `audit_catalog.py` |
+| Volume | Within ±15% of its spec target | New check |
+| Overlap | ≤ 1 mm penetration into frozen neighbours or bone | New check (BVH) |
+| Symmetry | Left/right mirror difference ≤ 2 mm (before any deliberate asymmetry) | Existing mirror check, tightened |
+| Surface quality | Manifold, no self-intersections, no curvature spikes (the "beads and stripes" the handoff warned about) | New curvature-outlier check |
+| Fibres | Fibre field continuous, pointing origin→insertion | New check |
+| Visual | Contact sheet scored by you, 1–5 on anatomy, athletic read, surface quality; pass ≥ 4 | Contact sheet |
+
+| Check | Per group / release |
+|---|---|
+| Silhouette | Front, side and back silhouettes within 2% of the proportion sheet from phase 2 |
+| Semantics | Every existing ID present; the full gate (geometry, priority, web app audit, iOS tests) green |
+| Runtime | Body mode ≤ 350k triangles, ≤ 120 draw calls, pack ≤ 25 MB; phone frame time measured on a device (not possible here) |
+
+## 6. Review loop (how "one muscle at a time" actually runs)
+
+1. Write or update the spec.
+2. Generate the muscle and wrap it against the skeleton.
+3. Run the automatic checks.
+4. Render four fixed "golden" cameras (front, three-quarter, side, back) in two looks (clay, écorché), plus a close-up. Same lights, exposure and lens every time, so changes are comparable.
+5. Overlay a style or plate reference at the same camera.
+6. Self-critique against the spec's `surface_read`, then fix. I can view the renders, so I iterate until the checks pass and the render reads right to me.
+7. At the end of each group: a before/after contact sheet for your score.
+
+Independent muscles in a group (for example the forearm flexors versus the deltoid) generate and render in parallel in the background. Neighbours are frozen in dependency order.
+
+## 7. Phases
+
+Effort is in working sessions (a session is a multi-hour block). These are honest ranges; the pilot calibrates them.
+
+| # | Phase | Deliverable you'll see | Exit criterion | Effort |
+|---|---|---|---|---|
+| 0 | Setup | Answers to section 10; repo plan; golden-camera render rig | Rig renders the current model reproducibly | 0.5 |
+| 1 | Reference kit | Rights ledger; style sheet from your images; attachment-area extraction for all 258 curated muscles; volume table | Every visible muscle has a spec stub with attachments and a target volume | 1–2 |
+| 2 | Skeleton and proportions | Re-proportioned skeleton with armature; a clay block-in figure | Silhouettes match the proportion sheet; arms and torso read right before any muscle detail | 1–2 |
+| 3 | **Pilot**: pec major (3 heads), deltoid (3 heads), biceps (2 heads) | Clay and écorché turntables, derived surface, the new highlight in the web viewer | You score ≥ 4; all section 5 checks green. **Go/no-go for the whole plan** | 2–3 |
+| 4 | Groups A–E (section 7.1) | A contact sheet per group | Each group ≥ 4 and green | 6–10 total |
+| 5 | Surface and materials | Final clay material, fat map, écorché fibre maps, tendon geometry | Both looks match the style sheet | 2 |
+| 6 | Head, hands, feet | Mannequin head; sculpted hands and feet | No pasted-on read | 1–2 |
+| 7 | Motion (stretch) | Armature weights; squat, lateral raise and curl animated with movers glowing | Three lifts play in the viewer | 2–4 |
+| 8 | Integration | New packs; full gate; hero tap maps re-rendered; iOS shader | Gate green; no regression in any mode | 1–2 |
+
+### 7.1 Groups, with the typical failure to watch in each
+
+| Group | Muscles | Watch for |
+|---|---|---|
+| A. Torso front | Pec major (pilot), pec minor, serratus slips, rectus abdominis with intersections, external/internal oblique, SCM | Pec insertion twist and the axillary fold; serratus must interlock with the obliques; abs must be grooves, not tiles |
+| B. Shoulder and arm | Deltoid (pilot), biceps (pilot), brachialis, coracobrachialis, triceps (3), brachioradialis, forearm flexors and extensors | Deltoid insertion V on the humerus; brachialis showing between biceps and triceps; forearm taper to a slim wrist |
+| C. Back | Trapezius (3), latissimus, rhomboids, infraspinatus, teres major/minor, erector spinae, thoracolumbar fascia | Lat sweep wrapping the armpit; infraspinatus/teres bumps; a flat diamond of fascia low on the back |
+| D. Hip and thigh | Glute max/med, TFL + iliotibial tract, quadriceps (4), sartorius, adductors, gracilis, hamstrings (3) | Teardrop vastus medialis; the sartorius spiral; the IT band as a flat groove |
+| E. Lower leg | Gastrocnemius (2), soleus, tibialis anterior, peroneals, extensors, Achilles | Staggered calf heads; soleus visible either side; thin ankle |
+| F. Deep / remaining | The rest of the ~320 | Warped atlas first, rebuilt as needed |
+
+## 8. Runtime implementation
+
+- **Web (three.js):**
+  - The clay material is a physical material with the skin-wrap shading already in the viewer.
+  - The highlight is a shader term: a per-vertex muscle region index and edge distance give a smoothstep-feathered orange blend plus a fresnel rim.
+  - This replaces the projected-inlay and outline approach that produced ragged edges.
+- **iOS (RealityKit):**
+  - The same highlight needs a `CustomMaterial` surface shader, written in Metal. Apple supports this on iOS; on visionOS the equivalent is `ShaderGraphMaterial`.
+  - I can write it, but it can't be compiled or checked here (no Mac). That stays the one hard blocker until we use your Mac.
+- **Budgets:**
+  - The source muscles are high resolution; the runtime gets decimated level-of-detail versions.
+  - The écorché fibres live in normal maps, not geometry.
+  - Cutaways keep drawing only the anatomy near the cut, as today.
+
+## 9. Where to run me, and what I need
+
+I perform the same in both places. What differs is the machine.
+
+| | Cloud (here) | Your desktop (local Claude Code) |
+|---|---|---|
+| Blender | 4.3.2 headless, CPU rendering (slow, fine for review frames) | Live window; GPU rendering |
+| Interaction | You see renders I produce | You watch me drive Blender through the free Blender bridge (MCP) and can grab a brush yourself |
+| iOS | Can't build the app | Can build and run on a phone if it's a Mac with Xcode |
+| Best for | Generators, checks, batch renders, the gate | Look-development, hand sculpting, device testing |
+
+**Recommendation:** start here (phases 0–3 are mostly scripted), then move look-development and phase 8 to a local Mac if you have one. A Mac also unblocks the iOS build, which has been impossible all project.
+
+To set up local, I'd need:
+- the machine's OS, GPU and RAM;
+- Blender 4.2 or later installed;
+- Claude Code desktop or CLI on that machine with this repo cloned;
+- optionally, the Blender bridge add-on, which I'll give exact steps for.
+
+## 10. Skills to create
+
+- **`bodyx-muscle-author`:** the section 6 loop, the spec format, the archetype guide, and the check list with thresholds.
+- **`bodyx-reference-qa`:** golden cameras, fixed lights and exposure, overlay and contact-sheet procedure, the scoring rubric.
+- **`bodyx-pipeline-gate`:** how to rebuild packs and run the gate after any change.
+- **Keep `bodyx-muscle-sculpt`** from the other line of work: its surface-reading advice (axillary folds, calf stagger, tendon intervals) moves into each muscle's `surface_read` field.
+
+## 11. Decisions needed from you
+
+1. Confirm or change the section 3 defaults: look, head, who sculpts, environment.
+2. **Repo:** our uncommitted photoreal upgrade overlaps the remote commit `0bf6f0c` on 11 files. I recommend:
+   - push our work to its own branch (needs your OK, since I can only push to the current branch);
+   - merge `0bf6f0c`;
+   - start this rework from that single tree.
+3. Any paid item: none is needed. Nomad Sculpt (about $20) only if you want to sculpt on an iPad.
+4. Your scoring: who scores the contact sheets, and how quickly you can turn them around. This sets the pace more than compute does.
+
+## 12. Risks
+
+- **Taste:** metrics can't judge beauty. Mitigation: the pilot is a go/no-go gate, every group gets your score, and hand deltas are first-class.
+- **Data licences:** confirm the OpenSim model files' licence before deriving attachment data from them; otherwise use atlas contacts only. Atlas-derived geometry stays CC BY-SA. Our authored muscles can carry a cleaner licence. References are never shipped.
+- **Regression:** IDs never change. A new muscle replaces an atlas muscle only after it passes. The gate runs after every group.
+- **iOS unverified:** until a Mac is available, the iOS shader and frame time are unchecked.
+- **Scope creep:** motion (phase 7) is a stretch goal, gated after phase 6.
+
+## Sources
+
+- Muscle data: [Holzbaur et al. 2007, upper limb muscle volumes (PDF)](https://mobl.wordpress.ncsu.edu/files/2018/06/Holzbaur2007b.pdf), [Handsfield 2014 dissertation, lower limb MRI volumes](https://libraetd.lib.virginia.edu/public_view/q811kj852), [Rajagopal et al. 2016 full-body model (SimTK)](https://simtk.org/home/full_body), [paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC5507211), [Stanford NMBL software and models](https://nmbl.stanford.edu/software-and-models-for-the-scientific-community/)
+- Base topology: [MPFB on Blender Extensions](https://extensions.blender.org/add-ons/mpfb/), [MakeHuman licence](https://static.makehumancommunity.org/about/license.html), [CG Channel on MPFB 2](https://www.cgchannel.com/2025/03/check-out-open-source-blender-character-generation-plugin-mpfb-2)
+- iOS shader: [RealityKit CustomMaterial](https://developer.apple.com/documentation/realitykit/custommaterial.md), [surface shader](https://developer.apple.com/documentation/realitykit/custommaterial/surfaceshader.md), [visionOS limitation thread](https://developer.apple.com/forums/thread/745371)
+- Sculpting tools and practice: [guideflow overview](https://www.guideflow.com/blog/digital-sculpting-software), [Creative Bloq anatomy tips](https://www.creativebloq.com/advice/10-ways-to-improve-your-human-anatomy-modelling), [80.lv anatomical muscles](https://80.lv/articles/how-to-use-zbrush-to-sculpt-animate-anatomically-accurate-muscles), [Nomad Sculpt](https://apps.apple.com/us/app/nomad-sculpt/id1519508653), [ZBrush alternatives and pricing](https://www.tripo3d.ai/blog/zbrush-alternatives)
+- Blender bridge: [blender-mcp](https://github.com/ahujasid/blender-mcp), [headless variant](https://github.com/sandraschi/blender-mcp), [real-world performance](https://www.mindstudio.ai/blog/claude-blender-mcp-real-world-performance)
+- Add-ons and ready-made sets (not recommended initially): [X-Muscle System](https://superhivemarket.com/products/x-muscle-system), [Meat Machine](https://superhivemarket.com/products/meatmachine), [rigged écorché set](https://superhivemarket.com/products/muscle-anatomy---ecorche-rigged), [Z-Anatomy](https://github.com/LluisV/Z-Anatomy)
+- Cloud vs local: [Claude Code on the web](https://code.claude.com/docs/en/claude-code-on-the-web), [Claude Code in the cloud](https://support.claude.com/en/articles/12618689-use-claude-code-in-the-cloud.md)
+
+## 13. Progress log
+
+### Mass build and clay mannequin (December 13)
+
+What exists now:
+
+- **Muscles**: all 96 visible muscle families (both sides, mirrored) are regrown by `tools/muscle/rebuild.py`
+  with the new `mass` preset in `tools/muscle/data/build_presets.json`. The preset targets the clay
+  bodybuilder references:
+  - arms ×3.8, delts ×3.5, quads/lats/traps ×3.0, chest ×2.4;
+  - abs and obliques stay low, and glute medius, glute minimus and TFL are kept near ×1.2, so the waist and
+    hips stay tight.
+- **Growth cap**: `--dcap 0.05` lets a big muscle rise up to 50 mm over its floor (it was 35 mm), so the volume
+  goes into the belly and not along the tendons.
+- **Clay surface**: `tools/muscle/skin.py` derives it from those muscles, with per-vertex muscle labels:
+  - trench fill (`--fill`, a 20 mm ball closing of the displacement);
+  - stronger displacement smoothing (`--dsmooth 70`) and label diffusion (`--label-smooth 80`);
+  - a mannequin crotch (`--crotch`);
+  - the egg head on a round neck stub.
+- **Web page**: `web/clay.html` + `web/clay.js`.
+  - Tap a muscle, a group chip or an exercise. The worked muscles glow ember (primary), amber (secondary) or
+    pale (stabiliser), feathered over their borders.
+  - The camera turns to the selection.
+  - The assets are in `Assets/Clay/`.
+- **One command**: `tools/muscle/build_clay.sh <python-with-bpy>` (about 6 minutes).
+
+Girths of the clay surface, before (`bodybuilder` preset) → now (`mass`):
+
+| Part | Before | Now |
+|---|---|---|
+| Upper arm | 36 cm | 45 cm |
+| Mid-upper thigh | 70 cm | 76 cm |
+| Chest | 118 cm | 124 cm |
+| Calf | 44 cm | 49 cm |
+
+Known issues, next:
+
+- The head is now a sculpted mannequin egg (`--head egg`, the default). It is an analytic egg tilted 25°,
+  smoothly joined to a plug over the neck tube. The older hull egg is still available as `--head hull`.
+- A faint crease remains along the infraspinatus/lat step on the upper back.
+- Light striation remains on the upper trapezius at grazing light.
+- iOS: the same highlight needs a RealityKit `CustomMaterial` (vertex colour plus emissive). It is not started,
+  because it needs Xcode to verify.
