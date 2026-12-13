@@ -17,6 +17,11 @@ picks, tints and frames it like any other model variant (tap a muscle, a group, 
   centre, radius and triangle count are measured on the clay mesh. Every muscle is on the surface, so
   layer 0, exposure 1, and no covering muscles (nothing steps aside).
 - Every submesh is material "clay" (matte white, tinted for highlights by the app).
+- Deep muscles (<surface dir>/deep.bxm from studio_muscles.py --deep, if present) are added as their own
+  meshes, layer 2 and exposure 0: they never reach the skin, so the app draws them only when they are
+  selected or worked by an exercise, seen through the translucent surface (an x-ray view).
+- A muscle listed in a reference file (tools/muscle/data/*.json, e.g. lower_body.json) takes its `function`
+  from the reference's action, which replaces the atlas's coarse category ("Adductor", "Biarticular").
 """
 import sys
 import os
@@ -28,6 +33,17 @@ sys.path.insert(0, os.path.join(HERE, '..', 'anatomy-pipeline'))
 import bxm_py  # noqa: E402
 
 SHELL = 'clay_body'
+
+
+def actions():
+    """base -> action sentence, from the curated muscle references in tools/muscle/data."""
+    out = {}
+    d = os.path.join(HERE, 'data')
+    for f in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+        if f.endswith('.json'):
+            for x in json.load(open(os.path.join(d, f))).get('muscles', []):
+                out[x['base']] = x['action']
+    return out
 
 
 def main():
@@ -47,6 +63,10 @@ def main():
         raise SystemExit('labels (%d) do not match the surface (%d vertices)' % (len(lab), len(P)))
     cat = json.load(open(cat_path))
     by_id = {x['id']: x for x in cat['structures']}
+    act = actions()
+    for x in by_id.values():
+        if x.get('tissue') == 'muscle' and x.get('base') in act:
+            x['function'] = act[x['base']]
 
     # label -> structure id (muscles the catalog knows; everything else is the shell)
     sid = []
@@ -83,6 +103,26 @@ def main():
         e.update(geo)
         structures.append(e)
 
+    deep_path = os.path.join(src, 'deep.bxm')
+    if os.path.exists(deep_path) and '--no-deep' not in argv:
+        _, D = bxm_py.read(deep_path)
+        for k in sorted(D):
+            if k not in by_id or by_id[k].get('tissue') != 'muscle' or any(x['id'] == k for x in structures):
+                continue
+            d = D[k]
+            Pk, Nk = d['positions'].astype(np.float64), d['normals'].astype(np.float64)
+            Tk = d['indices'].reshape(-1, 3).astype(np.int64)
+            UV = np.zeros((len(Pk), 2))
+            Tg, Sg = bxm_py.tangents(Pk, Nk, UV, Tk)
+            meshes.append(dict(id=k, P=Pk, N=Nk, UV=UV, T=Tg, S=Sg, I=Tk.astype(np.uint32), sub=[('clay', 0, Tk.size)]))
+            lo, hi = Pk.min(0), Pk.max(0)
+            ctr = 0.5 * (lo + hi)
+            e = {f: v for f, v in by_id[k].items() if f not in ('covered', 'covered_by')}
+            e.update(layer=max(2, int(by_id[k].get('layer') or 2)), exposure=0.0,
+                     center=[round(float(v), 5) for v in ctr], radius=round(float(np.linalg.norm(Pk - ctr, axis=1).max()), 5),
+                     min=[round(float(v), 5) for v in lo], max=[round(float(v), 5) for v in hi], triangles=int(len(Tk)))
+            structures.append(e)
+
     os.makedirs(out, exist_ok=True)
     bxm_path = os.path.join(out, 'body_%s.bxm' % name)
     bxm_py.write(bxm_path, meshes)
@@ -93,9 +133,10 @@ def main():
                    bounds=dict(min=[round(float(v), 5) for v in lo], max=[round(float(v), 5) for v in hi]),
                    structures=structures, definitions=cat.get('definitions', {}))
     json.dump(catalog, open(os.path.join(out, 'catalog_%s.json' % name), 'w'), indent=1)
-    nm = sum(1 for x in structures if x['tissue'] == 'muscle')
-    print('wrote %s: %d meshes (%d muscles + body), %d triangles, %.1f MB'
-          % (out, len(meshes), nm, sum(x['triangles'] for x in structures), os.path.getsize(bxm_path) / 1e6))
+    nm = sum(1 for x in structures if x['tissue'] == 'muscle' and x['layer'] == 0)
+    nd = sum(1 for x in structures if x['tissue'] == 'muscle' and x['layer'] > 0)
+    print('wrote %s: %d meshes (%d surface muscles, %d deep, + body), %d triangles, %.1f MB'
+          % (out, len(meshes), nm, nd, sum(x['triangles'] for x in structures), os.path.getsize(bxm_path) / 1e6))
 
 
 if __name__ == '__main__':

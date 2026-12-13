@@ -35,6 +35,8 @@ struct ExerciseDetailView: View {
                 musclesSection
                 if let lab {
                     LabSection(lab: lab, x: $x)
+                } else if let studies = app.library?.studies(for: exercise), !studies.isEmpty {
+                    StudiesCard(studies: studies)
                 }
                 cuesSection
                 actions
@@ -353,18 +355,7 @@ struct EvidenceCard: View {
             }
             Text(lab.evidence.summary).font(.system(size: 13.5)).foregroundStyle(Theme.graphite)
             ForEach(lab.evidence.studies, id: \.self) { id in
-                if let st = app.library?.studiesById[id] {
-                    VStack(alignment: .leading, spacing: 3) {
-                        Divider()
-                        Text("\(st.authors), \(String(st.year))").font(.system(size: 13, weight: .bold))
-                        Text(st.title).font(.system(size: 12.5, weight: .medium)).foregroundStyle(Theme.ink)
-                        Text("\(st.journal) · \(st.design)").font(.system(size: 11.5)).foregroundStyle(Theme.secondaryText)
-                        Text(st.finding).font(.system(size: 12.5)).foregroundStyle(Theme.graphite)
-                        if let url = st.link {
-                            Link("Find on PubMed", destination: url).font(.system(size: 12, weight: .semibold)).tint(Theme.emberText)
-                        }
-                    }
-                }
+                if let st = app.library?.studiesById[id] { StudyRow(study: st) }
             }
             Text("EMG shows activation, not growth.").font(.system(size: 11.5)).foregroundStyle(Theme.secondaryText)
         }
@@ -372,5 +363,39 @@ struct EvidenceCard: View {
         .background(Theme.plaster, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
         .foregroundStyle(Theme.ink)
         .environment(\.colorScheme, .light)
+    }
+}
+
+/// The studies behind an exercise that has no lab: which muscles it works and why.
+struct StudiesCard: View {
+    let studies: [Study]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("How we know").font(Theme.display(22))
+            ForEach(studies) { StudyRow(study: $0) }
+            Text("EMG and MRI show activation, not growth.").font(.system(size: 11.5)).foregroundStyle(Theme.secondaryText)
+        }
+        .padding(16)
+        .background(Theme.plaster, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .foregroundStyle(Theme.ink)
+        .environment(\.colorScheme, .light)
+    }
+}
+
+struct StudyRow: View {
+    let study: Study
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Divider()
+            Text("\(study.authors), \(String(study.year))").font(.system(size: 13, weight: .bold))
+            Text(study.title).font(.system(size: 12.5, weight: .medium)).foregroundStyle(Theme.ink)
+            Text("\(study.journal) · \(study.design)").font(.system(size: 11.5)).foregroundStyle(Theme.secondaryText)
+            Text(study.finding).font(.system(size: 12.5)).foregroundStyle(Theme.graphite)
+            if let url = study.link {
+                Link("Find on PubMed", destination: url).font(.system(size: 12, weight: .semibold)).tint(Theme.emberText)
+            }
+        }
     }
 }

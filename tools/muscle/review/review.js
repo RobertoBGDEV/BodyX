@@ -16,6 +16,9 @@
 //   labels         its surface_labels.json (surface_labels.bin next to it); highlight / hlre pick labels
 //   hlre           regular expression on label ids added to the highlight
 //   glow           highlight falloff in metres outside the region (default 0.008), inside ramp 0.004
+//   vcol           a raw float32 RGB file, one colour per surface vertex (curvature maps and the like)
+//   paint          regular expression: labels it matches each get their own colour (a label map, for
+//                  checking borders); the highlight is not drawn
 // Sets window.__review = { done: true, info } when the frame is ready.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -151,7 +154,24 @@ if (surfaceUrl) {
   for (let i = 0; i < lab.length; i++) { member[i] = sel[lab[i]]; any |= member[i]; }
   const w = any ? highlightWeights(surf.geometry, member, +(q.get('glow') || 0.008), 0.004) : new Float32Array(lab.length);
   surf.geometry.setAttribute('hlw', new THREE.BufferAttribute(w, 1));
-  const m = new THREE.MeshStandardMaterial({ color: look === 'ecorche' ? 0xa8463a : 0xdcdad6, roughness: 0.55, metalness: 0 });
+  const paint = q.get('paint') ? new RegExp(q.get('paint')) : null;
+  const vcol = q.get('vcol') ? new Float32Array(await fetch(q.get('vcol')).then((r) => r.arrayBuffer())) : null;
+  if (vcol) {
+    surf.geometry.setAttribute('color', new THREE.BufferAttribute(vcol, 3));
+    w.fill(0);
+  } else if (paint) {
+    // a label map: matching labels get well-separated hues (golden-angle steps), the rest stay clay
+    const cols = lj.labels.map((id, i) => {
+      if (!paint.test(id)) return new THREE.Color(0xdcdad6);
+      const h = ((i * 0.381966) % 1);
+      return new THREE.Color().setHSL(h, 0.62 + 0.25 * ((i * 7) % 3) / 2, 0.42 + 0.14 * ((i * 5) % 3) / 2);
+    });
+    const c = new Float32Array(lab.length * 3);
+    for (let i = 0; i < lab.length; i++) { const k = cols[lab[i]]; c[3 * i] = k.r; c[3 * i + 1] = k.g; c[3 * i + 2] = k.b; }
+    surf.geometry.setAttribute('color', new THREE.BufferAttribute(c, 3));
+    w.fill(0);
+  }
+  const m = new THREE.MeshStandardMaterial({ color: (paint || vcol) ? 0xffffff : (look === 'ecorche' ? 0xa8463a : 0xdcdad6), roughness: 0.55, metalness: 0, vertexColors: !!(paint || vcol) });
   const hlCol = new THREE.Color(HL);
   m.onBeforeCompile = (sh) => {
     sh.uniforms.hlColor = { value: hlCol };

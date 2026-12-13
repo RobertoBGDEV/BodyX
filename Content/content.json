@@ -318,14 +318,24 @@
   {
    "id": "glute_med",
    "name": "Glute med & min",
-   "anatomical": "Gluteus medius · minimus · tensor fasciae latae",
+   "anatomical": "Gluteus medius · minimus",
    "group": "glutes",
    "bases": [
     "Gluteus medius muscle",
-    "Gluteus minimus muscle",
-    "Tensor fasciae latae"
+    "Gluteus minimus muscle"
    ],
-   "note": null
+   "note": "They hold the pelvis level every time you stand on one leg."
+  },
+  {
+   "id": "tfl",
+   "name": "TFL & IT band",
+   "anatomical": "Tensor fasciae latae · iliotibial tract",
+   "group": "glutes",
+   "bases": [
+    "Tensor fasciae latae",
+    "Iliotibial tract"
+   ],
+   "note": "Flexes, abducts and turns the hip inward, and tightens the IT band down the outer thigh."
   },
   {
    "id": "deep_rotators",
@@ -351,7 +361,7 @@
     "Iliacus muscle",
     "Psoas major"
    ],
-   "note": null
+   "note": "Psoas lies deep behind the abdomen; only the iliacus reaches the surface, in the groin."
   },
   {
    "id": "rectus_femoris",
@@ -383,7 +393,7 @@
    "bases": [
     "Sartorius muscle"
    ],
-   "note": null
+   "note": "The longest muscle in the body: flexes, abducts and turns out the hip, and helps bend the knee."
   },
   {
    "id": "hamstrings",
@@ -416,13 +426,14 @@
   {
    "id": "gastrocnemius",
    "name": "Gastrocnemius",
-   "anatomical": "Medial & lateral heads of gastrocnemius",
+   "anatomical": "Medial & lateral heads of gastrocnemius · plantaris",
    "group": "calves",
    "bases": [
     "Medial head of gastrocnemius",
-    "Lateral head of gastrocnemius"
+    "Lateral head of gastrocnemius",
+    "Plantaris muscle"
    ],
-   "note": null
+   "note": "Crosses the knee, so it works best with the knee straight."
   },
   {
    "id": "soleus",
@@ -437,16 +448,24 @@
   {
    "id": "deep_calf",
    "name": "Deep calf",
-   "anatomical": "Tibialis posterior · long toe flexors · popliteus",
+   "anatomical": "Tibialis posterior · long toe flexors",
    "group": "calves",
    "bases": [
     "Tibialis posterior muscle",
     "Flexor digitorum longus",
-    "Flexor hallucis longus",
-    "Popliteus muscle",
-    "Plantaris muscle"
+    "Flexor hallucis longus"
    ],
-   "note": null
+   "note": "Hold up the arch and press the toes into the ground."
+  },
+  {
+   "id": "popliteus",
+   "name": "Popliteus",
+   "anatomical": "Popliteus",
+   "group": "calves",
+   "bases": [
+    "Popliteus muscle"
+   ],
+   "note": "Unlocks the straight knee so it can start to bend."
   },
   {
    "id": "tibialis_anterior",
@@ -470,7 +489,45 @@
     "Fibularis brevis muscle",
     "Fibularis tertius muscle"
    ],
-   "note": null
+   "note": "Turn the sole outward and guard the ankle against rolling."
+  },
+  {
+   "id": "foot_intrinsics",
+   "name": "Foot intrinsics",
+   "anatomical": "Short muscles of the sole and the top of the foot",
+   "group": "feet",
+   "bases": [
+    "Abductor hallucis",
+    "Flexor digitorum brevis",
+    "Abductor digiti minimi of foot",
+    "Quadratus plantae muscle",
+    "Lumbrical muscles of foot",
+    "Medial head of flexor hallucis brevis",
+    "Lateral head of flexor hallucis brevis",
+    "Oblique head of adductor hallucis",
+    "Transverse head of adductor hallucis",
+    "Flexor digiti minimi of foot",
+    "(Opponens digiti minimi muscle of foot)",
+    "Plantar interossei muscles",
+    "Dorsal interossei muscles of foot",
+    "Extensor digitorum brevis",
+    "Extensor hallucis brevis"
+   ],
+   "note": "They shape and stiffen the arch and keep the toes long and spread."
+  },
+  {
+   "id": "pelvic_floor",
+   "name": "Pelvic floor",
+   "anatomical": "Levator ani · coccygeus · external anal sphincter",
+   "group": "pelvic_floor",
+   "bases": [
+    "Pubococcygeus muscle",
+    "Pubo-analis muscle",
+    "Iliococcygeus muscle",
+    "Coccygeus muscle",
+    "External anal sphincter"
+   ],
+   "note": "A muscular sling across the bottom of the pelvis that supports the organs and controls continence."
   },
   {
    "id": "neck_flexors",
@@ -544,7 +601,8 @@
     "Drive feet into the floor"
    ],
    "summary": "The heaviest horizontal press; the sternocostal chest does most of the work, triceps finish it.",
-   "lab": "bench-press"
+   "lab": "bench-press",
+   "studies": []
   },
   {
    "id": "incline-dumbbell-press",
@@ -583,7 +641,8 @@
     "Lower until a deep chest stretch"
    ],
    "summary": "A low incline shifts work toward the clavicular (upper) chest without handing the lift to the front delts.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "dumbbell-bench-press",
@@ -619,7 +678,8 @@
     "Control the stretch at the bottom"
    ],
    "summary": "Freer path and a deeper stretch than the barbell version.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "cable-fly",
@@ -650,7 +710,8 @@
     "Hug a barrel; squeeze hands together"
    ],
    "summary": "Constant tension through the whole arc, including the stretched position.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "low-to-high-cable-fly",
@@ -680,7 +741,8 @@
     "Pulleys low, hands finish at chin height"
    ],
    "summary": "Line of pull matches the upward-running upper chest fibres.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "push-up",
@@ -726,7 +788,8 @@
     "Push the floor away at the top to spread the shoulder blades"
    ],
    "summary": "A press that also trains the serratus and trunk.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "chest-dip",
@@ -763,7 +826,8 @@
     "Descend until the shoulder is just below the elbow"
    ],
    "summary": "Biases the lower chest; demanding on the front of the shoulder.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "machine-chest-press",
@@ -798,7 +862,8 @@
     "Full stretch, controlled lockout"
    ],
    "summary": "Stable pressing that lets you push close to failure safely.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "overhead-press",
@@ -863,7 +928,8 @@
     "Shrug up at lockout"
    ],
    "summary": "The classic standing press: front delt leads, side delt and triceps finish overhead.",
-   "lab": "overhead-press"
+   "lab": "overhead-press",
+   "studies": []
   },
   {
    "id": "seated-dumbbell-press",
@@ -898,7 +964,8 @@
     "Back supported, elbows slightly forward"
    ],
    "summary": "More stable than standing, so load can go up; dumbbells raise front-delt activity.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "arnold-press",
@@ -928,7 +995,8 @@
     "Rotate palms from facing you to facing forward as you press"
    ],
    "summary": "A press with a long front-delt range.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "cable-lateral-raise",
@@ -970,7 +1038,8 @@
     "Lead with the elbow"
    ],
    "summary": "Keeps tension at the bottom of the arc where dumbbells go slack.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "dumbbell-lateral-raise",
@@ -1011,7 +1080,8 @@
     "Raise to shoulder height, pinkies not higher than thumbs"
    ],
    "summary": "The go-to builder for shoulder width.",
-   "lab": "lateral-raise"
+   "lab": "lateral-raise",
+   "studies": []
   },
   {
    "id": "front-raise",
@@ -1041,7 +1111,8 @@
     "Raise to eye level, no swing"
    ],
    "summary": "Direct front-delt work; most pressers do not need much of it.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "upright-row",
@@ -1076,7 +1147,8 @@
     "Stop when elbows reach shoulder height"
    ],
    "summary": "Side delts and upper traps together.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "reverse-pec-deck",
@@ -1113,7 +1185,8 @@
     "Sweep wide, do not squeeze the shoulder blades early"
    ],
    "summary": "The most direct rear-delt exercise.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "face-pull",
@@ -1153,7 +1226,8 @@
     "Finish in external rotation"
    ],
    "summary": "Rear delts, mid traps and external rotators in one move.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "cable-external-rotation",
@@ -1179,7 +1253,8 @@
     "Towel under the elbow, rotate out slowly"
    ],
    "summary": "Strengthens infraspinatus and teres minor.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "pull-up",
@@ -1233,7 +1308,8 @@
     "Drive elbows to the ribs"
    ],
    "summary": "Bodyweight vertical pull; the lats lead, arm flexors finish.",
-   "lab": "pull-up"
+   "lab": "pull-up",
+   "studies": []
   },
   {
    "id": "chin-up",
@@ -1273,7 +1349,8 @@
     "Palms facing you, shoulder-width"
    ],
    "summary": "Supinated grip: similar lat work, more biceps than a pull-up.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "lat-pulldown",
@@ -1313,7 +1390,8 @@
     "Pull to the upper chest, slight lean back"
    ],
    "summary": "Scalable vertical pull; grip width matters less than full range.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "straight-arm-pulldown",
@@ -1343,7 +1421,8 @@
     "Arms long, sweep the bar to the thighs"
    ],
    "summary": "Lats without the biceps.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "barbell-row",
@@ -1400,7 +1479,8 @@
     "Row to the lower ribs"
    ],
    "summary": "Heavy horizontal pull that also loads the hinge.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "chest-supported-row",
@@ -1440,7 +1520,8 @@
     "Pull the elbows back, pause"
    ],
    "summary": "Upper-back focus with no lower-back fatigue.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "seated-cable-row",
@@ -1478,7 +1559,8 @@
     "Tall chest, elbows close"
    ],
    "summary": "Smooth, constant-tension row.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "single-arm-dumbbell-row",
@@ -1517,7 +1599,8 @@
     "Pull the elbow toward the hip"
    ],
    "summary": "Long range of motion for each lat.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "barbell-shrug",
@@ -1546,7 +1629,8 @@
     "Pause at the top"
    ],
    "summary": "Direct upper-trap work.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "prone-y-raise",
@@ -1581,7 +1665,8 @@
     "Thumbs up, arms in a Y"
    ],
    "summary": "Targets the often-weak lower traps.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "back-extension",
@@ -1614,8 +1699,11 @@
    "cues": [
     "Hinge at the hips, spine neutral"
    ],
-   "summary": "Trains the posterior chain through a full hip range.",
-   "lab": null
+   "summary": "Trains the posterior chain through a full hip range; on a 45° bench it favours the long hamstrings.",
+   "lab": null,
+   "studies": [
+    "bourne-2017"
+   ]
   },
   {
    "id": "barbell-curl",
@@ -1651,7 +1739,8 @@
     "Elbows pinned, no hip swing"
    ],
    "summary": "The heaviest curl.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "incline-dumbbell-curl",
@@ -1683,7 +1772,8 @@
     "Curl without moving the elbow forward"
    ],
    "summary": "Starts the biceps at a long length (shoulder extended).",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "preacher-curl",
@@ -1714,7 +1804,8 @@
     "Full stretch at the bottom, no bounce"
    ],
    "summary": "Hardest at the bottom, where the biceps is long.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "hammer-curl",
@@ -1744,7 +1835,8 @@
     "Neutral grip, thumbs up"
    ],
    "summary": "Neutral grip shifts work to brachialis and brachioradialis.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "rope-pushdown",
@@ -1774,7 +1866,8 @@
     "Spread the rope at the bottom"
    ],
    "summary": "Lateral and medial heads do most of the work.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "overhead-cable-extension",
@@ -1802,7 +1895,8 @@
     "Let the hands travel deep behind the head"
    ],
    "summary": "Trains the long head at a long length; grew the triceps more than pushdowns in a 2023 trial.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "close-grip-bench-press",
@@ -1838,7 +1932,8 @@
     "Elbows tucked"
    ],
    "summary": "Heavy triceps loading.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "skull-crusher",
@@ -1865,7 +1960,8 @@
     "Lower the bar behind the head, not to the forehead"
    ],
    "summary": "Long-head friendly when the bar goes behind the head.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "wrist-curl",
@@ -1887,7 +1983,8 @@
     "Forearms on a bench, full range"
    ],
    "summary": "Direct flexor work for grip and forearm size.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "reverse-wrist-curl",
@@ -1913,7 +2010,8 @@
     "Palms down, slow lowering"
    ],
    "summary": "Balances the extensors.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "farmers-carry",
@@ -1957,7 +2055,8 @@
     "Tall posture, short quick steps"
    ],
    "summary": "Grip, traps and trunk stability in one.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "cable-crunch",
@@ -1984,7 +2083,8 @@
     "Curl the ribs to the pelvis; hips stay still"
    ],
    "summary": "Loadable ab flexion.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "hanging-leg-raise",
@@ -2010,6 +2110,14 @@
      "role": "secondary"
     },
     {
+     "target": "sartorius",
+     "role": "secondary"
+    },
+    {
+     "target": "rectus_femoris",
+     "role": "secondary"
+    },
+    {
      "target": "forearm_flexors",
      "role": "stabilizer"
     },
@@ -2022,7 +2130,10 @@
     "Tilt the pelvis up at the top"
    ],
    "summary": "Abs and hip flexors together.",
-   "lab": null
+   "lab": null,
+   "studies": [
+    "andersson-1997"
+   ]
   },
   {
    "id": "plank",
@@ -2064,7 +2175,8 @@
     "Squeeze glutes, ribs down"
    ],
    "summary": "Anti-extension bracing.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "side-plank",
@@ -2098,7 +2210,8 @@
     "Hips high, body straight"
    ],
    "summary": "Lateral trunk stability.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "pallof-press",
@@ -2132,7 +2245,8 @@
     "Press out and resist the twist"
    ],
    "summary": "Anti-rotation core work.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "ab-wheel-rollout",
@@ -2166,7 +2280,8 @@
     "Keep the lower back from sagging"
    ],
    "summary": "Hard eccentric loading for the abs.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "dead-bug",
@@ -2196,7 +2311,8 @@
     "Lower back stays on the floor"
    ],
    "summary": "Motor-control drill for the deep core.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "back-squat",
@@ -2252,7 +2368,8 @@
     "Drive up through the mid-foot"
    ],
    "summary": "Quads, glutes and adductor magnus drive the lift; depth increases glute involvement.",
-   "lab": "back-squat"
+   "lab": "back-squat",
+   "studies": []
   },
   {
    "id": "front-squat",
@@ -2295,7 +2412,8 @@
     "Elbows high, torso upright"
    ],
    "summary": "More upright torso, more quad bias.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "leg-press",
@@ -2329,7 +2447,8 @@
     "Lower until the hips start to tuck, then press"
    ],
    "summary": "Heavy leg work with low spinal load.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "bulgarian-split-squat",
@@ -2369,7 +2488,8 @@
     "Lean forward slightly for more glute"
    ],
    "summary": "Unilateral squat with a long glute stretch.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "walking-lunge",
@@ -2411,7 +2531,8 @@
     "Long steps, back knee kisses the floor"
    ],
    "summary": "Quads and glutes with balance demand.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "step-up",
@@ -2442,7 +2563,8 @@
     "Drive through the front heel, do not push off the back foot"
    ],
    "summary": "Simple unilateral leg strength.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "leg-extension",
@@ -2469,7 +2591,8 @@
     "Pause at the top"
    ],
    "summary": "The only quad exercise that loads rectus femoris fully.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "romanian-deadlift",
@@ -2520,7 +2643,8 @@
     "Stop when the hamstrings are fully stretched"
    ],
    "summary": "Hamstrings and glutes loaded at long lengths.",
-   "lab": "romanian-deadlift"
+   "lab": "romanian-deadlift",
+   "studies": []
   },
   {
    "id": "deadlift",
@@ -2582,7 +2706,8 @@
     "Push the floor away, then drive the hips through"
    ],
    "summary": "Whole posterior chain under heavy load.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "good-morning",
@@ -2612,7 +2737,8 @@
     "Bar on the upper back, hinge with soft knees"
    ],
    "summary": "Hinge with the load far from the hips.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "hip-thrust",
@@ -2658,7 +2784,8 @@
     "Lock out with a posterior pelvic tilt"
    ],
    "summary": "Glute max peaks at full hip extension.",
-   "lab": "hip-thrust"
+   "lab": "hip-thrust",
+   "studies": []
   },
   {
    "id": "kettlebell-swing",
@@ -2700,7 +2827,8 @@
     "Hike the bell back, snap the hips"
    ],
    "summary": "Explosive hip extension.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "seated-leg-curl",
@@ -2720,13 +2848,24 @@
     {
      "target": "gastrocnemius",
      "role": "secondary"
+    },
+    {
+     "target": "popliteus",
+     "role": "secondary"
+    },
+    {
+     "target": "sartorius",
+     "role": "stabilizer"
     }
    ],
    "cues": [
     "Lean forward to stretch the hamstrings more"
    ],
    "summary": "Trains the hamstrings at long lengths; grew them more than lying curls in a 2021 trial.",
-   "lab": null
+   "lab": null,
+   "studies": [
+    "maeo-2021"
+   ]
   },
   {
    "id": "lying-leg-curl",
@@ -2746,13 +2885,18 @@
     {
      "target": "gastrocnemius",
      "role": "secondary"
+    },
+    {
+     "target": "popliteus",
+     "role": "secondary"
     }
    ],
    "cues": [
     "Hips pinned down"
    ],
    "summary": "Knee-flexion work with the hip extended.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "nordic-curl",
@@ -2774,6 +2918,10 @@
      "role": "secondary"
     },
     {
+     "target": "popliteus",
+     "role": "secondary"
+    },
+    {
      "target": "glute_max",
      "role": "stabilizer"
     }
@@ -2781,8 +2929,11 @@
    "cues": [
     "Lower as slowly as you can"
    ],
-   "summary": "Very hard eccentric hamstring work.",
-   "lab": null
+   "summary": "Very hard eccentric hamstring work; it leans on the semitendinosus most.",
+   "lab": null,
+   "studies": [
+    "bourne-2017"
+   ]
   },
   {
    "id": "cable-hip-abduction",
@@ -2800,6 +2951,10 @@
      "role": "primary"
     },
     {
+     "target": "tfl",
+     "role": "secondary"
+    },
+    {
      "target": "glute_max",
      "role": "secondary"
     }
@@ -2807,8 +2962,11 @@
    "cues": [
     "Slight forward lean, lead with the heel"
    ],
-   "summary": "Direct glute medius work.",
-   "lab": null
+   "summary": "Direct glute medius and minimus work.",
+   "lab": null,
+   "studies": [
+    "moore-2020"
+   ]
   },
   {
    "id": "hip-adduction-machine",
@@ -2830,7 +2988,8 @@
     "Open wide, squeeze in"
    ],
    "summary": "Direct adductor work.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "standing-calf-raise",
@@ -2860,13 +3019,20 @@
     {
      "target": "fibularis",
      "role": "secondary"
+    },
+    {
+     "target": "foot_intrinsics",
+     "role": "stabilizer"
     }
    ],
    "cues": [
     "Full stretch at the bottom, pause"
    ],
    "summary": "Straight knee: gastrocnemius plus soleus.",
-   "lab": null
+   "lab": null,
+   "studies": [
+    "kulig-2004"
+   ]
   },
   {
    "id": "seated-calf-raise",
@@ -2896,7 +3062,8 @@
     "Knees bent 90°"
    ],
    "summary": "Bent knee shifts work to the soleus.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "tibialis-raise",
@@ -2918,7 +3085,8 @@
     "Back against a wall, lift the toes"
    ],
    "summary": "Shin strength for the ankles and knees.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "neck-curl",
@@ -2941,7 +3109,8 @@
     "Light load, slow range"
    ],
    "summary": "Direct neck-flexor training.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "neck-extension",
@@ -2968,7 +3137,8 @@
     "Light load, chin tucked"
    ],
    "summary": "Direct neck-extensor training.",
-   "lab": null
+   "lab": null,
+   "studies": []
   },
   {
    "id": "hanging-knee-raise",
@@ -2990,6 +3160,10 @@
      "role": "secondary"
     },
     {
+     "target": "sartorius",
+     "role": "secondary"
+    },
+    {
      "target": "forearm_flexors",
      "role": "stabilizer"
     }
@@ -2998,7 +3172,646 @@
     "Knees to chest, no swing"
    ],
    "summary": "Easier version of the leg raise.",
-   "lab": null
+   "lab": null,
+   "studies": [
+    "andersson-1997"
+   ]
+  },
+  {
+   "id": "side-lying-hip-abduction",
+   "name": "Side-Lying Hip Abduction",
+   "aliases": [
+    "side leg raise"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "pattern": "hip_abduction",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "glute_med",
+     "role": "primary"
+    },
+    {
+     "target": "tfl",
+     "role": "secondary"
+    },
+    {
+     "target": "deep_rotators",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Bottom knee bent, top leg straight and in line with the body",
+    "Lead with the heel; turn the toes slightly up to bring in the deep rotators"
+   ],
+   "summary": "The highest glute medius activity of the common floor exercises.",
+   "lab": null,
+   "studies": [
+    "distefano-2009",
+    "kim-2026",
+    "moore-2020"
+   ]
+  },
+  {
+   "id": "clamshell",
+   "name": "Clamshell",
+   "aliases": [
+    "clam",
+    "hip clam"
+   ],
+   "equipment": [
+    "band"
+   ],
+   "pattern": "hip_external_rotation",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "glute_med",
+     "role": "primary"
+    },
+    {
+     "target": "deep_rotators",
+     "role": "primary"
+    },
+    {
+     "target": "glute_max",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Hips stacked, heels together",
+    "Open the knee without rolling the pelvis back"
+   ],
+   "summary": "Glutes and deep rotators with very little TFL.",
+   "lab": null,
+   "studies": [
+    "selkowitz-2013",
+    "kim-2026",
+    "distefano-2009"
+   ]
+  },
+  {
+   "id": "lateral-band-walk",
+   "name": "Lateral Band Walk",
+   "aliases": [
+    "monster walk",
+    "band side step"
+   ],
+   "equipment": [
+    "band"
+   ],
+   "pattern": "hip_abduction",
+   "mechanic": "compound",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "glute_med",
+     "role": "primary"
+    },
+    {
+     "target": "glute_max",
+     "role": "secondary"
+    },
+    {
+     "target": "tfl",
+     "role": "stabilizer"
+    }
+   ],
+   "cues": [
+    "Band above the knees or at the feet",
+    "Half squat, step sideways without letting the knees cave"
+   ],
+   "summary": "Side-stepping keeps the work on the glutes rather than the TFL.",
+   "lab": null,
+   "studies": [
+    "selkowitz-2013"
+   ]
+  },
+  {
+   "id": "side-plank-hip-abduction",
+   "name": "Side Plank Hip Abduction",
+   "aliases": [],
+   "equipment": [
+    "bodyweight"
+   ],
+   "pattern": "hip_abduction",
+   "mechanic": "compound",
+   "level": "intermediate",
+   "muscles": [
+    {
+     "target": "glute_med",
+     "role": "primary"
+    },
+    {
+     "target": "glute_max",
+     "role": "secondary"
+    },
+    {
+     "target": "obliques",
+     "role": "secondary"
+    },
+    {
+     "target": "quadratus_lumborum",
+     "role": "secondary"
+    },
+    {
+     "target": "tfl",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Side plank on the forearm, hips high",
+    "Lift the top leg without letting the hips drop"
+   ],
+   "summary": "The top glute medius exercise in a large EMG comparison; both legs work.",
+   "lab": null,
+   "studies": [
+    "boren-2011"
+   ]
+  },
+  {
+   "id": "hip-hitch",
+   "name": "Hip Hitch",
+   "aliases": [
+    "pelvic drop"
+   ],
+   "equipment": [
+    "box"
+   ],
+   "pattern": "hip_abduction",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "glute_med",
+     "role": "primary"
+    },
+    {
+     "target": "quadratus_lumborum",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Stand on one leg on a step, knee straight",
+    "Let the free hip drop, then lift it above level with the standing hip"
+   ],
+   "summary": "Reaches high activity in every part of the glute medius and minimus.",
+   "lab": null,
+   "studies": [
+    "moore-2020"
+   ]
+  },
+  {
+   "id": "single-leg-rdl",
+   "name": "Single-Leg Romanian Deadlift",
+   "aliases": [
+    "single-leg deadlift"
+   ],
+   "equipment": [
+    "dumbbells"
+   ],
+   "pattern": "hip_hinge",
+   "mechanic": "compound",
+   "level": "intermediate",
+   "muscles": [
+    {
+     "target": "glute_max",
+     "role": "primary"
+    },
+    {
+     "target": "hamstrings",
+     "role": "primary"
+    },
+    {
+     "target": "glute_med",
+     "role": "secondary"
+    },
+    {
+     "target": "adductors",
+     "role": "secondary"
+    },
+    {
+     "target": "erectors",
+     "role": "secondary"
+    },
+    {
+     "target": "foot_intrinsics",
+     "role": "stabilizer"
+    }
+   ],
+   "cues": [
+    "Hinge on one leg, the free leg reaching back",
+    "Hips square to the floor"
+   ],
+   "summary": "Glute max and medius share the work while the stance hip stays level.",
+   "lab": null,
+   "studies": [
+    "distefano-2009"
+   ]
+  },
+  {
+   "id": "single-leg-box-squat",
+   "name": "Single-Leg Box Squat",
+   "aliases": [
+    "pistol to box"
+   ],
+   "equipment": [
+    "box"
+   ],
+   "pattern": "squat",
+   "mechanic": "compound",
+   "level": "intermediate",
+   "muscles": [
+    {
+     "target": "vasti",
+     "role": "primary"
+    },
+    {
+     "target": "glute_max",
+     "role": "primary"
+    },
+    {
+     "target": "glute_med",
+     "role": "primary"
+    },
+    {
+     "target": "adductors",
+     "role": "secondary"
+    },
+    {
+     "target": "rectus_femoris",
+     "role": "secondary"
+    },
+    {
+     "target": "foot_intrinsics",
+     "role": "stabilizer"
+    }
+   ],
+   "cues": [
+    "Sit back to a box on one leg",
+    "Knee tracks over the middle toes"
+   ],
+   "summary": "Strong glute medius and maximus demand on top of the quads.",
+   "lab": null,
+   "studies": [
+    "distefano-2009",
+    "boren-2011"
+   ]
+  },
+  {
+   "id": "seated-hip-external-rotation",
+   "name": "Seated Hip External Rotation",
+   "aliases": [
+    "hip external rotation"
+   ],
+   "equipment": [
+    "band"
+   ],
+   "pattern": "hip_external_rotation",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "deep_rotators",
+     "role": "primary"
+    },
+    {
+     "target": "glute_max",
+     "role": "secondary"
+    },
+    {
+     "target": "sartorius",
+     "role": "stabilizer"
+    }
+   ],
+   "cues": [
+    "Sit tall, knees bent 90°, band around the ankle",
+    "Swing the foot inward against the band: the thigh turns out"
+   ],
+   "summary": "Direct work for the small rotators under the glutes.",
+   "lab": null,
+   "studies": [
+    "hodges-2014"
+   ]
+  },
+  {
+   "id": "lying-leg-raise",
+   "name": "Lying Leg Raise",
+   "aliases": [
+    "leg lift"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "pattern": "hip_flexion",
+   "mechanic": "compound",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "hip_flexors",
+     "role": "primary"
+    },
+    {
+     "target": "rectus_abdominis",
+     "role": "secondary"
+    },
+    {
+     "target": "rectus_femoris",
+     "role": "secondary"
+    },
+    {
+     "target": "sartorius",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Lower back pressed down",
+    "Lower both legs slowly, stop before the back arches"
+   ],
+   "summary": "Leg lifts work the iliacus and sartorius harder than sit-ups do.",
+   "lab": null,
+   "studies": [
+    "andersson-1997"
+   ]
+  },
+  {
+   "id": "cable-hip-flexion",
+   "name": "Standing Cable Hip Flexion",
+   "aliases": [],
+   "equipment": [
+    "cable"
+   ],
+   "pattern": "hip_flexion",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "hip_flexors",
+     "role": "primary"
+    },
+    {
+     "target": "rectus_femoris",
+     "role": "secondary"
+    },
+    {
+     "target": "sartorius",
+     "role": "secondary"
+    },
+    {
+     "target": "tfl",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Ankle cuff, stand tall",
+    "Drive the knee up past hip height without leaning back"
+   ],
+   "summary": "Loads the psoas and iliacus through their full range.",
+   "lab": null,
+   "studies": []
+  },
+  {
+   "id": "copenhagen-adduction",
+   "name": "Copenhagen Adduction",
+   "aliases": [
+    "copenhagen plank"
+   ],
+   "equipment": [
+    "bench"
+   ],
+   "pattern": "hip_adduction",
+   "mechanic": "compound",
+   "level": "intermediate",
+   "muscles": [
+    {
+     "target": "adductors",
+     "role": "primary"
+    },
+    {
+     "target": "obliques",
+     "role": "stabilizer"
+    },
+    {
+     "target": "glute_med",
+     "role": "stabilizer"
+    }
+   ],
+   "cues": [
+    "Side plank with the top leg on a bench",
+    "Lift the hips with the top leg, lower the bottom leg slowly"
+   ],
+   "summary": "One of the most intense adductor exercises; a programme built on it cut groin problems by 41%.",
+   "lab": null,
+   "studies": [
+    "serner-2014",
+    "haroy-2019"
+   ]
+  },
+  {
+   "id": "band-hip-adduction",
+   "name": "Band Hip Adduction",
+   "aliases": [],
+   "equipment": [
+    "band"
+   ],
+   "pattern": "hip_adduction",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "adductors",
+     "role": "primary"
+    }
+   ],
+   "cues": [
+    "Band anchored to the side",
+    "Sweep the leg across the body, control the return"
+   ],
+   "summary": "High adductor activity with nothing more than a band.",
+   "lab": null,
+   "studies": [
+    "serner-2014"
+   ]
+  },
+  {
+   "id": "resisted-foot-adduction",
+   "name": "Resisted Foot Adduction",
+   "aliases": [
+    "foot inversion"
+   ],
+   "equipment": [
+    "band"
+   ],
+   "pattern": "foot_inversion",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "deep_calf",
+     "role": "primary"
+    }
+   ],
+   "cues": [
+    "Seated, heel on the floor",
+    "Sweep the forefoot inward against the band; the knee stays still"
+   ],
+   "summary": "The most selective exercise for tibialis posterior, the arch support.",
+   "lab": null,
+   "studies": [
+    "kulig-2004"
+   ]
+  },
+  {
+   "id": "band-foot-eversion",
+   "name": "Band Foot Eversion",
+   "aliases": [
+    "ankle eversion"
+   ],
+   "equipment": [
+    "band"
+   ],
+   "pattern": "foot_eversion",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "fibularis",
+     "role": "primary"
+    }
+   ],
+   "cues": [
+    "Band around the forefoot",
+    "Turn the sole outward; the knee stays still"
+   ],
+   "summary": "Direct fibularis work for ankle stability.",
+   "lab": null,
+   "studies": [
+    "mendez-rebolledo-2026"
+   ]
+  },
+  {
+   "id": "short-foot",
+   "name": "Short Foot",
+   "aliases": [
+    "short foot exercise"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "pattern": "foot_arch",
+   "mechanic": "isometric",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "foot_intrinsics",
+     "role": "primary"
+    }
+   ],
+   "cues": [
+    "Draw the ball of the foot toward the heel",
+    "The arch rises; toes stay long, do not curl them"
+   ],
+   "summary": "Raises the arch with the small muscles of the sole.",
+   "lab": null,
+   "studies": [
+    "gooding-2016",
+    "mulligan-2013"
+   ]
+  },
+  {
+   "id": "toe-spread",
+   "name": "Toe Spread-Out",
+   "aliases": [
+    "toe spread"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "pattern": "toe_control",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "foot_intrinsics",
+     "role": "primary"
+    }
+   ],
+   "cues": [
+    "Lift all the toes and spread them",
+    "Set the little toe down, then the big toe out and down"
+   ],
+   "summary": "Works every plantar intrinsic muscle about as hard as the short foot.",
+   "lab": null,
+   "studies": [
+    "gooding-2016"
+   ]
+  },
+  {
+   "id": "towel-toe-curl",
+   "name": "Towel Toe Curl",
+   "aliases": [
+    "towel scrunch"
+   ],
+   "equipment": [
+    "towel"
+   ],
+   "pattern": "toe_flexion",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "foot_intrinsics",
+     "role": "primary"
+    },
+    {
+     "target": "deep_calf",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Heel down, scrunch a towel toward you with the toes"
+   ],
+   "summary": "Toe flexor strength for push-off.",
+   "lab": null,
+   "studies": []
+  },
+  {
+   "id": "pelvic-floor-contraction",
+   "name": "Pelvic Floor Contraction",
+   "aliases": [
+    "kegel",
+    "kegels",
+    "pelvic floor training"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "pattern": "pelvic_floor",
+   "mechanic": "isometric",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "pelvic_floor",
+     "role": "primary"
+    },
+    {
+     "target": "transversus",
+     "role": "stabilizer"
+    }
+   ],
+   "cues": [
+    "Squeeze and lift as if stopping wind and urine",
+    "Keep breathing; hold up to 10 s and relax fully between reps"
+   ],
+   "summary": "First-line training for the pelvic floor.",
+   "lab": null,
+   "studies": [
+    "dumoulin-2018"
+   ]
   }
  ],
  "labs": [
@@ -4433,6 +5246,141 @@
    "journal": "Journal of Sports Sciences",
    "design": "Meta-analysis",
    "finding": "More weekly sets were associated with more growth; 10+ sets per muscle per week outperformed lower volumes."
+  },
+  {
+   "id": "distefano-2009",
+   "authors": "Distefano LJ, Blackburn JT, Marshall SW, Padua DA",
+   "year": 2009,
+   "title": "Gluteal muscle activation during common therapeutic exercises",
+   "journal": "Journal of Orthopaedic & Sports Physical Therapy",
+   "design": "Surface EMG, 21 active adults, 12 exercises",
+   "finding": "Side-lying hip abduction gave the highest glute medius activity (81% MVIC); single-leg squats and deadlifts gave the highest glute max activity (59% MVIC)."
+  },
+  {
+   "id": "boren-2011",
+   "authors": "Boren K, Conrey C, Le Coguic J, Paprocki L, Voight M, Robinson TK",
+   "year": 2011,
+   "title": "Electromyographic analysis of gluteus medius and gluteus maximus during rehabilitation exercises",
+   "journal": "International Journal of Sports Physical Therapy",
+   "design": "Surface EMG, 24 healthy adults, 18 exercises",
+   "finding": "Side-plank hip abduction produced the highest glute medius activity (103% MVIC); front plank with hip extension led for glute max (106% MVIC)."
+  },
+  {
+   "id": "selkowitz-2013",
+   "authors": "Selkowitz DM, Beneck GJ, Powers CM",
+   "year": 2013,
+   "title": "Which exercises target the gluteal muscles while minimizing activation of the tensor fascia lata? Electromyographic assessment using fine-wire electrodes",
+   "journal": "Journal of Orthopaedic & Sports Physical Therapy",
+   "design": "Fine-wire EMG, 20 healthy adults, 11 exercises",
+   "finding": "The clam, side step, single-leg bridge and quadruped hip extension worked glute medius and upper glute max while keeping the TFL quiet."
+  },
+  {
+   "id": "moore-2020",
+   "authors": "Moore D, Semciw AI, Pizzari T",
+   "year": 2020,
+   "title": "A systematic review and meta-analysis of common therapeutic exercises that generate highest muscle activity in the gluteus medius and gluteus minimus segments",
+   "journal": "International Journal of Sports Physical Therapy",
+   "design": "Systematic review and meta-analysis, 56 studies",
+   "finding": "Hip hitch / pelvic drop variations reached high activity in every glute medius and minimus segment; standing hip abduction and side-lying abduction also targeted glute minimus."
+  },
+  {
+   "id": "kim-2026",
+   "authors": "Kim S, Burland JP, Morgan KD, DiStefano LJ, Boling MC, Glaviano NR",
+   "year": 2026,
+   "title": "Superficial and Deep Gluteal Muscle Activation During Common Therapeutic Exercises: A Muscle Functional Magnetic Resonance Imaging Analysis",
+   "journal": "Sports Health",
+   "design": "Muscle-functional MRI, 10 active adults, 4 exercises",
+   "finding": "Side-lying abduction with external rotation activated TFL, glute minimus and piriformis most; the clamshell gave the largest obturator internus response."
+  },
+  {
+   "id": "hodges-2014",
+   "authors": "Hodges PW, McLean L, Hodder J",
+   "year": 2014,
+   "title": "Insight into the function of the obturator internus muscle in humans: observations with development and validation of an electromyography recording technique",
+   "journal": "Journal of Electromyography and Kinesiology",
+   "design": "Fine-wire EMG, 10 adults",
+   "finding": "Obturator internus was most active in hip extension, then external rotation, then abduction, and often switched on first."
+  },
+  {
+   "id": "andersson-1997",
+   "authors": "Andersson EA, Nilsson J, Ma Z, Thorstensson A",
+   "year": 1997,
+   "title": "Abdominal and hip flexor muscle activation during various training exercises",
+   "journal": "European Journal of Applied Physiology",
+   "design": "Surface and fine-wire EMG, 6 men, 38 exercises",
+   "finding": "Hip flexors worked hard only when the hip flexed; leg lifts activated the iliacus and sartorius more than hip-flexion sit-ups."
+  },
+  {
+   "id": "serner-2014",
+   "authors": "Serner A, Jakobsen MD, Andersen LL, Hölmich P, Sundstrup E, Thorborg K",
+   "year": 2014,
+   "title": "EMG evaluation of hip adduction exercises for soccer players: implications for exercise selection in prevention and treatment of groin injuries",
+   "journal": "British Journal of Sports Medicine",
+   "design": "Surface EMG, 40 elite soccer players, 8 exercises",
+   "finding": "Adductor longus activity ranged from 14% to 108% MVC; the Copenhagen adduction and elastic-band adduction were the high-intensity dynamic options."
+  },
+  {
+   "id": "haroy-2019",
+   "authors": "Harøy J, Clarsen B, Wiger EG, et al.",
+   "year": 2019,
+   "title": "The Adductor Strengthening Programme prevents groin problems among male football players: a cluster-randomised controlled trial",
+   "journal": "British Journal of Sports Medicine",
+   "design": "Cluster-randomised trial, 652 players in 35 teams",
+   "finding": "A programme built on the Copenhagen adduction lowered the risk of groin problems by 41% over a season."
+  },
+  {
+   "id": "bourne-2017",
+   "authors": "Bourne MN, Williams MD, Opar DA, et al.",
+   "year": 2017,
+   "title": "Impact of exercise selection on hamstring muscle activation",
+   "journal": "British Journal of Sports Medicine",
+   "design": "EMG + functional MRI, 24 recreationally active men",
+   "finding": "45° hip extension selectively worked the long hamstrings; the Nordic curl preferentially recruited the semitendinosus."
+  },
+  {
+   "id": "kulig-2004",
+   "authors": "Kulig K, Burnfield JM, Requejo SM, Sperry M, Terk M",
+   "year": 2004,
+   "title": "Selective activation of tibialis posterior: evaluation by magnetic resonance imaging",
+   "journal": "Medicine & Science in Sports & Exercise",
+   "design": "Muscle MRI, 5 healthy adults, 3 exercises",
+   "finding": "Resisted foot adduction activated tibialis posterior selectively (+50%, others under 5%); the heel raise worked it less than the gastrocnemius, fibularis longus and soleus."
+  },
+  {
+   "id": "mendez-rebolledo-2026",
+   "authors": "Mendez-Rebolledo G, López-Ramírez R, Rondón-Pérez N, Martinez-Valdes E, Guzmán-Venegas R",
+   "year": 2026,
+   "title": "Therapeutic Exercises Induce Distinct Regional Activation Patterns of the Fibularis Longus Muscle in People With Chronic Ankle Instability",
+   "journal": "Sports Health",
+   "design": "High-density EMG, 40 active adults (20 with ankle instability)",
+   "finding": "Band-resisted eversion worked the posterior part of fibularis longus most; balance-board tasks shifted activity forward."
+  },
+  {
+   "id": "gooding-2016",
+   "authors": "Gooding TM, Feger MA, Hart JM, Hertel J",
+   "year": 2016,
+   "title": "Intrinsic Foot Muscle Activation During Specific Exercises: A T2 Time Magnetic Resonance Imaging Study",
+   "journal": "Journal of Athletic Training",
+   "design": "T2 MRI, 8 collegiate runners, 4 exercises",
+   "finding": "The short foot and toe spread-out raised activation in every plantar intrinsic muscle the most (up to 35%); toe-extension drills less."
+  },
+  {
+   "id": "mulligan-2013",
+   "authors": "Mulligan EP, Cook PG",
+   "year": 2013,
+   "title": "Effect of plantar intrinsic muscle training on medial longitudinal arch morphology and dynamic function",
+   "journal": "Manual Therapy",
+   "design": "Single-group training study, 21 adults (42 feet), 4 weeks",
+   "finding": "Short-foot training reduced navicular drop by about 2 mm, raised the arch slightly and improved balance-and-reach performance."
+  },
+  {
+   "id": "dumoulin-2018",
+   "authors": "Dumoulin C, Cacciari LP, Hay-Smith EJC",
+   "year": 2018,
+   "title": "Pelvic floor muscle training versus no treatment, or inactive control treatments, for urinary incontinence in women",
+   "journal": "Cochrane Database of Systematic Reviews",
+   "design": "Systematic review, 31 trials, 1817 women",
+   "finding": "Women with stress incontinence who trained the pelvic floor were about eight times more likely to report cure (56% vs 6%)."
   },
   {
    "id": "pedrosa-2022",

@@ -40,6 +40,7 @@ final class AppModel: ObservableObject {
         guard let e else {
             sculpture.reveal(structures: [])
             sculpture.clearTints()
+            sculpture.setXray([])
             return
         }
         if sculpture.presentation != .exercise { sculpture.presentation = .exercise }
@@ -194,13 +195,14 @@ final class AppModel: ObservableObject {
         guard let s = structure(selectedId) else {
             sculpture.clearTints()
             if selectedTarget == nil { heroTints = [:] }
-            if let e = selectedExercise { paint(exercise: e) } else { sculpture.reveal(selected: nil) }
+            if let e = selectedExercise { paint(exercise: e) } else { sculpture.reveal(selected: nil); sculpture.setXray([]) }
             return
         }
         sculpture.reveal(selected: s.id)
         var map: [String: UIColor] = [s.id: Theme.uiEmber]
         if let m = mirror(of: s) { map[m.id] = Theme.uiMuscle.mixed(with: Theme.uiEmber, amount: 0.55) }
         sculpture.setTints(map)
+        sculpture.setXray(Set(map.keys))           // clay athlete: a deep muscle and its twin show through the clay
     }
 
     /// Paints an exercise: primary movers full Ember, secondary and stabilisers lighter.
@@ -221,6 +223,7 @@ final class AppModel: ObservableObject {
         }
         sculpture.setTints(map)
         sculpture.reveal(structures: moverIds(for: exercise))
+        sculpture.setXray(Set(map.keys))           // clay athlete: deep muscles the exercise works show through the clay
         heroTints = hero
     }
 
@@ -238,6 +241,7 @@ final class AppModel: ObservableObject {
         }
         sculpture.setTints(map)
         sculpture.reveal(structures: Array(map.keys))
+        sculpture.setXray(Set(map.keys))
         heroTints = hero
     }
 
@@ -255,6 +259,7 @@ final class AppModel: ObservableObject {
         }
         sculpture.setTints(map)
         sculpture.reveal(structures: Array(map.keys))
+        sculpture.setXray([])
         heroTints = hero
     }
 
@@ -271,6 +276,7 @@ final class AppModel: ObservableObject {
         }
         sculpture.setTints(map)
         sculpture.reveal(structures: Array(map.keys))
+        sculpture.setXray([])
         heroTints = hero
     }
 
@@ -303,6 +309,7 @@ final class AppModel: ObservableObject {
         for id in ids { map[id] = Theme.uiEmber }
         sculpture.setTints(map)
         sculpture.reveal(structures: ids.filter { structure($0)?.layer ?? 9 <= 1 })
+        sculpture.setXray([])
         sculpture.focus(onIds: ids)
     }
 }

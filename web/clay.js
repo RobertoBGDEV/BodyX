@@ -6,8 +6,12 @@
 // tools/muscle) and a studio-sculpted body (Assets/ClayStudio, an external model labelled by
 // tools/muscle/ai_surface.py). The studio body is used when it is installed; the switch shows when both are.
 //
+// Deep muscles (deep.bxm next to the surface, tools/muscle/studio_muscles.py --deep) never reach the skin:
+// selecting one, or an exercise that works one, turns the clay translucent (an x-ray) and lights the muscle
+// inside it.
+//
 // Query parameters: body (studio | anatomical), assets (folder with surface.bxm, surface_labels.json/.bin;
-// overrides body), catalog, content.
+// overrides body), catalog, content, muscle (a catalog base name to select on load).
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -42,7 +46,8 @@ const GROUPS = [
   ['chest', 'Chest'], ['shoulders', 'Shoulders'], ['biceps', 'Biceps'], ['triceps', 'Triceps'], ['forearms', 'Forearms'],
   ['abs', 'Abs'], ['obliques', 'Obliques'], ['serratus', 'Serratus'], ['lats', 'Lats'], ['traps', 'Traps'],
   ['upper_back', 'Upper back'], ['lower_back', 'Lower back'], ['glutes', 'Glutes'], ['quads', 'Quads'],
-  ['hamstrings', 'Hamstrings'], ['adductors', 'Adductors'], ['calves', 'Calves'], ['shins', 'Shins'], ['neck', 'Neck'],
+  ['hamstrings', 'Hamstrings'], ['adductors', 'Adductors'], ['calves', 'Calves'], ['shins', 'Shins'], ['feet', 'Feet'],
+  ['hip_flexors', 'Hip flexors'], ['deep_hip', 'Deep hip rotators'], ['pelvic_floor', 'Pelvic floor'], ['neck', 'Neck'],
 ];
 const $ = (id) => document.getElementById(id);
 
@@ -81,18 +86,22 @@ controls.update();
 keyTarget.position.copy(controls.target);
 
 // ---------------------------------------------------------------- data
-const [sbuf, lj, lbuf, catalog, content] = await Promise.all([
+const [sbuf, lj, lbuf, catalog, content, dbuf, clayCat] = await Promise.all([
   fetch(ASSETS + 'surface.bxm').then((r) => r.arrayBuffer()),
   fetch(ASSETS + 'surface_labels.json').then((r) => r.json()),
   fetch(ASSETS + 'surface_labels.bin').then((r) => r.arrayBuffer()),
   fetch(CATALOG).then((r) => r.json()),
   fetch(CONTENT).then((r) => r.json()).catch(() => null),
+  fetch(ASSETS + 'deep.bxm').then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null),
+  // the app pack's catalog (clay_pack.py): curated muscle actions (tools/muscle/data) replace the atlas's categories
+  fetch(ASSETS + 'catalog_clay.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
 ]);
 const surf = parseBXM(sbuf).meshes[0];
 const geom = surf.geometry;
 const lab = new Uint16Array(lbuf);
 const nV = geom.attributes.position.count;
 const byId = Object.fromEntries(catalog.structures.map((s) => [s.id, s]));
+for (const s of clayCat?.structures || []) if (byId[s.id] && s.function) byId[s.id] = { ...byId[s.id], function: s.function };
 // every surface label with its catalog entry; segments (rectus_abdominis_muscle_l#2) share their muscle's entry
 const L = lj.labels.map((id, i) => ({ i, id, s: byId[id.split('#')[0]] || null }));
 const selectable = L.filter((l) => l.s && l.s.tissue === 'muscle' && (lj.counts[l.id] || 0) > 0);
@@ -103,6 +112,31 @@ for (const l of selectable) {
   if (!muscles.has(k)) muscles.set(k, { name: k, group: l.s.group, fn: l.s.function, base: l.s.base, labels: [] });
   muscles.get(k).labels.push(l.i);
 }
+// deep muscles: their own meshes inside the body, drawn only in the x-ray
+const deep = new Map();                                   // id -> THREE.Mesh
+if (dbuf) {
+  for (const dm of parseBXM(dbuf).meshes) {
+    const s = byId[dm.id];
+    if (!s) continue;
+    const m3 = new THREE.Mesh(dm.geometry, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5, metalness: 0 }));
+    m3.visible = false;
+    m3.renderOrder = 1;
+    m3.userData.id = dm.id;
+    deep.set(dm.id, m3);
+    const k = s.name;
+    if (!muscles.has(k)) muscles.set(k, { name: k, group: s.group, fn: s.function, base: s.base, labels: [], deep: [] });
+    const mu = muscles.get(k);
+    (mu.deep ||= []).push(dm.id);
+  }
+}
+const deepOfBase = new Map();
+for (const [id, m3] of deep) {
+  const b = byId[id].base;
+  if (!deepOfBase.has(b)) deepOfBase.set(b, []);
+  deepOfBase.get(b).push(id);
+}
+const muscleOfDeep = new Map();
+for (const m of muscles.values()) for (const id of m.deep || []) muscleOfDeep.set(id, m);
 const muscleOfLabel = new Map();
 for (const m of muscles.values()) for (const i of m.labels) muscleOfLabel.set(i, m);
 // content targets name catalog bases ("(...)" marks a minor part, still shown)
@@ -128,6 +162,18 @@ mat.onBeforeCompile = (sh) => {
 const mesh = new THREE.Mesh(geom, mat);
 mesh.castShadow = mesh.receiveShadow = true;
 scene.add(mesh);
+for (const m3 of deep.values()) scene.add(m3);
+// x-ray: the clay goes translucent (drawn after the deep muscles, without depth writes) so a lit muscle
+// inside shows through it
+function xray(on) {
+  if (mat.transparent === on) return;
+  mat.transparent = on;
+  mat.opacity = on ? 0.28 : 1;
+  mat.depthWrite = !on;
+  mesh.renderOrder = on ? 2 : 0;
+  mesh.castShadow = !on;
+  mat.needsUpdate = true;
+}
 
 // edge graph (CSR) once; each highlight is a capped Dijkstra from the region border
 const pos = geom.attributes.position.array, idx = geom.index.array;
@@ -190,8 +236,20 @@ function regionWeights(member) {
   return w;
 }
 
-// roles: { primary: [label indices], secondary: [...], stabilizer: [...] }
-function paint(roles) {
+// roles: { primary: [label indices], secondary: [...], stabilizer: [...] }; deepRoles: the same with deep mesh ids
+function paint(roles, deepRoles = {}) {
+  let anyDeep = false;
+  for (const m3 of deep.values()) m3.visible = false;
+  for (const role of ROLE_ORDER) for (const id of deepRoles[role] || []) {
+    const m3 = deep.get(id);
+    if (!m3) continue;
+    const c = ROLE_COLOR[role];
+    m3.material.color.copy(c);
+    m3.material.emissive.copy(c).multiplyScalar(role === 'primary' ? 0.45 : 0.25);
+    m3.visible = true;
+    anyDeep = true;
+  }
+  xray(anyDeep);
   for (let v = 0; v < nV; v++) {
     colors[3 * v] = CLAY.r; colors[3 * v + 1] = CLAY.g; colors[3 * v + 2] = CLAY.b;
     emis[3 * v] = emis[3 * v + 1] = emis[3 * v + 2] = 0;
@@ -217,6 +275,19 @@ function paint(roles) {
   geom.attributes.hle.needsUpdate = true;
   const all = Object.values(roles).flat();
   if (all.length) faceSelection(new Set(all));
+  else if (anyDeep) faceDeep(Object.values(deepRoles).flat());
+}
+// a deep-only selection: look at it from the side of the body it lies nearest
+function faceDeep(ids) {
+  const box = new THREE.Box3();
+  for (const id of ids) if (deep.get(id)) { deep.get(id).geometry.computeBoundingBox(); box.union(deep.get(id).geometry.boundingBox); }
+  if (box.isEmpty()) return;
+  const c = box.getCenter(new THREE.Vector3());
+  const n = new THREE.Vector3(Math.abs(c.x) > 0.12 ? Math.sign(c.x) * 0.5 : 0, 0, c.z >= -0.02 ? 1 : -1).normalize();
+  const dist = camera.position.distanceTo(controls.target);
+  const target = new THREE.Vector3(0, THREE.MathUtils.lerp(0.95, c.y, 0.5), 0);
+  const to = target.clone().addScaledVector(n, dist).setY(target.y + 0.3);
+  tween = { t: 0, fromP: camera.position.clone(), fromT: controls.target.clone(), toP: to, toT: target };
 }
 
 // turn the camera to the selection: aim at its centre from the side its surface faces (lats: the back)
@@ -261,7 +332,8 @@ function stepTween(dt) {
 // ---------------------------------------------------------------- UI
 let mode = 'muscles', current = null;
 const groupsPresent = GROUPS.filter(([g]) => selectable.some((l) => l.s.group === g));
-$('count').textContent = `BODYX · ${muscles.size} MUSCLES ON THE SURFACE`;
+const nDeep = [...muscles.values()].filter((m) => !m.labels.length).length;
+$('count').textContent = nDeep ? `BODYX · ${muscles.size - nDeep} ON THE SURFACE · ${nDeep} DEEP` : `BODYX · ${muscles.size} MUSCLES ON THE SURFACE`;
 
 function card(html) { $('card').innerHTML = html; $('card').style.display = html ? 'block' : 'none'; }
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -269,14 +341,15 @@ const groupName = (g) => (GROUPS.find(([k]) => k === g) || [g, g])[1];
 
 function selectMuscle(m) {
   current = { kind: 'muscle', key: m.name };
-  paint({ primary: m.labels });
-  card(`<h2>${esc(m.name)}</h2><p>${esc(groupName(m.group))}${m.fn ? ' · ' + esc(m.fn) : ''}</p>`);
+  paint({ primary: m.labels }, { primary: m.deep || [] });
+  const depth = m.labels.length ? '' : ' · deep (x-ray)';
+  card(`<h2>${esc(m.name)}</h2><p>${esc(groupName(m.group))}${m.fn ? ' · ' + esc(m.fn) : ''}${depth}</p>${exercisesFor(m)}`);
   renderList();
 }
 function selectGroup(g) {
   current = { kind: 'group', key: g };
   const labels = selectable.filter((l) => l.s.group === g).map((l) => l.i);
-  paint({ primary: labels });
+  paint({ primary: labels });   // a group lights its surface; its deep muscles are one tap away in the list
   const names = [...new Set(selectable.filter((l) => l.s.group === g).map((l) => l.s.name))];
   card(`<h2>${esc(groupName(g))}</h2><p>${names.map(esc).join(', ')}</p>`);
   renderChips(); renderList();
@@ -284,18 +357,49 @@ function selectGroup(g) {
 function selectExercise(ex) {
   current = { kind: 'exercise', key: ex.id };
   const roles = { primary: [], secondary: [], stabilizer: [] };
+  const deepRoles = { primary: [], secondary: [], stabilizer: [] };
   for (const mu of ex.muscles) {
     const t = targetsById[mu.target];
     if (!t || !roles[mu.role]) continue;
-    for (const b of t.bases) for (const i of labelsOfBase.get(b.replace(/^\(|\)$/g, '')) || []) roles[mu.role].push(i);
+    for (const b of t.bases) {
+      const base = b.replace(/^\(|\)$/g, '');
+      for (const i of labelsOfBase.get(base) || []) roles[mu.role].push(i);
+      // a target with nothing on the surface (deep rotators, hip flexors) shows its deep muscles
+      if (!t.bases.some((x) => labelsOfBase.has(x.replace(/^\(|\)$/g, '')))) for (const id of deepOfBase.get(base) || []) deepRoles[mu.role].push(id);
+    }
   }
-  paint(roles);
+  paint(roles, deepRoles);
   const legend = ['primary', 'secondary', 'stabilizer'].filter((r) => roles[r].length)
     .map((r) => `<span style="--c:#${ROLE_COLOR[r].getHexString()}">${r[0].toUpperCase() + r.slice(1)}</span>`).join('');
   card(`<h2>${esc(ex.name)}</h2><p>${esc(ex.summary || '')}</p><div class="legend">${legend}</div>`);
   renderList();
 }
 function clearSelection() { current = null; paint({}); card(''); renderChips(); renderList(); }
+// the exercises that train a muscle (content targets name catalog bases), strongest role first
+function exercisesFor(m) {
+  if (!content) return '';
+  const bases = new Set([m.base]);
+  const rank = { primary: 0, secondary: 1, stabilizer: 2 };
+  const hits = [];
+  for (const ex of content.exercises) {
+    let best = 9;
+    for (const mu of ex.muscles) {
+      const t = targetsById[mu.target];
+      if (t && t.bases.some((b) => bases.has(b.replace(/^\(|\)$/g, '')))) best = Math.min(best, rank[mu.role] ?? 9);
+    }
+    if (best < 9) hits.push([best, ex]);
+  }
+  if (!hits.length) return '';
+  hits.sort((a, b) => a[0] - b[0] || a[1].name.localeCompare(b[1].name));
+  const items = hits.slice(0, 6).map(([r, ex]) => `<button class="ex" data-ex="${esc(ex.id)}">${esc(ex.name)}<small>${['primary', 'secondary', 'stabiliser'][r]}</small></button>`).join('');
+  return `<div class="exs">${items}</div>`;
+}
+$('card').addEventListener('click', (e) => {
+  const b = e.target.closest('button.ex');
+  if (!b || !content) return;
+  const ex = content.exercises.find((x) => x.id === b.dataset.ex);
+  if (ex) { setMode('exercises'); selectExercise(ex); }
+});
 
 function renderChips() {
   const el = $('chips');
@@ -317,7 +421,7 @@ function renderList() {
       .sort((a, b) => groupName(a.group).localeCompare(groupName(b.group)) || a.name.localeCompare(b.name));
     for (const m of items) {
       const b = document.createElement('button');
-      b.innerHTML = `${esc(m.name)}<small>${esc(groupName(m.group))}</small>`;
+      b.innerHTML = `${esc(m.name)}<small>${esc(groupName(m.group))}${m.labels.length ? '' : ' · deep'}</small>`;
       b.setAttribute('aria-pressed', String(current?.kind === 'muscle' && current.key === m.name));
       b.onclick = () => selectMuscle(m);
       el.appendChild(b);
@@ -353,6 +457,9 @@ renderer.domElement.addEventListener('pointerup', (e) => {
   if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
   ndc.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
   ray.setFromCamera(ndc, camera);
+  const lit = [...deep.values()].filter((m3) => m3.visible);
+  const dh = mat.transparent && lit.length ? ray.intersectObjects(lit, false)[0] : null;
+  if (dh) { const dm = muscleOfDeep.get(dh.object.userData.id); if (dm) { if (mode !== 'muscles') setMode('muscles'); selectMuscle(dm); } return; }
   const hit = ray.intersectObject(mesh, false)[0];
   if (!hit) return;
   const f = hit.face, p = hit.point;
@@ -370,8 +477,9 @@ addEventListener('resize', () => {
 });
 
 renderChips(); renderList();
-const start = params.get('group') || params.get('exercise');
-if (params.get('group')) selectGroup(params.get('group'));
+const start = params.get('group') || params.get('exercise') || params.get('muscle');
+if (params.get('muscle')) { const m = [...muscles.values()].find((x) => x.base === params.get('muscle') || x.name === params.get('muscle')); if (m) selectMuscle(m); }
+else if (params.get('group')) selectGroup(params.get('group'));
 else if (params.get('exercise') && content) { const ex = content.exercises.find((e) => e.id === params.get('exercise')); if (ex) { setMode('exercises'); selectExercise(ex); } }
 if (!start) card('<h2>Tap a muscle</h2><p>Or pick a group or an exercise: the worked muscles glow.</p>');
 $('status').remove();

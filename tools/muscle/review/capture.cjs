@@ -35,8 +35,8 @@ const TYPES = { '.js': 'text/javascript', '.mjs': 'text/javascript', '.html': 't
       look: j.look || 'clay', cam: j.cam || 'front', frame: j.frame || 'full',
       focus: (j.focus || []).join(','), highlight: (j.highlight || []).join(','), w: String(w), h: String(h),
     });
-    for (const k of ['bxm', 'catalog', 'surface', 'labels']) if (j[k]) qs.set(k, urlOf(j[k]));
-    for (const k of ['show', 'hide', 'tissues', 'margin', 'hlre', 'glow', 'nbias']) if (j[k]) qs.set(k, String(j[k]));
+    for (const k of ['bxm', 'catalog', 'surface', 'labels', 'vcol']) if (j[k]) qs.set(k, urlOf(j[k]));
+    for (const k of ['show', 'hide', 'tissues', 'margin', 'hlre', 'glow', 'nbias', 'paint']) if (j[k]) qs.set(k, String(j[k]));
     try {
       await page.goto('http://local/tools/muscle/review/review.html?' + qs.toString());
       await page.waitForFunction(() => window.__review && window.__review.done, null, { timeout: 600000, polling: 250 });

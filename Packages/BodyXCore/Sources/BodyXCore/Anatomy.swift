@@ -148,8 +148,8 @@ public struct BodyGroup: Identifiable, Hashable, Sendable {
         .init(id: "jaw", name: "Jaw", region: .front, trainable: false, blurb: "Chewing muscles that close and grind the jaw."),
         .init(id: "head", name: "Head & face", region: .front, trainable: false, blurb: "Facial expression, eye, tongue and throat muscles."),
         .init(id: "hands", name: "Hands", region: .both, trainable: false, blurb: "Intrinsic muscles that shape the grip."),
-        .init(id: "feet", name: "Feet", region: .both, trainable: false, blurb: "Intrinsic muscles that support the arch and toes."),
-        .init(id: "pelvic_floor", name: "Pelvic floor", region: .both, trainable: false, blurb: "Support the pelvic organs and control continence."),
+        .init(id: "feet", name: "Feet", region: .both, trainable: true, blurb: "Small muscles of the sole and instep that shape the arch and move the toes."),
+        .init(id: "pelvic_floor", name: "Pelvic floor", region: .both, trainable: true, blurb: "Support the pelvic organs and control continence."),
         .init(id: "bone", name: "Skeleton", region: .both, trainable: false, blurb: "Bones and cartilage."),
         .init(id: "eye", name: "Eyes", region: .front, trainable: false, blurb: "Eyeballs.")
     ]

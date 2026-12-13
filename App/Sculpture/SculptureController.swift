@@ -59,6 +59,12 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
     private var submeshKinds: [[String]] = []
     /// True for the athlete variant, whose head is a single skin mesh that stays on when layers are peeled.
     private var hasSculptedHead = false
+    /// The clay athlete (tools/muscle/clay_pack.py): one surface mesh per muscle plus deep muscles inside it.
+    private var isClayPack = false
+    /// Deep clay muscles to draw (a selection or an exercise's movers); while any is drawn the clay surface
+    /// turns translucent so they show through it (the x-ray view).
+    private var xrayIds: Set<String> = []
+    private var xrayOn = false
     private var appliedKeys: [String] = []
     private var indexById: [String: Int] = [:]
     private var picker: MeshPicker?
@@ -209,6 +215,7 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
         }
         picker = await pickerTask.value
         hasSculptedHead = structures.contains { $0?.tissue == .skin }
+        isClayPack = indexById["clay_body"] != nil
         // deep muscles open their training target's patch, as on the web (ContentLibrary.cutawayTarget)
         if let library {
             planner = CutawayPlanner(structures: catalog.structures, targetOf: { library.cutawayTarget(for: $0) })
@@ -234,6 +241,9 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
         structures = []
         submeshKinds = []
         hasSculptedHead = false
+        isClayPack = false
+        xrayIds = []
+        xrayOn = false
         planner = nil
         userCuts = []
         focusCuts = []
@@ -307,6 +317,16 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
         isolated = ids
         applyVisibility()
     }
+
+    /// Clay athlete: which deep muscles to draw inside the translucent surface (ignored by other packs).
+    func setXray(_ ids: Set<String>) {
+        guard isClayPack else { return }
+        xrayIds = ids
+        applyVisibility()
+    }
+
+    /// A clay muscle that never reaches the skin.
+    private func isDeepClay(_ s: Structure) -> Bool { isClayPack && s.layer > 0 && s.tissue == .muscle }
 
     private func applyMaterials() {
         guard let lib = materials else { return }
@@ -386,6 +406,8 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
                 visible = false
             } else if s.tissue == .bone {
                 visible = showBones
+            } else if isDeepClay(s) {
+                visible = xrayIds.contains(s.id) || s.id == selected
             } else {
                 visible = s.layer == 0 || s.layer > peel || s.id == selected
             }
@@ -394,6 +416,18 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
                 if s.isSkinPatch { visible = false } else if s.tissue != .bone && s.tissue != .eye && s.tissue != .skin { visible = iso.contains(s.id) }
             }
             entities[i].isEnabled = visible
+        }
+        if isClayPack { applyXray() }
+    }
+
+    /// Clay athlete: the surface (muscles and the unlabelled body) turns translucent while a deep muscle is drawn.
+    private func applyXray() {
+        let on = entities.indices.contains { i in structures[i].map { isDeepClay($0) } == true && entities[i].isEnabled }
+        guard on != xrayOn else { return }
+        xrayOn = on
+        for i in entities.indices {
+            guard let s = structures[i], !isDeepClay(s) else { continue }
+            if on { entities[i].components.set(OpacityComponent(opacity: 0.28)) } else { entities[i].components.remove(OpacityComponent.self) }
         }
     }
 
@@ -547,11 +581,23 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
         let isolatedSet = isolated
         let bones = showBones
         let aside = focusStructure?.stepAside ?? []
+        let clay = isClayPack
+        // x-ray: a deep muscle drawn through the translucent clay takes the tap before the surface in front of it
+        if xrayOn, let deep = picker.pick(origin: ray.origin, direction: ray.direction, isPickable: { i, _ in
+            guard i < structs.count, let s = structs[i] else { return false }
+            return s.layer > 0 && s.tissue == .muscle && i < visible.count && visible[i]
+        }) {
+            Haptics.select()
+            onPick?(deep.id, deep)
+            return
+        }
         // The skin never takes the tap: the ray goes through it to the first anatomical structure
         // shown (or lying under the skin) at the current depth. A bone in front blocks the tap.
         let anatomy = picker.pick(origin: ray.origin, direction: ray.direction) { i, _ in
             guard i < structs.count, let s = structs[i] else { return false }
             if aside.contains(s.id) { return false }
+            // clay athlete: a deep muscle is picked only while it is drawn
+            if clay && s.layer > 0 && s.tissue == .muscle { return i < visible.count && visible[i] }
             if let iso = isolatedSet { return i < visible.count && visible[i] && iso.contains(s.id) }
             switch s.tissue {
             case .bone: return bones

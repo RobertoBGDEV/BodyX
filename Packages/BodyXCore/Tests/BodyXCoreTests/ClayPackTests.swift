@@ -8,7 +8,10 @@ import Foundation
 ///
 /// - pack ↔ catalog: one mesh per structure, same ids, triangle counts that agree
 /// - every muscle is an anatomy-catalog muscle with the same name, group and side; the unlabelled skin is
-///   one non-selectable structure
+///   one non-selectable structure; surface muscles are layer 0, deep ones (x-ray meshes) layer 2+
+/// - deep muscles lie inside the body: rays from their centre meet the surface on every side
+/// - every muscle of a curated region reference (tools/muscle/data/*.json) is on the body or drawn as a
+///   deep mesh, and has a training target with exercises (the list the app shows when it is tapped)
 /// - the training groups the app paints (chest, lats, quads, ...) all have muscles on the clay body
 /// - taps: rays at the chest, the mid-back and the thigh pick the expected muscles with the app's filter;
 ///   a ray at the face is blocked by the unlabelled skin
@@ -69,7 +72,10 @@ final class ClayPackTests: XCTestCase {
                 continue
             }
             XCTAssertEqual(s.tissue, .muscle, s.id)
-            XCTAssertEqual(s.layer, 0, s.id)
+            if s.layer > 0 {
+                XCTAssertGreaterThanOrEqual(s.layer, 2, "\(s.id): a deep muscle is layer 2 or more")
+                XCTAssertEqual(s.exposure, 0, "\(s.id): a deep muscle never reaches the skin")
+            }
             guard let a = anatomy[s.id] else { XCTFail("\(s.id) is not in the anatomy catalog"); continue }
             XCTAssertEqual(s.name, a.name, s.id)
             XCTAssertEqual(s.group, a.group, s.id)
@@ -78,6 +84,52 @@ final class ClayPackTests: XCTestCase {
             if s.side != .c { XCTAssertEqual(s.center[0] > 0, s.side == .l, "\(s.id) lies on the wrong side") }
         }
         XCTAssertEqual(shells, 1, "one unlabelled skin structure")
+    }
+
+    func testDeepMusclesLieInsideTheBody() throws {
+        let (catalog, pack, picker) = try load()
+        let index = StructureIndex(catalog)
+        let structures = pack.meshes.map { index[$0.id] }
+        let deep = catalog.structures.filter { $0.tissue == .muscle && $0.layer > 0 }
+        let meshes = Dictionary(uniqueKeysWithValues: pack.meshes.map { ($0.id, $0) })
+        var problems: [String] = []
+        for s in deep {
+            // horizontal rays from the muscle (its vertex nearest the box centre: a ring such as the anal
+            // sphincter has an opening at its centre) must all meet the clay surface
+            guard let m = meshes[s.id], let probe = m.positions.min(by: {
+                vlength($0 - s.centerVector) < vlength($1 - s.centerVector)
+            }) else { problems.append("\(s.id): no mesh"); continue }
+            for d in [Vec3(1, 0, 0), Vec3(-1, 0, 0), Vec3(0, 0, 1), Vec3(0, 0, -1)] {
+                let hit = picker.pick(origin: probe, direction: d) { i, _ in
+                    guard i < structures.count, let t = structures[i] else { return false }
+                    return t.layer == 0
+                }
+                if hit == nil { problems.append("\(s.id): a ray toward \(d) leaves the body without crossing the surface") }
+            }
+        }
+        XCTAssertTrue(problems.isEmpty, problems.prefix(20).joined(separator: "\n"))
+    }
+
+    func testEveryReferencedMuscleIsShownWithExercises() throws {
+        let (catalog, _, _) = try load()
+        let dataDir = Self.repo.appendingPathComponent("tools/muscle/data")
+        let contentURL = Self.repo.appendingPathComponent("Content/content.json")
+        let files = (try? FileManager.default.contentsOfDirectory(atPath: dataDir.path)) ?? []
+        struct Reference: Decodable { struct Muscle: Decodable { let base: String; let name: String }; let muscles: [Muscle]? }
+        let refs = try files.filter { $0.hasSuffix(".json") }.compactMap { f -> [Reference.Muscle]? in
+            try? JSONDecoder().decode(Reference.self, from: Data(contentsOf: dataDir.appendingPathComponent(f))).muscles
+        }.flatMap { $0 }
+        guard !refs.isEmpty else { throw XCTSkip("no region reference in tools/muscle/data") }
+        let library = try ContentLibrary.load(Data(contentsOf: contentURL))
+        var problems: [String] = []
+        for m in refs {
+            let shown = catalog.structures.filter { $0.base == m.base && $0.tissue == .muscle }
+            guard let s = shown.first else { problems.append("\(m.name): not on the clay body and no deep mesh"); continue }
+            if Set(shown.map(\.side)) != [.l, .r] && s.side != .c { problems.append("\(m.name): only one side") }
+            if library.targets(forBase: m.base).isEmpty { problems.append("\(m.name): no training target") }
+            if library.exercises(forBase: m.base, group: s.group).isEmpty { problems.append("\(m.name): no exercise") }
+        }
+        XCTAssertTrue(problems.isEmpty, problems.joined(separator: "\n"))
     }
 
     func testTrainingGroupsHaveMuscles() throws {

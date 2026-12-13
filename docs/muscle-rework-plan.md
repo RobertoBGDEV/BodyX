@@ -313,3 +313,32 @@ Known issues, next:
 - **Licence**: 3D AI Studio grants a worldwide, perpetual, transferable commercial licence (copy, distribute,
   commercial use) for output generated while a paid plan is active. Free-plan output is for personal,
   non-commercial use only. The studio body was generated under a paid plan.
+
+### Lower body: exact muscle regions, deep muscles and exercises (December 13)
+
+- **Every lower-body muscle researched**: 62 atlas muscles from the iliac crest to the toes, plus the pelvic
+  floor. `tools/muscle/data/lower_body.json` holds origin, insertion, action, nerve and where each shows on
+  the body; `tools/muscle/anatomy_doc.py` turns it into `docs/anatomy/lower-body.md` together with each
+  muscle's highlight and exercises, and fails if a muscle has no target, exercise or highlight.
+- **Skin regions from the real atlas** (`tools/muscle/studio_muscles.py`): the transferred labels came from
+  the inflated clay build, where inflation changed which muscle reaches the skin. The studio body is now
+  relabelled from the atlas itself, posed and matched through the registration, with rays aimed at the
+  bone axis, border snapping to the sculpt's grooves and mirrored sides. 36 muscles reach the skin (for
+  example rectus femoris as the central strip, the vastus medialis teardrop, sartorius crossing the
+  thigh, both gastrocnemius heads with soleus either side, tibialis anterior beside the bare tibial crest).
+  A sided muscle labels skin on its own side only: where the thighs nearly touch the registration crossed
+  legs, and the inner thigh had taken the other leg's gracilis and semimembranosus (about 780 points per
+  side; tapping the left gracilis lit the right leg too). Those hits now become their twin.
+- **Deep muscles as x-ray meshes** (26 per body: gluteus minimus, the six deep rotators, psoas, vastus
+  intermedius, adductor brevis and minimus, popliteus, plantaris, tibialis posterior, the deep foot
+  layers, the pelvic floor). They sit inside the studio body, 3 mm under the skin at most, and are drawn
+  inside a translucent body when selected or worked by an exercise, on the web and in the iOS clay view.
+- **Exercises**: new targets `tfl`, `popliteus`, `foot_intrinsics` and `pelvic_floor`; plantaris moved to
+  gastrocnemius; Feet and Pelvic floor are trainable groups. 18 new exercises (side-lying abduction,
+  clamshell, lateral band walk, side-plank abduction, hip hitch, single-leg RDL and box squat, seated hip
+  external rotation, lying leg raise, cable hip flexion, Copenhagen adduction, band adduction, resisted
+  foot adduction, band eversion, short foot, toe spread-out, towel toe curl, pelvic floor contraction).
+  Exercises now carry their own `studies`; 15 new studies, each checked on Europe PMC.
+- **Muscle actions**: `clay_pack.py` replaces the atlas's coarse function labels ("Adductor" for sartorius,
+  "Trapezius" for the IT tract) with the reference's actions; the web card reads them from the pack.
+- **Next**: the same pass for the trunk, then the arms and shoulders.

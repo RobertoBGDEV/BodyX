@@ -37,7 +37,11 @@ public struct SearchIndex: Sendable {
         "calf": ["calves", "gastrocnemius", "soleus"], "calves": ["gastrocnemius", "soleus"],
         "forearm": ["forearms", "brachioradialis"], "neck": ["sternocleidomastoid", "neck"],
         "back": ["lats", "trapezius", "rhomboid", "erector"], "lower": ["erector", "lumborum"],
-        "ohp": ["overhead", "press"], "rdl": ["romanian", "deadlift"], "bench": ["bench", "press"]
+        "ohp": ["overhead", "press"], "rdl": ["romanian", "deadlift"], "bench": ["bench", "press"],
+        "groin": ["adductor", "adductors"], "inner": ["adductor", "adductors"], "tfl": ["tensor", "iliotibial"],
+        "itb": ["iliotibial"], "shin": ["tibialis", "shins"], "arch": ["foot", "intrinsics", "short"],
+        "foot": ["foot", "feet", "intrinsics"], "kegel": ["pelvic", "floor"], "kegels": ["pelvic", "floor"],
+        "psoas": ["psoas", "hip", "flexors"], "piriformis": ["piriformis", "rotators"]
     ]
 
     public init(catalog: AnatomyCatalog?, library: ContentLibrary?) {

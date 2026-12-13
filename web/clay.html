@@ -43,6 +43,10 @@
   #card { position: fixed; right: 16px; bottom: 16px; width: min(320px, calc(100vw - 32px)); border-radius: 20px; padding: 16px; z-index: 2; display: none; }
   #card h2 { margin: 0 0 4px; font: 400 22px/1.15 "New York", Georgia, serif; }
   #card p { margin: 6px 0 0; color: var(--secondary); font-size: 14px; line-height: 1.45; }
+  #card .exs { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; }
+  #card .exs button { all: unset; cursor: pointer; padding: 6px 10px; border-radius: 10px; font-size: 14px; background: rgba(127,127,127,.12); }
+  #card .exs button small { float: right; color: var(--secondary); font-size: 11px; margin-left: 8px; }
+  #card .exs button:hover, #card .exs button:focus-visible { background: rgba(255,90,31,.16); }
   #card .legend { display: flex; gap: 12px; margin-top: 10px; font-size: 12px; color: var(--secondary); flex-wrap: wrap; }
   #card .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 5px; margin-right: 6px; vertical-align: -1px; background: var(--c); }
   #status { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); font: 500 11px/1 ui-monospace, Menlo, monospace; letter-spacing: 2px; color: var(--secondary); }

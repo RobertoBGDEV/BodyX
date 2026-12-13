@@ -1,0 +1,626 @@
+{
+ "title": "Lower-body muscle reference",
+ "source": "Standard anatomy (origin, insertion, action, innervation as in the major anatomy texts); base names follow the Z-Anatomy / BodyParts3D atlas in Assets/Anatomy (CC BY-SA 4.0).",
+ "muscles": [
+  {
+   "base": "Gluteus maximus muscle",
+   "name": "Gluteus maximus muscle",
+   "region": "hip",
+   "origin": "Posterior ilium behind the posterior gluteal line, dorsal sacrum and coccyx, sacrotuberous ligament, thoracolumbar fascia",
+   "insertion": "Iliotibial tract (upper and superficial fibres) and gluteal tuberosity of the femur (deep lower fibres)",
+   "action": "Extends and externally rotates the hip; upper fibres abduct; through the IT tract steadies the extended knee",
+   "nerve": "Inferior gluteal nerve (L5–S2)",
+   "surface": "The whole buttock; its lower border makes the gluteal fold"
+  },
+  {
+   "base": "Gluteus medius muscle",
+   "name": "Gluteus medius muscle",
+   "region": "hip",
+   "origin": "Outer ilium between the anterior and posterior gluteal lines, below the iliac crest",
+   "insertion": "Lateral surface of the greater trochanter",
+   "action": "Abducts the hip and holds the pelvis level in single-leg stance; front fibres turn the hip in, back fibres turn it out",
+   "nerve": "Superior gluteal nerve (L4–S1)",
+   "surface": "Upper outer buttock under the iliac crest, in front of gluteus maximus"
+  },
+  {
+   "base": "Gluteus minimus muscle",
+   "name": "Gluteus minimus muscle",
+   "region": "hip",
+   "origin": "Outer ilium between the anterior and inferior gluteal lines",
+   "insertion": "Anterior surface of the greater trochanter",
+   "action": "Abducts and internally rotates the hip; keeps the femoral head centred",
+   "nerve": "Superior gluteal nerve (L4–S1)",
+   "surface": "Never on the surface: it lies under gluteus medius"
+  },
+  {
+   "base": "Tensor fasciae latae",
+   "name": "Tensor fasciae latae",
+   "region": "hip",
+   "origin": "Outer lip of the iliac crest behind the anterior superior iliac spine",
+   "insertion": "Iliotibial tract, which runs on to the lateral tibial condyle (Gerdy's tubercle)",
+   "action": "Flexes, abducts and internally rotates the hip; tenses the IT tract",
+   "nerve": "Superior gluteal nerve (L4–S1)",
+   "surface": "A small bulge on the front-outer hip, just below and behind the hip bone point"
+  },
+  {
+   "base": "Iliotibial tract",
+   "name": "Iliotibial tract",
+   "region": "thigh",
+   "origin": "Iliac tubercle of the iliac crest (a thickening of the fascia lata)",
+   "insertion": "Lateral tibial condyle (Gerdy's tubercle)",
+   "action": "Not a muscle: the tendon sheet through which TFL and gluteus maximus steady the hip and the outer knee",
+   "nerve": "— (fascia)",
+   "surface": "A flat band down the outer thigh, between vastus lateralis and the hamstrings"
+  },
+  {
+   "base": "Piriformis muscle",
+   "name": "Piriformis muscle",
+   "region": "hip",
+   "origin": "Front of the sacrum (S2–S4) and the edge of the greater sciatic notch",
+   "insertion": "Upper border of the greater trochanter",
+   "action": "Externally rotates the extended hip; abducts the flexed hip",
+   "nerve": "Nerve to piriformis (S1–S2)",
+   "surface": "Deep: under gluteus maximus"
+  },
+  {
+   "base": "Superior gemellus muscle",
+   "name": "Superior gemellus muscle",
+   "region": "hip",
+   "origin": "Ischial spine",
+   "insertion": "Obturator internus tendon, to the medial greater trochanter",
+   "action": "Externally rotates the hip with obturator internus",
+   "nerve": "Nerve to obturator internus (L5–S2)",
+   "surface": "Deep: under gluteus maximus"
+  },
+  {
+   "base": "Obturator internus",
+   "name": "Obturator internus",
+   "region": "hip",
+   "origin": "Inner surface of the obturator membrane and the bone around it",
+   "insertion": "Medial surface of the greater trochanter, after turning round the lesser sciatic notch",
+   "action": "Externally rotates the extended hip, abducts the flexed hip; most active in hip extension and external rotation",
+   "nerve": "Nerve to obturator internus (L5–S2)",
+   "surface": "Deep: inside the pelvis and under gluteus maximus"
+  },
+  {
+   "base": "Inferior gemellus muscle",
+   "name": "Inferior gemellus muscle",
+   "region": "hip",
+   "origin": "Upper ischial tuberosity",
+   "insertion": "Obturator internus tendon, to the medial greater trochanter",
+   "action": "Externally rotates the hip with obturator internus",
+   "nerve": "Nerve to quadratus femoris (L4–S1)",
+   "surface": "Deep: under gluteus maximus"
+  },
+  {
+   "base": "Quadratus femoris muscle",
+   "name": "Quadratus femoris muscle",
+   "region": "hip",
+   "origin": "Lateral border of the ischial tuberosity",
+   "insertion": "Quadrate tubercle on the intertrochanteric crest",
+   "action": "Externally rotates the hip",
+   "nerve": "Nerve to quadratus femoris (L4–S1)",
+   "surface": "Deep: under gluteus maximus"
+  },
+  {
+   "base": "Obturator externus",
+   "name": "Obturator externus",
+   "region": "hip",
+   "origin": "Outer surface of the obturator membrane and the pubic and ischial rami around it",
+   "insertion": "Trochanteric fossa of the femur",
+   "action": "Externally rotates the hip and steadies the femoral head",
+   "nerve": "Obturator nerve (L3–L4)",
+   "surface": "Deep: under the adductors and pectineus"
+  },
+  {
+   "base": "Iliacus muscle",
+   "name": "Iliacus muscle",
+   "region": "hip",
+   "origin": "Iliac fossa and the ala of the sacrum",
+   "insertion": "Lesser trochanter, with psoas major",
+   "action": "Flexes the hip; tilts the pelvis forward when the thigh is fixed",
+   "nerve": "Femoral nerve (L2–L3)",
+   "surface": "Only a small strip in the groin, between sartorius and the femoral vessels"
+  },
+  {
+   "base": "Psoas major",
+   "name": "Psoas major",
+   "region": "hip",
+   "origin": "Bodies and discs of T12–L4 and the transverse processes of L1–L5",
+   "insertion": "Lesser trochanter, with iliacus",
+   "action": "Flexes the hip; bends the lumbar spine to its side and stiffens it",
+   "nerve": "Anterior rami of L1–L3",
+   "surface": "Deep: behind the abdominal organs, never on the surface"
+  },
+  {
+   "base": "Rectus femoris muscle",
+   "name": "Rectus femoris muscle",
+   "region": "thigh",
+   "origin": "Anterior inferior iliac spine (straight head) and the groove above the acetabulum (reflected head)",
+   "insertion": "Base of the patella, then the tibial tuberosity through the patellar ligament",
+   "action": "Extends the knee and flexes the hip",
+   "nerve": "Femoral nerve (L2–L4)",
+   "surface": "The central strip down the front of the thigh"
+  },
+  {
+   "base": "Vastus lateralis muscle",
+   "name": "Vastus lateralis muscle",
+   "region": "thigh",
+   "origin": "Greater trochanter, upper intertrochanteric line, gluteal tuberosity and the lateral lip of the linea aspera",
+   "insertion": "Lateral patella and the quadriceps tendon",
+   "action": "Extends the knee",
+   "nerve": "Femoral nerve (L2–L4)",
+   "surface": "The large outer sweep of the thigh, under the IT tract at the side"
+  },
+  {
+   "base": "Vastus medialis muscle",
+   "name": "Vastus medialis muscle",
+   "region": "thigh",
+   "origin": "Lower intertrochanteric line, spiral line, medial lip of the linea aspera",
+   "insertion": "Medial patella and the quadriceps tendon",
+   "action": "Extends the knee; its lowest fibres steer the patella inward",
+   "nerve": "Femoral nerve (L2–L4)",
+   "surface": "The teardrop above and inside the knee"
+  },
+  {
+   "base": "Vastus intermedius muscle",
+   "name": "Vastus intermedius muscle",
+   "region": "thigh",
+   "origin": "Front and side of the upper two-thirds of the femoral shaft",
+   "insertion": "Deep surface of the quadriceps tendon",
+   "action": "Extends the knee",
+   "nerve": "Femoral nerve (L2–L4)",
+   "surface": "Deep: directly under rectus femoris"
+  },
+  {
+   "base": "Sartorius muscle",
+   "name": "Sartorius muscle",
+   "region": "thigh",
+   "origin": "Anterior superior iliac spine",
+   "insertion": "Upper medial tibia (pes anserinus)",
+   "action": "Flexes, abducts and externally rotates the hip; helps flex the knee",
+   "nerve": "Femoral nerve (L2–L3)",
+   "surface": "A narrow strap crossing the front of the thigh from the hip bone point to the inner knee"
+  },
+  {
+   "base": "Adductor longus",
+   "name": "Adductor longus",
+   "region": "thigh",
+   "origin": "Body of the pubis below the pubic crest",
+   "insertion": "Middle third of the linea aspera",
+   "action": "Adducts the hip; helps flex it",
+   "nerve": "Obturator nerve (L2–L4)",
+   "surface": "The ridge of the inner groin, below the pubis"
+  },
+  {
+   "base": "Adductor brevis",
+   "name": "Adductor brevis",
+   "region": "thigh",
+   "origin": "Body and inferior ramus of the pubis",
+   "insertion": "Upper linea aspera and the pectineal line",
+   "action": "Adducts the hip; helps flex it",
+   "nerve": "Obturator nerve (L2–L4)",
+   "surface": "Deep: behind pectineus and adductor longus"
+  },
+  {
+   "base": "Adductor magnus",
+   "name": "Adductor magnus",
+   "region": "thigh",
+   "origin": "Inferior pubic ramus and ischial ramus (adductor part); ischial tuberosity (hamstring part)",
+   "insertion": "Gluteal tuberosity, linea aspera and medial supracondylar line; adductor tubercle (hamstring part)",
+   "action": "Adducts the hip; the adductor part flexes it, the hamstring part extends it",
+   "nerve": "Obturator nerve (L2–L4) and the tibial part of the sciatic nerve (L4)",
+   "surface": "The back of the inner thigh, between gracilis and the hamstrings"
+  },
+  {
+   "base": "(Adductor minimus)",
+   "name": "Adductor minimus",
+   "region": "thigh",
+   "origin": "Inferior pubic ramus",
+   "insertion": "Upper linea aspera and gluteal tuberosity",
+   "action": "Adducts and externally rotates the hip (the top slip of adductor magnus)",
+   "nerve": "Obturator nerve (L2–L4)",
+   "surface": "Deep: under gluteus maximus and quadratus femoris"
+  },
+  {
+   "base": "Gracilis muscle",
+   "name": "Gracilis muscle",
+   "region": "thigh",
+   "origin": "Body and inferior ramus of the pubis",
+   "insertion": "Upper medial tibia (pes anserinus)",
+   "action": "Adducts the hip; flexes and internally rotates the knee",
+   "nerve": "Obturator nerve (L2–L3)",
+   "surface": "A long thin strip down the inner thigh to the knee"
+  },
+  {
+   "base": "Pectineus muscle",
+   "name": "Pectineus muscle",
+   "region": "thigh",
+   "origin": "Pectineal line (pecten) of the pubis",
+   "insertion": "Pectineal line of the femur",
+   "action": "Adducts and flexes the hip",
+   "nerve": "Femoral nerve (L2–L3), sometimes the obturator nerve",
+   "surface": "A small patch in the groin between iliopsoas and adductor longus"
+  },
+  {
+   "base": "Long head of biceps femoris",
+   "name": "Long head of biceps femoris",
+   "region": "thigh",
+   "origin": "Ischial tuberosity, with semitendinosus",
+   "insertion": "Head of the fibula",
+   "action": "Extends the hip, flexes the knee, turns the bent knee out",
+   "nerve": "Tibial part of the sciatic nerve (L5–S2)",
+   "surface": "The outer hamstring on the back of the thigh"
+  },
+  {
+   "base": "Short head of biceps femoris",
+   "name": "Short head of biceps femoris",
+   "region": "thigh",
+   "origin": "Lateral lip of the linea aspera and the lateral supracondylar line",
+   "insertion": "Head of the fibula",
+   "action": "Flexes the knee and turns the bent knee out; the only hamstring that does not cross the hip",
+   "nerve": "Common fibular part of the sciatic nerve (L5–S2)",
+   "surface": "Lower outer back of the thigh, beside the long-head tendon"
+  },
+  {
+   "base": "Semitendinosus muscle",
+   "name": "Semitendinosus muscle",
+   "region": "thigh",
+   "origin": "Ischial tuberosity, with the long head of biceps femoris",
+   "insertion": "Upper medial tibia (pes anserinus)",
+   "action": "Extends the hip, flexes the knee, turns the bent knee in",
+   "nerve": "Tibial part of the sciatic nerve (L5–S2)",
+   "surface": "The inner hamstring, with a long cord-like tendon at the knee"
+  },
+  {
+   "base": "Semimembranosus muscle",
+   "name": "Semimembranosus muscle",
+   "region": "thigh",
+   "origin": "Upper outer impression on the ischial tuberosity",
+   "insertion": "Back of the medial tibial condyle",
+   "action": "Extends the hip, flexes the knee, turns the bent knee in",
+   "nerve": "Tibial part of the sciatic nerve (L5–S2)",
+   "surface": "Under semitendinosus, bulging either side of it above the knee"
+  },
+  {
+   "base": "Medial head of gastrocnemius",
+   "name": "Medial head of gastrocnemius",
+   "region": "leg",
+   "origin": "Back of the femur above the medial condyle",
+   "insertion": "Calcaneus, through the calcaneal (Achilles) tendon",
+   "action": "Plantarflexes the ankle and flexes the knee",
+   "nerve": "Tibial nerve (S1–S2)",
+   "surface": "The larger, lower inner belly of the calf"
+  },
+  {
+   "base": "Lateral head of gastrocnemius",
+   "name": "Lateral head of gastrocnemius",
+   "region": "leg",
+   "origin": "Lateral femoral condyle",
+   "insertion": "Calcaneus, through the calcaneal tendon",
+   "action": "Plantarflexes the ankle and flexes the knee",
+   "nerve": "Tibial nerve (S1–S2)",
+   "surface": "The outer belly of the calf"
+  },
+  {
+   "base": "Soleus muscle",
+   "name": "Soleus muscle",
+   "region": "leg",
+   "origin": "Back of the fibular head and upper fibula, soleal line of the tibia",
+   "insertion": "Calcaneus, through the calcaneal tendon",
+   "action": "Plantarflexes the ankle, most of all with the knee bent; steadies standing posture",
+   "nerve": "Tibial nerve (S1–S2)",
+   "surface": "Shows either side of the lower gastrocnemius, above the Achilles tendon"
+  },
+  {
+   "base": "Plantaris muscle",
+   "name": "Plantaris muscle",
+   "region": "leg",
+   "origin": "Lateral supracondylar line of the femur",
+   "insertion": "Calcaneus, beside the calcaneal tendon",
+   "action": "Weakly helps gastrocnemius flex the knee and plantarflex the ankle",
+   "nerve": "Tibial nerve (S1–S2)",
+   "surface": "Deep: between gastrocnemius and soleus"
+  },
+  {
+   "base": "Popliteus muscle",
+   "name": "Popliteus muscle",
+   "region": "leg",
+   "origin": "Lateral femoral condyle and the lateral meniscus",
+   "insertion": "Back of the tibia above the soleal line",
+   "action": "Unlocks the straight knee by rotating the tibia in (or the femur out); helps flex the knee",
+   "nerve": "Tibial nerve (L4–S1)",
+   "surface": "Deep: behind the knee, under the gastrocnemius heads"
+  },
+  {
+   "base": "Tibialis posterior muscle",
+   "name": "Tibialis posterior muscle",
+   "region": "leg",
+   "origin": "Interosseous membrane and the back of the tibia and fibula",
+   "insertion": "Navicular tuberosity, the cuneiforms, cuboid and bases of metatarsals 2–4",
+   "action": "Inverts the foot and plantarflexes the ankle; holds up the medial arch",
+   "nerve": "Tibial nerve (L4–L5)",
+   "surface": "Deep: the innermost calf muscle, under soleus"
+  },
+  {
+   "base": "Flexor digitorum longus",
+   "name": "Flexor digitorum longus",
+   "region": "leg",
+   "origin": "Back of the tibia below the soleal line",
+   "insertion": "Distal phalanges of toes 2–5",
+   "action": "Flexes toes 2–5; helps plantarflex and support the arch",
+   "nerve": "Tibial nerve (S2–S3)",
+   "surface": "The inner lower leg behind the tibia, in front of soleus"
+  },
+  {
+   "base": "Flexor hallucis longus",
+   "name": "Flexor hallucis longus",
+   "region": "leg",
+   "origin": "Lower two-thirds of the back of the fibula, interosseous membrane",
+   "insertion": "Distal phalanx of the big toe",
+   "action": "Flexes the big toe; helps plantarflex and push off",
+   "nerve": "Tibial nerve (S2–S3)",
+   "surface": "A little above the inner ankle, behind the soleus"
+  },
+  {
+   "base": "Tibialis anterior muscle",
+   "name": "Tibialis anterior muscle",
+   "region": "leg",
+   "origin": "Lateral tibial condyle and the upper two-thirds of the lateral tibia, interosseous membrane",
+   "insertion": "Medial cuneiform and the base of the first metatarsal",
+   "action": "Dorsiflexes and inverts the foot",
+   "nerve": "Deep fibular nerve (L4–L5)",
+   "surface": "The muscle just outside the shin bone crest"
+  },
+  {
+   "base": "Extensor digitorum longus",
+   "name": "Extensor digitorum longus",
+   "region": "leg",
+   "origin": "Lateral tibial condyle, upper three-quarters of the front of the fibula",
+   "insertion": "Middle and distal phalanges of toes 2–5",
+   "action": "Extends toes 2–5; dorsiflexes and everts the foot",
+   "nerve": "Deep fibular nerve (L5–S1)",
+   "surface": "The strip between tibialis anterior and the fibularis muscles"
+  },
+  {
+   "base": "Extensor hallucis longus",
+   "name": "Extensor hallucis longus",
+   "region": "leg",
+   "origin": "Middle of the front of the fibula, interosseous membrane",
+   "insertion": "Distal phalanx of the big toe",
+   "action": "Extends the big toe; dorsiflexes the foot",
+   "nerve": "Deep fibular nerve (L5–S1)",
+   "surface": "Lower shin between tibialis anterior and EDL; its tendon shows on the top of the foot"
+  },
+  {
+   "base": "Fibularis longus muscle",
+   "name": "Fibularis longus muscle",
+   "region": "leg",
+   "origin": "Head and upper two-thirds of the lateral fibula",
+   "insertion": "Base of the first metatarsal and medial cuneiform, crossing under the sole",
+   "action": "Everts and plantarflexes the foot; supports the transverse arch",
+   "nerve": "Superficial fibular nerve (L5–S2)",
+   "surface": "The upper outer lower leg"
+  },
+  {
+   "base": "Fibularis brevis muscle",
+   "name": "Fibularis brevis muscle",
+   "region": "leg",
+   "origin": "Lower two-thirds of the lateral fibula",
+   "insertion": "Tuberosity of the fifth metatarsal",
+   "action": "Everts and plantarflexes the foot",
+   "nerve": "Superficial fibular nerve (L5–S2)",
+   "surface": "The lower outer leg, above and behind the outer ankle"
+  },
+  {
+   "base": "Fibularis tertius muscle",
+   "name": "Fibularis tertius muscle",
+   "region": "leg",
+   "origin": "Lower front of the fibula",
+   "insertion": "Dorsal base of the fifth metatarsal",
+   "action": "Dorsiflexes and everts the foot",
+   "nerve": "Deep fibular nerve (L5–S1)",
+   "surface": "A thin slip at the lower front of the outer ankle"
+  },
+  {
+   "base": "Abductor hallucis",
+   "name": "Abductor hallucis",
+   "region": "foot",
+   "origin": "Medial process of the calcaneal tuberosity, flexor retinaculum, plantar aponeurosis",
+   "insertion": "Medial base of the big toe's proximal phalanx",
+   "action": "Abducts and flexes the big toe; supports the medial arch",
+   "nerve": "Medial plantar nerve (S1–S2)",
+   "surface": "The soft inner edge of the sole, under the arch"
+  },
+  {
+   "base": "Flexor digitorum brevis",
+   "name": "Flexor digitorum brevis",
+   "region": "foot",
+   "origin": "Medial process of the calcaneal tuberosity, plantar aponeurosis",
+   "insertion": "Middle phalanges of toes 2–5",
+   "action": "Flexes toes 2–5",
+   "nerve": "Medial plantar nerve (S1–S2)",
+   "surface": "The centre of the sole"
+  },
+  {
+   "base": "Abductor digiti minimi of foot",
+   "name": "Abductor digiti minimi of foot",
+   "region": "foot",
+   "origin": "Medial and lateral processes of the calcaneal tuberosity",
+   "insertion": "Lateral base of the fifth toe's proximal phalanx",
+   "action": "Abducts and flexes the little toe",
+   "nerve": "Lateral plantar nerve (S1–S3)",
+   "surface": "The outer edge of the sole"
+  },
+  {
+   "base": "Quadratus plantae muscle",
+   "name": "Quadratus plantae muscle",
+   "region": "foot",
+   "origin": "Medial and lateral plantar surfaces of the calcaneus",
+   "insertion": "Lateral border of the flexor digitorum longus tendon",
+   "action": "Straightens the pull of FDL and helps it flex toes 2–5",
+   "nerve": "Lateral plantar nerve (S1–S3)",
+   "surface": "Deep: under flexor digitorum brevis"
+  },
+  {
+   "base": "Lumbrical muscles of foot",
+   "name": "Lumbrical muscles of foot",
+   "region": "foot",
+   "origin": "Tendons of flexor digitorum longus",
+   "insertion": "Medial sides of the extensor expansions of toes 2–5",
+   "action": "Flex the toe joints at the ball of the foot and extend the joints beyond",
+   "nerve": "First by the medial plantar nerve, the rest by the lateral plantar nerve (S2–S3)",
+   "surface": "Deep: in the middle layer of the sole"
+  },
+  {
+   "base": "Medial head of flexor hallucis brevis",
+   "name": "Medial head of flexor hallucis brevis",
+   "region": "foot",
+   "origin": "Plantar cuboid and lateral cuneiform",
+   "insertion": "Medial base of the big toe's proximal phalanx (through the medial sesamoid)",
+   "action": "Flexes the big toe at the ball of the foot",
+   "nerve": "Medial plantar nerve (S1–S2)",
+   "surface": "Under the ball of the big toe"
+  },
+  {
+   "base": "Lateral head of flexor hallucis brevis",
+   "name": "Lateral head of flexor hallucis brevis",
+   "region": "foot",
+   "origin": "Plantar cuboid and lateral cuneiform",
+   "insertion": "Lateral base of the big toe's proximal phalanx (through the lateral sesamoid)",
+   "action": "Flexes the big toe at the ball of the foot",
+   "nerve": "Medial plantar nerve (S1–S2)",
+   "surface": "Deep: under the ball of the big toe"
+  },
+  {
+   "base": "Oblique head of adductor hallucis",
+   "name": "Oblique head of adductor hallucis",
+   "region": "foot",
+   "origin": "Bases of metatarsals 2–4",
+   "insertion": "Lateral base of the big toe's proximal phalanx",
+   "action": "Adducts the big toe; supports the arch",
+   "nerve": "Deep branch of the lateral plantar nerve (S2–S3)",
+   "surface": "Deep: in the third layer of the sole"
+  },
+  {
+   "base": "Transverse head of adductor hallucis",
+   "name": "Transverse head of adductor hallucis",
+   "region": "foot",
+   "origin": "Plantar ligaments of the joints at the bases of toes 3–5",
+   "insertion": "Lateral base of the big toe's proximal phalanx",
+   "action": "Adducts the big toe; holds the forefoot together",
+   "nerve": "Deep branch of the lateral plantar nerve (S2–S3)",
+   "surface": "Deep: across the ball of the foot"
+  },
+  {
+   "base": "Flexor digiti minimi of foot",
+   "name": "Flexor digiti minimi of foot",
+   "region": "foot",
+   "origin": "Base of the fifth metatarsal",
+   "insertion": "Base of the fifth toe's proximal phalanx",
+   "action": "Flexes the little toe at the ball of the foot",
+   "nerve": "Lateral plantar nerve (S2–S3)",
+   "surface": "The outer forefoot on the sole"
+  },
+  {
+   "base": "(Opponens digiti minimi muscle of foot)",
+   "name": "Opponens digiti minimi of foot",
+   "region": "foot",
+   "origin": "Base of the fifth metatarsal (an inconstant slip of the flexor)",
+   "insertion": "Fifth metatarsal shaft",
+   "action": "Draws the fifth metatarsal down and in",
+   "nerve": "Lateral plantar nerve (S2–S3)",
+   "surface": "Deep: an inconstant slip on the outer sole"
+  },
+  {
+   "base": "Plantar interossei muscles",
+   "name": "Plantar interossei muscles",
+   "region": "foot",
+   "origin": "Medial sides of metatarsals 3–5",
+   "insertion": "Medial bases of the proximal phalanges of toes 3–5",
+   "action": "Draw toes 3–5 toward the second toe; flex them at the ball of the foot",
+   "nerve": "Lateral plantar nerve (S2–S3)",
+   "surface": "Deep: between the metatarsals, sole side"
+  },
+  {
+   "base": "Dorsal interossei muscles of foot",
+   "name": "Dorsal interossei muscles of foot",
+   "region": "foot",
+   "origin": "Facing sides of metatarsals 1–5",
+   "insertion": "Proximal phalanges of toes 2–4",
+   "action": "Spread toes 2–4 away from the second toe's axis; flex them at the ball of the foot",
+   "nerve": "Lateral plantar nerve (S2–S3)",
+   "surface": "Between the metatarsal bones on the top of the foot"
+  },
+  {
+   "base": "Extensor digitorum brevis",
+   "name": "Extensor digitorum brevis",
+   "region": "foot",
+   "origin": "Upper outer calcaneus and the inferior extensor retinaculum",
+   "insertion": "Long extensor tendons of toes 2–4",
+   "action": "Extends toes 2–4",
+   "nerve": "Deep fibular nerve (L5–S1)",
+   "surface": "The soft bulge on the outer top of the foot, in front of the outer ankle"
+  },
+  {
+   "base": "Extensor hallucis brevis",
+   "name": "Extensor hallucis brevis",
+   "region": "foot",
+   "origin": "Upper calcaneus, with extensor digitorum brevis",
+   "insertion": "Base of the big toe's proximal phalanx",
+   "action": "Extends the big toe at the ball of the foot",
+   "nerve": "Deep fibular nerve (L5–S1)",
+   "surface": "The top of the foot toward the big toe"
+  },
+  {
+   "base": "Pubococcygeus muscle",
+   "name": "Pubococcygeus muscle",
+   "region": "pelvic floor",
+   "origin": "Back of the body of the pubis",
+   "insertion": "Anococcygeal body and coccyx",
+   "action": "Part of levator ani: supports the pelvic organs and narrows the openings through the pelvic floor",
+   "nerve": "Nerve to levator ani (S3–S4) and branches of the pudendal nerve",
+   "surface": "Deep: inside the pelvis"
+  },
+  {
+   "base": "Pubo-analis muscle",
+   "name": "Pubo-analis muscle",
+   "region": "pelvic floor",
+   "origin": "Back of the body of the pubis",
+   "insertion": "Wall of the anal canal (between the sphincters)",
+   "action": "Part of levator ani: lifts and supports the anal canal; continence",
+   "nerve": "Nerve to levator ani (S3–S4) and branches of the pudendal nerve",
+   "surface": "Deep: inside the pelvis"
+  },
+  {
+   "base": "Iliococcygeus muscle",
+   "name": "Iliococcygeus muscle",
+   "region": "pelvic floor",
+   "origin": "Tendinous arch of levator ani and the ischial spine",
+   "insertion": "Anococcygeal body and coccyx",
+   "action": "Part of levator ani: the flat back of the pelvic floor that holds the organs up",
+   "nerve": "Nerve to levator ani (S3–S4)",
+   "surface": "Deep: inside the pelvis"
+  },
+  {
+   "base": "Coccygeus muscle",
+   "name": "Coccygeus muscle",
+   "region": "pelvic floor",
+   "origin": "Ischial spine and the sacrospinous ligament",
+   "insertion": "Lower sacrum and coccyx",
+   "action": "Completes the back of the pelvic floor; pulls the coccyx forward",
+   "nerve": "Anterior rami of S4–S5",
+   "surface": "Deep: inside the pelvis"
+  },
+  {
+   "base": "External anal sphincter",
+   "name": "External anal sphincter",
+   "region": "pelvic floor",
+   "origin": "Perineal body and anococcygeal body",
+   "insertion": "Rings the anal canal",
+   "action": "Closes the anal canal: voluntary continence",
+   "nerve": "Inferior rectal branches of the pudendal nerve (S2–S4)",
+   "surface": "At the bottom of the pelvis between the buttocks"
+  }
+ ]
+}

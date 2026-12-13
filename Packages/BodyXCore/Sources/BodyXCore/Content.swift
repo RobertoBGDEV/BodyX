@@ -52,6 +52,8 @@ public struct Exercise: Codable, Identifiable, Hashable, Sendable {
     public var cues: [String]
     public var summary: String
     public var lab: String?
+    /// Studies behind the muscle roles and cues (ids in ContentBundle.studies); a lab carries its own.
+    public var studies: [String]? = nil
 
     public func role(for target: String) -> MuscleRole? { muscles.first { $0.target == target }?.role }
     public var primaryTargets: [String] { muscles.filter { $0.role == .primary }.map(\.target) }
@@ -201,6 +203,13 @@ public final class ContentLibrary: @unchecked Sendable {
 
     public func lab(for exercise: Exercise) -> ExerciseLab? { exercise.lab.flatMap { labsById[$0] } }
 
+    /// The exercise's own studies, then its lab's, without repeats.
+    public func studies(for exercise: Exercise) -> [Study] {
+        var ids = exercise.studies ?? []
+        for id in lab(for: exercise)?.evidence.studies ?? [] where !ids.contains(id) { ids.append(id) }
+        return ids.compactMap { studiesById[$0] }
+    }
+
     /// Exercises that train any of the targets, ranked by role then by mechanic (compound first).
     public func exercises(forTargets ids: Set<String>) -> [(exercise: Exercise, role: MuscleRole)] {
         var out: [(Exercise, MuscleRole)] = []
@@ -241,7 +250,7 @@ public final class ContentLibrary: @unchecked Sendable {
         "triceps": "triceps_short", "abs": "rectus_abdominis", "obliques": "obliques", "lower_back": "erectors",
         "glutes": "glute_med", "quads": "vasti", "hamstrings": "hamstrings", "adductors": "adductors",
         "calves": "deep_calf", "shins": "tibialis_anterior", "neck": "neck_flexors", "deep_hip": "deep_rotators",
-        "hip_flexors": "hip_flexors", "deep_core": "transversus",
+        "hip_flexors": "hip_flexors", "deep_core": "transversus", "feet": "foot_intrinsics", "pelvic_floor": "pelvic_floor",
     ]
 
     /// Exercises for a single catalog structure (e.g. a tapped muscle).
