@@ -6,7 +6,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 
 ## How a muscle is highlighted
 
-- **Skin**: the muscle reaches the studio body's skin. Every skin vertex carries the muscle that lies under it (`tools/muscle/studio_muscles.py`: the atlas muscles posed into the body, rays cast inward toward the bone, borders snapped to the sculpt's grooves, left and right mirrored). The figure is vertices per side.
+- **Skin**: the muscle reaches the studio body's skin. Every skin vertex carries the muscle that lies under it (`tools/muscle/studio_muscles.py`: the atlas muscles posed into the body, rays cast inward toward the bone, borders snapped to the sculpt's grooves, left and right mirrored; then `tools/muscle/group_lines.py` moves the outlines between training groups, such as chest and shoulders or abs and obliques, into the groove the sculpt draws between them). The figure is vertices per side.
 - **X-ray**: the muscle never reaches the skin. Its atlas mesh is carried into the studio body (`--deep`) and drawn inside a translucent body when it is selected or worked by an exercise.
 - **Exercises** come from the muscle's training target in `Content/content.json`: primary movers first, then secondary; stabiliser roles are listed last.
 
@@ -19,7 +19,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Extends and externally rotates the hip; upper fibres abduct; through the IT tract steadies the extended knee
 - **Nerve**: Inferior gluteal nerve (L5–S2)
 - **On the body**: The whole buttock; its lower border makes the gluteal fold
-- **Highlight**: skin, 4448 vertices per side
+- **Highlight**: skin, 4247 vertices per side
 - **Target**: Glute max (`glute_max`)
 - **Primary in**: Back Extension [bourne-2017, ekstrom-2008]; Back Squat; Barbell Hip Thrust; Bulgarian Split Squat; Conventional Deadlift; Good Morning; Kettlebell Swing; Romanian Deadlift; Single-Leg Box Squat [distefano-2009, boren-2011]; Single-Leg Romanian Deadlift [distefano-2009]; Step-Up; Walking Lunge
 - **Secondary in**: Bird Dog [ekstrom-2008]; Cable Hip Abduction [moore-2020]; Clamshell [selkowitz-2013, kim-2026, distefano-2009]; Front Squat; Lateral Band Walk [selkowitz-2013]; Leg Press; Seated Hip External Rotation [hodges-2014]; Side Plank Hip Abduction [boren-2011]
@@ -32,7 +32,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Abducts the hip and holds the pelvis level in single-leg stance; front fibres turn the hip in, back fibres turn it out
 - **Nerve**: Superior gluteal nerve (L4–S1)
 - **On the body**: Upper outer buttock under the iliac crest, in front of gluteus maximus
-- **Highlight**: skin, 1122 vertices per side
+- **Highlight**: skin, 1378 vertices per side
 - **Target**: Glute med & min (`glute_med`)
 - **Primary in**: Cable Hip Abduction [moore-2020]; Clamshell [selkowitz-2013, kim-2026, distefano-2009]; Hip Hitch [moore-2020]; Lateral Band Walk [selkowitz-2013]; Side Plank Hip Abduction [boren-2011]; Side-Lying Hip Abduction [distefano-2009, kim-2026, moore-2020]; Single-Leg Box Squat [distefano-2009, boren-2011]
 - **Secondary in**: Barbell Hip Thrust; Side Plank; Single-Leg Romanian Deadlift [distefano-2009]; Walking Lunge
@@ -58,7 +58,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Flexes, abducts and internally rotates the hip; tenses the IT tract
 - **Nerve**: Superior gluteal nerve (L4–S1)
 - **On the body**: A small bulge on the front-outer hip, just below and behind the hip bone point
-- **Highlight**: skin, 735 vertices per side
+- **Highlight**: skin, 1156 vertices per side
 - **Target**: TFL & IT band (`tfl`)
 - **Secondary in**: Cable Hip Abduction [moore-2020]; Side Plank Hip Abduction [boren-2011]; Side-Lying Hip Abduction [distefano-2009, kim-2026, moore-2020]; Standing Cable Hip Flexion
 - **Steadies**: Lateral Band Walk [selkowitz-2013]
@@ -142,7 +142,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Flexes the hip; tilts the pelvis forward when the thigh is fixed
 - **Nerve**: Femoral nerve (L2–L3)
 - **On the body**: Only a small strip in the groin, between sartorius and the femoral vessels
-- **Highlight**: skin, 310 vertices per side
+- **Highlight**: skin, 730 vertices per side
 - **Target**: Hip flexors (`hip_flexors`)
 - **Primary in**: Hanging Knee Raise [andersson-1997]; Hanging Leg Raise [andersson-1997]; Lying Leg Raise [andersson-1997]; Standing Cable Hip Flexion
 - **Secondary in**: Dead Bug
@@ -168,7 +168,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Not a muscle: the tendon sheet through which TFL and gluteus maximus steady the hip and the outer knee
 - **Nerve**: — (fascia)
 - **On the body**: A flat band down the outer thigh, between vastus lateralis and the hamstrings
-- **Highlight**: skin, 852 vertices per side
+- **Highlight**: skin, 856 vertices per side
 - **Target**: TFL & IT band (`tfl`)
 - **Secondary in**: Cable Hip Abduction [moore-2020]; Side Plank Hip Abduction [boren-2011]; Side-Lying Hip Abduction [distefano-2009, kim-2026, moore-2020]; Standing Cable Hip Flexion
 - **Steadies**: Lateral Band Walk [selkowitz-2013]
@@ -180,7 +180,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Extends the knee and flexes the hip
 - **Nerve**: Femoral nerve (L2–L4)
 - **On the body**: The central strip down the front of the thigh
-- **Highlight**: skin, 3429 vertices per side
+- **Highlight**: skin, 3530 vertices per side
 - **Target**: Rectus femoris (`rectus_femoris`)
 - **Primary in**: Leg Extension
 - **Secondary in**: Back Squat; Bulgarian Split Squat; Front Squat; Hanging Leg Raise [andersson-1997]; Leg Press; Lying Leg Raise [andersson-1997]; Single-Leg Box Squat [distefano-2009, boren-2011]; Standing Cable Hip Flexion; Walking Lunge
@@ -192,7 +192,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Extends the knee
 - **Nerve**: Femoral nerve (L2–L4)
 - **On the body**: The large outer sweep of the thigh, under the IT tract at the side
-- **Highlight**: skin, 4379 vertices per side
+- **Highlight**: skin, 4048 vertices per side
 - **Target**: Vasti (`vasti`)
 - **Primary in**: Back Squat; Bulgarian Split Squat; Front Squat; Leg Extension; Leg Press; Single-Leg Box Squat [distefano-2009, boren-2011]; Step-Up; Walking Lunge
 - **Secondary in**: Barbell Hip Thrust; Conventional Deadlift
@@ -228,7 +228,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Flexes, abducts and externally rotates the hip; helps flex the knee
 - **Nerve**: Femoral nerve (L2–L3)
 - **On the body**: A narrow strap crossing the front of the thigh from the hip bone point to the inner knee
-- **Highlight**: skin, 2231 vertices per side
+- **Highlight**: skin, 1952 vertices per side
 - **Target**: Sartorius (`sartorius`)
 - **Secondary in**: Hanging Knee Raise [andersson-1997]; Hanging Leg Raise [andersson-1997]; Lying Leg Raise [andersson-1997]; Standing Cable Hip Flexion
 - **Steadies**: Seated Hip External Rotation [hodges-2014]; Seated Leg Curl [maeo-2021]
@@ -240,7 +240,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Adducts the hip; helps flex it
 - **Nerve**: Obturator nerve (L2–L4)
 - **On the body**: The ridge of the inner groin, below the pubis
-- **Highlight**: skin, 436 vertices per side
+- **Highlight**: skin, 478 vertices per side
 - **Target**: Adductors (`adductors`)
 - **Primary in**: Back Squat; Band Hip Adduction [serner-2014]; Copenhagen Adduction [serner-2014, haroy-2019]; Hip Adduction Machine
 - **Secondary in**: Barbell Hip Thrust; Bulgarian Split Squat; Conventional Deadlift; Front Squat; Leg Press; Romanian Deadlift; Single-Leg Box Squat [distefano-2009, boren-2011]; Single-Leg Romanian Deadlift [distefano-2009]; Walking Lunge
@@ -264,7 +264,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Adducts the hip; the adductor part flexes it, the hamstring part extends it
 - **Nerve**: Obturator nerve (L2–L4) and the tibial part of the sciatic nerve (L4)
 - **On the body**: The back of the inner thigh, between gracilis and the hamstrings
-- **Highlight**: skin, 381 vertices per side
+- **Highlight**: skin, 365 vertices per side
 - **Target**: Adductors (`adductors`)
 - **Primary in**: Back Squat; Band Hip Adduction [serner-2014]; Copenhagen Adduction [serner-2014, haroy-2019]; Hip Adduction Machine
 - **Secondary in**: Barbell Hip Thrust; Bulgarian Split Squat; Conventional Deadlift; Front Squat; Leg Press; Romanian Deadlift; Single-Leg Box Squat [distefano-2009, boren-2011]; Single-Leg Romanian Deadlift [distefano-2009]; Walking Lunge
@@ -288,7 +288,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Adducts the hip; flexes and internally rotates the knee
 - **Nerve**: Obturator nerve (L2–L3)
 - **On the body**: A long thin strip down the inner thigh to the knee
-- **Highlight**: skin, 1225 vertices per side
+- **Highlight**: skin, 1204 vertices per side
 - **Target**: Adductors (`adductors`)
 - **Primary in**: Back Squat; Band Hip Adduction [serner-2014]; Copenhagen Adduction [serner-2014, haroy-2019]; Hip Adduction Machine
 - **Secondary in**: Barbell Hip Thrust; Bulgarian Split Squat; Conventional Deadlift; Front Squat; Leg Press; Romanian Deadlift; Single-Leg Box Squat [distefano-2009, boren-2011]; Single-Leg Romanian Deadlift [distefano-2009]; Walking Lunge
@@ -300,7 +300,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Adducts and flexes the hip
 - **Nerve**: Femoral nerve (L2–L3), sometimes the obturator nerve
 - **On the body**: A small patch in the groin between iliopsoas and adductor longus
-- **Highlight**: skin, 262 vertices per side
+- **Highlight**: skin, 279 vertices per side
 - **Target**: Adductors (`adductors`)
 - **Primary in**: Back Squat; Band Hip Adduction [serner-2014]; Copenhagen Adduction [serner-2014, haroy-2019]; Hip Adduction Machine
 - **Secondary in**: Barbell Hip Thrust; Bulgarian Split Squat; Conventional Deadlift; Front Squat; Leg Press; Romanian Deadlift; Single-Leg Box Squat [distefano-2009, boren-2011]; Single-Leg Romanian Deadlift [distefano-2009]; Walking Lunge
@@ -312,7 +312,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Extends the hip, flexes the knee, turns the bent knee out
 - **Nerve**: Tibial part of the sciatic nerve (L5–S2)
 - **On the body**: The outer hamstring on the back of the thigh
-- **Highlight**: skin, 2516 vertices per side
+- **Highlight**: skin, 2945 vertices per side
 - **Target**: Hamstrings (`hamstrings`)
 - **Primary in**: Conventional Deadlift; Good Morning; Kettlebell Swing; Lying Leg Curl; Nordic Curl [bourne-2017]; Romanian Deadlift; Seated Leg Curl [maeo-2021]; Single-Leg Romanian Deadlift [distefano-2009]
 - **Secondary in**: Back Extension [bourne-2017, ekstrom-2008]; Barbell Hip Thrust
@@ -325,7 +325,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Flexes the knee and turns the bent knee out; the only hamstring that does not cross the hip
 - **Nerve**: Common fibular part of the sciatic nerve (L5–S2)
 - **On the body**: Lower outer back of the thigh, beside the long-head tendon
-- **Highlight**: skin, 534 vertices per side
+- **Highlight**: skin, 540 vertices per side
 - **Target**: Hamstrings (`hamstrings`)
 - **Primary in**: Conventional Deadlift; Good Morning; Kettlebell Swing; Lying Leg Curl; Nordic Curl [bourne-2017]; Romanian Deadlift; Seated Leg Curl [maeo-2021]; Single-Leg Romanian Deadlift [distefano-2009]
 - **Secondary in**: Back Extension [bourne-2017, ekstrom-2008]; Barbell Hip Thrust
@@ -338,7 +338,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Extends the hip, flexes the knee, turns the bent knee in
 - **Nerve**: Tibial part of the sciatic nerve (L5–S2)
 - **On the body**: The inner hamstring, with a long cord-like tendon at the knee
-- **Highlight**: skin, 1142 vertices per side
+- **Highlight**: skin, 1177 vertices per side
 - **Target**: Hamstrings (`hamstrings`)
 - **Primary in**: Conventional Deadlift; Good Morning; Kettlebell Swing; Lying Leg Curl; Nordic Curl [bourne-2017]; Romanian Deadlift; Seated Leg Curl [maeo-2021]; Single-Leg Romanian Deadlift [distefano-2009]
 - **Secondary in**: Back Extension [bourne-2017, ekstrom-2008]; Barbell Hip Thrust
@@ -351,7 +351,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Extends the hip, flexes the knee, turns the bent knee in
 - **Nerve**: Tibial part of the sciatic nerve (L5–S2)
 - **On the body**: Under semitendinosus, bulging either side of it above the knee
-- **Highlight**: skin, 956 vertices per side
+- **Highlight**: skin, 701 vertices per side
 - **Target**: Hamstrings (`hamstrings`)
 - **Primary in**: Conventional Deadlift; Good Morning; Kettlebell Swing; Lying Leg Curl; Nordic Curl [bourne-2017]; Romanian Deadlift; Seated Leg Curl [maeo-2021]; Single-Leg Romanian Deadlift [distefano-2009]
 - **Secondary in**: Back Extension [bourne-2017, ekstrom-2008]; Barbell Hip Thrust
@@ -366,7 +366,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Plantarflexes the ankle and flexes the knee
 - **Nerve**: Tibial nerve (S1–S2)
 - **On the body**: The larger, lower inner belly of the calf
-- **Highlight**: skin, 3056 vertices per side
+- **Highlight**: skin, 3314 vertices per side
 - **Target**: Gastrocnemius (`gastrocnemius`)
 - **Primary in**: Standing Calf Raise [kulig-2004]
 - **Secondary in**: Lying Leg Curl; Nordic Curl [bourne-2017]; Seated Calf Raise; Seated Leg Curl [maeo-2021]
@@ -378,7 +378,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Plantarflexes the ankle and flexes the knee
 - **Nerve**: Tibial nerve (S1–S2)
 - **On the body**: The outer belly of the calf
-- **Highlight**: skin, 2664 vertices per side
+- **Highlight**: skin, 2841 vertices per side
 - **Target**: Gastrocnemius (`gastrocnemius`)
 - **Primary in**: Standing Calf Raise [kulig-2004]
 - **Secondary in**: Lying Leg Curl; Nordic Curl [bourne-2017]; Seated Calf Raise; Seated Leg Curl [maeo-2021]
@@ -449,7 +449,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Flexes the big toe; helps plantarflex and push off
 - **Nerve**: Tibial nerve (S2–S3)
 - **On the body**: A little above the inner ankle, behind the soleus
-- **Highlight**: skin, 268 vertices per side
+- **Highlight**: skin, 270 vertices per side
 - **Target**: Deep calf (`deep_calf`)
 - **Primary in**: Resisted Foot Adduction [kulig-2004]
 - **Secondary in**: Seated Calf Raise; Standing Calf Raise [kulig-2004]; Towel Toe Curl
@@ -461,7 +461,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Dorsiflexes and inverts the foot
 - **Nerve**: Deep fibular nerve (L4–L5)
 - **On the body**: The muscle just outside the shin bone crest
-- **Highlight**: skin, 1014 vertices per side
+- **Highlight**: skin, 1025 vertices per side
 - **Target**: Tibialis anterior (`tibialis_anterior`)
 - **Primary in**: Tibialis Raise
 
@@ -472,7 +472,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Extends toes 2–5; dorsiflexes and everts the foot
 - **Nerve**: Deep fibular nerve (L5–S1)
 - **On the body**: The strip between tibialis anterior and the fibularis muscles
-- **Highlight**: skin, 537 vertices per side
+- **Highlight**: skin, 563 vertices per side
 - **Target**: Tibialis anterior (`tibialis_anterior`)
 - **Primary in**: Tibialis Raise
 
@@ -494,7 +494,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Everts and plantarflexes the foot; supports the transverse arch
 - **Nerve**: Superficial fibular nerve (L5–S2)
 - **On the body**: The upper outer lower leg
-- **Highlight**: skin, 821 vertices per side
+- **Highlight**: skin, 837 vertices per side
 - **Target**: Fibularis (`fibularis`)
 - **Primary in**: Band Foot Eversion [mendez-rebolledo-2026]
 - **Secondary in**: Standing Calf Raise [kulig-2004]
@@ -506,7 +506,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Everts and plantarflexes the foot
 - **Nerve**: Superficial fibular nerve (L5–S2)
 - **On the body**: The lower outer leg, above and behind the outer ankle
-- **Highlight**: skin, 165 vertices per side
+- **Highlight**: skin, 163 vertices per side
 - **Target**: Fibularis (`fibularis`)
 - **Primary in**: Band Foot Eversion [mendez-rebolledo-2026]
 - **Secondary in**: Standing Calf Raise [kulig-2004]

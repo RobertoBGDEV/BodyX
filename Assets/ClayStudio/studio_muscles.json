@@ -1,42 +1,42 @@
 {
  "iliacus_muscle_r": {
-  "vertices": 329,
+  "vertices": 820,
   "before": 219
  },
  "iliacus_muscle_l": {
-  "vertices": 310,
+  "vertices": 730,
   "before": 224
  },
  "gluteus_medius_muscle_r": {
-  "vertices": 1128,
+  "vertices": 1383,
   "before": 1523
  },
  "gluteus_maximus_muscle_r": {
-  "vertices": 4416,
+  "vertices": 4237,
   "before": 3800
  },
  "tensor_fasciae_latae_r": {
-  "vertices": 718,
+  "vertices": 1153,
   "before": 560
  },
  "gluteus_medius_muscle_l": {
-  "vertices": 1122,
+  "vertices": 1378,
   "before": 1392
  },
  "gluteus_maximus_muscle_l": {
-  "vertices": 4448,
+  "vertices": 4247,
   "before": 4076
  },
  "tensor_fasciae_latae_l": {
-  "vertices": 735,
+  "vertices": 1156,
   "before": 664
  },
  "rectus_femoris_muscle_r": {
-  "vertices": 3197,
+  "vertices": 3304,
   "before": 4677
  },
  "vastus_lateralis_muscle_r": {
-  "vertices": 4257,
+  "vertices": 3965,
   "before": 4111
  },
  "vastus_medialis_muscle_r": {
@@ -44,11 +44,11 @@
   "before": 2102
  },
  "rectus_femoris_muscle_l": {
-  "vertices": 3429,
+  "vertices": 3530,
   "before": 4885
  },
  "vastus_lateralis_muscle_l": {
-  "vertices": 4379,
+  "vertices": 4048,
   "before": 4264
  },
  "vastus_medialis_muscle_l": {
@@ -56,83 +56,83 @@
   "before": 2129
  },
  "sartorius_muscle_r": {
-  "vertices": 2146,
+  "vertices": 1886,
   "before": 700
  },
  "sartorius_muscle_l": {
-  "vertices": 2231,
+  "vertices": 1952,
   "before": 684
  },
  "adductor_magnus_r": {
-  "vertices": 386,
+  "vertices": 368,
   "before": 388
  },
  "adductor_longus_r": {
-  "vertices": 434,
+  "vertices": 474,
   "before": 632
  },
  "pectineus_muscle_r": {
-  "vertices": 274,
+  "vertices": 267,
   "before": 343
  },
  "gracilis_muscle_r": {
-  "vertices": 1288,
+  "vertices": 1241,
   "before": 1099
  },
  "adductor_longus_l": {
-  "vertices": 436,
+  "vertices": 478,
   "before": 656
  },
  "pectineus_muscle_l": {
-  "vertices": 262,
+  "vertices": 279,
   "before": 341
  },
  "gracilis_muscle_l": {
-  "vertices": 1225,
+  "vertices": 1204,
   "before": 1077
  },
  "long_head_of_biceps_femoris_r": {
-  "vertices": 2210,
+  "vertices": 2622,
   "before": 2614
  },
  "short_head_of_biceps_femoris_r": {
-  "vertices": 515,
+  "vertices": 491,
   "before": 0
  },
  "long_head_of_biceps_femoris_l": {
-  "vertices": 2516,
+  "vertices": 2945,
   "before": 2920
  },
  "short_head_of_biceps_femoris_l": {
-  "vertices": 534,
+  "vertices": 540,
   "before": 0
  },
  "semimembranosus_muscle_r": {
-  "vertices": 961,
+  "vertices": 710,
   "before": 2093
  },
  "semitendinosus_muscle_r": {
-  "vertices": 1177,
+  "vertices": 1222,
   "before": 379
  },
  "semimembranosus_muscle_l": {
-  "vertices": 956,
+  "vertices": 701,
   "before": 2320
  },
  "semitendinosus_muscle_l": {
-  "vertices": 1142,
+  "vertices": 1177,
   "before": 339
  },
  "extensor_digitorum_longus_r": {
-  "vertices": 530,
+  "vertices": 561,
   "before": 0
  },
  "extensor_digitorum_longus_l": {
-  "vertices": 537,
+  "vertices": 563,
   "before": 0
  },
  "tibialis_anterior_muscle_r": {
-  "vertices": 984,
+  "vertices": 995,
   "before": 2294
  },
  "fibularis_tertius_muscle_r": {
@@ -144,7 +144,7 @@
   "before": 0
  },
  "tibialis_anterior_muscle_l": {
-  "vertices": 1014,
+  "vertices": 1025,
   "before": 2449
  },
  "fibularis_tertius_muscle_l": {
@@ -156,35 +156,35 @@
   "before": 0
  },
  "fibularis_longus_muscle_r": {
-  "vertices": 810,
+  "vertices": 831,
   "before": 774
  },
  "fibularis_brevis_muscle_r": {
-  "vertices": 158,
+  "vertices": 156,
   "before": 1356
  },
  "fibularis_longus_muscle_l": {
-  "vertices": 821,
+  "vertices": 837,
   "before": 792
  },
  "fibularis_brevis_muscle_l": {
-  "vertices": 165,
+  "vertices": 163,
   "before": 1196
  },
  "lateral_head_of_gastrocnemius_r": {
-  "vertices": 2546,
+  "vertices": 2708,
   "before": 2767
  },
  "medial_head_of_gastrocnemius_r": {
-  "vertices": 3129,
+  "vertices": 3385,
   "before": 2751
  },
  "lateral_head_of_gastrocnemius_l": {
-  "vertices": 2664,
+  "vertices": 2841,
   "before": 2821
  },
  "medial_head_of_gastrocnemius_l": {
-  "vertices": 3056,
+  "vertices": 3314,
   "before": 2636
  },
  "soleus_muscle_r": {
@@ -200,7 +200,7 @@
   "before": 1004
  },
  "flexor_hallucis_longus_r": {
-  "vertices": 273,
+  "vertices": 275,
   "before": 781
  },
  "flexor_digitorum_longus_l": {
@@ -208,7 +208,7 @@
   "before": 1034
  },
  "flexor_hallucis_longus_l": {
-  "vertices": 268,
+  "vertices": 270,
   "before": 669
  },
  "medial_head_of_flexor_hallucis_brevis_r": {
@@ -276,283 +276,283 @@
   "before": 0
  },
  "iliotibial_tract_r": {
-  "vertices": 828,
+  "vertices": 832,
   "before": 1969
  },
  "iliotibial_tract_l": {
-  "vertices": 852,
+  "vertices": 856,
   "before": 1971
  },
  "adductor_magnus_l": {
-  "vertices": 381,
+  "vertices": 365,
   "before": 0
  },
  "sternocleidomastoid_muscle_r": {
-  "vertices": 585,
+  "vertices": 577,
   "before": 583
  },
  "sternocleidomastoid_muscle_l": {
-  "vertices": 535,
+  "vertices": 528,
   "before": 570
  },
  "iliocostalis_lumborum_muscle_r": {
-  "vertices": 526,
+  "vertices": 492,
   "before": 1456
  },
  "iliocostalis_lumborum_muscle_l": {
-  "vertices": 537,
+  "vertices": 511,
   "before": 1465
  },
  "longissimus_thoracis_muscle_r": {
-  "vertices": 721,
+  "vertices": 712,
   "before": 553
  },
  "longissimus_thoracis_muscle_l": {
-  "vertices": 659,
+  "vertices": 650,
   "before": 545
  },
  "descending_part_of_trapezius_muscle_r": {
-  "vertices": 1855,
+  "vertices": 2050,
   "before": 1410
  },
  "ascending_part_of_trapezius_muscle_r": {
-  "vertices": 2249,
+  "vertices": 2446,
   "before": 3018
  },
  "transverse_part_of_trapezius_muscle_r": {
-  "vertices": 1138,
+  "vertices": 1214,
   "before": 1011
  },
  "descending_part_of_trapezius_muscle_l": {
-  "vertices": 1853,
+  "vertices": 2033,
   "before": 1354
  },
  "ascending_part_of_trapezius_muscle_l": {
-  "vertices": 2196,
+  "vertices": 2393,
   "before": 2911
  },
  "transverse_part_of_trapezius_muscle_l": {
-  "vertices": 1144,
+  "vertices": 1210,
   "before": 1030
  },
  "latissimus_dorsi_muscle_r": {
-  "vertices": 3225,
+  "vertices": 3198,
   "before": 3723
  },
  "latissimus_dorsi_muscle_l": {
-  "vertices": 3241,
+  "vertices": 3164,
   "before": 3762
  },
  "clavicular_head_of_pectoralis_major_muscle_r": {
-  "vertices": 791,
+  "vertices": 846,
   "before": 546
  },
  "sternocostal_head_of_pectoralis_major_muscle_r": {
-  "vertices": 2671,
+  "vertices": 2642,
   "before": 3856
  },
  "abdominal_part_of_pectoralis_major_muscle_r": {
-  "vertices": 754,
+  "vertices": 849,
   "before": 935
  },
  "clavicular_head_of_pectoralis_major_muscle_l": {
-  "vertices": 749,
+  "vertices": 706,
   "before": 405
  },
  "sternocostal_head_of_pectoralis_major_muscle_l": {
-  "vertices": 2623,
+  "vertices": 2591,
   "before": 3837
  },
  "abdominal_part_of_pectoralis_major_muscle_l": {
-  "vertices": 778,
+  "vertices": 870,
   "before": 996
  },
  "serratus_anterior_muscle_r": {
-  "vertices": 862,
+  "vertices": 979,
   "before": 1359
  },
  "serratus_anterior_muscle_l": {
-  "vertices": 848,
+  "vertices": 1018,
   "before": 1444
  },
  "rectus_abdominis_muscle_l#0": {
-  "vertices": 958,
+  "vertices": 944,
   "before": 973
  },
  "rectus_abdominis_muscle_l#1": {
-  "vertices": 469,
+  "vertices": 534,
   "before": 306
  },
  "rectus_abdominis_muscle_l#2": {
-  "vertices": 1342,
+  "vertices": 1410,
   "before": 1393
  },
  "rectus_abdominis_muscle_l#3": {
-  "vertices": 1498,
+  "vertices": 1504,
   "before": 1593
  },
  "external_abdominal_oblique_muscle_r": {
-  "vertices": 4778,
+  "vertices": 3998,
   "before": 4764
  },
  "external_abdominal_oblique_muscle_l": {
-  "vertices": 4782,
+  "vertices": 4040,
   "before": 4650
  },
  "rectus_abdominis_muscle_r#0": {
-  "vertices": 963,
+  "vertices": 944,
   "before": 57
  },
  "scalenus_medius_muscle_r": {
-  "vertices": 153,
+  "vertices": 207,
   "before": 0
  },
  "scalenus_medius_muscle_l": {
-  "vertices": 161,
+  "vertices": 210,
   "before": 0
  },
  "omohyoid_muscle_l": {
-  "vertices": 115,
+  "vertices": 214,
   "before": 0
  },
  "sternohyoid_muscle_l": {
-  "vertices": 389,
+  "vertices": 385,
   "before": 0
  },
  "sternohyoid_muscle_r": {
-  "vertices": 407,
+  "vertices": 411,
   "before": 0
  },
  "splenius_capitis_muscle_r": {
-  "vertices": 191,
+  "vertices": 194,
   "before": 0
  },
  "teres_major_muscle_r": {
-  "vertices": 180,
+  "vertices": 338,
   "before": 0
  },
  "splenius_capitis_muscle_l": {
-  "vertices": 190,
+  "vertices": 188,
   "before": 0
  },
  "levator_scapulae_l": {
-  "vertices": 155,
+  "vertices": 135,
   "before": 0
  },
  "teres_major_muscle_l": {
-  "vertices": 180,
+  "vertices": 318,
   "before": 0
  },
  "levator_scapulae_r": {
-  "vertices": 148,
+  "vertices": 126,
   "before": 0
  },
  "omohyoid_muscle_r": {
-  "vertices": 107,
+  "vertices": 219,
   "before": 0
  },
  "rectus_abdominis_muscle_r#1": {
-  "vertices": 568,
+  "vertices": 645,
   "before": 0
  },
  "rectus_abdominis_muscle_r#2": {
-  "vertices": 1397,
+  "vertices": 1465,
   "before": 0
  },
  "rectus_abdominis_muscle_r#3": {
-  "vertices": 1421,
+  "vertices": 1425,
   "before": 0
  },
  "bone": {
-  "vertices": 46717,
+  "vertices": 46701,
   "before": 26661
  },
  "acromial_part_of_deltoid_muscle_r": {
-  "vertices": 2125,
+  "vertices": 2399,
   "before": 1840
  },
  "clavicular_part_of_deltoid_muscle_r": {
-  "vertices": 1608,
+  "vertices": 1709,
   "before": 2260
  },
  "scapular_spinal_part_of_deltoid_muscle_r": {
-  "vertices": 2874,
+  "vertices": 2656,
   "before": 3230
  },
  "acromial_part_of_deltoid_muscle_l": {
-  "vertices": 2247,
+  "vertices": 2529,
   "before": 1985
  },
  "clavicular_part_of_deltoid_muscle_l": {
-  "vertices": 1470,
+  "vertices": 1679,
   "before": 2092
  },
  "scapular_spinal_part_of_deltoid_muscle_l": {
-  "vertices": 2821,
+  "vertices": 2636,
   "before": 3174
  },
  "teres_minor_muscle_r": {
-  "vertices": 105,
+  "vertices": 119,
   "before": 471
  },
  "infraspinatus_muscle_r": {
-  "vertices": 775,
+  "vertices": 684,
   "before": 816
  },
  "teres_minor_muscle_l": {
-  "vertices": 92,
+  "vertices": 101,
   "before": 449
  },
  "infraspinatus_muscle_l": {
-  "vertices": 735,
+  "vertices": 643,
   "before": 713
  },
  "long_head_of_biceps_brachii_r": {
-  "vertices": 1902,
+  "vertices": 1455,
   "before": 1186
  },
  "short_head_of_biceps_brachii_r": {
-  "vertices": 1968,
+  "vertices": 1810,
   "before": 2418
  },
  "long_head_of_biceps_brachii_l": {
-  "vertices": 1899,
+  "vertices": 1462,
   "before": 1235
  },
  "short_head_of_biceps_brachii_l": {
-  "vertices": 1892,
+  "vertices": 1733,
   "before": 2248
  },
  "brachialis_muscle_r": {
-  "vertices": 1714,
+  "vertices": 1939,
   "before": 1425
  },
  "brachialis_muscle_l": {
-  "vertices": 1544,
+  "vertices": 1774,
   "before": 1277
  },
  "medial_head_of_triceps_brachii_r": {
-  "vertices": 906,
+  "vertices": 632,
   "before": 1007
  },
  "lateral_head_of_triceps_brachii_r": {
-  "vertices": 2192,
+  "vertices": 2275,
   "before": 1962
  },
  "long_head_of_triceps_brachii_r": {
-  "vertices": 2264,
+  "vertices": 2219,
   "before": 1759
  },
  "medial_head_of_triceps_brachii_l": {
-  "vertices": 942,
+  "vertices": 648,
   "before": 1026
  },
  "lateral_head_of_triceps_brachii_l": {
-  "vertices": 2300,
+  "vertices": 2373,
   "before": 2037
  },
  "long_head_of_triceps_brachii_l": {
-  "vertices": 2277,
+  "vertices": 2230,
   "before": 1825
  },
  "humeral_head_of_flexor_carpi_ulnaris_r": {
@@ -560,7 +560,7 @@
   "before": 1157
  },
  "ulnar_head_of_flexor_carpi_ulnaris_r": {
-  "vertices": 467,
+  "vertices": 476,
   "before": 844
  },
  "humeral_head_of_flexor_carpi_ulnaris_l": {
@@ -568,7 +568,7 @@
   "before": 1183
  },
  "ulnar_head_of_flexor_carpi_ulnaris_l": {
-  "vertices": 503,
+  "vertices": 515,
   "before": 757
  },
  "humero_ulnar_head_of_flexor_digitorum_superficialis_r": {
@@ -608,15 +608,15 @@
   "before": 220
  },
  "brachioradialis_muscle_r": {
-  "vertices": 1928,
+  "vertices": 1903,
   "before": 2090
  },
  "extensor_carpi_radialis_longus_r": {
-  "vertices": 956,
+  "vertices": 866,
   "before": 1268
  },
  "anconeus_muscle_r": {
-  "vertices": 420,
+  "vertices": 432,
   "before": 451
  },
  "extensor_digiti_minimi_r": {
@@ -624,15 +624,15 @@
   "before": 1115
  },
  "brachioradialis_muscle_l": {
-  "vertices": 2101,
+  "vertices": 2065,
   "before": 2040
  },
  "extensor_carpi_radialis_longus_l": {
-  "vertices": 917,
+  "vertices": 828,
   "before": 1461
  },
  "anconeus_muscle_l": {
-  "vertices": 478,
+  "vertices": 490,
   "before": 523
  },
  "extensor_digiti_minimi_l": {
@@ -664,7 +664,7 @@
   "before": 1546
  },
  "palmaris_longus_muscle_l": {
-  "vertices": 473,
+  "vertices": 574,
   "before": 0
  },
  "humeral_head_of_extensor_carpi_ulnaris_r": {
@@ -676,19 +676,19 @@
   "before": 0
  },
  "palmaris_longus_muscle_r": {
-  "vertices": 480,
+  "vertices": 572,
   "before": 0
  },
  "extensor_carpi_radialis_brevis_l": {
-  "vertices": 370,
+  "vertices": 371,
   "before": 0
  },
  "superficial_head_of_pronator_teres_r": {
-  "vertices": 802,
+  "vertices": 894,
   "before": 0
  },
  "superficial_head_of_pronator_teres_l": {
-  "vertices": 768,
+  "vertices": 859,
   "before": 0
  },
  "extensor_pollicis_brevis_r": {

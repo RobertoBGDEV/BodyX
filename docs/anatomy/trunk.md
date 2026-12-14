@@ -6,7 +6,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 
 ## How a muscle is highlighted
 
-- **Skin**: the muscle reaches the studio body's skin. Every skin vertex carries the muscle that lies under it (`tools/muscle/studio_muscles.py`: the atlas muscles posed into the body, rays cast inward toward the bone, borders snapped to the sculpt's grooves, left and right mirrored). The figure is vertices per side.
+- **Skin**: the muscle reaches the studio body's skin. Every skin vertex carries the muscle that lies under it (`tools/muscle/studio_muscles.py`: the atlas muscles posed into the body, rays cast inward toward the bone, borders snapped to the sculpt's grooves, left and right mirrored; then `tools/muscle/group_lines.py` moves the outlines between training groups, such as chest and shoulders or abs and obliques, into the groove the sculpt draws between them). The figure is vertices per side.
 - **X-ray**: the muscle never reaches the skin. Its atlas mesh is carried into the studio body (`--deep`) and drawn inside a translucent body when it is selected or worked by an exercise.
 - **Exercises** come from the muscle's training target in `Content/content.json`: primary movers first, then secondary; stabiliser roles are listed last.
 
@@ -19,7 +19,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Flexes the shoulder and draws the arm across the body; turns the arm in. The upper chest of incline pressing
 - **Nerve**: Lateral pectoral nerve (C5–C7)
 - **On the body**: The upper chest under the collarbone, from the sternum out to the deltoid
-- **Highlight**: skin, 749 vertices per side
+- **Highlight**: skin, 706 vertices per side
 - **Target**: Upper chest (`pec_upper`)
 - **Primary in**: Incline Dumbbell Press; Low-to-High Cable Fly
 - **Secondary in**: Barbell Bench Press; Cable Fly; Dumbbell Bench Press; Front Raise; Machine Chest Press; Overhead Press; Seated Dumbbell Shoulder Press
@@ -31,7 +31,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Draws the arm across the body and down to the side, and turns it in: pressing, flyes, dips
 - **Nerve**: Medial and lateral pectoral nerves (C6–T1)
 - **On the body**: The bulk of the chest, beside the sternum down to the sixth rib
-- **Highlight**: skin, 2623 vertices per side
+- **Highlight**: skin, 2591 vertices per side
 - **Target**: Mid & lower chest (`pec_mid`)
 - **Primary in**: Barbell Bench Press; Cable Fly; Chest Dip; Close-Grip Bench Press; Dumbbell Bench Press; Machine Chest Press; Push-Up
 - **Secondary in**: Incline Dumbbell Press; Low-to-High Cable Fly
@@ -44,7 +44,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Draws the arm down and forward: dips, decline pressing, high-to-low cable flyes
 - **Nerve**: Medial pectoral nerve (C8–T1)
 - **On the body**: The lower edge of the chest, just above the upper abdominals
-- **Highlight**: skin, 778 vertices per side
+- **Highlight**: skin, 870 vertices per side
 - **Target**: Mid & lower chest (`pec_mid`)
 - **Primary in**: Barbell Bench Press; Cable Fly; Chest Dip; Close-Grip Bench Press; Dumbbell Bench Press; Machine Chest Press; Push-Up
 - **Secondary in**: Incline Dumbbell Press; Low-to-High Cable Fly
@@ -79,7 +79,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Pulls the shoulder blade forward around the ribs and turns it upward to raise the arm overhead; holds it flat against the ribs (no winging)
 - **Nerve**: Long thoracic nerve (C5–C7)
 - **On the body**: The saw-tooth slips on the side of the ribs, below the armpit between pectoralis major and latissimus dorsi
-- **Highlight**: skin, 848 vertices per side
+- **Highlight**: skin, 1018 vertices per side
 - **Target**: Serratus anterior (`serratus`)
 - **Primary in**: Knee Push-Up Plus [castelein-2016]; Serratus Punch [castelein-2016]
 - **Secondary in**: Prone Y-Raise; Push-Up
@@ -94,7 +94,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Flexes the trunk (curls the ribcage toward the pelvis), tilts the pelvis back, braces the abdominal wall
 - **Nerve**: Thoracoabdominal nerves (T7–T11) and subcostal nerve (T12)
 - **On the body**: The "six-pack" either side of the midline; its tendinous intersections make the cross grooves
-- **Highlight**: skin, 4267 vertices per side
+- **Highlight**: skin, 4392 vertices per side
 - **Target**: Abs (`rectus_abdominis`)
 - **Primary in**: Ab Wheel Rollout; Cable Crunch; Hanging Leg Raise [andersson-1997]; Plank
 - **Secondary in**: Dead Bug; Expiratory Muscle Training [tsukamoto-2024]; Hanging Knee Raise [andersson-1997]; Lying Leg Raise [andersson-1997]; Pallof Press
@@ -120,7 +120,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Flexes the trunk and turns it to the opposite side; bends it to the same side; compresses the abdomen
 - **Nerve**: Thoracoabdominal nerves (T7–T11) and subcostal nerve (T12)
 - **On the body**: The flank, from the lower ribs down to the hip bone
-- **Highlight**: skin, 4782 vertices per side
+- **Highlight**: skin, 4040 vertices per side
 - **Target**: Obliques (`obliques`)
 - **Primary in**: Pallof Press; Side Plank
 - **Secondary in**: Ab Wheel Rollout; Cable Crunch; Expiratory Muscle Training [tsukamoto-2024]; Farmer's Carry; Hanging Leg Raise [andersson-1997]; Plank; Side Plank Hip Abduction [boren-2011]
@@ -174,7 +174,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Lifts the shoulder blade and turns it upward; both sides extend the head and neck; turns the face to the other side
 - **Nerve**: Accessory nerve (CN XI), with proprioceptive fibres from C3–C4
 - **On the body**: The slope from the neck to the shoulder ("upper traps")
-- **Highlight**: skin, 1853 vertices per side
+- **Highlight**: skin, 2033 vertices per side
 - **Target**: Upper traps (`traps_upper`)
 - **Primary in**: Barbell Shrug; Farmer's Carry; Wide-Grip Upright Row
 - **Secondary in**: Cable Lateral Raise; Conventional Deadlift; Dumbbell Lateral Raise; Prone Neck Extension
@@ -187,7 +187,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Pulls the shoulder blades together (retraction)
 - **Nerve**: Accessory nerve (CN XI)
 - **On the body**: The upper back between the shoulder blades ("middle traps")
-- **Highlight**: skin, 1144 vertices per side
+- **Highlight**: skin, 1210 vertices per side
 - **Target**: Mid traps (`traps_mid`)
 - **Primary in**: Barbell Row; Chest-Supported Row; Face Pull
 - **Secondary in**: Prone Y-Raise; Reverse Pec Deck; Seated Cable Row; Single-Arm Dumbbell Row
@@ -199,7 +199,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Draws the shoulder blade down and turns it upward for reaching overhead; helps retract it
 - **Nerve**: Accessory nerve (CN XI)
 - **On the body**: The lower triangle down the middle of the back to T12 ("lower traps")
-- **Highlight**: skin, 2196 vertices per side
+- **Highlight**: skin, 2393 vertices per side
 - **Target**: Lower traps (`traps_lower`)
 - **Primary in**: Prone Y-Raise
 - **Secondary in**: Face Pull; Lat Pulldown; Pull-Up
@@ -212,7 +212,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Lifts the shoulder blade and turns it downward; bends the neck to the same side
 - **Nerve**: Dorsal scapular nerve (C5) and branches of C3–C4
 - **On the body**: The side of the neck behind the sternocleidomastoid, in front of the trapezius
-- **Highlight**: skin, 155 vertices per side
+- **Highlight**: skin, 135 vertices per side
 - **Target**: Upper traps (`traps_upper`)
 - **Primary in**: Barbell Shrug; Farmer's Carry; Wide-Grip Upright Row
 - **Secondary in**: Cable Lateral Raise; Conventional Deadlift; Dumbbell Lateral Raise; Prone Neck Extension
@@ -249,7 +249,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Pulls the arm down and back and turns it in (pull-ups, rows, pulldowns); draws the shoulder girdle down; helps forced breathing out
 - **Nerve**: Thoracodorsal nerve (C6–C8)
 - **On the body**: The broad "wings" from the back of the armpit down the side of the back to the waist
-- **Highlight**: skin, 3241 vertices per side
+- **Highlight**: skin, 3164 vertices per side
 - **Target**: Lats (`lats`)
 - **Primary in**: Barbell Row; Chest-Supported Row; Chin-Up; Lat Pulldown; Pull-Up; Seated Cable Row; Single-Arm Dumbbell Row; Straight-Arm Pulldown
 - **Secondary in**: Ab Wheel Rollout; Conventional Deadlift
@@ -262,7 +262,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Pulls the arm down and back and turns it in, with the latissimus
 - **Nerve**: Lower subscapular nerve (C5–C7)
 - **On the body**: The bulge at the outer lower edge of the shoulder blade, at the back of the armpit
-- **Highlight**: skin, 180 vertices per side
+- **Highlight**: skin, 318 vertices per side
 - **Target**: Teres major (`teres_major`)
 - **Secondary in**: Chin-Up; Lat Pulldown; Pull-Up; Straight-Arm Pulldown
 
@@ -297,7 +297,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Extends the spine and bends it to the same side; with the other side holds the trunk upright in hinging
 - **Nerve**: Dorsal rami of the lower thoracic and lumbar spinal nerves
 - **On the body**: The outer erector column of the lower back, under the thoracolumbar fascia
-- **Highlight**: skin, 537 vertices per side
+- **Highlight**: skin, 511 vertices per side
 - **Target**: Spinal erectors (`erectors`)
 - **Primary in**: Back Extension [bourne-2017, ekstrom-2008]; Conventional Deadlift; Good Morning
 - **Secondary in**: Bird Dog [ekstrom-2008]; Front Squat; Kettlebell Swing; Romanian Deadlift; Single-Leg Romanian Deadlift [distefano-2009]
@@ -334,7 +334,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Extends the spine and bends it to the same side; the main lumbar extensor in deadlifts and hinges
 - **Nerve**: Dorsal rami of the thoracic and lumbar spinal nerves
 - **On the body**: The thick inner erector column beside the spine in the lower back
-- **Highlight**: skin, 659 vertices per side
+- **Highlight**: skin, 650 vertices per side
 - **Target**: Spinal erectors (`erectors`)
 - **Primary in**: Back Extension [bourne-2017, ekstrom-2008]; Conventional Deadlift; Good Morning
 - **Secondary in**: Bird Dog [ekstrom-2008]; Front Squat; Kettlebell Swing; Romanian Deadlift; Single-Leg Romanian Deadlift [distefano-2009]
@@ -530,7 +530,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: One side tilts the head to the same side and turns the face to the other; both flex the neck and push the head forward; lift the sternum in forced breathing in
 - **Nerve**: Accessory nerve (CN XI), with sensory fibres from C2–C3
 - **On the body**: The strap from behind the ear down to the top of the sternum
-- **Highlight**: skin, 535 vertices per side
+- **Highlight**: skin, 528 vertices per side
 - **Target**: Neck flexors (`neck_flexors`)
 - **Primary in**: Plate Neck Curl
 - **Secondary in**: Inspiratory Muscle Training [enright-2006, hajghanbari-2013]
@@ -552,7 +552,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Extends the head and neck; turns and tilts the head to the same side
 - **Nerve**: Dorsal rami of the middle cervical spinal nerves
 - **On the body**: The back of the neck between the trapezius and the sternocleidomastoid
-- **Highlight**: skin, 190 vertices per side
+- **Highlight**: skin, 188 vertices per side
 - **Target**: Neck extensors (`neck_extensors`)
 - **Primary in**: Prone Neck Extension
 
@@ -586,7 +586,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Lifts the first rib in breathing in; bends the neck to the same side
 - **Nerve**: Anterior rami of C3–C8
 - **On the body**: The floor of the hollow above the collarbone, between the sternocleidomastoid and the trapezius
-- **Highlight**: skin, 161 vertices per side
+- **Highlight**: skin, 210 vertices per side
 - **Target**: Neck flexors (`neck_flexors`)
 - **Primary in**: Plate Neck Curl
 - **Secondary in**: Inspiratory Muscle Training [enright-2006, hajghanbari-2013]
@@ -762,7 +762,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Lowers and steadies the hyoid after swallowing and in speech
 - **Nerve**: Ansa cervicalis (C1–C3)
 - **On the body**: Thin: its lower belly crosses the hollow above the collarbone
-- **Highlight**: skin, 115 vertices per side
+- **Highlight**: skin, 214 vertices per side
 - **Target**: Throat (hyoid) muscles (`hyoid`)
 - **Primary in**: Chin Tuck Against Resistance [yoon-2014]
 - **Secondary in**: Chin Tuck [falla-2003]
@@ -774,7 +774,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Lowers the hyoid after swallowing
 - **Nerve**: Ansa cervicalis (C1–C3)
 - **On the body**: A thin strap beside the midline of the front of the neck
-- **Highlight**: skin, 389 vertices per side
+- **Highlight**: skin, 385 vertices per side
 - **Target**: Throat (hyoid) muscles (`hyoid`)
 - **Primary in**: Chin Tuck Against Resistance [yoon-2014]
 - **Secondary in**: Chin Tuck [falla-2003]

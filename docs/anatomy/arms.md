@@ -6,7 +6,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 
 ## How a muscle is highlighted
 
-- **Skin**: the muscle reaches the studio body's skin. Every skin vertex carries the muscle that lies under it (`tools/muscle/studio_muscles.py`: the atlas muscles posed into the body, rays cast inward toward the bone, borders snapped to the sculpt's grooves, left and right mirrored). The figure is vertices per side.
+- **Skin**: the muscle reaches the studio body's skin. Every skin vertex carries the muscle that lies under it (`tools/muscle/studio_muscles.py`: the atlas muscles posed into the body, rays cast inward toward the bone, borders snapped to the sculpt's grooves, left and right mirrored; then `tools/muscle/group_lines.py` moves the outlines between training groups, such as chest and shoulders or abs and obliques, into the groove the sculpt draws between them). The figure is vertices per side.
 - **X-ray**: the muscle never reaches the skin. Its atlas mesh is carried into the studio body (`--deep`) and drawn inside a translucent body when it is selected or worked by an exercise.
 - **Exercises** come from the muscle's training target in `Content/content.json`: primary movers first, then secondary; stabiliser roles are listed last.
 
@@ -19,7 +19,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Flexes and turns in the shoulder; helps raise the arm forward and across the body. The front delt of pressing and front raises
 - **Nerve**: Axillary nerve (C5–C6)
 - **On the body**: The front of the shoulder cap, from the collarbone down toward the biceps
-- **Highlight**: skin, 1470 vertices per side
+- **Highlight**: skin, 1679 vertices per side
 - **Target**: Front delt (`delt_front`)
 - **Primary in**: Arnold Press; Front Raise; Overhead Press; Seated Dumbbell Shoulder Press
 - **Secondary in**: Barbell Bench Press; Cable Fly; Cable Lateral Raise; Chest Dip; Close-Grip Bench Press; Dumbbell Bench Press; Dumbbell Lateral Raise; Incline Dumbbell Press; Low-to-High Cable Fly; Machine Chest Press; Push-Up
@@ -32,7 +32,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Abducts the arm (raises it to the side) once the supraspinatus has started the movement. The side delt of lateral raises
 - **Nerve**: Axillary nerve (C5–C6)
 - **On the body**: The round side of the shoulder cap
-- **Highlight**: skin, 2247 vertices per side
+- **Highlight**: skin, 2529 vertices per side
 - **Target**: Side delt (`delt_side`)
 - **Primary in**: Cable Lateral Raise; Dumbbell Lateral Raise; Overhead Press; Wide-Grip Upright Row
 - **Secondary in**: Arnold Press; Prone Y-Raise; Seated Dumbbell Shoulder Press
@@ -44,7 +44,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Extends and turns out the shoulder; draws the arm back in the horizontal plane. The rear delt of reverse flyes and face pulls
 - **Nerve**: Axillary nerve (C5–C6)
 - **On the body**: The back of the shoulder cap, below the shoulder-blade spine
-- **Highlight**: skin, 2821 vertices per side
+- **Highlight**: skin, 2636 vertices per side
 - **Target**: Rear delt (`delt_rear`)
 - **Primary in**: Face Pull; Reverse Pec Deck
 - **Secondary in**: Barbell Row; Cable External Rotation; Chest-Supported Row; Seated Cable Row; Single-Arm Dumbbell Row
@@ -69,7 +69,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Turns the arm out (external rotation) and steadies the humeral head (rotator cuff)
 - **Nerve**: Suprascapular nerve (C5–C6)
 - **On the body**: The flat of the shoulder blade below its spine, between the trapezius, the rear delt and the teres muscles
-- **Highlight**: skin, 735 vertices per side
+- **Highlight**: skin, 643 vertices per side
 - **Target**: Rotator cuff (`rotator_cuff`)
 - **Primary in**: Cable External Rotation
 - **Secondary in**: Face Pull; Reverse Pec Deck
@@ -82,7 +82,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Turns the arm out with the infraspinatus and steadies the humeral head (rotator cuff)
 - **Nerve**: Axillary nerve (C5–C6)
 - **On the body**: A small strip along the outer border of the shoulder blade, under the rear delt
-- **Highlight**: skin, 92 vertices per side
+- **Highlight**: skin, 101 vertices per side
 - **Target**: Rotator cuff (`rotator_cuff`)
 - **Primary in**: Cable External Rotation
 - **Secondary in**: Face Pull; Reverse Pec Deck
@@ -110,7 +110,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Bends the elbow and turns the palm up (supination); helps flex the shoulder
 - **Nerve**: Musculocutaneous nerve (C5–C6)
 - **On the body**: The outer half of the front of the upper arm
-- **Highlight**: skin, 1899 vertices per side
+- **Highlight**: skin, 1462 vertices per side
 - **Target**: Biceps (`biceps`)
 - **Primary in**: Barbell Curl; Chin-Up; Incline Dumbbell Curl; Preacher Curl
 - **Secondary in**: Barbell Row; Chest-Supported Row; Dumbbell Pronation & Supination [gordon-2004, basmajian-travill-1961, travill-basmajian-1961]; Hammer Curl; Lat Pulldown; Pull-Up; Seated Cable Row; Single-Arm Dumbbell Row; Wide-Grip Upright Row
@@ -122,7 +122,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Bends the elbow and supinates the forearm; helps draw the arm forward and in
 - **Nerve**: Musculocutaneous nerve (C5–C6)
 - **On the body**: The inner half of the front of the upper arm
-- **Highlight**: skin, 1892 vertices per side
+- **Highlight**: skin, 1733 vertices per side
 - **Target**: Biceps (`biceps`)
 - **Primary in**: Barbell Curl; Chin-Up; Incline Dumbbell Curl; Preacher Curl
 - **Secondary in**: Barbell Row; Chest-Supported Row; Dumbbell Pronation & Supination [gordon-2004, basmajian-travill-1961, travill-basmajian-1961]; Hammer Curl; Lat Pulldown; Pull-Up; Seated Cable Row; Single-Arm Dumbbell Row; Wide-Grip Upright Row
@@ -146,7 +146,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: The main elbow flexor in every forearm position; it does not turn the forearm
 - **Nerve**: Musculocutaneous nerve (C5–C6), with a small branch from the radial nerve
 - **On the body**: Either side of the lower biceps, most on the outer side above the elbow
-- **Highlight**: skin, 1544 vertices per side
+- **Highlight**: skin, 1774 vertices per side
 - **Target**: Brachialis (`brachialis`)
 - **Primary in**: Barbell Curl; Hammer Curl; Preacher Curl
 - **Secondary in**: Barbell Row; Chin-Up; Incline Dumbbell Curl; Pull-Up
@@ -158,7 +158,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Straightens the elbow; also extends and adducts the shoulder, so overhead work stretches it
 - **Nerve**: Radial nerve (C6–C8)
 - **On the body**: The inner back of the upper arm, from the armpit down
-- **Highlight**: skin, 2277 vertices per side
+- **Highlight**: skin, 2230 vertices per side
 - **Target**: Triceps long head (`triceps_long`)
 - **Primary in**: EZ-Bar Skull Crusher; Overhead Cable Extension
 - **Secondary in**: Barbell Bench Press; Chest Dip; Close-Grip Bench Press; Overhead Press; Rope Pushdown; Straight-Arm Pulldown
@@ -170,7 +170,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Straightens the elbow; the strongest head against heavy loads
 - **Nerve**: Radial nerve (C6–C8)
 - **On the body**: The outer back of the upper arm, the horseshoe's outer arm
-- **Highlight**: skin, 2300 vertices per side
+- **Highlight**: skin, 2373 vertices per side
 - **Target**: Triceps lateral & medial (`triceps_short`)
 - **Primary in**: Chest Dip; Close-Grip Bench Press; EZ-Bar Skull Crusher; Rope Pushdown
 - **Secondary in**: Arnold Press; Barbell Bench Press; Dumbbell Bench Press; Incline Dumbbell Press; Machine Chest Press; Overhead Cable Extension; Overhead Press; Push-Up; Seated Dumbbell Shoulder Press
@@ -183,7 +183,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Straightens the elbow; works in every elbow extension, even light ones
 - **Nerve**: Radial nerve (C6–C8)
 - **On the body**: Mostly covered; shows on both sides just above the elbow
-- **Highlight**: skin, 942 vertices per side
+- **Highlight**: skin, 648 vertices per side
 - **Target**: Triceps lateral & medial (`triceps_short`)
 - **Primary in**: Chest Dip; Close-Grip Bench Press; EZ-Bar Skull Crusher; Rope Pushdown
 - **Secondary in**: Arnold Press; Barbell Bench Press; Dumbbell Bench Press; Incline Dumbbell Press; Machine Chest Press; Overhead Cable Extension; Overhead Press; Push-Up; Seated Dumbbell Shoulder Press
@@ -196,7 +196,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Helps straighten the elbow and steadies the ulna as the forearm turns
 - **Nerve**: Radial nerve (C7–C8)
 - **On the body**: A small triangle at the outer back of the elbow
-- **Highlight**: skin, 478 vertices per side
+- **Highlight**: skin, 490 vertices per side
 - **Target**: Triceps lateral & medial (`triceps_short`)
 - **Primary in**: Chest Dip; Close-Grip Bench Press; EZ-Bar Skull Crusher; Rope Pushdown
 - **Secondary in**: Arnold Press; Barbell Bench Press; Dumbbell Bench Press; Incline Dumbbell Press; Machine Chest Press; Overhead Cable Extension; Overhead Press; Push-Up; Seated Dumbbell Shoulder Press
@@ -211,7 +211,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Turns the palm down (pronation), most against resistance or at speed; helps bend the elbow
 - **Nerve**: Median nerve (C6–C7)
 - **On the body**: The oblique ridge below the inner elbow crease
-- **Highlight**: skin, 768 vertices per side
+- **Highlight**: skin, 859 vertices per side
 - **Target**: Forearm rotators (`forearm_rotators`)
 - **Primary in**: Dumbbell Pronation & Supination [gordon-2004, basmajian-travill-1961, travill-basmajian-1961]
 
@@ -246,7 +246,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Flexes the wrist and tenses the palm; absent in about one person in seven
 - **Nerve**: Median nerve (C7–C8)
 - **On the body**: A narrow belly in the upper front of the forearm; its tendon stands out at the wrist when the thumb meets the little finger
-- **Highlight**: skin, 473 vertices per side
+- **Highlight**: skin, 574 vertices per side
 - **Target**: Forearm flexors (`forearm_flexors`)
 - **Primary in**: Farmer's Carry; Hand Gripper Squeeze [hagg-1997]; Plate Pinch Hold [cooney-1985, date-2024]; Wrist Curl
 - **Secondary in**: Conventional Deadlift
@@ -272,7 +272,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Flexes and ulnar-deviates the wrist with the humeral head
 - **Nerve**: Ulnar nerve (C7–T1)
 - **On the body**: The inner back border of the forearm along the ulna
-- **Highlight**: skin, 503 vertices per side
+- **Highlight**: skin, 515 vertices per side
 - **Target**: Forearm flexors (`forearm_flexors`)
 - **Primary in**: Farmer's Carry; Hand Gripper Squeeze [hagg-1997]; Plate Pinch Hold [cooney-1985, date-2024]; Wrist Curl
 - **Secondary in**: Conventional Deadlift
@@ -350,7 +350,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Bends the elbow, strongest with the thumb up (hammer grip); turns the forearm back toward neutral from either side
 - **Nerve**: Radial nerve (C5–C6)
 - **On the body**: The thick ridge on the thumb side of the forearm, rising above the elbow
-- **Highlight**: skin, 2101 vertices per side
+- **Highlight**: skin, 2065 vertices per side
 - **Target**: Brachioradialis (`brachioradialis`)
 - **Primary in**: Hammer Curl
 - **Secondary in**: Barbell Curl; Dumbbell Pronation & Supination [gordon-2004, basmajian-travill-1961, travill-basmajian-1961]; Incline Dumbbell Curl; Preacher Curl; Pull-Up; Reverse Wrist Curl; Wide-Grip Upright Row
@@ -362,7 +362,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Extends the wrist and bends it toward the thumb; steadies the wrist in gripping
 - **Nerve**: Radial nerve (C6–C7)
 - **On the body**: Beside the brachioradialis on the thumb side, below the elbow
-- **Highlight**: skin, 917 vertices per side
+- **Highlight**: skin, 828 vertices per side
 - **Target**: Forearm extensors (`forearm_extensors`)
 - **Primary in**: Band Finger Extension [cooney-1985, hagg-1997, van-elk-2004]; Reverse Wrist Curl
 - **Steadies**: Dumbbell Pronation & Supination [gordon-2004, basmajian-travill-1961, travill-basmajian-1961]; Hand Gripper Squeeze [hagg-1997]; Plate Pinch Hold [cooney-1985, date-2024]
@@ -374,7 +374,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Extends the wrist and holds it up in every strong grip (the tendon of tennis elbow)
 - **Nerve**: Deep branch of the radial nerve (C7–C8)
 - **On the body**: Next to the long radial extensor on the back of the forearm
-- **Highlight**: skin, 370 vertices per side
+- **Highlight**: skin, 371 vertices per side
 - **Target**: Forearm extensors (`forearm_extensors`)
 - **Primary in**: Band Finger Extension [cooney-1985, hagg-1997, van-elk-2004]; Reverse Wrist Curl
 - **Steadies**: Dumbbell Pronation & Supination [gordon-2004, basmajian-travill-1961, travill-basmajian-1961]; Hand Gripper Squeeze [hagg-1997]; Plate Pinch Hold [cooney-1985, date-2024]

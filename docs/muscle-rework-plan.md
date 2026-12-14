@@ -432,3 +432,53 @@ Known issues, next:
   - Search understands grip, wrist, hand, fingers, thumb, pinch, pronation and supination.
 - **Next**: group highlighting that follows the sculpt's grooves and insertion lines, and the research
   dataset (phases, range of motion, per-muscle activation) into the exercise view.
+
+### Group outlines along the body's lines (December 14)
+
+When the app highlights a training group (chest, shoulders, abs, biceps...), the outline should be the line
+the sculpt itself draws around that group. Before this step, only 45% of the outlines between muscle
+groups ran in a groove of the sculpt. Many missed a clear groove 2–4 cm away, for example:
+- chest and shoulders: the deltopectoral groove;
+- abs and obliques: the linea semilunaris;
+- biceps and deltoid: the deltoid's insertion line;
+- lats and serratus: the serratus digitations.
+
+These borders fall between two region passes, and a pass can move only its own side.
+
+- **`tools/muscle/group_lines.py`** runs after the last region pass:
+  - it collapses the labels to training groups, per side;
+  - a random walker (the same one the region passes use) re-decides the skin near each border between two
+    muscle groups, three rounds of up to 5 cm each. Walks cross the sculpt's valleys reluctantly, so each
+    outline settles in the deepest groove nearby;
+  - only skin within 3 cm of a real groove may move. Where the skin is smooth (inner thigh, shin, calf),
+    the atlas outline stands;
+  - skin that changes group takes the muscle of the nearest skin of its new group. Borders between the
+    muscles of one group stay where they were;
+  - no muscle may lose more than 35% of its skin, small specks join their neighbours, and the right side
+    is the mirror of the left.
+- **Result**: 65% of the outlines between muscle groups now run in a groove, up from 45%:
+
+  | Border | Before | After |
+  |---|---|---|
+  | chest and shoulders | 39% | 84% |
+  | biceps and shoulders | 37% | 100% |
+  | shoulders and triceps | 57% | 98% |
+  | glutes and hamstrings | 47% | 92% |
+  | abs and obliques | 41% | 76% |
+  | obliques and serratus | 40% | 78% |
+  | lats and serratus | 43% | 66% |
+
+  - The muscles split into fewer separate patches (131 per side, down from 138), and the left/right balance
+    is unchanged.
+  - The muscles that moved most follow the grooves:
+    - the clavicular deltoid gains 14% from the clavicular chest at the deltopectoral groove;
+    - the serratus gains 52% to its digitations;
+    - the long head of the biceps loses 23% to the deltoid below the shoulder.
+  - `group_lines.json` in the work dir reports each border before and after.
+- **Not fixed**: a 3 cm notch where the rectus label juts onto the external oblique beside the 2nd–3rd abs
+  blocks. It lies on the oblique's smooth bulge, more than 3 cm from a groove, so this pass leaves it.
+  Widening the reach to 4.5 cm would move it, but it also shrank seven small muscles past the 35% guard.
+  The fix belongs in the trunk pass.
+- **App**: a group highlight is the union of its muscles' skin, feathered across the outline, so the web and
+  iOS highlights follow the new lines with no renderer change.
+

@@ -52,7 +52,9 @@ def main():
              '## How a muscle is highlighted', '',
              '- **Skin**: the muscle reaches the studio body\'s skin. Every skin vertex carries the muscle that lies under it '
              '(`tools/muscle/studio_muscles.py`: the atlas muscles posed into the body, rays cast inward toward the bone, '
-             'borders snapped to the sculpt\'s grooves, left and right mirrored). The figure is vertices per side.',
+             'borders snapped to the sculpt\'s grooves, left and right mirrored; then `tools/muscle/group_lines.py` moves the '
+             'outlines between training groups, such as chest and shoulders or abs and obliques, into the groove the sculpt '
+             'draws between them). The figure is vertices per side.',
              '- **X-ray**: the muscle never reaches the skin. Its atlas mesh is carried into the studio body (`--deep`) and '
              'drawn inside a translucent body when it is selected or worked by an exercise.',
              '- **Exercises** come from the muscle\'s training target in `Content/content.json`: primary movers first, then '

@@ -47,7 +47,7 @@
     1.70941,
     0.18842
    ],
-   "triangles": 111453
+   "triangles": 111423
   },
   {
    "id": "abdominal_part_of_pectoralis_major_muscle_l",
@@ -76,7 +76,7 @@
     1.29918,
     0.14918
    ],
-   "triangles": 1724
+   "triangles": 1738
   },
   {
    "id": "abdominal_part_of_pectoralis_major_muscle_r",
@@ -91,21 +91,21 @@
    "function": "Draws the arm down and forward: dips, decline pressing, high-to-low cable flyes",
    "center": [
     -0.14592,
-    1.26056,
-    0.08365
+    1.26064,
+    0.08262
    ],
-   "radius": 0.08419,
+   "radius": 0.08337,
    "min": [
     -0.19042,
-    1.22186,
-    0.01911
+    1.22202,
+    0.01703
    ],
    "max": [
     -0.10142,
     1.29926,
     0.1482
    ],
-   "triangles": 1685
+   "triangles": 1699
   },
   {
    "id": "abductor_digiti_minimi_of_foot_l",
@@ -410,21 +410,21 @@
    "function": "Abducts the arm (raises it to the side) once the supraspinatus has started the movement. The side delt of lateral raises",
    "center": [
     0.23485,
-    1.35953,
-    0.0042
+    1.35037,
+    0.00542
    ],
-   "radius": 0.11824,
+   "radius": 0.12481,
    "min": [
     0.17174,
-    1.27731,
+    1.25901,
     -0.07078
    ],
    "max": [
     0.29797,
     1.44174,
-    0.07918
+    0.08162
    ],
-   "triangles": 4496
+   "triangles": 5059
   },
   {
    "id": "acromial_part_of_deltoid_muscle_r",
@@ -439,21 +439,21 @@
    "function": "Abducts the arm (raises it to the side) once the supraspinatus has started the movement. The side delt of lateral raises",
    "center": [
     -0.231,
-    1.35897,
-    0.00498
+    1.34979,
+    0.00618
    ],
-   "radius": 0.11356,
+   "radius": 0.12042,
    "min": [
     -0.29334,
-    1.27641,
+    1.25805,
     -0.06908
    ],
    "max": [
     -0.16866,
     1.44153,
-    0.07904
+    0.08144
    ],
-   "triangles": 4250
+   "triangles": 4797
   },
   {
    "id": "adductor_longus_l",
@@ -467,22 +467,22 @@
    "exposure": 1.0,
    "function": "Adducts the hip; helps flex it",
    "center": [
-    0.03788,
-    0.75578,
-    0.10083
+    0.04027,
+    0.74575,
+    0.09971
    ],
-   "radius": 0.07815,
+   "radius": 0.0901,
    "min": [
     0.01635,
-    0.68158,
-    0.07731
+    0.66152,
+    0.07507
    ],
    "max": [
-    0.05942,
+    0.06419,
     0.82997,
     0.12436
    ],
-   "triangles": 875
+   "triangles": 958
   },
   {
    "id": "adductor_longus_r",
@@ -496,22 +496,22 @@
    "exposure": 1.0,
    "function": "Adducts the hip; helps flex it",
    "center": [
-    -0.03539,
-    0.75467,
-    0.10105
+    -0.03813,
+    0.74539,
+    0.10016
    ],
-   "radius": 0.07978,
+   "radius": 0.09071,
    "min": [
-    -0.05692,
-    0.67921,
-    0.07684
+    -0.0624,
+    0.66064,
+    0.07507
    ],
    "max": [
     -0.01385,
     0.83013,
     0.12526
    ],
-   "triangles": 869
+   "triangles": 947
   },
   {
    "id": "adductor_magnus_l",
@@ -527,20 +527,20 @@
    "center": [
     0.01876,
     0.76382,
-    0.00713
+    0.01021
    ],
-   "radius": 0.07874,
+   "radius": 0.07856,
    "min": [
     0.00938,
     0.68589,
-    -0.03294
+    -0.02678
    ],
    "max": [
     0.02814,
     0.84176,
     0.04721
    ],
-   "triangles": 761
+   "triangles": 728
   },
   {
    "id": "adductor_magnus_r",
@@ -556,20 +556,20 @@
    "center": [
     -0.01648,
     0.76356,
-    0.00427
+    0.00723
    ],
-   "radius": 0.07934,
+   "radius": 0.07895,
    "min": [
     -0.02587,
     0.68533,
-    -0.0329
+    -0.027
    ],
    "max": [
     -0.00709,
     0.84178,
     0.04145
    ],
-   "triangles": 773
+   "triangles": 735
   },
   {
    "id": "anconeus_muscle_l",
@@ -598,7 +598,7 @@
     1.13635,
     -0.0701
    ],
-   "triangles": 959
+   "triangles": 984
   },
   {
    "id": "anconeus_muscle_r",
@@ -627,7 +627,7 @@
     1.13614,
     -0.06968
    ],
-   "triangles": 841
+   "triangles": 864
   },
   {
    "id": "ascending_part_of_trapezius_muscle_l",
@@ -641,22 +641,22 @@
    "exposure": 1.0,
    "function": "Draws the shoulder blade down and turns it upward for reaching overhead; helps retract it",
    "center": [
-    0.07123,
+    0.07403,
     1.28487,
     -0.12585
    ],
-   "radius": 0.1565,
+   "radius": 0.15773,
    "min": [
     -0.00188,
     1.15292,
     -0.1765
    ],
    "max": [
-    0.14435,
+    0.14994,
     1.41681,
     -0.0752
    ],
-   "triangles": 4562
+   "triangles": 4775
   },
   {
    "id": "ascending_part_of_trapezius_muscle_r",
@@ -670,13 +670,13 @@
    "exposure": 1.0,
    "function": "Draws the shoulder blade down and turns it upward for reaching overhead; helps retract it",
    "center": [
-    -0.07067,
+    -0.07323,
     1.28474,
     -0.1258
    ],
-   "radius": 0.15699,
+   "radius": 0.15813,
    "min": [
-    -0.14406,
+    -0.14919,
     1.15298,
     -0.17653
    ],
@@ -685,7 +685,7 @@
     1.41649,
     -0.07506
    ],
-   "triangles": 4704
+   "triangles": 4904
   },
   {
    "id": "brachialis_muscle_l",
@@ -699,22 +699,22 @@
    "exposure": 1.0,
    "function": "The main elbow flexor in every forearm position; it does not turn the forearm",
    "center": [
-    0.26543,
-    1.19832,
-    -0.0245
+    0.26779,
+    1.20498,
+    -0.02303
    ],
-   "radius": 0.11494,
+   "radius": 0.11216,
    "min": [
     0.19418,
     1.09721,
-    -0.08992
+    -0.0867
    ],
    "max": [
-    0.33667,
-    1.29942,
-    0.04093
+    0.34141,
+    1.31275,
+    0.04065
    ],
-   "triangles": 3088
+   "triangles": 3548
   },
   {
    "id": "brachialis_muscle_r",
@@ -728,22 +728,22 @@
    "exposure": 1.0,
    "function": "The main elbow flexor in every forearm position; it does not turn the forearm",
    "center": [
-    -0.26318,
-    1.19833,
-    -0.02267
+    -0.26532,
+    1.20422,
+    -0.02285
    ],
-   "radius": 0.11629,
+   "radius": 0.11191,
    "min": [
-    -0.33563,
+    -0.3399,
     1.09721,
-    -0.08848
+    -0.08577
    ],
    "max": [
     -0.19074,
-    1.29945,
-    0.04314
+    1.31124,
+    0.04008
    ],
-   "triangles": 3429
+   "triangles": 3874
   },
   {
    "id": "brachioradialis_muscle_l",
@@ -757,22 +757,22 @@
    "exposure": 1.0,
    "function": "Bends the elbow, strongest with the thumb up (hammer grip); turns the forearm back toward neutral from either side",
    "center": [
-    0.3466,
-    1.07064,
+    0.34467,
+    1.06047,
     0.01578
    ],
-   "radius": 0.13206,
+   "radius": 0.11898,
    "min": [
-    0.31827,
+    0.31441,
     0.94776,
     -0.03521
    ],
    "max": [
     0.37493,
-    1.19353,
+    1.17317,
     0.06678
    ],
-   "triangles": 4204
+   "triangles": 4131
   },
   {
    "id": "brachioradialis_muscle_r",
@@ -786,22 +786,22 @@
    "exposure": 1.0,
    "function": "Bends the elbow, strongest with the thumb up (hammer grip); turns the forearm back toward neutral from either side",
    "center": [
-    -0.34566,
-    1.06954,
+    -0.34259,
+    1.06027,
     0.01487
    ],
-   "radius": 0.13122,
+   "radius": 0.11991,
    "min": [
     -0.37461,
     0.94651,
     -0.0371
    ],
    "max": [
-    -0.31672,
-    1.19257,
+    -0.31056,
+    1.17402,
     0.06685
    ],
-   "triangles": 3855
+   "triangles": 3805
   },
   {
    "id": "clavicular_head_of_pectoralis_major_muscle_l",
@@ -815,22 +815,22 @@
    "exposure": 1.0,
    "function": "Flexes the shoulder and draws the arm across the body; turns the arm in. The upper chest of incline pressing",
    "center": [
-    0.11452,
-    1.37632,
-    0.05839
+    0.09628,
+    1.38394,
+    0.05175
    ],
-   "radius": 0.10574,
+   "radius": 0.09588,
    "min": [
-    0.01585,
-    1.32869,
-    0.02292
+    0.01471,
+    1.34372,
+    0.00965
    ],
    "max": [
-    0.21318,
-    1.42394,
+    0.17785,
+    1.42416,
     0.09385
    ],
-   "triangles": 1784
+   "triangles": 1410
   },
   {
    "id": "clavicular_head_of_pectoralis_major_muscle_r",
@@ -844,22 +844,22 @@
    "exposure": 1.0,
    "function": "Flexes the shoulder and draws the arm across the body; turns the arm in. The upper chest of incline pressing",
    "center": [
-    -0.11188,
-    1.37676,
-    0.05763
+    -0.09429,
+    1.38409,
+    0.05351
    ],
-   "radius": 0.10763,
+   "radius": 0.09609,
    "min": [
-    -0.21161,
-    1.32936,
-    0.022
+    -0.17646,
+    1.343,
+    0.01376
    ],
    "max": [
-    -0.01215,
-    1.42416,
+    -0.01212,
+    1.42517,
     0.09325
    ],
-   "triangles": 1882
+   "triangles": 1691
   },
   {
    "id": "clavicular_part_of_deltoid_muscle_l",
@@ -873,22 +873,22 @@
    "exposure": 1.0,
    "function": "Flexes and turns in the shoulder; helps raise the arm forward and across the body. The front delt of pressing and front raises",
    "center": [
-    0.16117,
-    1.37093,
-    0.01742
+    0.16374,
+    1.36202,
+    0.01861
    ],
-   "radius": 0.1003,
+   "radius": 0.1053,
    "min": [
-    0.08828,
-    1.30067,
+    0.09341,
+    1.28285,
     -0.04542
    ],
    "max": [
     0.23406,
     1.44118,
-    0.08026
+    0.08264
    ],
-   "triangles": 2940
+   "triangles": 3357
   },
   {
    "id": "clavicular_part_of_deltoid_muscle_r",
@@ -902,22 +902,22 @@
    "exposure": 1.0,
    "function": "Flexes and turns in the shoulder; helps raise the arm forward and across the body. The front delt of pressing and front raises",
    "center": [
-    -0.15971,
-    1.37053,
-    0.01775
+    -0.16337,
+    1.36196,
+    0.01888
    ],
-   "radius": 0.10124,
+   "radius": 0.10447,
    "min": [
     -0.23283,
-    1.29998,
+    1.28285,
     -0.04506
    ],
    "max": [
-    -0.08659,
+    -0.0939,
     1.44108,
-    0.08055
+    0.08282
    ],
-   "triangles": 3216
+   "triangles": 3416
   },
   {
    "id": "descending_part_of_trapezius_muscle_l",
@@ -932,21 +932,21 @@
    "function": "Lifts the shoulder blade and turns it upward; both sides extend the head and neck; turns the face to the other side",
    "center": [
     0.08821,
-    1.48958,
-    -0.06284
+    1.487,
+    -0.06803
    ],
-   "radius": 0.10868,
+   "radius": 0.10832,
    "min": [
     -0.00429,
-    1.43219,
+    1.42703,
     -0.12425
    ],
    "max": [
     0.18071,
     1.54697,
-    -0.00143
+    -0.01181
    ],
-   "triangles": 3934
+   "triangles": 4064
   },
   {
    "id": "descending_part_of_trapezius_muscle_r",
@@ -961,21 +961,21 @@
    "function": "Lifts the shoulder blade and turns it upward; both sides extend the head and neck; turns the face to the other side",
    "center": [
     -0.0875,
-    1.48969,
-    -0.06371
+    1.48728,
+    -0.06856
    ],
    "radius": 0.10802,
    "min": [
     -0.17878,
-    1.43139,
+    1.42658,
     -0.12439
    ],
    "max": [
     0.00378,
     1.54798,
-    -0.00304
+    -0.01274
    ],
-   "triangles": 3950
+   "triangles": 4107
   },
   {
    "id": "dorsal_interossei_muscles_of_foot_l",
@@ -1047,13 +1047,13 @@
    "exposure": 1.0,
    "function": "Extends the wrist and holds it up in every strong grip (the tendon of tennis elbow)",
    "center": [
-    0.34582,
+    0.34471,
     1.03761,
     -0.03224
    ],
-   "radius": 0.11319,
+   "radius": 0.11338,
    "min": [
-    0.32471,
+    0.3225,
     0.93741,
     -0.09282
    ],
@@ -1062,7 +1062,7 @@
     1.13781,
     0.02834
    ],
-   "triangles": 737
+   "triangles": 739
   },
   {
    "id": "extensor_carpi_radialis_brevis_r",
@@ -1106,10 +1106,10 @@
    "function": "Extends the wrist and bends it toward the thumb; steadies the wrist in gripping",
    "center": [
     0.35336,
-    1.10039,
+    1.07422,
     -0.0364
    ],
-   "radius": 0.11172,
+   "radius": 0.08816,
    "min": [
     0.33178,
     0.99685,
@@ -1117,10 +1117,10 @@
    ],
    "max": [
     0.37493,
-    1.20393,
+    1.15159,
     0.00528
    ],
-   "triangles": 1833
+   "triangles": 1657
   },
   {
    "id": "extensor_carpi_radialis_longus_r",
@@ -1134,22 +1134,22 @@
    "exposure": 1.0,
    "function": "Extends the wrist and bends it toward the thumb; steadies the wrist in gripping",
    "center": [
-    -0.35183,
-    1.10078,
+    -0.35221,
+    1.07251,
     -0.03621
    ],
-   "radius": 0.11367,
+   "radius": 0.08807,
    "min": [
     -0.37466,
     0.99546,
     -0.07745
    ],
    "max": [
-    -0.32899,
-    1.20609,
+    -0.32977,
+    1.14955,
     0.00504
    ],
-   "triangles": 1916
+   "triangles": 1735
   },
   {
    "id": "extensor_digiti_minimi_l",
@@ -1309,10 +1309,10 @@
    "function": "Extends toes 2\u20135; dorsiflexes and everts the foot",
    "center": [
     0.24566,
-    0.26831,
+    0.27463,
     0.00481
    ],
-   "radius": 0.18138,
+   "radius": 0.18764,
    "min": [
     0.22967,
     0.08742,
@@ -1320,10 +1320,10 @@
    ],
    "max": [
     0.26166,
-    0.4492,
+    0.46184,
     0.04071
    ],
-   "triangles": 1075
+   "triangles": 1127
   },
   {
    "id": "extensor_digitorum_longus_r",
@@ -1338,10 +1338,10 @@
    "function": "Extends toes 2\u20135; dorsiflexes and everts the foot",
    "center": [
     -0.24343,
-    0.26679,
+    0.27297,
     0.00408
    ],
-   "radius": 0.18138,
+   "radius": 0.18736,
    "min": [
     -0.25876,
     0.08588,
@@ -1349,10 +1349,10 @@
    ],
    "max": [
     -0.22809,
-    0.44771,
+    0.46005,
     0.03939
    ],
-   "triangles": 1061
+   "triangles": 1124
   },
   {
    "id": "extensor_digitorum_r",
@@ -1627,22 +1627,22 @@
    "exposure": 1.0,
    "function": "Flexes the trunk and turns it to the opposite side; bends it to the same side; compresses the abdomen",
    "center": [
-    0.12262,
-    1.10352,
-    0.04885
+    0.12296,
+    1.12009,
+    0.04806
    ],
-   "radius": 0.19071,
+   "radius": 0.1672,
    "min": [
-    0.07195,
-    0.93608,
-    -0.0411
+    0.07091,
+    0.96923,
+    -0.04276
    ],
    "max": [
-    0.1733,
+    0.17501,
     1.27095,
-    0.13881
+    0.13889
    ],
-   "triangles": 9565
+   "triangles": 8082
   },
   {
    "id": "external_abdominal_oblique_muscle_r",
@@ -1656,22 +1656,22 @@
    "exposure": 1.0,
    "function": "Flexes the trunk and turns it to the opposite side; bends it to the same side; compresses the abdomen",
    "center": [
-    -0.11942,
-    1.10329,
-    0.04915
+    -0.11928,
+    1.12207,
+    0.04802
    ],
-   "radius": 0.19076,
+   "radius": 0.16482,
    "min": [
-    -0.16672,
-    0.93563,
-    -0.04121
+    -0.16924,
+    0.97319,
+    -0.04345
    ],
    "max": [
-    -0.07211,
+    -0.06931,
     1.27095,
     0.1395
    ],
-   "triangles": 9558
+   "triangles": 8000
   },
   {
    "id": "fibularis_brevis_muscle_l",
@@ -1700,7 +1700,7 @@
     0.19438,
     -0.05299
    ],
-   "triangles": 329
+   "triangles": 325
   },
   {
    "id": "fibularis_brevis_muscle_r",
@@ -1729,7 +1729,7 @@
     0.19343,
     -0.05204
    ],
-   "triangles": 315
+   "triangles": 311
   },
   {
    "id": "fibularis_longus_muscle_l",
@@ -1743,22 +1743,22 @@
    "exposure": 1.0,
    "function": "Everts and plantarflexes the foot; supports the transverse arch",
    "center": [
-    0.26141,
-    0.27671,
+    0.26005,
+    0.2849,
     -0.02774
    ],
-   "radius": 0.16806,
+   "radius": 0.17658,
    "min": [
-    0.24299,
+    0.24028,
     0.11108,
     -0.06528
    ],
    "max": [
     0.27982,
-    0.44233,
+    0.45872,
     0.0098
    ],
-   "triangles": 1642
+   "triangles": 1673
   },
   {
    "id": "fibularis_longus_muscle_r",
@@ -1772,22 +1772,22 @@
    "exposure": 1.0,
    "function": "Everts and plantarflexes the foot; supports the transverse arch",
    "center": [
-    -0.25905,
-    0.27718,
+    -0.2577,
+    0.28443,
     -0.02799
    ],
-   "radius": 0.16819,
+   "radius": 0.17602,
    "min": [
     -0.27713,
     0.11089,
     -0.06562
    ],
    "max": [
-    -0.24098,
-    0.44348,
+    -0.23827,
+    0.45798,
     0.00965
    ],
-   "triangles": 1617
+   "triangles": 1659
   },
   {
    "id": "fibularis_tertius_muscle_l",
@@ -2091,22 +2091,22 @@
    "exposure": 1.0,
    "function": "Flexes the big toe; helps plantarflex and push off",
    "center": [
-    0.20352,
+    0.20428,
     0.11749,
     -0.07287
    ],
-   "radius": 0.07578,
+   "radius": 0.076,
    "min": [
     0.17781,
     0.04491,
     -0.08971
    ],
    "max": [
-    0.22923,
+    0.23075,
     0.19007,
     -0.05602
    ],
-   "triangles": 533
+   "triangles": 537
   },
   {
    "id": "flexor_hallucis_longus_r",
@@ -2120,13 +2120,13 @@
    "exposure": 1.0,
    "function": "Flexes the big toe; helps plantarflex and push off",
    "center": [
-    -0.20155,
+    -0.2019,
     0.11857,
     -0.07261
    ],
-   "radius": 0.07754,
+   "radius": 0.07764,
    "min": [
-    -0.22749,
+    -0.2282,
     0.04424,
     -0.08999
    ],
@@ -2135,7 +2135,7 @@
     0.19289,
     -0.05524
    ],
-   "triangles": 545
+   "triangles": 549
   },
   {
    "id": "gluteus_maximus_muscle_l",
@@ -2149,22 +2149,22 @@
    "exposure": 1.0,
    "function": "Extends and externally rotates the hip; upper fibres abduct; through the IT tract steadies the extended knee",
    "center": [
-    0.10023,
-    0.87704,
-    -0.06415
+    0.10115,
+    0.8803,
+    -0.06141
    ],
-   "radius": 0.17176,
+   "radius": 0.1746,
    "min": [
     -0.00332,
-    0.7344,
+    0.74092,
     -0.12216
    ],
    "max": [
-    0.20377,
+    0.20563,
     1.01968,
-    -0.00614
+    -0.00066
    ],
-   "triangles": 9065
+   "triangles": 8484
   },
   {
    "id": "gluteus_maximus_muscle_r",
@@ -2178,22 +2178,22 @@
    "exposure": 1.0,
    "function": "Extends and externally rotates the hip; upper fibres abduct; through the IT tract steadies the extended knee",
    "center": [
-    -0.09792,
-    0.87757,
-    -0.06453
+    -0.09923,
+    0.87934,
+    -0.06249
    ],
-   "radius": 0.1717,
+   "radius": 0.17412,
    "min": [
-    -0.20146,
-    0.73536,
+    -0.20408,
+    0.73889,
     -0.12201
    ],
    "max": [
     0.00561,
     1.01978,
-    -0.00704
+    -0.00297
    ],
-   "triangles": 9035
+   "triangles": 8485
   },
   {
    "id": "gluteus_medius_muscle_l",
@@ -2208,10 +2208,10 @@
    "function": "Abducts the hip and holds the pelvis level in single-leg stance; front fibres turn the hip in, back fibres turn it out",
    "center": [
     0.11948,
-    0.95269,
-    -0.002
+    0.95256,
+    0.01007
    ],
-   "radius": 0.10244,
+   "radius": 0.10868,
    "min": [
     0.05806,
     0.87323,
@@ -2219,10 +2219,10 @@
    ],
    "max": [
     0.1809,
-    1.03216,
-    0.07444
+    1.03189,
+    0.09858
    ],
-   "triangles": 2570
+   "triangles": 2757
   },
   {
    "id": "gluteus_medius_muscle_r",
@@ -2237,10 +2237,10 @@
    "function": "Abducts the hip and holds the pelvis level in single-leg stance; front fibres turn the hip in, back fibres turn it out",
    "center": [
     -0.11684,
-    0.94993,
-    -0.00234
+    0.94985,
+    0.01027
    ],
-   "radius": 0.10432,
+   "radius": 0.11096,
    "min": [
     -0.17934,
     0.8678,
@@ -2248,10 +2248,10 @@
    ],
    "max": [
     -0.05433,
-    1.03205,
-    0.07264
+    1.03189,
+    0.09785
    ],
-   "triangles": 2577
+   "triangles": 2767
   },
   {
    "id": "gracilis_muscle_l",
@@ -2265,22 +2265,22 @@
    "exposure": 1.0,
    "function": "Adducts the hip; flexes and internally rotates the knee",
    "center": [
-    0.06639,
+    0.06786,
     0.65518,
-    0.02843
+    0.02892
    ],
-   "radius": 0.19277,
+   "radius": 0.19252,
    "min": [
     0.00987,
     0.47424,
-    -0.04183
+    -0.04085
    ],
    "max": [
-    0.12291,
+    0.12586,
     0.83612,
     0.0987
    ],
-   "triangles": 2453
+   "triangles": 2408
   },
   {
    "id": "gracilis_muscle_r",
@@ -2294,22 +2294,22 @@
    "exposure": 1.0,
    "function": "Adducts the hip; flexes and internally rotates the knee",
    "center": [
-    -0.06441,
+    -0.06612,
     0.65532,
-    0.02816
+    0.02961
    ],
-   "radius": 0.19318,
+   "radius": 0.19314,
    "min": [
-    -0.12149,
+    -0.12491,
     0.47408,
-    -0.04237
+    -0.03948
    ],
    "max": [
     -0.00734,
     0.83657,
     0.0987
    ],
-   "triangles": 2585
+   "triangles": 2482
   },
   {
    "id": "humeral_head_of_extensor_carpi_ulnaris_l",
@@ -2497,22 +2497,22 @@
    "exposure": 1.0,
    "function": "Flexes the hip; tilts the pelvis forward when the thigh is fixed",
    "center": [
-    0.08562,
-    0.88901,
-    0.12856
+    0.08493,
+    0.89355,
+    0.12605
    ],
-   "radius": 0.06882,
+   "radius": 0.09577,
    "min": [
-    0.05313,
-    0.82734,
-    0.11198
+    0.0493,
+    0.80193,
+    0.10553
    ],
    "max": [
-    0.1181,
-    0.95069,
-    0.14514
+    0.12056,
+    0.98517,
+    0.14657
    ],
-   "triangles": 898
+   "triangles": 1460
   },
   {
    "id": "iliacus_muscle_r",
@@ -2526,22 +2526,22 @@
    "exposure": 1.0,
    "function": "Flexes the hip; tilts the pelvis forward when the thigh is fixed",
    "center": [
-    -0.08447,
-    0.88776,
-    0.12818
+    -0.08218,
+    0.89361,
+    0.12636
    ],
-   "radius": 0.07026,
+   "radius": 0.09534,
    "min": [
-    -0.11653,
-    0.82617,
-    0.11125
+    -0.1184,
+    0.80225,
+    0.10591
    ],
    "max": [
-    -0.0524,
-    0.94936,
-    0.1451
+    -0.04596,
+    0.98498,
+    0.14681
    ],
-   "triangles": 989
+   "triangles": 1639
   },
   {
    "id": "iliocostalis_lumborum_muscle_l",
@@ -2555,22 +2555,22 @@
    "exposure": 1.0,
    "function": "Extends the spine and bends it to the same side; with the other side holds the trunk upright in hinging",
    "center": [
-    0.04772,
-    1.04839,
-    -0.0663
+    0.04415,
+    1.04957,
+    -0.06262
    ],
-   "radius": 0.07974,
+   "radius": 0.07931,
    "min": [
     0.01251,
     0.97713,
-    -0.08874
+    -0.08281
    ],
    "max": [
-    0.08293,
-    1.11964,
-    -0.04386
+    0.07578,
+    1.12201,
+    -0.04243
    ],
-   "triangles": 1074
+   "triangles": 1021
   },
   {
    "id": "iliocostalis_lumborum_muscle_r",
@@ -2584,22 +2584,22 @@
    "exposure": 1.0,
    "function": "Extends the spine and bends it to the same side; with the other side holds the trunk upright in hinging",
    "center": [
-    -0.04724,
-    1.05103,
-    -0.06784
+    -0.04528,
+    1.05086,
+    -0.06254
    ],
-   "radius": 0.07947,
+   "radius": 0.07753,
    "min": [
-    -0.0816,
+    -0.07769,
     0.97982,
-    -0.09181
+    -0.0828
    ],
    "max": [
     -0.01288,
-    1.12225,
-    -0.04387
+    1.1219,
+    -0.04227
    ],
-   "triangles": 1052
+   "triangles": 982
   },
   {
    "id": "iliotibial_tract_l",
@@ -2628,7 +2628,7 @@
     0.94728,
     0.07747
    ],
-   "triangles": 1702
+   "triangles": 1710
   },
   {
    "id": "iliotibial_tract_r",
@@ -2657,7 +2657,7 @@
     0.94531,
     0.07644
    ],
-   "triangles": 1659
+   "triangles": 1666
   },
   {
    "id": "infraspinatus_muscle_l",
@@ -2671,22 +2671,22 @@
    "exposure": 1.0,
    "function": "Turns the arm out (external rotation) and steadies the humeral head (rotator cuff)",
    "center": [
-    0.13409,
-    1.32228,
-    -0.15168
+    0.14143,
+    1.32708,
+    -0.14788
    ],
-   "radius": 0.06918,
+   "radius": 0.07148,
    "min": [
-    0.0887,
-    1.26675,
+    0.09015,
+    1.27784,
     -0.1682
    ],
    "max": [
-    0.17948,
-    1.37781,
-    -0.13515
+    0.19271,
+    1.37632,
+    -0.12755
    ],
-   "triangles": 1469
+   "triangles": 1285
   },
   {
    "id": "infraspinatus_muscle_r",
@@ -2700,22 +2700,22 @@
    "exposure": 1.0,
    "function": "Turns the arm out (external rotation) and steadies the humeral head (rotator cuff)",
    "center": [
-    -0.13169,
-    1.32137,
-    -0.15193
+    -0.13705,
+    1.32818,
+    -0.14917
    ],
-   "radius": 0.06865,
+   "radius": 0.06966,
    "min": [
-    -0.17811,
-    1.26553,
+    -0.18884,
+    1.28066,
     -0.16857
    ],
    "max": [
     -0.08526,
-    1.37722,
-    -0.13528
+    1.3757,
+    -0.12977
    ],
-   "triangles": 1549
+   "triangles": 1367
   },
   {
    "id": "lateral_head_of_gastrocnemius_l",
@@ -2729,22 +2729,22 @@
    "exposure": 1.0,
    "function": "Plantarflexes the ankle and flexes the knee",
    "center": [
-    0.22768,
-    0.35852,
-    -0.06695
+    0.21586,
+    0.38187,
+    -0.05871
    ],
-   "radius": 0.18594,
+   "radius": 0.21345,
    "min": [
-    0.17542,
+    0.15179,
     0.17877,
     -0.12232
    ],
    "max": [
     0.27994,
-    0.53828,
-    -0.01158
+    0.58497,
+    0.0049
    ],
-   "triangles": 5326
+   "triangles": 5682
   },
   {
    "id": "lateral_head_of_gastrocnemius_r",
@@ -2758,22 +2758,22 @@
    "exposure": 1.0,
    "function": "Plantarflexes the ankle and flexes the knee",
    "center": [
-    -0.22531,
-    0.35566,
-    -0.06631
+    -0.21408,
+    0.37983,
+    -0.05847
    ],
-   "radius": 0.19046,
+   "radius": 0.21614,
    "min": [
     -0.27728,
     0.1732,
     -0.12255
    ],
    "max": [
-    -0.17334,
-    0.53812,
-    -0.01007
+    -0.15088,
+    0.58646,
+    0.00562
    ],
-   "triangles": 5093
+   "triangles": 5415
   },
   {
    "id": "lateral_head_of_triceps_brachii_l",
@@ -2787,22 +2787,22 @@
    "exposure": 1.0,
    "function": "Straightens the elbow; the strongest head against heavy loads",
    "center": [
-    0.2799,
-    1.22404,
+    0.27995,
+    1.22482,
     -0.0862
    ],
-   "radius": 0.11601,
+   "radius": 0.11556,
    "min": [
     0.22539,
     1.12076,
     -0.13204
    ],
    "max": [
-    0.33441,
-    1.32733,
+    0.33451,
+    1.32888,
     -0.04037
    ],
-   "triangles": 4599
+   "triangles": 4744
   },
   {
    "id": "lateral_head_of_triceps_brachii_r",
@@ -2817,10 +2817,10 @@
    "function": "Straightens the elbow; the strongest head against heavy loads",
    "center": [
     -0.27706,
-    1.22241,
-    -0.08631
+    1.22315,
+    -0.08674
    ],
-   "radius": 0.11721,
+   "radius": 0.11647,
    "min": [
     -0.33192,
     1.11743,
@@ -2828,10 +2828,10 @@
    ],
    "max": [
     -0.22219,
-    1.32739,
-    -0.04095
+    1.32888,
+    -0.0418
    ],
-   "triangles": 4383
+   "triangles": 4551
   },
   {
    "id": "latissimus_dorsi_muscle_l",
@@ -2845,22 +2845,22 @@
    "exposure": 1.0,
    "function": "Pulls the arm down and back and turns it in (pull-ups, rows, pulldowns); draws the shoulder girdle down; helps forced breathing out",
    "center": [
-    0.10608,
+    0.10906,
     1.1521,
-    -0.09207
+    -0.08473
    ],
-   "radius": 0.16653,
+   "radius": 0.16269,
    "min": [
-    0.01352,
+    0.02092,
     1.01393,
-    -0.1573
+    -0.15662
    ],
    "max": [
-    0.19865,
+    0.19721,
     1.29027,
-    -0.02685
+    -0.01284
    ],
-   "triangles": 6303
+   "triangles": 6330
   },
   {
    "id": "latissimus_dorsi_muscle_r",
@@ -2874,22 +2874,22 @@
    "exposure": 1.0,
    "function": "Pulls the arm down and back and turns it in (pull-ups, rows, pulldowns); draws the shoulder girdle down; helps forced breathing out",
    "center": [
-    -0.10652,
-    1.15157,
-    -0.09235
+    -0.1075,
+    1.15153,
+    -0.0843
    ],
-   "radius": 0.16627,
+   "radius": 0.16276,
    "min": [
-    -0.19684,
+    -0.19573,
     1.01308,
-    -0.1577
+    -0.15587
    ],
    "max": [
-    -0.0162,
-    1.29006,
-    -0.02701
+    -0.01927,
+    1.28998,
+    -0.01272
    ],
-   "triangles": 6365
+   "triangles": 6393
   },
   {
    "id": "levator_scapulae_l",
@@ -2903,22 +2903,22 @@
    "exposure": 1.0,
    "function": "Lifts the shoulder blade and turns it downward; bends the neck to the same side",
    "center": [
-    0.06964,
-    1.49357,
-    -0.01681
+    0.0697,
+    1.49864,
+    -0.01918
    ],
-   "radius": 0.03757,
+   "radius": 0.02915,
    "min": [
-    0.06192,
-    1.46071,
-    -0.03792
+    0.0622,
+    1.47218,
+    -0.0394
    ],
    "max": [
-    0.07737,
-    1.52643,
-    0.0043
+    0.07719,
+    1.5251,
+    0.00105
    ],
-   "triangles": 309
+   "triangles": 269
   },
   {
    "id": "levator_scapulae_r",
@@ -2932,22 +2932,22 @@
    "exposure": 1.0,
    "function": "Lifts the shoulder blade and turns it downward; bends the neck to the same side",
    "center": [
-    -0.06736,
-    1.49216,
-    -0.01694
+    -0.06739,
+    1.49758,
+    -0.01755
    ],
-   "radius": 0.03627,
+   "radius": 0.02913,
    "min": [
-    -0.07598,
-    1.45946,
-    -0.03819
+    -0.07536,
+    1.47029,
+    -0.03943
    ],
    "max": [
-    -0.05874,
+    -0.05942,
     1.52486,
     0.00432
    ],
-   "triangles": 295
+   "triangles": 250
   },
   {
    "id": "long_head_of_biceps_brachii_l",
@@ -2962,10 +2962,10 @@
    "function": "Bends the elbow and turns the palm up (supination); helps flex the shoulder",
    "center": [
     0.25073,
-    1.2005,
-    0.02952
+    1.19342,
+    0.02585
    ],
-   "radius": 0.12197,
+   "radius": 0.12491,
    "min": [
     0.18547,
     1.08657,
@@ -2973,10 +2973,10 @@
    ],
    "max": [
     0.31599,
-    1.31443,
-    0.06754
+    1.30027,
+    0.06019
    ],
-   "triangles": 3797
+   "triangles": 2924
   },
   {
    "id": "long_head_of_biceps_brachii_r",
@@ -2991,10 +2991,10 @@
    "function": "Bends the elbow and turns the palm up (supination); helps flex the shoulder",
    "center": [
     -0.24792,
-    1.19983,
-    0.02928
+    1.19353,
+    0.02663
    ],
-   "radius": 0.12312,
+   "radius": 0.12442,
    "min": [
     -0.31513,
     1.08643,
@@ -3002,10 +3002,10 @@
    ],
    "max": [
     -0.18071,
-    1.31323,
-    0.06685
+    1.30062,
+    0.06155
    ],
-   "triangles": 3804
+   "triangles": 2911
   },
   {
    "id": "long_head_of_biceps_femoris_l",
@@ -3019,22 +3019,22 @@
    "exposure": 1.0,
    "function": "Extends the hip, flexes the knee, turns the bent knee out",
    "center": [
-    0.1459,
-    0.6603,
-    -0.05407
+    0.14742,
+    0.66644,
+    -0.0423
    ],
-   "radius": 0.15183,
+   "radius": 0.15397,
    "min": [
     0.07835,
-    0.52623,
+    0.5267,
     -0.08234
    ],
    "max": [
-    0.21345,
-    0.79437,
-    -0.02579
+    0.2165,
+    0.80618,
+    -0.00226
    ],
-   "triangles": 5032
+   "triangles": 5889
   },
   {
    "id": "long_head_of_biceps_femoris_r",
@@ -3048,22 +3048,22 @@
    "exposure": 1.0,
    "function": "Extends the hip, flexes the knee, turns the bent knee out",
    "center": [
-    -0.14403,
-    0.66118,
-    -0.05393
+    -0.14514,
+    0.6673,
+    -0.04213
    ],
-   "radius": 0.15146,
+   "radius": 0.15477,
    "min": [
-    -0.21146,
+    -0.21367,
     0.527,
     -0.08204
    ],
    "max": [
     -0.0766,
-    0.79535,
-    -0.02581
+    0.80759,
+    -0.00223
    ],
-   "triangles": 4418
+   "triangles": 5248
   },
   {
    "id": "long_head_of_triceps_brachii_l",
@@ -3077,22 +3077,22 @@
    "exposure": 1.0,
    "function": "Straightens the elbow; also extends and adducts the shoulder, so overhead work stretches it",
    "center": [
-    0.22582,
-    1.22236,
+    0.22505,
+    1.22455,
     -0.1004
    ],
-   "radius": 0.11152,
+   "radius": 0.11768,
    "min": [
-    0.17278,
-    1.12028,
+    0.17122,
+    1.11868,
     -0.1466
    ],
    "max": [
-    0.27885,
-    1.32443,
+    0.27889,
+    1.33042,
     -0.0542
    ],
-   "triangles": 4563
+   "triangles": 4460
   },
   {
    "id": "long_head_of_triceps_brachii_r",
@@ -3106,22 +3106,22 @@
    "exposure": 1.0,
    "function": "Straightens the elbow; also extends and adducts the shoulder, so overhead work stretches it",
    "center": [
-    -0.22334,
-    1.22237,
+    -0.22419,
+    1.2251,
     -0.09964
    ],
-   "radius": 0.11231,
+   "radius": 0.11785,
    "min": [
-    -0.27657,
-    1.1203,
+    -0.27829,
+    1.11985,
     -0.14651
    ],
    "max": [
     -0.1701,
-    1.32443,
+    1.33034,
     -0.05277
    ],
-   "triangles": 4543
+   "triangles": 4444
   },
   {
    "id": "longissimus_thoracis_muscle_l",
@@ -3135,22 +3135,22 @@
    "exposure": 1.0,
    "function": "Extends the spine and bends it to the same side; the main lumbar extensor in deadlifts and hinges",
    "center": [
-    0.01852,
-    1.05431,
-    -0.07041
+    0.02228,
+    1.05207,
+    -0.06673
    ],
-   "radius": 0.11147,
+   "radius": 0.10832,
    "min": [
-    -0.00344,
+    -0.00544,
     0.94603,
-    -0.09601
+    -0.08865
    ],
    "max": [
-    0.04049,
-    1.16258,
+    0.05001,
+    1.15811,
     -0.04482
    ],
-   "triangles": 1307
+   "triangles": 1288
   },
   {
    "id": "longissimus_thoracis_muscle_r",
@@ -3164,22 +3164,22 @@
    "exposure": 1.0,
    "function": "Extends the spine and bends it to the same side; the main lumbar extensor in deadlifts and hinges",
    "center": [
-    -0.01623,
-    1.05496,
-    -0.07035
+    -0.022,
+    1.05256,
+    -0.06683
    ],
-   "radius": 0.11125,
+   "radius": 0.10929,
    "min": [
-    -0.0375,
+    -0.05046,
     0.9463,
-    -0.09591
+    -0.08888
    ],
    "max": [
-    0.00503,
-    1.16362,
+    0.00646,
+    1.15883,
     -0.04479
    ],
-   "triangles": 1452
+   "triangles": 1434
   },
   {
    "id": "medial_head_of_flexor_hallucis_brevis_l",
@@ -3252,10 +3252,10 @@
    "function": "Plantarflexes the ankle and flexes the knee",
    "center": [
     0.1464,
-    0.37675,
+    0.40067,
     -0.04516
    ],
-   "radius": 0.16412,
+   "radius": 0.18688,
    "min": [
     0.09792,
     0.21663,
@@ -3263,10 +3263,10 @@
    ],
    "max": [
     0.19488,
-    0.53687,
+    0.58471,
     0.02458
    ],
-   "triangles": 6113
+   "triangles": 6630
   },
   {
    "id": "medial_head_of_gastrocnemius_r",
@@ -3281,10 +3281,10 @@
    "function": "Plantarflexes the ankle and flexes the knee",
    "center": [
     -0.14505,
-    0.3779,
+    0.39791,
     -0.04484
    ],
-   "radius": 0.16497,
+   "radius": 0.18412,
    "min": [
     -0.19489,
     0.21793,
@@ -3292,10 +3292,10 @@
    ],
    "max": [
     -0.09522,
-    0.53788,
+    0.5779,
     0.02531
    ],
-   "triangles": 6257
+   "triangles": 6772
   },
   {
    "id": "medial_head_of_triceps_brachii_l",
@@ -3309,22 +3309,22 @@
    "exposure": 1.0,
    "function": "Straightens the elbow; works in every elbow extension, even light ones",
    "center": [
-    0.25775,
-    1.19454,
+    0.25843,
+    1.19554,
     -0.0525
    ],
-   "radius": 0.13487,
+   "radius": 0.13448,
    "min": [
-    0.17935,
-    1.08899,
+    0.18077,
+    1.09098,
     -0.09233
    ],
    "max": [
-    0.33616,
+    0.33609,
     1.30009,
     -0.01268
    ],
-   "triangles": 1887
+   "triangles": 1297
   },
   {
    "id": "medial_head_of_triceps_brachii_r",
@@ -3338,22 +3338,22 @@
    "exposure": 1.0,
    "function": "Straightens the elbow; works in every elbow extension, even light ones",
    "center": [
-    -0.25632,
-    1.19462,
-    -0.05228
+    -0.25666,
+    1.19604,
+    -0.05209
    ],
-   "radius": 0.13452,
+   "radius": 0.13502,
    "min": [
-    -0.33417,
-    1.08856,
+    -0.33496,
+    1.09117,
     -0.09189
    ],
    "max": [
-    -0.17847,
-    1.30067,
-    -0.01268
+    -0.17836,
+    1.30091,
+    -0.01229
    ],
-   "triangles": 1809
+   "triangles": 1261
   },
   {
    "id": "omohyoid_muscle_l",
@@ -3367,22 +3367,22 @@
    "exposure": 1.0,
    "function": "Lowers and steadies the hyoid after swallowing and in speech",
    "center": [
-    0.05656,
-    1.4627,
-    0.04334
+    0.07228,
+    1.46101,
+    0.03432
    ],
-   "radius": 0.06352,
+   "radius": 0.0785,
    "min": [
     0.01894,
-    1.42373,
-    -0.00213
+    1.42035,
+    -0.02018
    ],
    "max": [
-    0.09418,
+    0.12562,
     1.50166,
     0.08882
    ],
-   "triangles": 254
+   "triangles": 428
   },
   {
    "id": "omohyoid_muscle_r",
@@ -3396,22 +3396,22 @@
    "exposure": 1.0,
    "function": "Lowers and steadies the hyoid after swallowing and in speech",
    "center": [
-    -0.0544,
-    1.46457,
-    0.04256
+    -0.06935,
+    1.46411,
+    0.03292
    ],
-   "radius": 0.06315,
+   "radius": 0.07841,
    "min": [
-    -0.09216,
-    1.42123,
-    -0.00094
+    -0.12207,
+    1.4203,
+    -0.0202
    ],
    "max": [
     -0.01663,
     1.50791,
     0.08605
    ],
-   "triangles": 238
+   "triangles": 437
   },
   {
    "id": "palmaris_longus_muscle_l",
@@ -3426,21 +3426,21 @@
    "function": "Flexes the wrist and tenses the palm; absent in about one person in seven",
    "center": [
     0.25882,
-    1.05373,
-    -0.00845
+    1.0673,
+    -0.01409
    ],
-   "radius": 0.06749,
+   "radius": 0.08562,
    "min": [
     0.24293,
     0.99719,
-    -0.05495
+    -0.06622
    ],
    "max": [
     0.27471,
-    1.11027,
+    1.13741,
     0.03804
    ],
-   "triangles": 945
+   "triangles": 1147
   },
   {
    "id": "palmaris_longus_muscle_r",
@@ -3454,22 +3454,22 @@
    "exposure": 1.0,
    "function": "Flexes the wrist and tenses the palm; absent in about one person in seven",
    "center": [
-    -0.25703,
-    1.05444,
-    -0.00953
+    -0.25685,
+    1.06822,
+    -0.01269
    ],
-   "radius": 0.07124,
+   "radius": 0.08584,
    "min": [
     -0.27436,
     0.99826,
-    -0.06072
+    -0.06703
    ],
    "max": [
-    -0.2397,
-    1.11062,
+    -0.23934,
+    1.13818,
     0.04166
    ],
-   "triangles": 961
+   "triangles": 1143
   },
   {
    "id": "pectineus_muscle_l",
@@ -3483,22 +3483,22 @@
    "exposure": 1.0,
    "function": "Adducts and flexes the hip",
    "center": [
-    0.05163,
-    0.83194,
-    0.12186
+    0.04567,
+    0.83017,
+    0.11871
    ],
-   "radius": 0.05411,
+   "radius": 0.05383,
    "min": [
     0.02489,
     0.77846,
     0.10316
    ],
    "max": [
-    0.07837,
-    0.88542,
-    0.14057
+    0.06645,
+    0.88188,
+    0.13426
    ],
-   "triangles": 663
+   "triangles": 556
   },
   {
    "id": "pectineus_muscle_r",
@@ -3512,22 +3512,22 @@
    "exposure": 1.0,
    "function": "Adducts and flexes the hip",
    "center": [
-    -0.04876,
-    0.83097,
-    0.12199
+    -0.04271,
+    0.82977,
+    0.11865
    ],
-   "radius": 0.05517,
+   "radius": 0.05527,
    "min": [
-    -0.07491,
+    -0.0628,
     0.77622,
     0.10336
    ],
    "max": [
     -0.02261,
-    0.88571,
-    0.14062
+    0.88332,
+    0.13394
    ],
-   "triangles": 664
+   "triangles": 533
   },
   {
    "id": "radial_head_of_flexor_digitorum_superficialis_l",
@@ -3599,22 +3599,22 @@
    "exposure": 1.0,
    "function": "Flexes the trunk (curls the ribcage toward the pelvis), tilts the pelvis back, braces the abdominal wall",
    "center": [
-    0.04292,
+    0.05482,
     1.03412,
-    0.13485
+    0.12949
    ],
-   "radius": 0.21967,
+   "radius": 0.22179,
    "min": [
     -0.00879,
     0.81808,
-    0.10612
+    0.09539
    ],
    "max": [
-    0.09463,
+    0.11842,
     1.25017,
     0.16359
    ],
-   "triangles": 8539
+   "triangles": 8788
   },
   {
    "id": "rectus_abdominis_muscle_r",
@@ -3628,22 +3628,22 @@
    "exposure": 1.0,
    "function": "Flexes the trunk (curls the ribcage toward the pelvis), tilts the pelvis back, braces the abdominal wall",
    "center": [
-    -0.04118,
+    -0.05306,
     1.03519,
-    0.1348
+    0.1295
    ],
-   "radius": 0.22044,
+   "radius": 0.22272,
    "min": [
-    -0.09232,
+    -0.11607,
     0.81872,
-    0.10583
+    0.09524
    ],
    "max": [
     0.00996,
     1.25166,
     0.16377
    ],
-   "triangles": 8695
+   "triangles": 8954
   },
   {
    "id": "rectus_femoris_muscle_l",
@@ -3672,7 +3672,7 @@
     0.87196,
     0.16323
    ],
-   "triangles": 7070
+   "triangles": 7061
   },
   {
    "id": "rectus_femoris_muscle_r",
@@ -3701,7 +3701,7 @@
     0.87206,
     0.16247
    ],
-   "triangles": 6612
+   "triangles": 6608
   },
   {
    "id": "sartorius_muscle_l",
@@ -3715,22 +3715,22 @@
    "exposure": 1.0,
    "function": "Flexes, abducts and externally rotates the hip; helps flex the knee",
    "center": [
-    0.09661,
-    0.68815,
+    0.10331,
+    0.66823,
     0.07183
    ],
-   "radius": 0.24952,
+   "radius": 0.22906,
    "min": [
-    0.04274,
+    0.05615,
     0.45484,
     -0.0194
    ],
    "max": [
     0.15047,
-    0.92147,
+    0.88161,
     0.16306
    ],
-   "triangles": 4462
+   "triangles": 3906
   },
   {
    "id": "sartorius_muscle_r",
@@ -3744,22 +3744,22 @@
    "exposure": 1.0,
    "function": "Flexes, abducts and externally rotates the hip; helps flex the knee",
    "center": [
-    -0.09447,
-    0.68677,
+    -0.10127,
+    0.66517,
     0.07164
    ],
-   "radius": 0.2489,
+   "radius": 0.22638,
    "min": [
     -0.14889,
-    0.45364,
+    0.4542,
     -0.01919
    ],
    "max": [
-    -0.04005,
-    0.9199,
+    -0.05365,
+    0.87613,
     0.16247
    ],
-   "triangles": 4293
+   "triangles": 3774
   },
   {
    "id": "scalenus_medius_muscle_l",
@@ -3773,22 +3773,22 @@
    "exposure": 1.0,
    "function": "Lifts the first rib in breathing in; bends the neck to the same side",
    "center": [
-    0.07699,
+    0.08455,
     1.47169,
-    0.00624
+    0.00233
    ],
-   "radius": 0.04005,
+   "radius": 0.04587,
    "min": [
     0.06174,
     1.43475,
-    -0.0109
+    -0.01873
    ],
    "max": [
-    0.09223,
+    0.10735,
     1.50863,
     0.02338
    ],
-   "triangles": 326
+   "triangles": 420
   },
   {
    "id": "scalenus_medius_muscle_r",
@@ -3802,22 +3802,22 @@
    "exposure": 1.0,
    "function": "Lifts the first rib in breathing in; bends the neck to the same side",
    "center": [
-    -0.07386,
+    -0.08283,
     1.47098,
-    0.00721
+    0.0032
    ],
-   "radius": 0.03914,
+   "radius": 0.04862,
    "min": [
-    -0.09002,
+    -0.10795,
     1.43528,
-    -0.0107
+    -0.01872
    ],
    "max": [
     -0.0577,
     1.50669,
     0.02512
    ],
-   "triangles": 309
+   "triangles": 413
   },
   {
    "id": "scapular_spinal_part_of_deltoid_muscle_l",
@@ -3831,22 +3831,22 @@
    "exposure": 1.0,
    "function": "Extends and turns out the shoulder; draws the arm back in the horizontal plane. The rear delt of reverse flyes and face pulls",
    "center": [
-    0.21763,
-    1.3603,
+    0.20813,
+    1.36405,
     -0.0814
    ],
-   "radius": 0.12436,
+   "radius": 0.12528,
    "min": [
     0.1214,
-    1.28646,
+    1.29471,
     -0.14566
    ],
    "max": [
-    0.31386,
-    1.43413,
+    0.29486,
+    1.43339,
     -0.01713
    ],
-   "triangles": 5643
+   "triangles": 5272
   },
   {
    "id": "scapular_spinal_part_of_deltoid_muscle_r",
@@ -3860,22 +3860,22 @@
    "exposure": 1.0,
    "function": "Extends and turns out the shoulder; draws the arm back in the horizontal plane. The rear delt of reverse flyes and face pulls",
    "center": [
-    -0.21359,
-    1.3615,
+    -0.20558,
+    1.3632,
     -0.08125
    ],
-   "radius": 0.12308,
+   "radius": 0.12522,
    "min": [
-    -0.30813,
-    1.28867,
+    -0.29212,
+    1.29325,
     -0.14559
    ],
    "max": [
     -0.11905,
-    1.43432,
+    1.43315,
     -0.01692
    ],
-   "triangles": 5747
+   "triangles": 5312
   },
   {
    "id": "semimembranosus_muscle_l",
@@ -3889,22 +3889,22 @@
    "exposure": 1.0,
    "function": "Extends the hip, flexes the knee, turns the bent knee in",
    "center": [
-    0.09662,
-    0.63611,
-    -0.01752
+    0.0848,
+    0.65036,
+    -0.01459
    ],
-   "radius": 0.17079,
+   "radius": 0.15974,
    "min": [
-    0.01754,
-    0.48318,
-    -0.05266
+    0.01703,
+    0.50513,
+    -0.0478
    ],
    "max": [
-    0.17571,
-    0.78905,
-    0.01762
+    0.15256,
+    0.79559,
+    0.01861
    ],
-   "triangles": 1911
+   "triangles": 1402
   },
   {
    "id": "semimembranosus_muscle_r",
@@ -3918,22 +3918,22 @@
    "exposure": 1.0,
    "function": "Extends the hip, flexes the knee, turns the bent knee in",
    "center": [
-    -0.09566,
-    0.63832,
-    -0.01658
+    -0.07911,
+    0.65333,
+    -0.01455
    ],
-   "radius": 0.17282,
+   "radius": 0.1577,
    "min": [
-    -0.17627,
-    0.48432,
-    -0.05168
+    -0.1443,
+    0.50938,
+    -0.04763
    ],
    "max": [
-    -0.01506,
-    0.79232,
+    -0.01392,
+    0.79727,
     0.01852
    ],
-   "triangles": 1917
+   "triangles": 1413
   },
   {
    "id": "semitendinosus_muscle_l",
@@ -3947,22 +3947,22 @@
    "exposure": 1.0,
    "function": "Extends the hip, flexes the knee, turns the bent knee in",
    "center": [
-    0.07857,
+    0.07706,
     0.68142,
-    -0.04885
+    -0.04751
    ],
-   "radius": 0.15919,
+   "radius": 0.15848,
    "min": [
-    0.02127,
+    0.01826,
     0.53439,
     -0.07562
    ],
    "max": [
     0.13587,
     0.82845,
-    -0.02209
+    -0.01941
    ],
-   "triangles": 2282
+   "triangles": 2352
   },
   {
    "id": "semitendinosus_muscle_r",
@@ -3976,22 +3976,22 @@
    "exposure": 1.0,
    "function": "Extends the hip, flexes the knee, turns the bent knee in",
    "center": [
-    -0.07627,
+    -0.07425,
     0.68112,
-    -0.04919
+    -0.04594
    ],
-   "radius": 0.15887,
+   "radius": 0.15771,
    "min": [
-    -0.13375,
+    -0.13523,
     0.5345,
     -0.07554
    ],
    "max": [
-    -0.01878,
+    -0.01326,
     0.82773,
-    -0.02285
+    -0.01634
    ],
-   "triangles": 2353
+   "triangles": 2445
   },
   {
    "id": "serratus_anterior_muscle_l",
@@ -4005,22 +4005,22 @@
    "exposure": 1.0,
    "function": "Pulls the shoulder blade forward around the ribs and turns it upward to raise the arm overhead; holds it flat against the ribs (no winging)",
    "center": [
-    0.17256,
+    0.16851,
     1.23189,
-    0.00168
+    0.00623
    ],
-   "radius": 0.07447,
+   "radius": 0.08014,
    "min": [
-    0.15224,
+    0.14224,
     1.16341,
-    -0.04917
+    -0.06315
    ],
    "max": [
-    0.19288,
+    0.19478,
     1.30038,
-    0.05253
+    0.07561
    ],
-   "triangles": 1341
+   "triangles": 2036
   },
   {
    "id": "serratus_anterior_muscle_r",
@@ -4034,22 +4034,22 @@
    "exposure": 1.0,
    "function": "Pulls the shoulder blade forward around the ribs and turns it upward to raise the arm overhead; holds it flat against the ribs (no winging)",
    "center": [
-    -0.16987,
-    1.23144,
-    0.00298
+    -0.16552,
+    1.23175,
+    0.00767
    ],
-   "radius": 0.07603,
+   "radius": 0.08181,
    "min": [
-    -0.19019,
-    1.16197,
-    -0.04719
+    -0.19241,
+    1.16258,
+    -0.06371
    ],
    "max": [
-    -0.14955,
+    -0.13864,
     1.30091,
-    0.05315
+    0.07906
    ],
-   "triangles": 1312
+   "triangles": 1963
   },
   {
    "id": "short_head_of_biceps_brachii_l",
@@ -4078,7 +4078,7 @@
     1.30363,
     0.06135
    ],
-   "triangles": 3787
+   "triangles": 3469
   },
   {
    "id": "short_head_of_biceps_brachii_r",
@@ -4094,20 +4094,20 @@
    "center": [
     -0.213,
     1.21582,
-    0.01142
+    0.01143
    ],
    "radius": 0.1024,
    "min": [
     -0.26582,
     1.12783,
-    -0.04094
+    -0.04092
    ],
    "max": [
     -0.16018,
     1.30381,
     0.06378
    ],
-   "triangles": 3938
+   "triangles": 3620
   },
   {
    "id": "short_head_of_biceps_femoris_l",
@@ -4121,22 +4121,22 @@
    "exposure": 1.0,
    "function": "Flexes the knee and turns the bent knee out; the only hamstring that does not cross the hip",
    "center": [
-    0.22948,
-    0.51303,
-    -0.00507
+    0.22141,
+    0.54029,
+    -0.00737
    ],
-   "radius": 0.09394,
+   "radius": 0.09515,
    "min": [
     0.20546,
-    0.42251,
+    0.44747,
     -0.03444
    ],
    "max": [
-    0.25351,
-    0.60354,
-    0.02429
+    0.23735,
+    0.63311,
+    0.01969
    ],
-   "triangles": 1069
+   "triangles": 1078
   },
   {
    "id": "short_head_of_biceps_femoris_r",
@@ -4150,22 +4150,22 @@
    "exposure": 1.0,
    "function": "Flexes the knee and turns the bent knee out; the only hamstring that does not cross the hip",
    "center": [
-    -0.22757,
-    0.51498,
-    -0.00502
+    -0.21965,
+    0.53993,
+    -0.00734
    ],
-   "radius": 0.09376,
+   "radius": 0.09424,
    "min": [
-    -0.25129,
-    0.42546,
+    -0.23544,
+    0.44784,
     -0.03373
    ],
    "max": [
     -0.20385,
-    0.6045,
-    0.02368
+    0.63201,
+    0.01905
    ],
-   "triangles": 1030
+   "triangles": 982
   },
   {
    "id": "soleus_muscle_l",
@@ -4237,22 +4237,22 @@
    "exposure": 1.0,
    "function": "Extends the head and neck; turns and tilts the head to the same side",
    "center": [
-    0.05389,
-    1.52893,
+    0.05212,
+    1.5309,
     -0.03168
    ],
-   "radius": 0.03102,
+   "radius": 0.0279,
    "min": [
     0.03821,
-    1.50313,
+    1.50706,
     -0.05227
    ],
    "max": [
-    0.06957,
+    0.06602,
     1.55474,
     -0.01109
    ],
-   "triangles": 379
+   "triangles": 375
   },
   {
    "id": "splenius_capitis_muscle_r",
@@ -4266,14 +4266,14 @@
    "exposure": 1.0,
    "function": "Extends the head and neck; turns and tilts the head to the same side",
    "center": [
-    -0.05154,
-    1.52875,
+    -0.04973,
+    1.53089,
     -0.03112
    ],
-   "radius": 0.03243,
+   "radius": 0.02894,
    "min": [
-    -0.06809,
-    1.50177,
+    -0.06447,
+    1.50605,
     -0.0519
    ],
    "max": [
@@ -4281,7 +4281,7 @@
     1.55573,
     -0.01035
    ],
-   "triangles": 380
+   "triangles": 386
   },
   {
    "id": "sternocleidomastoid_muscle_l",
@@ -4310,7 +4310,7 @@
     1.50464,
     0.07543
    ],
-   "triangles": 1070
+   "triangles": 1056
   },
   {
    "id": "sternocleidomastoid_muscle_r",
@@ -4339,7 +4339,7 @@
     1.50568,
     0.075
    ],
-   "triangles": 1173
+   "triangles": 1157
   },
   {
    "id": "sternocostal_head_of_pectoralis_major_muscle_l",
@@ -4353,22 +4353,22 @@
    "exposure": 1.0,
    "function": "Draws the arm across the body and down to the side, and turns it in: pressing, flyes, dips",
    "center": [
-    0.10024,
+    0.09611,
     1.31605,
     0.09976
    ],
-   "radius": 0.12973,
+   "radius": 0.12704,
    "min": [
     -0.00202,
     1.22128,
     0.02891
    ],
    "max": [
-    0.20249,
+    0.19424,
     1.41083,
     0.17062
    ],
-   "triangles": 5285
+   "triangles": 5186
   },
   {
    "id": "sternocostal_head_of_pectoralis_major_muscle_r",
@@ -4382,14 +4382,14 @@
    "exposure": 1.0,
    "function": "Draws the arm across the body and down to the side, and turns it in: pressing, flyes, dips",
    "center": [
-    -0.09739,
-    1.31548,
+    -0.09616,
+    1.31608,
     0.09989
    ],
-   "radius": 0.1288,
+   "radius": 0.12756,
    "min": [
-    -0.19744,
-    1.21859,
+    -0.19498,
+    1.21979,
     0.02886
    ],
    "max": [
@@ -4397,7 +4397,7 @@
     1.41237,
     0.17091
    ],
-   "triangles": 5385
+   "triangles": 5288
   },
   {
    "id": "sternohyoid_muscle_l",
@@ -4411,13 +4411,13 @@
    "exposure": 1.0,
    "function": "Lowers the hyoid after swallowing",
    "center": [
-    0.01421,
+    0.0104,
     1.45499,
     0.07708
    ],
-   "radius": 0.04579,
+   "radius": 0.0452,
    "min": [
-    -0.00407,
+    -0.01169,
     1.41796,
     0.04961
    ],
@@ -4426,7 +4426,7 @@
     1.49203,
     0.10455
    ],
-   "triangles": 775
+   "triangles": 767
   },
   {
    "id": "sternohyoid_muscle_r",
@@ -4440,22 +4440,22 @@
    "exposure": 1.0,
    "function": "Lowers the hyoid after swallowing",
    "center": [
-    -0.01221,
+    -0.00888,
     1.45506,
     0.07675
    ],
-   "radius": 0.04579,
+   "radius": 0.04516,
    "min": [
     -0.03078,
     1.41796,
     0.04947
    ],
    "max": [
-    0.00637,
+    0.01303,
     1.49216,
     0.10403
    ],
-   "triangles": 816
+   "triangles": 824
   },
   {
    "id": "superficial_head_of_flexor_pollicis_brevis_l",
@@ -4528,10 +4528,10 @@
    "function": "Turns the palm down (pronation), most against resistance or at speed; helps bend the elbow",
    "center": [
     0.28509,
-    1.08847,
+    1.10112,
     0.0234
    ],
-   "radius": 0.06366,
+   "radius": 0.07027,
    "min": [
     0.24302,
     1.04541,
@@ -4539,10 +4539,10 @@
    ],
    "max": [
     0.32717,
-    1.13153,
+    1.15684,
     0.06914
    ],
-   "triangles": 1535
+   "triangles": 1718
   },
   {
    "id": "superficial_head_of_pronator_teres_r",
@@ -4557,10 +4557,10 @@
    "function": "Turns the palm down (pronation), most against resistance or at speed; helps bend the elbow",
    "center": [
     -0.28308,
-    1.08959,
+    1.10192,
     0.02335
    ],
-   "radius": 0.06505,
+   "radius": 0.07093,
    "min": [
     -0.32608,
     1.04708,
@@ -4568,10 +4568,10 @@
    ],
    "max": [
     -0.24009,
-    1.13209,
+    1.15676,
     0.06982
    ],
-   "triangles": 1607
+   "triangles": 1790
   },
   {
    "id": "tensor_fasciae_latae_l",
@@ -4585,22 +4585,22 @@
    "exposure": 1.0,
    "function": "Flexes, abducts and internally rotates the hip; tenses the IT tract",
    "center": [
-    0.16605,
-    0.90012,
-    0.1012
+    0.16011,
+    0.91579,
+    0.10376
    ],
-   "radius": 0.09433,
+   "radius": 0.1109,
    "min": [
-    0.11548,
+    0.10361,
     0.82348,
     0.06215
    ],
    "max": [
     0.21661,
-    0.97676,
-    0.14026
+    1.0081,
+    0.14538
    ],
-   "triangles": 1550
+   "triangles": 2313
   },
   {
    "id": "tensor_fasciae_latae_r",
@@ -4614,22 +4614,22 @@
    "exposure": 1.0,
    "function": "Flexes, abducts and internally rotates the hip; tenses the IT tract",
    "center": [
-    -0.16424,
-    0.89882,
-    0.10223
+    -0.15757,
+    0.91477,
+    0.10426
    ],
-   "radius": 0.09558,
+   "radius": 0.11261,
    "min": [
     -0.2153,
     0.82146,
     0.06256
    ],
    "max": [
-    -0.11318,
-    0.97617,
-    0.14191
+    -0.09984,
+    1.00808,
+    0.14596
    ],
-   "triangles": 1515
+   "triangles": 2304
   },
   {
    "id": "teres_major_muscle_l",
@@ -4643,22 +4643,22 @@
    "exposure": 1.0,
    "function": "Pulls the arm down and back and turns it in, with the latissimus",
    "center": [
-    0.13796,
-    1.27018,
-    -0.14778
+    0.13402,
+    1.26942,
+    -0.14823
    ],
-   "radius": 0.04264,
+   "radius": 0.04656,
    "min": [
-    0.09804,
-    1.25164,
+    0.09015,
+    1.25012,
     -0.16195
    ],
    "max": [
     0.17788,
     1.28873,
-    -0.13361
+    -0.13452
    ],
-   "triangles": 481
+   "triangles": 637
   },
   {
    "id": "teres_major_muscle_r",
@@ -4672,22 +4672,22 @@
    "exposure": 1.0,
    "function": "Pulls the arm down and back and turns it in, with the latissimus",
    "center": [
-    -0.13592,
-    1.27026,
-    -0.14999
+    -0.13246,
+    1.2695,
+    -0.14742
    ],
-   "radius": 0.04243,
+   "radius": 0.04572,
    "min": [
     -0.17565,
-    1.25166,
+    1.25015,
     -0.1617
    ],
    "max": [
-    -0.0962,
+    -0.08927,
     1.28886,
-    -0.13828
+    -0.13314
    ],
-   "triangles": 508
+   "triangles": 677
   },
   {
    "id": "teres_minor_muscle_l",
@@ -4701,22 +4701,22 @@
    "exposure": 1.0,
    "function": "Turns the arm out with the infraspinatus and steadies the humeral head (rotator cuff)",
    "center": [
-    0.16144,
-    1.29747,
-    -0.15115
+    0.16322,
+    1.3021,
+    -0.14748
    ],
-   "radius": 0.02861,
+   "radius": 0.03519,
    "min": [
     0.13811,
     1.28194,
     -0.16191
    ],
    "max": [
-    0.18477,
-    1.31299,
-    -0.14039
+    0.18832,
+    1.32225,
+    -0.13305
    ],
-   "triangles": 183
+   "triangles": 200
   },
   {
    "id": "teres_minor_muscle_r",
@@ -4730,22 +4730,22 @@
    "exposure": 1.0,
    "function": "Turns the arm out with the infraspinatus and steadies the humeral head (rotator cuff)",
    "center": [
-    -0.15993,
-    1.29769,
-    -0.14961
+    -0.16134,
+    1.30159,
+    -0.14726
    ],
-   "radius": 0.03091,
+   "radius": 0.0355,
    "min": [
-    -0.18479,
+    -0.1876,
     1.2813,
     -0.16154
    ],
    "max": [
     -0.13508,
-    1.31408,
-    -0.13769
+    1.32188,
+    -0.13297
    ],
-   "triangles": 209
+   "triangles": 236
   },
   {
    "id": "tibialis_anterior_muscle_l",
@@ -4760,10 +4760,10 @@
    "function": "Dorsiflexes and inverts the foot",
    "center": [
     0.22309,
-    0.26882,
+    0.27136,
     0.0289
    ],
-   "radius": 0.15318,
+   "radius": 0.15634,
    "min": [
     0.19347,
     0.11821,
@@ -4771,10 +4771,10 @@
    ],
    "max": [
     0.25271,
-    0.41942,
+    0.42451,
     0.05796
    ],
-   "triangles": 2026
+   "triangles": 2048
   },
   {
    "id": "tibialis_anterior_muscle_r",
@@ -4789,10 +4789,10 @@
    "function": "Dorsiflexes and inverts the foot",
    "center": [
     -0.221,
-    0.27129,
+    0.27228,
     0.02815
    ],
-   "radius": 0.15195,
+   "radius": 0.15592,
    "min": [
     -0.25163,
     0.12004,
@@ -4800,10 +4800,10 @@
    ],
    "max": [
     -0.19036,
-    0.42254,
+    0.42451,
     0.05766
    ],
-   "triangles": 1965
+   "triangles": 1987
   },
   {
    "id": "transverse_part_of_trapezius_muscle_l",
@@ -4817,22 +4817,22 @@
    "exposure": 1.0,
    "function": "Pulls the shoulder blades together (retraction)",
    "center": [
-    0.08121,
+    0.07853,
     1.41601,
     -0.12366
    ],
-   "radius": 0.0951,
+   "radius": 0.09969,
    "min": [
-    -0.00352,
+    -0.0119,
     1.3728,
     -0.15583
    ],
    "max": [
-    0.16594,
+    0.16896,
     1.45922,
     -0.0915
    ],
-   "triangles": 2394
+   "triangles": 2419
   },
   {
    "id": "transverse_part_of_trapezius_muscle_r",
@@ -4846,22 +4846,22 @@
    "exposure": 1.0,
    "function": "Pulls the shoulder blades together (retraction)",
    "center": [
-    -0.07875,
+    -0.07612,
     1.41459,
     -0.12362
    ],
-   "radius": 0.09694,
+   "radius": 0.10204,
    "min": [
-    -0.16381,
+    -0.16758,
     1.37118,
     -0.15544
    ],
    "max": [
-    0.00631,
+    0.01534,
     1.458,
     -0.0918
    ],
-   "triangles": 2388
+   "triangles": 2427
   },
   {
    "id": "ulnar_head_of_flexor_carpi_ulnaris_l",
@@ -4876,21 +4876,21 @@
    "function": "Flexes and ulnar-deviates the wrist with the humeral head",
    "center": [
     0.26572,
-    1.04172,
-    -0.04074
+    1.03911,
+    -0.04038
    ],
-   "radius": 0.08743,
+   "radius": 0.08509,
    "min": [
     0.24549,
     0.96436,
-    -0.08161
+    -0.08088
    ],
    "max": [
     0.28596,
-    1.11908,
+    1.11387,
     0.00012
    ],
-   "triangles": 1007
+   "triangles": 1030
   },
   {
    "id": "ulnar_head_of_flexor_carpi_ulnaris_r",
@@ -4905,10 +4905,10 @@
    "function": "Flexes and ulnar-deviates the wrist with the humeral head",
    "center": [
     -0.26301,
-    1.04062,
+    1.03935,
     -0.04069
    ],
-   "radius": 0.08501,
+   "radius": 0.0845,
    "min": [
     -0.2837,
     0.96596,
@@ -4916,10 +4916,10 @@
    ],
    "max": [
     -0.24232,
-    1.11528,
+    1.11275,
     0.00028
    ],
-   "triangles": 934
+   "triangles": 955
   },
   {
    "id": "vastus_lateralis_muscle_l",
@@ -4935,20 +4935,20 @@
    "center": [
     0.20425,
     0.61932,
-    0.03735
+    0.04158
    ],
-   "radius": 0.22134,
+   "radius": 0.22081,
    "min": [
     0.16301,
     0.4,
-    -0.04349
+    -0.03504
    ],
    "max": [
     0.2455,
     0.83864,
     0.1182
    ],
-   "triangles": 8792
+   "triangles": 8097
   },
   {
    "id": "vastus_lateralis_muscle_r",
@@ -4964,20 +4964,20 @@
    "center": [
     -0.2013,
     0.62051,
-    0.0373
+    0.04205
    ],
-   "radius": 0.22371,
+   "radius": 0.22301,
    "min": [
     -0.24258,
     0.39966,
-    -0.04447
+    -0.03499
    ],
    "max": [
     -0.16002,
     0.84136,
     0.11908
    ],
-   "triangles": 8543
+   "triangles": 7927
   },
   {
    "id": "vastus_medialis_muscle_l",
