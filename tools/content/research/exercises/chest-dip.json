@@ -1,0 +1,457 @@
+{
+ "exercise_id": "chest-dip",
+ "name": "Chest Dip",
+ "in_library": true,
+ "variant_notes": "Bodyweight bar dip on a V-shaped bar, self-selected technique (McKenzie 2022, 2022b). No study compared a deliberate forward-lean \"chest\" dip with an upright \"triceps\" dip; ring and bench dips are covered as variations.",
+ "rom": [
+  {
+   "joint": "shoulder",
+   "motion": "extension",
+   "from_deg": 3,
+   "to_deg": 68,
+   "evidence": "measured",
+   "source": "mckenzie-2022b",
+   "note": "Start to bottom, non-fatigued (Table 1); about 76% of each lifter's maximal passive shoulder extension."
+  },
+  {
+   "joint": "elbow",
+   "motion": "flexion",
+   "from_deg": 18,
+   "to_deg": 115,
+   "evidence": "measured",
+   "source": "mckenzie-2022b",
+   "note": "Start to bottom (Table 1)."
+  },
+  {
+   "joint": "shoulder",
+   "motion": "abduction",
+   "from_deg": 12,
+   "to_deg": 31,
+   "evidence": "measured",
+   "source": "mckenzie-2022b",
+   "note": "Peak abduction about 11% of the repetition before the bottom."
+  },
+  {
+   "joint": "trunk",
+   "motion": "anterior thoracic lean",
+   "from_deg": 18,
+   "to_deg": 37,
+   "evidence": "measured",
+   "source": "mckenzie-2022b",
+   "note": "Lean relative to vertical, start to peak."
+  },
+  {
+   "joint": "shoulder",
+   "motion": "external rotation",
+   "from_deg": -42,
+   "to_deg": 9,
+   "evidence": "measured",
+   "source": "mckenzie-2022b",
+   "note": "From internal rotation at the top to slight external rotation at the bottom."
+  }
+ ],
+ "phases": [
+  {
+   "id": "top",
+   "label": "Lockout",
+   "range": "elbows near straight (~18° flexion), shoulder near neutral",
+   "description": "Body supported on straight arms; scapulae depressed."
+  },
+  {
+   "id": "mid",
+   "label": "Mid-range",
+   "range": "elbow ~30-90° flexion",
+   "description": "Lowering and pressing through the middle of the range."
+  },
+  {
+   "id": "bottom",
+   "label": "Bottom",
+   "range": "elbow ~115° flexion, shoulder extension ~68°",
+   "description": "Deepest point, reached at about 53% of the repetition; pec and front delt at their longest."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "pectoralis major (sternocostal)",
+   "target": "pec_mid",
+   "role": "primary",
+   "action": "shoulder flexion and adduction from an extended position",
+   "how": "Lifts the body out of the stretched bottom; peaks away from the bottom itself.",
+   "by_phase": {
+    "top": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null,
+     "note": "Arms near the body; less shoulder flexion torque."
+    },
+    "mid": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "bottom": {
+     "level": "moderate",
+     "value": 64.8,
+     "unit": "% of task peak",
+     "evidence": "measured",
+     "source": "mckenzie-2022b",
+     "note": "At the point of maximal shoulder extension; rose to 105.7% when fatigued."
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "mckenzie-2022",
+    "note": "Higher peak on the bar dip than the bench dip; highest on rings."
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "triceps brachii",
+   "target": "triceps_long",
+   "role": "primary",
+   "action": "elbow extension (long head also extends the shoulder)",
+   "how": "Straightens the elbows; the highest relative activation at the bottom of the nine muscles.",
+   "by_phase": {
+    "top": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null,
+     "note": "Elbow extension near lockout."
+    },
+    "mid": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "bottom": {
+     "level": "high",
+     "value": 79.5,
+     "unit": "% of task peak",
+     "evidence": "measured",
+     "source": "mckenzie-2022b"
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 1.04,
+    "unit": "mV peak",
+    "evidence": "measured",
+    "source": "mckenzie-2022",
+    "note": "Bar dip peak 1.04 mV vs 0.83 mV bench dip and 1.05 mV ring dip."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "anterior deltoid",
+   "target": "delt_front",
+   "role": "primary",
+   "action": "shoulder flexion",
+   "how": "Works with the pec to bring the arm forward out of the bottom.",
+   "by_phase": {
+    "top": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "mid": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "bottom": {
+     "level": "moderate",
+     "value": 66.0,
+     "unit": "% of task peak",
+     "evidence": "measured",
+     "source": "mckenzie-2022b"
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "mckenzie-2022",
+    "note": "Higher on bar than bench dip."
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "latissimus dorsi",
+   "target": "lats",
+   "role": "stabilizer",
+   "action": "shoulder depression and adduction",
+   "how": "Holds the shoulder down and the arms close to the body.",
+   "by_phase": {
+    "top": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "bottom": {
+     "level": "moderate",
+     "value": 67.9,
+     "unit": "% of task peak",
+     "evidence": "measured",
+     "source": "mckenzie-2022b"
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "mckenzie-2022",
+    "note": "Higher on rings than bars."
+   },
+   "rank": null
+  },
+  {
+   "muscle": "serratus anterior",
+   "target": "serratus",
+   "role": "stabilizer",
+   "action": "scapular upward rotation / protraction",
+   "how": "Controls the scapula; activity at the bottom more than doubled with fatigue.",
+   "by_phase": {
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "bottom": {
+     "level": "moderate",
+     "value": 65.3,
+     "unit": "% of task peak",
+     "evidence": "measured",
+     "source": "mckenzie-2022b",
+     "note": "145% when fatigued."
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "mckenzie-2022"
+   },
+   "rank": null
+  },
+  {
+   "muscle": "lower trapezius",
+   "target": "traps_lower",
+   "role": "stabilizer",
+   "action": "scapular depression",
+   "how": "Keeps the shoulders down; similar across dip types.",
+   "by_phase": {
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "bottom": {
+     "level": "high",
+     "value": 77.4,
+     "unit": "% of task peak",
+     "evidence": "measured",
+     "source": "mckenzie-2022b"
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "mckenzie-2022",
+    "note": "No difference between bench, bar and ring dips."
+   },
+   "rank": null
+  },
+  {
+   "muscle": "upper trapezius",
+   "target": "traps_upper",
+   "role": "stabilizer",
+   "action": "scapular elevation / upward rotation",
+   "how": "Steadies the shoulder girdle.",
+   "by_phase": {
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "bottom": {
+     "level": "moderate",
+     "value": 74.8,
+     "unit": "% of task peak",
+     "evidence": "measured",
+     "source": "mckenzie-2022b"
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "mckenzie-2022"
+   },
+   "rank": null
+  },
+  {
+   "muscle": "infraspinatus",
+   "target": "rotator_cuff",
+   "role": "stabilizer",
+   "action": "humeral head control / external rotation",
+   "how": "Centres the humeral head; did not rise from bench to bar dip.",
+   "by_phase": {
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "bottom": {
+     "level": "moderate",
+     "value": 67.9,
+     "unit": "% of task peak",
+     "evidence": "measured",
+     "source": "mckenzie-2022b"
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "mckenzie-2022"
+   },
+   "rank": null
+  },
+  {
+   "muscle": "biceps brachii",
+   "target": "biceps",
+   "role": "stabilizer",
+   "action": "anterior shoulder / elbow stabilisation",
+   "how": "Low-level co-contraction; higher on rings.",
+   "by_phase": {
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "bottom": {
+     "level": "moderate",
+     "value": 69.0,
+     "unit": "% of task peak",
+     "evidence": "measured",
+     "source": "mckenzie-2022b"
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "mckenzie-2022"
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "At the bottom of a bar dip the shoulder reaches ~68° of extension (about three-quarters of passive range) and the elbow ~115° of flexion [mckenzie-2022b].",
+  "All nine muscles were below their own peak at the deepest point (65-80%); triceps was closest to its peak [mckenzie-2022b].",
+  "The bar dip activates pec, front delt, triceps, serratus and lats more than the bench dip; rings add more pec, lat and biceps activity [mckenzie-2022].",
+  "The bench dip pushes the shoulder further into extension (~101% of passive range) than the bar dip (~88%) [mckenzie-2022].",
+  "Near failure, pec and serratus activity at the bottom rose sharply while joint angles did not change [mckenzie-2022b]."
+ ],
+ "variations": [
+  {
+   "change": "bench dip (feet on floor)",
+   "effect": "Less load; lower pec, delt, triceps; more shoulder extension",
+   "source": "mckenzie-2022"
+  },
+  {
+   "change": "ring dip",
+   "effect": "Higher pec, lat and biceps peaks than bar dip; less shoulder extension",
+   "source": "mckenzie-2022"
+  },
+  {
+   "change": "training to fatigue",
+   "effect": "Pec, triceps and scapular stabiliser activity rises; ROM unchanged",
+   "source": "mckenzie-2022b"
+  }
+ ],
+ "studies": [
+  "mckenzie-2022",
+  "mckenzie-2022b"
+ ],
+ "confidence": "moderate",
+ "gaps": "No %MVIC values or cross-muscle ranking; amplitudes are in mV or % of task peak. No study of forward lean vs upright, grip width or added load. No force-share or sticking-region data. Both studies come from one lab."
+}

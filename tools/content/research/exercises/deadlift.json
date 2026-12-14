@@ -1,0 +1,543 @@
+{
+ "exercise_id": "deadlift",
+ "name": "Conventional Deadlift",
+ "in_library": true,
+ "variant_notes": "Conventional barbell deadlift. Phase EMG from Hanen 2025 (30 experienced men, 85% 1RM) is normalised to each muscle's peak during the task, so values compare phases within a muscle, not muscles with each other. Knee-angle patterns from Escamilla 2002 (12RM, football players).",
+ "rom": [
+  {
+   "joint": "hip",
+   "motion": "extension",
+   "from_deg": 88,
+   "to_deg": 0,
+   "evidence": "measured",
+   "source": "hanen-2025",
+   "note": "38.3 deg from lift-off to knee passing + 49.4 deg from knee to lockout = ~88 deg of hip extension."
+  },
+  {
+   "joint": "knee",
+   "motion": "extension",
+   "from_deg": 53,
+   "to_deg": 0,
+   "evidence": "measured",
+   "source": "hanen-2025",
+   "note": "33.4 deg lift-off to knee, 19.4 deg knee to lockout (~53 deg in total)."
+  },
+  {
+   "joint": "ankle",
+   "motion": "plantar flexion",
+   "from_deg": 13,
+   "to_deg": 0,
+   "evidence": "measured",
+   "source": "hanen-2025",
+   "note": "12.8 deg in phase 1, 5.2 deg in phase 2 (ranges, not absolute angles)."
+  }
+ ],
+ "phases": [
+  {
+   "id": "bottom",
+   "label": "Lift-off (floor to below knee)",
+   "range": "bar leaves the floor; knee ~90-60 deg (Escamilla intervals), first part of Hanen phase 1",
+   "description": "Quads, adductors, glute max and spinal erectors break the bar from the floor; the hip extension moment is at its peak."
+  },
+  {
+   "id": "mid",
+   "label": "Knee passage (sticking region)",
+   "range": "bar just below to just above the knee; thigh ~60 deg to the ground at the sticking point",
+   "description": "Knee extension moment fades and reverses; hip extensors carry the bar past the knees."
+  },
+  {
+   "id": "top",
+   "label": "Lockout (above knee to standing)",
+   "range": "knee to lockout (Hanen phase 2); knee ~30-0 deg",
+   "description": "Hamstrings, glutes and erectors finish hip extension; upper traps hold the shoulders; quads and adductors drop."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "gluteus maximus",
+   "target": "glute_max",
+   "role": "primary",
+   "action": "hip extension",
+   "how": "Drives hip extension through the whole pull; slightly higher when the knees are more bent.",
+   "by_phase": {
+    "bottom": {
+     "level": "high",
+     "value": 79.1,
+     "unit": "% of task peak",
+     "evidence": "measured",
+     "source": "hanen-2025",
+     "note": "Phase 1 (lift-off to knee); higher in more knee-flexed intervals (Escamilla 2002)."
+    },
+    "mid": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "top": {
+     "level": "high",
+     "value": 77.2,
+     "unit": "% of task peak",
+     "evidence": "measured",
+     "source": "hanen-2025",
+     "note": "Phase 2 (knee to lockout)."
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "hanen-2025",
+    "note": "Hip extension moment 303 Nm in phase 1 vs 219 Nm in phase 2 (largest joint moment of the lift)."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "hamstrings (biceps femoris, semitendinosus)",
+   "target": "hamstrings",
+   "role": "primary",
+   "action": "hip extension",
+   "how": "Active throughout and highest in the less knee-flexed (upper) part of the pull; semitendinosus exceeds biceps femoris.",
+   "by_phase": {
+    "bottom": {
+     "level": "high",
+     "value": 78.0,
+     "unit": "% of task peak",
+     "evidence": "measured",
+     "source": "hanen-2025",
+     "note": "Biceps femoris; lower at greater knee flexion (Escamilla 2002)."
+    },
+    "mid": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "top": {
+     "level": "high",
+     "value": 77.6,
+     "unit": "% of task peak",
+     "evidence": "measured",
+     "source": "hanen-2025",
+     "note": "Biceps femoris; higher in lower knee-flexion intervals (Escamilla 2002)."
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "martin-fuentes-2020",
+    "note": "Review: semitendinosus slightly more active than biceps femoris across deadlift studies."
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "erector spinae (lumbar and thoracic)",
+   "target": "erectors",
+   "role": "primary",
+   "action": "isometric spinal extension",
+   "how": "Holds the spine rigid under the full load from floor to lockout.",
+   "by_phase": {
+    "bottom": {
+     "level": "high",
+     "value": 77.2,
+     "unit": "% of task peak",
+     "evidence": "measured",
+     "source": "hanen-2025",
+     "note": "Lumbar; thoracic 78.6. Paraspinal EMG greater in higher knee-flexion intervals (Escamilla 2002)."
+    },
+    "mid": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "top": {
+     "level": "high",
+     "value": 76.5,
+     "unit": "% of task peak",
+     "evidence": "measured",
+     "source": "hanen-2025",
+     "note": "Lumbar; thoracic 74.8."
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "martin-fuentes-2020",
+    "note": "Review: erector spinae and quadriceps show greater activation than glute max and biceps femoris in deadlift studies."
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "vastus lateralis / medialis",
+   "target": "vasti",
+   "role": "secondary",
+   "action": "knee extension",
+   "how": "Breaks the bar from the floor, then fades as the knee moment reverses above the knee.",
+   "by_phase": {
+    "bottom": {
+     "level": "moderate",
+     "value": 55.5,
+     "unit": "% of task peak",
+     "evidence": "measured",
+     "source": "hanen-2025",
+     "note": "Phase 1; quads greater in higher knee-flexion intervals (Escamilla 2002)."
+    },
+    "mid": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "top": {
+     "level": "moderate",
+     "value": 49.1,
+     "unit": "% of task peak",
+     "evidence": "measured",
+     "source": "hanen-2025",
+     "note": "Knee moment turns into a flexion moment (-59 Nm) in phase 2."
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "escamilla-2002",
+    "note": "Vasti higher in sumo than conventional."
+   },
+   "rank": 4
+  },
+  {
+   "muscle": "adductors (adductor magnus/longus)",
+   "target": "adductors",
+   "role": "secondary",
+   "action": "hip extension and adduction",
+   "how": "Strong off the floor, then drops by a third above the knee.",
+   "by_phase": {
+    "bottom": {
+     "level": "high",
+     "value": 77.5,
+     "unit": "% of task peak",
+     "evidence": "measured",
+     "source": "hanen-2025"
+    },
+    "mid": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "top": {
+     "level": "moderate",
+     "value": 50.8,
+     "unit": "% of task peak",
+     "evidence": "measured",
+     "source": "hanen-2025"
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "escamilla-2002",
+    "note": "Hip adductor EMG greater at higher knee flexion."
+   },
+   "rank": 5
+  },
+  {
+   "muscle": "gluteus medius",
+   "target": "glute_med",
+   "role": "stabilizer",
+   "action": "hip abduction / pelvic stability",
+   "how": "Stabilises the pelvis; rises slightly toward lockout.",
+   "by_phase": {
+    "bottom": {
+     "level": "high",
+     "value": 74.6,
+     "unit": "% of task peak",
+     "evidence": "measured",
+     "source": "hanen-2025"
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": "high",
+     "value": 80.4,
+     "unit": "% of task peak",
+     "evidence": "measured",
+     "source": "hanen-2025"
+    }
+   },
+   "overall": {
+    "level": null,
+    "value": null,
+    "unit": null,
+    "evidence": "none",
+    "source": null
+   },
+   "rank": null
+  },
+  {
+   "muscle": "gastrocnemius",
+   "target": "gastrocnemius",
+   "role": "stabilizer",
+   "action": "knee flexion / ankle plantar flexion",
+   "how": "Co-contracts; higher later in the pull and in conventional than sumo.",
+   "by_phase": {
+    "bottom": {
+     "level": "high",
+     "value": 73.8,
+     "unit": "% of task peak",
+     "evidence": "measured",
+     "source": "hanen-2025",
+     "note": "Lateral gastrocnemius"
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": "moderate",
+     "value": 67.1,
+     "unit": "% of task peak",
+     "evidence": "measured",
+     "source": "hanen-2025"
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "escamilla-2002"
+   },
+   "rank": null
+  },
+  {
+   "muscle": "upper and middle trapezius",
+   "target": "traps_upper",
+   "role": "stabilizer",
+   "action": "scapular elevation (upper) / retraction (middle)",
+   "how": "Hold the shoulder girdle under the bar; upper traps more active near lockout, middle traps earlier.",
+   "by_phase": {
+    "bottom": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "escamilla-2002",
+     "note": "Middle trapezius greater at higher knee flexion."
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "escamilla-2002",
+     "note": "Upper trapezius greater at lower knee flexion."
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": null
+  },
+  {
+   "muscle": "latissimus dorsi",
+   "target": "lats",
+   "role": "stabilizer",
+   "action": "shoulder extension (keeps the bar close)",
+   "how": "Keeps the bar against the legs; no deadlift EMG values found.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": null
+  },
+  {
+   "muscle": "forearm flexors (grip)",
+   "target": "forearm_flexors",
+   "role": "stabilizer",
+   "action": "finger flexion (isometric grip)",
+   "how": "Hold the bar for the whole lift; not measured.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null,
+    "note": "Grip often limits deadlift loads (coaching knowledge)."
+   },
+   "rank": null
+  },
+  {
+   "muscle": "rectus abdominis",
+   "target": "rectus_abdominis",
+   "role": "stabilizer",
+   "action": "trunk bracing",
+   "how": "Low; a lifting belt raised rectus abdominis EMG and lowered external oblique EMG.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "escamilla-2002"
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": {
+  "where": "Around knee height; thigh ~60 deg to the ground (SD ~3 deg) in competitive powerlifters [kompf-2017]",
+  "why": "Above the knee the knee extensor moment reverses into a flexion moment and the hip extensors must finish the lift alone; the hip extension moment is already lower in phase 2 than at lift-off [hanen-2025]. Quad and adductor EMG drop in the same region [escamilla-2002].",
+  "source": "kompf-2017"
+ },
+ "takeaways": [
+  "The hip extension moment (303 Nm) dwarfs the knee moment (53 Nm) off the floor, and above the knee the knee moment becomes flexor [hanen-2025].",
+  "Quads, adductors, glute max and erectors are higher in the more knee-bent part of the pull; hamstrings, gastrocnemius and upper traps are higher near lockout [escamilla-2002].",
+  "Across studies, erector spinae and quadriceps EMG exceed glute max and biceps femoris EMG, and semitendinosus exceeds biceps femoris [martin-fuentes-2020].",
+  "Conventional pulls give more hamstring (biceps femoris) EMG and hip-extension moment than sumo; sumo gives more vastus lateralis off the floor [hanen-2025].",
+  "Conventional deadlifts used more rectus femoris and glute max EMG than RDLs at the same load [lee-2018].",
+  "A hex bar raises quad EMG; a straight bar raises biceps femoris (concentric) and erector (eccentric) EMG, with similar 1RM [camara-2016]."
+ ],
+ "variations": [
+  {
+   "change": "sumo vs conventional",
+   "effect": "Sumo: more vastus lateralis and frontal/transverse hip and knee moments; conventional: more biceps femoris, hip-extension moment and thoracic erector EMG",
+   "source": "hanen-2025"
+  },
+  {
+   "change": "hexagonal bar",
+   "effect": "More vastus lateralis; less biceps femoris and erector EMG; same 1RM",
+   "source": "camara-2016"
+  },
+  {
+   "change": "elastic bands added (variable resistance)",
+   "effect": "Little change in EMG; erector spinae slightly higher with heavy band contribution",
+   "source": "andersen-2019"
+  },
+  {
+   "change": "lifting belt",
+   "effect": "More rectus abdominis, less external oblique EMG",
+   "source": "escamilla-2002"
+  },
+  {
+   "change": "Romanian deadlift",
+   "effect": "Less rectus femoris and glute max EMG than the conventional pull at equal load",
+   "source": "lee-2018"
+  }
+ ],
+ "studies": [
+  "hanen-2025",
+  "escamilla-2002",
+  "martin-fuentes-2020",
+  "kompf-2017",
+  "lee-2018",
+  "camara-2016",
+  "andersen-2019"
+ ],
+ "confidence": "high",
+ "gaps": "No musculoskeletal force-share study for the deadlift was found in open text, so no share percentages are given. Hanen 2025 normalises to task peak, so its values cannot rank muscles against one another; Escamilla 2002 interval values are in closed full text. Lats and grip muscles have no EMG data here."
+}

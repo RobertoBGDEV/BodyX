@@ -1,0 +1,522 @@
+{
+ "exercise_id": "overhead-press",
+ "name": "Barbell Overhead Press",
+ "in_library": true,
+ "variant_notes": "Standing barbell press from the clavicles to lockout. Most EMG data come from seated presses (Coratella 2022, Paoli 2010, Gundersen 2026) or mixed implements (Saeterbakken 2013, Campos 2020); differences are noted per muscle. No study reports EMG at specific shoulder angles during a loaded barbell press, so per-phase levels below are expert/biomechanical unless marked measured.",
+ "rom": [
+  {
+   "joint": "shoulder",
+   "motion": "flexion/elevation (bar at clavicle to overhead)",
+   "from_deg": 30,
+   "to_deg": 170,
+   "evidence": "expert",
+   "source": null,
+   "note": "Typical coaching range; Ichihashi 2014 analysed 30-120 deg of flexion in a light military press and found more scapular upward rotation and posterior tilt than plain flexion."
+  },
+  {
+   "joint": "elbow",
+   "motion": "extension",
+   "from_deg": 100,
+   "to_deg": 0,
+   "evidence": "expert",
+   "source": null,
+   "note": "Elbow flexed roughly 90-110 deg with the bar on the clavicles, fully extended at lockout. Narrower grips increase shoulder and elbow ROM (Gundersen 2026, no values in abstract)."
+  },
+  {
+   "joint": "scapula",
+   "motion": "upward rotation",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "measured",
+   "source": "ichihashi-2014",
+   "note": "Greater upward rotation and posterior tilt than unloaded flexion, mainly from start to mid-range; values in closed full text."
+  }
+ ],
+ "phases": [
+  {
+   "id": "bottom",
+   "label": "Start (bottom)",
+   "range": "bar at clavicle to just above the forehead; ~0-15% of concentric bar travel (first velocity peak at 14.3%)",
+   "description": "The bar leaves the shoulders with the forearms vertical; shoulder flexion torque does almost all the work while the elbows stay bent."
+  },
+  {
+   "id": "mid",
+   "label": "Press (mid-range)",
+   "range": "~15-60% of bar travel; the sticking region (minimum velocity) sits at ~46% in loads >75% 1RM",
+   "description": "The bar passes the face and the head moves back through; this is where the bar slows most (sticking region)."
+  },
+  {
+   "id": "top",
+   "label": "Lockout (top)",
+   "range": "~60-100% of bar travel; shoulder ~120-170 deg, elbow extending to 0 deg",
+   "description": "Elbow extension finishes the rep and the scapulae rotate upward and elevate to stack the bar over the mid-foot."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "anterior deltoid",
+   "target": "delt_front",
+   "role": "primary",
+   "action": "shoulder flexion",
+   "how": "Main shoulder flexor from the first centimetre of the press; its EMG is the highest of the deltoid heads in pressing.",
+   "by_phase": {
+    "bottom": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null,
+     "note": "Largest shoulder-flexion demand while the bar is in front of the shoulder (biomechanics; no angle-resolved EMG)."
+    },
+    "mid": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "top": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null,
+     "note": "Bar stacked closer over the joint reduces the flexion moment arm."
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 33.3,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "campos-2020",
+    "note": "12 reps at 60% 1RM, exercise-specific MVIC; 63% MVIC average peak in a single-arm dumbbell press (Dicus 2018)."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "lateral (medial) deltoid",
+   "target": "delt_side",
+   "role": "primary",
+   "action": "shoulder abduction / elevation",
+   "how": "Works alongside the front delt throughout and is at least as active as it when the elbows flare or the bar goes behind the neck.",
+   "by_phase": {
+    "bottom": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null,
+     "note": "The infographic says \"low\"; no angle data exist, and overall EMG is close to the front delt."
+    },
+    "mid": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "top": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 27.9,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "campos-2020",
+    "note": "Not significantly different from the lateral raise (30.3%) in the same study."
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "triceps brachii",
+   "target": "triceps_short",
+   "role": "secondary",
+   "action": "elbow extension",
+   "how": "Quiet while the forearms are vertical, then takes over as the elbows extend toward lockout.",
+   "by_phase": {
+    "bottom": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": "evangelista-2025",
+     "note": "Link-chain model: elbow extensors contribute minimally early in the lift (model, not EMG)."
+    },
+    "mid": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "top": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": "evangelista-2025",
+     "note": "Model: elbow extensor torque becomes dominant near full extension."
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "saeterbakken-2013",
+    "note": "~39% higher triceps EMG in the standing barbell than the standing dumbbell press; ~20% lower seated vs standing barbell."
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "triceps long head",
+   "target": "triceps_long",
+   "role": "secondary",
+   "action": "elbow extension (also shoulder extension, which opposes the press)",
+   "how": "Contributes to lockout; surface studies above did not separate the heads.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null,
+     "note": "Head-specific EMG in the press not found."
+    }
+   },
+   "overall": {
+    "level": null,
+    "value": null,
+    "unit": null,
+    "evidence": "none",
+    "source": null,
+    "note": "Studies recorded \"triceps brachii\" without separating heads."
+   },
+   "rank": null
+  },
+  {
+   "muscle": "clavicular pectoralis major (upper chest)",
+   "target": "pec_upper",
+   "role": "secondary",
+   "action": "shoulder flexion",
+   "how": "Assists the front delt when the bar is pressed in front of the face; drops when pressing behind the neck.",
+   "by_phase": {
+    "bottom": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null,
+     "note": "Infographic says more at the bottom; no phase-specific data found."
+    },
+    "mid": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "top": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": 31.0,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "dicus-2018",
+    "note": "Single-arm dumbbell press, average peak; about half the anterior-deltoid value (63%). Front press > back press by ~6.5 %MVIC (Padovan 2026)."
+   },
+   "rank": 4
+  },
+  {
+   "muscle": "posterior deltoid",
+   "target": "delt_rear",
+   "role": "stabilizer",
+   "action": "shoulder horizontal abduction / external rotation (stabilises)",
+   "how": "Low in the front press, much higher behind the neck.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": 11.4,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "campos-2020",
+    "note": "About a third of the front delt; ~25% lower seated vs standing barbell (Saeterbakken 2013)."
+   },
+   "rank": 5
+  },
+  {
+   "muscle": "upper trapezius",
+   "target": "traps_upper",
+   "role": "stabilizer",
+   "action": "scapular elevation and upward rotation",
+   "how": "Elevates and upwardly rotates the scapula so the arm can reach overhead; rises toward lockout.",
+   "by_phase": {
+    "bottom": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "mid": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "top": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null,
+     "note": "Scapular upward rotation is greatest at high elevation (kinematics: Ichihashi 2014)."
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "bull-2001",
+    "note": "Surface EMG rated trapezius activity \"high to very high\" in all military-press variants (qualitative scale)."
+   },
+   "rank": 6
+  },
+  {
+   "muscle": "serratus anterior",
+   "target": "serratus",
+   "role": "stabilizer",
+   "action": "scapular upward rotation and protraction / posterior tilt",
+   "how": "Works with the trapezius to rotate the scapula upward so the arm reaches vertical without impingement.",
+   "by_phase": {
+    "bottom": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "mid": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "top": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "bull-2001",
+    "note": "Rated \"high to very high\" (qualitative); unstable bars raised serratus EMG further (Williams 2020)."
+   },
+   "rank": 7
+  },
+  {
+   "muscle": "middle / lower trapezius",
+   "target": "traps_lower",
+   "role": "stabilizer",
+   "action": "scapular upward rotation and retraction",
+   "how": "Part of the upward-rotation force couple; middle trapezius rose less than other muscles with longer ROM (Paoli 2010).",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null,
+    "note": "Paoli 2010 measured middle trapezius; lower trapezius not measured in the press."
+   },
+   "rank": null
+  },
+  {
+   "muscle": "rectus abdominis / erector spinae",
+   "target": "rectus_abdominis",
+   "role": "stabilizer",
+   "action": "trunk anti-extension / bracing",
+   "how": "Keep the ribs down and the trunk rigid in the standing press; unstable bars raised both.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "williams-2020",
+    "note": "Rectus abdominis and erector spinae EMG rose with an unstable (Earthquake) bar vs a stable bar; values not in abstract."
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": {
+  "where": "~46% of concentric bar displacement (around forehead to crown), detected only at loads >75% 1RM",
+  "why": "Velocity peaks at ~14% of the rep, falls to a minimum at ~46% and peaks again at ~89% [hernandez-belmonte-2021]. A link-chain model attributes the dip to shoulder torque falling below a critical level before elbow-extensor torque becomes effective; adding elbow torque moves the dip lower and makes it shallower [evangelista-2025].",
+  "source": "hernandez-belmonte-2021"
+ },
+ "takeaways": [
+  "Anterior and lateral deltoid are both prime movers; at 60% 1RM their EMG was similar (33% vs 28% MVIC) and far above the rear delt (11%) [campos-2020].",
+  "Every muscle is more active lifting the bar than lowering it [coratella-2022].",
+  "The standing barbell press drives the triceps harder than dumbbells (~39% more EMG), while dumbbells raise front-delt EMG ~15% [saeterbakken-2013].",
+  "Pressing in front of the face favours the front delt and upper chest; behind the neck favours rear delt, traps and triceps on the way down [padovan-2026].",
+  "Full range (to elbow lockout) raised EMG in nearly every muscle versus partial presses [paoli-2010].",
+  "The sticking region is near mid-range (~46% of bar travel), not at lockout [hernandez-belmonte-2021].",
+  "Grip width shifts load: wider grips reduce elbow net joint moments; narrower grips reduce shoulder moments and increase ROM [gundersen-2026]."
+ ],
+ "variations": [
+  {
+   "change": "dumbbells vs barbell (standing)",
+   "effect": "Front delt EMG ~15% higher with dumbbells; triceps ~39% lower; 1RM ~7% lower",
+   "source": "saeterbakken-2013"
+  },
+  {
+   "change": "seated vs standing",
+   "effect": "Seated barbell: rear delt ~25% lower and triceps ~20% lower (trend); seated dumbbells: side delt 15% lower",
+   "source": "saeterbakken-2013"
+  },
+  {
+   "change": "behind-the-neck vs front",
+   "effect": "Side and rear delt EMG higher behind the neck; pectoralis major higher in front",
+   "source": "coratella-2022"
+  },
+  {
+   "change": "barbell vs machine",
+   "effect": "Free barbell excited the deltoids more than a guided machine",
+   "source": "coratella-2022"
+  },
+  {
+   "change": "unstable bar (hanging kettlebells)",
+   "effect": "Raised serratus, rhomboids, lats, erectors and abs; more centre-of-pressure sway",
+   "source": "williams-2020"
+  },
+  {
+   "change": "partial ROM (elbow to 90 or 135 deg)",
+   "effect": "Lower EMG overall; at heavy load intermediate ROM kept side-delt activity while reducing upper traps",
+   "source": "paoli-2010"
+  },
+  {
+   "change": "kettlebell vs dumbbell (single-arm)",
+   "effect": "Front delt slightly lower with the kettlebell (57.9 vs 63.3% MVIC)",
+   "source": "dicus-2018"
+  }
+ ],
+ "studies": [
+  "campos-2020",
+  "saeterbakken-2013",
+  "coratella-2022",
+  "padovan-2026",
+  "paoli-2010",
+  "hernandez-belmonte-2021",
+  "evangelista-2025",
+  "gundersen-2026",
+  "ichihashi-2014",
+  "bull-2001",
+  "williams-2020",
+  "dicus-2018"
+ ],
+ "confidence": "moderate",
+ "gaps": "No study reports EMG at specific shoulder angles or bar heights during a loaded barbell press, so the bottom/mid/top split is biomechanical, not measured. No musculoskeletal-model force shares exist for the overhead press, so the infographic share bars (40-50% front delt etc.) have no published basis. Triceps heads, lower trapezius and serratus have only qualitative or variation-comparison data. Campos 2020 normalised to an exercise-specific MVIC, so its %MVIC values are not comparable with studies using standard MVIC tests."
+}

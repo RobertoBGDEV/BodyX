@@ -1,0 +1,445 @@
+{
+ "exercise_id": "lat-pulldown",
+ "name": "Lat Pulldown",
+ "in_library": true,
+ "variant_notes": "Front pulldown to the upper chest with a pronated grip of ~1.5x biacromial width unless noted. \"Bottom\" here means the start (arms overhead), to stay consistent with the order of the concentric phase.",
+ "rom": [
+  {
+   "joint": "shoulder",
+   "motion": "adduction / extension from overhead",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "From ~160-170 deg elevation to the arm beside the torso; not measured."
+  },
+  {
+   "joint": "elbow",
+   "motion": "flexion",
+   "from_deg": 0,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Not measured in the studies found."
+  }
+ ],
+ "phases": [
+  {
+   "id": "bottom",
+   "label": "Stretch (arms overhead)",
+   "range": "arms extended overhead, scapulae elevated",
+   "description": "Lats at their longest; the scapulae depress first."
+  },
+  {
+   "id": "mid",
+   "label": "Pull (mid-range)",
+   "range": "bar from overhead to forehead level",
+   "description": "Lats and teres major adduct the arms while elbow flexors ramp up."
+  },
+  {
+   "id": "top",
+   "label": "Bar to chest (peak contraction)",
+   "range": "bar at upper chest, elbows by the sides",
+   "description": "Scapulae retract and depress; lats near their shortest."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "latissimus dorsi",
+   "target": "lats",
+   "role": "primary",
+   "action": "shoulder adduction and extension",
+   "how": "The prime mover; its activity changes little with grip width but more with pull direction.",
+   "by_phase": {
+    "bottom": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "mid": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "top": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "doma-2013",
+    "note": "Lats and biceps exceeded pec major, triceps and erectors in the concentric phase; lats were highest in the eccentric phase. Isometric hold in a wide-grip pulldown: 26.2% MVC (Lehman 2004)."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "biceps brachii",
+   "target": "biceps",
+   "role": "secondary",
+   "action": "elbow flexion",
+   "how": "Second-highest EMG; rises with medium vs narrow grip and with a wide V-handle.",
+   "by_phase": {
+    "bottom": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "mid": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "top": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "doma-2013",
+    "note": "Wide V-handle raised biceps by 11-16 %MVIC in the concentric interval (Lu 2026)."
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "teres major",
+   "target": "teres_major",
+   "role": "secondary",
+   "action": "shoulder adduction / extension",
+   "how": "Works with the lats; measured only in grip comparisons.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "signorile-2002",
+    "note": "Values in closed full text."
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "middle trapezius",
+   "target": "traps_mid",
+   "role": "secondary",
+   "action": "scapular retraction",
+   "how": "Retracts the scapulae, more in the eccentric (weight-lowering) phase than the concentric phase.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "lu-2026",
+    "note": "6.2 %MVIC higher in the weight-lowering (eccentric) interval than the weight-lifting (concentric) interval."
+   },
+   "rank": 4
+  },
+  {
+   "muscle": "posterior deltoid",
+   "target": "delt_rear",
+   "role": "secondary",
+   "action": "shoulder extension / horizontal abduction",
+   "how": "Assists; a rope attachment raised it.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "lu-2026",
+    "note": "Rope exceeded the cambered bar by 8.0 %MVIC."
+   },
+   "rank": 5
+  },
+  {
+   "muscle": "lower trapezius / rhomboids",
+   "target": "traps_lower",
+   "role": "secondary",
+   "action": "scapular depression / retraction",
+   "how": "Depress and retract the scapulae; trapezius EMG did not change with grip width.",
+   "by_phase": {
+    "bottom": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null,
+     "note": "Scapular depression starts the pull (coaching knowledge; measured in pull-ups by Youdas 2010)."
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "andersen-2014",
+    "note": "Trapezius similar across grip widths."
+   },
+   "rank": null
+  },
+  {
+   "muscle": "infraspinatus",
+   "target": "rotator_cuff",
+   "role": "stabilizer",
+   "action": "humeral head control",
+   "how": "Stabilises; wide grip raised it in the eccentric phase.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "andersen-2014"
+   },
+   "rank": null
+  },
+  {
+   "muscle": "pectoralis major",
+   "target": "pec_mid",
+   "role": "stabilizer",
+   "action": "shoulder adduction",
+   "how": "Low compared with the lats; more with a front than a behind-neck pull.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "doma-2013"
+   },
+   "rank": null
+  },
+  {
+   "muscle": "triceps long head",
+   "target": "triceps_long",
+   "role": "stabilizer",
+   "action": "shoulder extension (and elbow stabilisation)",
+   "how": "Higher with a wide anterior grip.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "signorile-2002"
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "Lats and biceps are the most active muscles in the pulldown; pec major, triceps and erectors are lower [doma-2013].",
+  "Grip widths of 1-2x shoulder width give similar lat, trapezius and infraspinatus EMG; narrow and medium grips allow ~3% more load than wide [andersen-2014].",
+  "A wide grip pulled to the front produced more lat EMG than close, supinated or behind-the-neck grips in an older 10RM study [signorile-2002].",
+  "Front pulldowns gave overall greater prime-mover excitation than behind-the-neck pulldowns [padovan-2024].",
+  "Attachments change the arms more than the lats: a wide V-handle raises biceps EMG and a rope raises rear-delt EMG [lu-2026].",
+  "Untrained lifters raised lat EMG after simple technique instruction [snyder-2009]."
+ ],
+ "variations": [
+  {
+   "change": "grip width 1x vs 1.5x vs 2x",
+   "effect": "Similar lat EMG; wide grip more lat and infraspinatus while lowering; wide grip ~3% lower 6RM",
+   "source": "andersen-2014"
+  },
+  {
+   "change": "behind-the-neck",
+   "effect": "Front pull gave greater overall excitation; lats higher in front pulls during the pull (bar descending, concentric) and higher behind the neck during the return (eccentric)",
+   "source": "padovan-2024"
+  },
+  {
+   "change": "supinated / close grip",
+   "effect": "Lower lat EMG than wide anterior grip",
+   "source": "signorile-2002"
+  },
+  {
+   "change": "wide V-handle / rope",
+   "effect": "V-handle: biceps +11-16 %MVIC; rope: rear delt +8 %MVIC vs cambered bar",
+   "source": "lu-2026"
+  },
+  {
+   "change": "chin-up instead of pulldown",
+   "effect": "More biceps and erector EMG concentrically",
+   "source": "doma-2013"
+  }
+ ],
+ "studies": [
+  "doma-2013",
+  "lehman-2004",
+  "andersen-2014",
+  "signorile-2002",
+  "padovan-2024",
+  "lu-2026",
+  "snyder-2009",
+  "di-fonza-2026"
+ ],
+ "confidence": "moderate",
+ "gaps": "No angle-resolved EMG for the pulldown was found; phase levels are expert. Absolute %MVIC values for lats are in closed full texts. Teres major and rhomboid data are minimal; no force-share data."
+}

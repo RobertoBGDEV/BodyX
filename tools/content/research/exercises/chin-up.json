@@ -1,0 +1,387 @@
+{
+ "exercise_id": "chin-up",
+ "name": "Chin-Up",
+ "in_library": true,
+ "variant_notes": "Supinated (palms-facing) grip, shoulder width, from dead hang to chin over the bar. Youdas 2010 gives %MVIC ranges across pull-up, chin-up and a rotating-handle pull-up; per-variant values are in its closed full text.",
+ "rom": [
+  {
+   "joint": "elbow",
+   "motion": "flexion",
+   "from_deg": 0,
+   "to_deg": 101,
+   "evidence": "measured",
+   "source": "youdas-2010",
+   "note": "Mean absolute elbow ROM 100.6 deg in the chin-up (93.4 deg in the pull-up)."
+  }
+ ],
+ "phases": [
+  {
+   "id": "bottom",
+   "label": "Dead hang (start)",
+   "range": "elbows straight, arms overhead",
+   "description": "Scapulae are depressed first; lower trapezius and pec start the pull."
+  },
+  {
+   "id": "mid",
+   "label": "Mid-pull",
+   "range": "elbow ~45-70 deg flexion",
+   "description": "Lats and elbow flexors raise the body."
+  },
+  {
+   "id": "top",
+   "label": "Chin over bar (top)",
+   "range": "elbow ~100 deg flexion",
+   "description": "Biceps and lats peak to finish the rep."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "latissimus dorsi",
+   "target": "lats",
+   "role": "primary",
+   "action": "shoulder extension and adduction",
+   "how": "Prime mover; exceeds its isometric maximum.",
+   "by_phase": {
+    "bottom": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "mid": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "top": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "youdas-2010",
+     "note": "Peaks late in the cycle."
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "youdas-2010",
+    "note": "117-130% MVIC across the three variants; lats > pec in the lifting phase (Doma 2013)."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "biceps brachii",
+   "target": "biceps",
+   "role": "primary",
+   "action": "elbow flexion with the forearm supinated",
+   "how": "More active in the chin-up than the pronated pull-up; finishes the rep.",
+   "by_phase": {
+    "bottom": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "mid": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "top": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "youdas-2010",
+     "note": "Peaks late."
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "youdas-2010",
+    "note": "78-96% MVIC across variants; significantly higher in the chin-up than the pull-up. Higher in the chin-up than the lat pulldown (Doma 2013)."
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "infraspinatus",
+   "target": "rotator_cuff",
+   "role": "stabilizer",
+   "action": "humeral head control",
+   "how": "High stabilising activity.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "youdas-2010",
+    "note": "71-79% MVIC across variants."
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "pectoralis major (sternocostal)",
+   "target": "pec_mid",
+   "role": "secondary",
+   "action": "shoulder extension / adduction from overhead",
+   "how": "Helps start the pull; more active than in the pull-up.",
+   "by_phase": {
+    "bottom": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "youdas-2010",
+     "note": "Peaks early."
+    },
+    "mid": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "top": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "youdas-2010",
+    "note": "44-57% MVIC across variants; higher in the chin-up than the pull-up."
+   },
+   "rank": 4
+  },
+  {
+   "muscle": "lower trapezius",
+   "target": "traps_lower",
+   "role": "secondary",
+   "action": "scapular depression",
+   "how": "Starts the pull; less active than in the pronated pull-up.",
+   "by_phase": {
+    "bottom": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "youdas-2010",
+     "note": "Among the first to peak."
+    },
+    "mid": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "top": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "youdas-2010",
+    "note": "45-56% MVIC across variants; lower in the chin-up than the pull-up."
+   },
+   "rank": 5
+  },
+  {
+   "muscle": "brachioradialis / brachialis",
+   "target": "brachioradialis",
+   "role": "secondary",
+   "action": "elbow flexion",
+   "how": "Assists elbow flexion; more active lifting than lowering.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "dickie-2017",
+    "note": "Concentric > eccentric (brachioradialis)."
+   },
+   "rank": null
+  },
+  {
+   "muscle": "erector spinae",
+   "target": "erectors",
+   "role": "stabilizer",
+   "action": "trunk stabilisation",
+   "how": "Higher in the chin-up than the lat pulldown while lifting.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "youdas-2010",
+    "note": "39-41% MVIC across variants."
+   },
+   "rank": null
+  },
+  {
+   "muscle": "external oblique / rectus abdominis",
+   "target": "obliques",
+   "role": "stabilizer",
+   "action": "trunk stabilisation",
+   "how": "Limits trunk swing.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "youdas-2010",
+    "note": "External oblique 31-35% MVIC."
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "The chin-up uses a slightly larger elbow range than the pull-up (about 101 vs 93 deg) [youdas-2010].",
+  "Compared with the pronated pull-up, the chin-up raises biceps and pectoralis major activity and lowers lower-trapezius activity [youdas-2010].",
+  "Lats are the most active muscle (117-130% MVIC range across pull-up variants) [youdas-2010].",
+  "Compared with the lat pulldown, the chin-up gives more biceps and erector spinae activity while lifting [doma-2013].",
+  "Elbow flexors and pec work harder lifting than lowering [dickie-2017]."
+ ],
+ "variations": [
+  {
+   "change": "pronated grip (pull-up)",
+   "effect": "Less biceps and pec, more lower trapezius",
+   "source": "youdas-2010"
+  },
+  {
+   "change": "lat pulldown instead",
+   "effect": "Less biceps and erector spinae activity while lifting",
+   "source": "doma-2013"
+  },
+  {
+   "change": "neutral grip",
+   "effect": "Similar overall; less middle trapezius than the pronated grip",
+   "source": "dickie-2017"
+  }
+ ],
+ "studies": [
+  "youdas-2010",
+  "doma-2013",
+  "dickie-2017"
+ ],
+ "confidence": "moderate",
+ "gaps": "Chin-up-specific %MVIC values are in closed full texts; only ranges across variants are open. No angle-resolved EMG, sticking-region or force-share data."
+}

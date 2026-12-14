@@ -21,8 +21,8 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **On the body**: The upper chest under the collarbone, from the sternum out to the deltoid
 - **Highlight**: skin, 706 vertices per side
 - **Target**: Upper chest (`pec_upper`)
-- **Primary in**: Incline Dumbbell Press; Low-to-High Cable Fly
-- **Secondary in**: Barbell Bench Press; Cable Fly; Dumbbell Bench Press; Front Raise; Machine Chest Press; Overhead Press; Seated Dumbbell Shoulder Press
+- **Primary in**: Close-Grip Bench Press; Dumbbell Bench Press; Front Raise; Incline Dumbbell Press; Low-to-High Cable Fly
+- **Secondary in**: Barbell Bench Press; Cable Fly; Machine Chest Press; Overhead Press; Seated Dumbbell Shoulder Press
 
 ### Sternocostal head of pectoralis major muscle
 
@@ -34,8 +34,8 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Highlight**: skin, 2591 vertices per side
 - **Target**: Mid & lower chest (`pec_mid`)
 - **Primary in**: Barbell Bench Press; Cable Fly; Chest Dip; Close-Grip Bench Press; Dumbbell Bench Press; Machine Chest Press; Push-Up
-- **Secondary in**: Incline Dumbbell Press; Low-to-High Cable Fly
-- **Steadies**: Knee Push-Up Plus [castelein-2016]
+- **Secondary in**: Chin-Up; Incline Dumbbell Press; Knee Push-Up Plus [castelein-2016]; Low-to-High Cable Fly; Pull-Up
+- **Steadies**: Lat Pulldown; Seated Dumbbell Shoulder Press
 
 ### Abdominal part of pectoralis major
 
@@ -47,8 +47,8 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Highlight**: skin, 870 vertices per side
 - **Target**: Mid & lower chest (`pec_mid`)
 - **Primary in**: Barbell Bench Press; Cable Fly; Chest Dip; Close-Grip Bench Press; Dumbbell Bench Press; Machine Chest Press; Push-Up
-- **Secondary in**: Incline Dumbbell Press; Low-to-High Cable Fly
-- **Steadies**: Knee Push-Up Plus [castelein-2016]
+- **Secondary in**: Chin-Up; Incline Dumbbell Press; Knee Push-Up Plus [castelein-2016]; Low-to-High Cable Fly; Pull-Up
+- **Steadies**: Lat Pulldown; Seated Dumbbell Shoulder Press
 
 ### Pectoralis minor muscle
 
@@ -82,8 +82,8 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Highlight**: skin, 1018 vertices per side
 - **Target**: Serratus anterior (`serratus`)
 - **Primary in**: Knee Push-Up Plus [castelein-2016]; Serratus Punch [castelein-2016]
-- **Secondary in**: Prone Y-Raise; Push-Up
-- **Steadies**: Barbell Bench Press; Cable Lateral Raise; Dumbbell Lateral Raise; Front Raise; Overhead Press; Plank
+- **Secondary in**: Prone Y-Raise
+- **Steadies**: Barbell Bench Press; Cable External Rotation; Cable Lateral Raise; Chest Dip; Dumbbell Lateral Raise; Front Raise; Overhead Press; Plank; Push-Up
 
 ## Abdomen
 
@@ -97,8 +97,8 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Highlight**: skin, 4392 vertices per side
 - **Target**: Abs (`rectus_abdominis`)
 - **Primary in**: Ab Wheel Rollout; Cable Crunch; Hanging Leg Raise [andersson-1997]; Plank
-- **Secondary in**: Dead Bug; Expiratory Muscle Training [tsukamoto-2024]; Hanging Knee Raise [andersson-1997]; Lying Leg Raise [andersson-1997]; Pallof Press
-- **Steadies**: Back Squat; Conventional Deadlift; Front Squat; Kettlebell Swing; Overhead Press; Pull-Up; Push-Up
+- **Secondary in**: Dead Bug; Expiratory Muscle Training [tsukamoto-2024]; Hanging Knee Raise [andersson-1997]; Pallof Press
+- **Steadies**: Back Squat; Conventional Deadlift; Front Squat; Kettlebell Swing; Lying Leg Raise [andersson-1997]; Overhead Cable Extension; Overhead Press; Pull-Up; Push-Up
 
 ### Pyramidalis muscle
 
@@ -110,8 +110,8 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Highlight**: x-ray (deep mesh)
 - **Target**: Abs (`rectus_abdominis`)
 - **Primary in**: Ab Wheel Rollout; Cable Crunch; Hanging Leg Raise [andersson-1997]; Plank
-- **Secondary in**: Dead Bug; Expiratory Muscle Training [tsukamoto-2024]; Hanging Knee Raise [andersson-1997]; Lying Leg Raise [andersson-1997]; Pallof Press
-- **Steadies**: Back Squat; Conventional Deadlift; Front Squat; Kettlebell Swing; Overhead Press; Pull-Up; Push-Up
+- **Secondary in**: Dead Bug; Expiratory Muscle Training [tsukamoto-2024]; Hanging Knee Raise [andersson-1997]; Pallof Press
+- **Steadies**: Back Squat; Conventional Deadlift; Front Squat; Kettlebell Swing; Lying Leg Raise [andersson-1997]; Overhead Cable Extension; Overhead Press; Pull-Up; Push-Up
 
 ### External abdominal oblique muscle
 
@@ -123,8 +123,8 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Highlight**: skin, 4040 vertices per side
 - **Target**: Obliques (`obliques`)
 - **Primary in**: Pallof Press; Side Plank
-- **Secondary in**: Ab Wheel Rollout; Cable Crunch; Expiratory Muscle Training [tsukamoto-2024]; Farmer's Carry; Hanging Leg Raise [andersson-1997]; Plank; Side Plank Hip Abduction [boren-2011]
-- **Steadies**: Bird Dog [ekstrom-2008]; Copenhagen Adduction [serner-2014, haroy-2019]
+- **Secondary in**: Ab Wheel Rollout; Cable Crunch; Expiratory Muscle Training [tsukamoto-2024]; Farmer's Carry; Hanging Leg Raise [andersson-1997]; Side Plank Hip Abduction [boren-2011]
+- **Steadies**: Bird Dog [ekstrom-2008]; Chin-Up; Copenhagen Adduction [serner-2014, haroy-2019]; Lying Leg Raise [andersson-1997]; Plank; Pull-Up
 
 ### Internal abdominal oblique muscle
 
@@ -136,8 +136,8 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Highlight**: x-ray (deep mesh)
 - **Target**: Obliques (`obliques`)
 - **Primary in**: Pallof Press; Side Plank
-- **Secondary in**: Ab Wheel Rollout; Cable Crunch; Expiratory Muscle Training [tsukamoto-2024]; Farmer's Carry; Hanging Leg Raise [andersson-1997]; Plank; Side Plank Hip Abduction [boren-2011]
-- **Steadies**: Bird Dog [ekstrom-2008]; Copenhagen Adduction [serner-2014, haroy-2019]
+- **Secondary in**: Ab Wheel Rollout; Cable Crunch; Expiratory Muscle Training [tsukamoto-2024]; Farmer's Carry; Hanging Leg Raise [andersson-1997]; Side Plank Hip Abduction [boren-2011]
+- **Steadies**: Bird Dog [ekstrom-2008]; Chin-Up; Copenhagen Adduction [serner-2014, haroy-2019]; Lying Leg Raise [andersson-1997]; Plank; Pull-Up
 
 ### Transversus abdominis muscle
 
@@ -177,8 +177,8 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Highlight**: skin, 2033 vertices per side
 - **Target**: Upper traps (`traps_upper`)
 - **Primary in**: Barbell Shrug; Farmer's Carry; Wide-Grip Upright Row
-- **Secondary in**: Cable Lateral Raise; Conventional Deadlift; Dumbbell Lateral Raise; Prone Neck Extension
-- **Steadies**: Overhead Press; Romanian Deadlift
+- **Secondary in**: Cable Lateral Raise; Prone Neck Extension; Prone Y-Raise; Seated Dumbbell Shoulder Press
+- **Steadies**: Cable External Rotation; Chest Dip; Conventional Deadlift; Dumbbell Bench Press; Dumbbell Lateral Raise; Face Pull; Front Raise; Incline Dumbbell Press; Overhead Press; Push-Up; Romanian Deadlift; Seated Cable Row
 
 ### Transverse part of trapezius muscle
 
@@ -189,8 +189,9 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **On the body**: The upper back between the shoulder blades ("middle traps")
 - **Highlight**: skin, 1210 vertices per side
 - **Target**: Mid traps (`traps_mid`)
-- **Primary in**: Barbell Row; Chest-Supported Row; Face Pull
-- **Secondary in**: Prone Y-Raise; Reverse Pec Deck; Seated Cable Row; Single-Arm Dumbbell Row
+- **Primary in**: Barbell Row; Chest-Supported Row; Face Pull; Seated Cable Row
+- **Secondary in**: Lat Pulldown; Prone Y-Raise; Pull-Up; Reverse Pec Deck; Single-Arm Dumbbell Row; Wide-Grip Upright Row
+- **Steadies**: Dumbbell Lateral Raise; Front Squat
 
 ### Ascending part of trapezius muscle
 
@@ -202,8 +203,8 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Highlight**: skin, 2393 vertices per side
 - **Target**: Lower traps (`traps_lower`)
 - **Primary in**: Prone Y-Raise
-- **Secondary in**: Face Pull; Lat Pulldown; Pull-Up
-- **Steadies**: Overhead Press
+- **Secondary in**: Chin-Up; Face Pull; Lat Pulldown; Pull-Up
+- **Steadies**: Cable External Rotation; Chest Dip; Overhead Press
 
 ### Levator scapulae
 
@@ -215,8 +216,8 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Highlight**: skin, 135 vertices per side
 - **Target**: Upper traps (`traps_upper`)
 - **Primary in**: Barbell Shrug; Farmer's Carry; Wide-Grip Upright Row
-- **Secondary in**: Cable Lateral Raise; Conventional Deadlift; Dumbbell Lateral Raise; Prone Neck Extension
-- **Steadies**: Overhead Press; Romanian Deadlift
+- **Secondary in**: Cable Lateral Raise; Prone Neck Extension; Prone Y-Raise; Seated Dumbbell Shoulder Press
+- **Steadies**: Cable External Rotation; Chest Dip; Conventional Deadlift; Dumbbell Bench Press; Dumbbell Lateral Raise; Face Pull; Front Raise; Incline Dumbbell Press; Overhead Press; Push-Up; Romanian Deadlift; Seated Cable Row
 
 ### Rhomboid major muscle
 
@@ -252,8 +253,8 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Highlight**: skin, 3164 vertices per side
 - **Target**: Lats (`lats`)
 - **Primary in**: Barbell Row; Chest-Supported Row; Chin-Up; Lat Pulldown; Pull-Up; Seated Cable Row; Single-Arm Dumbbell Row; Straight-Arm Pulldown
-- **Secondary in**: Ab Wheel Rollout; Conventional Deadlift
-- **Steadies**: Hanging Leg Raise [andersson-1997]; Romanian Deadlift
+- **Secondary in**: Ab Wheel Rollout
+- **Steadies**: Barbell Bench Press; Chest Dip; Close-Grip Bench Press; Conventional Deadlift; Hanging Leg Raise [andersson-1997]; Romanian Deadlift; Rope Pushdown
 
 ### Teres major muscle
 
@@ -300,8 +301,8 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Highlight**: skin, 511 vertices per side
 - **Target**: Spinal erectors (`erectors`)
 - **Primary in**: Back Extension [bourne-2017, ekstrom-2008]; Conventional Deadlift; Good Morning
-- **Secondary in**: Bird Dog [ekstrom-2008]; Front Squat; Kettlebell Swing; Romanian Deadlift; Single-Leg Romanian Deadlift [distefano-2009]
-- **Steadies**: Back Squat; Barbell Hip Thrust; Barbell Row
+- **Secondary in**: Bird Dog [ekstrom-2008]; Romanian Deadlift; Single-Leg Romanian Deadlift [distefano-2009]
+- **Steadies**: Back Squat; Barbell Hip Thrust; Barbell Row; Bulgarian Split Squat; Chin-Up; Front Squat; Kettlebell Swing; Pull-Up; Seated Cable Row
 
 ### Iliocostalis thoracis muscle
 
@@ -313,8 +314,8 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Highlight**: x-ray (deep mesh)
 - **Target**: Spinal erectors (`erectors`)
 - **Primary in**: Back Extension [bourne-2017, ekstrom-2008]; Conventional Deadlift; Good Morning
-- **Secondary in**: Bird Dog [ekstrom-2008]; Front Squat; Kettlebell Swing; Romanian Deadlift; Single-Leg Romanian Deadlift [distefano-2009]
-- **Steadies**: Back Squat; Barbell Hip Thrust; Barbell Row
+- **Secondary in**: Bird Dog [ekstrom-2008]; Romanian Deadlift; Single-Leg Romanian Deadlift [distefano-2009]
+- **Steadies**: Back Squat; Barbell Hip Thrust; Barbell Row; Bulgarian Split Squat; Chin-Up; Front Squat; Kettlebell Swing; Pull-Up; Seated Cable Row
 
 ### Iliocostalis colli muscle
 
@@ -337,8 +338,8 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Highlight**: skin, 650 vertices per side
 - **Target**: Spinal erectors (`erectors`)
 - **Primary in**: Back Extension [bourne-2017, ekstrom-2008]; Conventional Deadlift; Good Morning
-- **Secondary in**: Bird Dog [ekstrom-2008]; Front Squat; Kettlebell Swing; Romanian Deadlift; Single-Leg Romanian Deadlift [distefano-2009]
-- **Steadies**: Back Squat; Barbell Hip Thrust; Barbell Row
+- **Secondary in**: Bird Dog [ekstrom-2008]; Romanian Deadlift; Single-Leg Romanian Deadlift [distefano-2009]
+- **Steadies**: Back Squat; Barbell Hip Thrust; Barbell Row; Bulgarian Split Squat; Chin-Up; Front Squat; Kettlebell Swing; Pull-Up; Seated Cable Row
 
 ### Longissimus colli muscle
 
@@ -372,8 +373,8 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Highlight**: x-ray (deep mesh)
 - **Target**: Spinal erectors (`erectors`)
 - **Primary in**: Back Extension [bourne-2017, ekstrom-2008]; Conventional Deadlift; Good Morning
-- **Secondary in**: Bird Dog [ekstrom-2008]; Front Squat; Kettlebell Swing; Romanian Deadlift; Single-Leg Romanian Deadlift [distefano-2009]
-- **Steadies**: Back Squat; Barbell Hip Thrust; Barbell Row
+- **Secondary in**: Bird Dog [ekstrom-2008]; Romanian Deadlift; Single-Leg Romanian Deadlift [distefano-2009]
+- **Steadies**: Back Squat; Barbell Hip Thrust; Barbell Row; Bulgarian Split Squat; Chin-Up; Front Squat; Kettlebell Swing; Pull-Up; Seated Cable Row
 
 ### Spinalis colli muscle
 

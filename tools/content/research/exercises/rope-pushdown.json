@@ -1,0 +1,177 @@
+{
+ "exercise_id": "rope-pushdown",
+ "name": "Rope Pushdown",
+ "in_library": true,
+ "variant_notes": "Cable elbow extension with the upper arm at the side. No study tested the rope pushdown itself; Maeo 2023 trained the neutral-arm cable elbow extension (90-0 deg) as a comparison arm.",
+ "rom": [
+  {
+   "joint": "elbow",
+   "motion": "extension",
+   "from_deg": 90,
+   "to_deg": 0,
+   "evidence": "measured",
+   "source": "maeo-2023",
+   "note": "Trained range of the neutral-arm condition."
+  }
+ ],
+ "phases": [
+  {
+   "id": "top",
+   "label": "Start (elbows bent)",
+   "range": "elbow ~90 deg flexion",
+   "description": "Forearms near horizontal; triceps at moderate length."
+  },
+  {
+   "id": "bottom",
+   "label": "Lockout",
+   "range": "elbow straight, rope ends spread",
+   "description": "Triceps shortest; all three heads contract hard."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "triceps brachii, lateral and medial heads",
+   "target": "triceps_short",
+   "role": "primary",
+   "action": "elbow extension",
+   "how": "Main movers with the arm at the side.",
+   "by_phase": {
+    "top": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "bottom": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 10.5,
+    "unit": "% volume increase (12 wk)",
+    "evidence": "measured",
+    "source": "maeo-2023",
+    "note": "Neutral-arm training; overhead training grew them more (+14.6%)."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "triceps brachii, long head",
+   "target": "triceps_long",
+   "role": "primary",
+   "action": "elbow extension",
+   "how": "Works but is relatively short with the arm at the side; grew less than with overhead training.",
+   "by_phase": {
+    "top": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "bottom": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 19.6,
+    "unit": "% volume increase (12 wk)",
+    "evidence": "measured",
+    "source": "maeo-2023",
+    "note": "In unloaded extension at 0 deg shoulder elevation, the long head showed the highest modelled force and EMG of the three heads (Kholinne 2018)."
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "anconeus",
+   "target": "triceps_short",
+   "role": "stabilizer",
+   "action": "elbow extension",
+   "how": "Small assistant; not studied.",
+   "by_phase": {
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": null,
+    "value": null,
+    "unit": null,
+    "evidence": "none",
+    "source": null
+   },
+   "rank": null
+  },
+  {
+   "muscle": "lats / core",
+   "target": "lats",
+   "role": "stabilizer",
+   "action": "hold the upper arm at the side and the trunk still",
+   "how": "Stop the shoulders from helping.",
+   "by_phase": {
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "With the arm at the side, 12 weeks of cable elbow extension grew the triceps +13.9%, less than the overhead version (+19.9%) [maeo-2023].",
+  "At 0 deg shoulder elevation, the long head showed the highest modelled force and EMG of the three heads [kholinne-2018]."
+ ],
+ "variations": [
+  {
+   "change": "overhead cable extension",
+   "effect": "About 1.4x more triceps growth, lighter loads",
+   "source": "maeo-2023"
+  }
+ ],
+ "studies": [
+  "maeo-2023",
+  "kholinne-2018"
+ ],
+ "confidence": "low",
+ "gaps": "No EMG study of the rope pushdown (rope vs bar, flare at lockout) was found in Europe PMC. The popular claim that the rope \"hits the lateral head\" is unverified."
+}

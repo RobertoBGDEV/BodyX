@@ -1,0 +1,214 @@
+{
+ "exercise_id": "machine-chest-press",
+ "name": "Machine Chest Press",
+ "in_library": true,
+ "variant_notes": "Seated plate-loaded or selectorised chest press. Coratella 2020: 10 competitive bodybuilders at 80% 1RM, machine vs barbell flat, incline and decline bench. Abelleira-Lamela 2024: 34 active men, gym machine vs outdoor machines.",
+ "rom": [
+  {
+   "joint": "shoulder",
+   "motion": "horizontal adduction",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Set by the machine; not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "lowering",
+   "label": "Return (eccentric)",
+   "range": "handles back to chest level",
+   "description": "Controlled return; same pattern as pressing at lower amplitude."
+  },
+  {
+   "id": "pressing",
+   "label": "Press (concentric)",
+   "range": "handles pushed forward to near-straight arms",
+   "description": "Pecs, front delts and triceps press."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "pectoralis major, sternocostal head",
+   "target": "pec_mid",
+   "role": "primary",
+   "action": "horizontal adduction",
+   "how": "As active as in the flat barbell bench press.",
+   "by_phase": {
+    "lowering": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "pressing": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "coratella-2020",
+     "note": "Similar to flat bench; more than incline bench."
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "coratella-2020"
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "anterior deltoid",
+   "target": "delt_front",
+   "role": "primary",
+   "action": "shoulder flexion",
+   "how": "Similar to the flat bench.",
+   "by_phase": {
+    "lowering": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "pressing": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "coratella-2020",
+    "note": "Only the decline bench was lower."
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "pectoralis major, clavicular head",
+   "target": "pec_upper",
+   "role": "secondary",
+   "action": "shoulder flexion",
+   "how": "Less active on the machine than any free-weight bench press.",
+   "by_phase": {
+    "lowering": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "pressing": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "coratella-2020",
+     "note": "Lowest of the four presses."
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "coratella-2020"
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "triceps brachii",
+   "target": "triceps_long",
+   "role": "secondary",
+   "action": "elbow extension",
+   "how": "Lower than flat or decline barbell bench.",
+   "by_phase": {
+    "lowering": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "pressing": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "coratella-2020"
+   },
+   "rank": 4
+  },
+  {
+   "muscle": "lateral deltoid",
+   "target": "delt_side",
+   "role": "stabilizer",
+   "action": "shoulder stabilisation",
+   "how": "Lower than in any free-weight bench (less need to stabilise).",
+   "by_phase": {
+    "lowering": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "pressing": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "coratella-2020"
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "The chest-press machine matched the flat barbell bench for sternal pec and front delt, but gave less clavicular pec, triceps and lateral delt [coratella-2020].",
+  "A standard gym chest-press machine produced more EMG than a classic outdoor chest-press station in all muscles [abelleira-lamela-2024]."
+ ],
+ "variations": [
+  {
+   "change": "flat barbell bench press",
+   "effect": "More clavicular pec, triceps and lateral delt",
+   "source": "coratella-2020"
+  },
+  {
+   "change": "outdoor chest-press without load selector",
+   "effect": "Lower EMG in all muscles",
+   "source": "abelleira-lamela-2024"
+  }
+ ],
+ "studies": [
+  "coratella-2020",
+  "abelleira-lamela-2024"
+ ],
+ "confidence": "moderate",
+ "gaps": "No open %MVIC values; machine designs (path, handle position) vary widely and were not compared. No ROM data."
+}

@@ -1,0 +1,164 @@
+{
+ "exercise_id": "standing-calf-raise",
+ "name": "Standing Calf Raise",
+ "in_library": true,
+ "variant_notes": "Calf raise with the knee straight (standing machine, or leg-press calf raise in Kassiano 2023).",
+ "rom": [
+  {
+   "joint": "ankle",
+   "motion": "dorsiflexion to plantarflexion",
+   "from_deg": -25,
+   "to_deg": 25,
+   "evidence": "measured",
+   "source": "kassiano-2023",
+   "note": "Full ROM used in the training study: 25 deg dorsiflexion to 25 deg plantarflexion (0 = foot at 90 deg to tibia)."
+  }
+ ],
+ "phases": [
+  {
+   "id": "bottom",
+   "label": "Stretched (heel down)",
+   "range": "ankle -25 to 0 deg (dorsiflexed)",
+   "description": "Gastrocnemius and soleus at their longest."
+  },
+  {
+   "id": "top",
+   "label": "Raised (on toes)",
+   "range": "ankle 0 to +25 deg (plantarflexed)",
+   "description": "Calves at their shortest."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "gastrocnemius (medial and lateral heads)",
+   "target": "gastrocnemius",
+   "role": "primary",
+   "action": "ankle plantarflexion (also crosses the knee)",
+   "how": "Lengthened by the straight knee; grew far more than with seated raises.",
+   "by_phase": {
+    "bottom": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "kassiano-2023",
+     "note": "Training the stretched half (-25 to 0 deg) grew the medial gastrocnemius +15.2% vs +6.7% full ROM."
+    },
+    "top": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "kassiano-2023",
+     "note": "Training only the top half grew it +3.4%."
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 12.4,
+    "unit": "% volume increase (12 wk)",
+    "evidence": "measured",
+    "source": "kinoshita-2023",
+    "note": "Lateral gastrocnemius (+9.2% medial) vs +1.7% / +0.6% after seated training."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "soleus",
+   "target": "soleus",
+   "role": "primary",
+   "action": "ankle plantarflexion",
+   "how": "Grew similarly in standing and seated raises.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": 2.1,
+    "unit": "% volume increase (12 wk)",
+    "evidence": "measured",
+    "source": "kinoshita-2023",
+    "note": "Seated: +2.9% (no difference)."
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "tibialis posterior, fibularis, flexors of the toes",
+   "target": "deep_calf",
+   "role": "stabilizer",
+   "action": "ankle stabilisation",
+   "how": "Keep the foot stable on the platform.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "Standing (knee-straight) calf raises grew the gastrocnemii much more than seated raises (lateral +12.4% vs +1.7%; medial +9.2% vs +0.6%), with similar soleus growth [kinoshita-2023].",
+  "Training only the stretched half of the range (-25 to 0 deg) grew the medial gastrocnemius more than full range (+15.2% vs +6.7%) [kassiano-2023].",
+  "Adding stretched-position partials after failure gave the same growth with fewer sets [goli-2026].",
+  "Toes-out increased medial gastrocnemius activity and toes-in increased lateral gastrocnemius activity [riemann-2011].",
+  "Straight-leg raises swelled the gastrocnemii more; bent-leg raises swelled the soleus more [kassiano-2023b]."
+ ],
+ "variations": [
+  {
+   "change": "seated / knee bent",
+   "effect": "Little gastrocnemius growth; soleus similar",
+   "source": "kinoshita-2023; kassiano-2023b"
+  },
+  {
+   "change": "toes out vs toes in",
+   "effect": "Toes out: medial head > lateral; toes in: lateral > medial",
+   "source": "riemann-2011"
+  },
+  {
+   "change": "stretched-half partials",
+   "effect": "More medial gastrocnemius growth than full ROM",
+   "source": "kassiano-2023; goli-2026"
+  }
+ ],
+ "studies": [
+  "kinoshita-2023",
+  "kassiano-2023",
+  "kassiano-2023b",
+  "riemann-2011",
+  "goli-2026"
+ ],
+ "confidence": "moderate",
+ "gaps": "No open %MVIC values through the calf-raise range. Phase levels come from training trials (growth), not EMG."
+}

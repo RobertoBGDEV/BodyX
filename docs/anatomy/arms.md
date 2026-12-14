@@ -21,9 +21,9 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **On the body**: The front of the shoulder cap, from the collarbone down toward the biceps
 - **Highlight**: skin, 1679 vertices per side
 - **Target**: Front delt (`delt_front`)
-- **Primary in**: Arnold Press; Front Raise; Overhead Press; Seated Dumbbell Shoulder Press
-- **Secondary in**: Barbell Bench Press; Cable Fly; Cable Lateral Raise; Chest Dip; Close-Grip Bench Press; Dumbbell Bench Press; Dumbbell Lateral Raise; Incline Dumbbell Press; Low-to-High Cable Fly; Machine Chest Press; Push-Up
-- **Steadies**: Kettlebell Swing; Plank
+- **Primary in**: Arnold Press; Barbell Bench Press; Chest Dip; Close-Grip Bench Press; Dumbbell Bench Press; Front Raise; Incline Dumbbell Press; Machine Chest Press; Overhead Press; Push-Up; Seated Dumbbell Shoulder Press
+- **Secondary in**: Cable Fly; Cable Lateral Raise; Dumbbell Lateral Raise; Low-to-High Cable Fly; Plank; Wide-Grip Upright Row
+- **Steadies**: Barbell Curl; Kettlebell Swing
 
 ### Acromial part of deltoid muscle
 
@@ -34,8 +34,9 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **On the body**: The round side of the shoulder cap
 - **Highlight**: skin, 2529 vertices per side
 - **Target**: Side delt (`delt_side`)
-- **Primary in**: Cable Lateral Raise; Dumbbell Lateral Raise; Overhead Press; Wide-Grip Upright Row
-- **Secondary in**: Arnold Press; Prone Y-Raise; Seated Dumbbell Shoulder Press
+- **Primary in**: Cable Lateral Raise; Dumbbell Lateral Raise; Overhead Press; Seated Dumbbell Shoulder Press; Wide-Grip Upright Row
+- **Secondary in**: Arnold Press; Front Raise; Prone Y-Raise
+- **Steadies**: Barbell Bench Press; Close-Grip Bench Press; Incline Dumbbell Press; Machine Chest Press; Seated Cable Row
 
 ### Scapular spinal part of deltoid muscle
 
@@ -46,8 +47,9 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **On the body**: The back of the shoulder cap, below the shoulder-blade spine
 - **Highlight**: skin, 2636 vertices per side
 - **Target**: Rear delt (`delt_rear`)
-- **Primary in**: Face Pull; Reverse Pec Deck
-- **Secondary in**: Barbell Row; Cable External Rotation; Chest-Supported Row; Seated Cable Row; Single-Arm Dumbbell Row
+- **Primary in**: Face Pull; Prone Y-Raise; Reverse Pec Deck
+- **Secondary in**: Barbell Row; Cable External Rotation; Cable Lateral Raise; Chest-Supported Row; Dumbbell Lateral Raise; Lat Pulldown; Seated Cable Row; Single-Arm Dumbbell Row; Wide-Grip Upright Row
+- **Steadies**: Barbell Bench Press; Close-Grip Bench Press; Overhead Press; Seated Dumbbell Shoulder Press
 
 ### Supraspinatus muscle
 
@@ -59,8 +61,8 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Highlight**: x-ray (deep mesh)
 - **Target**: Rotator cuff (`rotator_cuff`)
 - **Primary in**: Cable External Rotation
-- **Secondary in**: Face Pull; Reverse Pec Deck
-- **Steadies**: Cable Lateral Raise; Dumbbell Lateral Raise
+- **Secondary in**: Dumbbell Lateral Raise; Face Pull; Reverse Pec Deck
+- **Steadies**: Barbell Bench Press; Cable Lateral Raise; Chest Dip; Chin-Up; Lat Pulldown; Pull-Up
 
 ### Infraspinatus muscle
 
@@ -72,8 +74,8 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Highlight**: skin, 643 vertices per side
 - **Target**: Rotator cuff (`rotator_cuff`)
 - **Primary in**: Cable External Rotation
-- **Secondary in**: Face Pull; Reverse Pec Deck
-- **Steadies**: Cable Lateral Raise; Dumbbell Lateral Raise
+- **Secondary in**: Dumbbell Lateral Raise; Face Pull; Reverse Pec Deck
+- **Steadies**: Barbell Bench Press; Cable Lateral Raise; Chest Dip; Chin-Up; Lat Pulldown; Pull-Up
 
 ### Teres minor muscle
 
@@ -85,8 +87,8 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Highlight**: skin, 101 vertices per side
 - **Target**: Rotator cuff (`rotator_cuff`)
 - **Primary in**: Cable External Rotation
-- **Secondary in**: Face Pull; Reverse Pec Deck
-- **Steadies**: Cable Lateral Raise; Dumbbell Lateral Raise
+- **Secondary in**: Dumbbell Lateral Raise; Face Pull; Reverse Pec Deck
+- **Steadies**: Barbell Bench Press; Cable Lateral Raise; Chest Dip; Chin-Up; Lat Pulldown; Pull-Up
 
 ### Subscapularis muscle
 
@@ -98,8 +100,8 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Highlight**: x-ray (deep mesh)
 - **Target**: Rotator cuff (`rotator_cuff`)
 - **Primary in**: Cable External Rotation
-- **Secondary in**: Face Pull; Reverse Pec Deck
-- **Steadies**: Cable Lateral Raise; Dumbbell Lateral Raise
+- **Secondary in**: Dumbbell Lateral Raise; Face Pull; Reverse Pec Deck
+- **Steadies**: Barbell Bench Press; Cable Lateral Raise; Chest Dip; Chin-Up; Lat Pulldown; Pull-Up
 
 ## Upper arm
 
@@ -112,8 +114,9 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **On the body**: The outer half of the front of the upper arm
 - **Highlight**: skin, 1462 vertices per side
 - **Target**: Biceps (`biceps`)
-- **Primary in**: Barbell Curl; Chin-Up; Incline Dumbbell Curl; Preacher Curl
-- **Secondary in**: Barbell Row; Chest-Supported Row; Dumbbell Pronation & Supination [gordon-2004, basmajian-travill-1961, travill-basmajian-1961]; Hammer Curl; Lat Pulldown; Pull-Up; Seated Cable Row; Single-Arm Dumbbell Row; Wide-Grip Upright Row
+- **Primary in**: Barbell Curl; Chin-Up; Hammer Curl; Incline Dumbbell Curl; Preacher Curl
+- **Secondary in**: Barbell Row; Chest-Supported Row; Dumbbell Pronation & Supination [gordon-2004, basmajian-travill-1961, travill-basmajian-1961]; Lat Pulldown; Pull-Up; Seated Cable Row; Single-Arm Dumbbell Row; Wide-Grip Upright Row
+- **Steadies**: Barbell Bench Press; Chest Dip; Close-Grip Bench Press; Dumbbell Bench Press; Incline Dumbbell Press; Push-Up
 
 ### Short head of biceps brachii
 
@@ -124,8 +127,9 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **On the body**: The inner half of the front of the upper arm
 - **Highlight**: skin, 1733 vertices per side
 - **Target**: Biceps (`biceps`)
-- **Primary in**: Barbell Curl; Chin-Up; Incline Dumbbell Curl; Preacher Curl
-- **Secondary in**: Barbell Row; Chest-Supported Row; Dumbbell Pronation & Supination [gordon-2004, basmajian-travill-1961, travill-basmajian-1961]; Hammer Curl; Lat Pulldown; Pull-Up; Seated Cable Row; Single-Arm Dumbbell Row; Wide-Grip Upright Row
+- **Primary in**: Barbell Curl; Chin-Up; Hammer Curl; Incline Dumbbell Curl; Preacher Curl
+- **Secondary in**: Barbell Row; Chest-Supported Row; Dumbbell Pronation & Supination [gordon-2004, basmajian-travill-1961, travill-basmajian-1961]; Lat Pulldown; Pull-Up; Seated Cable Row; Single-Arm Dumbbell Row; Wide-Grip Upright Row
+- **Steadies**: Barbell Bench Press; Chest Dip; Close-Grip Bench Press; Dumbbell Bench Press; Incline Dumbbell Press; Push-Up
 
 ### Coracobrachialis muscle
 
@@ -136,8 +140,8 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **On the body**: Deep: high on the inner arm under the short head of the biceps; drawn in the x-ray view
 - **Highlight**: x-ray (deep mesh)
 - **Target**: Brachialis (`brachialis`)
-- **Primary in**: Barbell Curl; Hammer Curl; Preacher Curl
-- **Secondary in**: Barbell Row; Chin-Up; Incline Dumbbell Curl; Pull-Up
+- **Primary in**: Barbell Curl; Hammer Curl; Incline Dumbbell Curl; Preacher Curl
+- **Secondary in**: Barbell Row; Chin-Up; Pull-Up
 
 ### Brachialis muscle
 
@@ -148,8 +152,8 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **On the body**: Either side of the lower biceps, most on the outer side above the elbow
 - **Highlight**: skin, 1774 vertices per side
 - **Target**: Brachialis (`brachialis`)
-- **Primary in**: Barbell Curl; Hammer Curl; Preacher Curl
-- **Secondary in**: Barbell Row; Chin-Up; Incline Dumbbell Curl; Pull-Up
+- **Primary in**: Barbell Curl; Hammer Curl; Incline Dumbbell Curl; Preacher Curl
+- **Secondary in**: Barbell Row; Chin-Up; Pull-Up
 
 ### Long head of triceps brachii
 
@@ -160,8 +164,9 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **On the body**: The inner back of the upper arm, from the armpit down
 - **Highlight**: skin, 2230 vertices per side
 - **Target**: Triceps long head (`triceps_long`)
-- **Primary in**: EZ-Bar Skull Crusher; Overhead Cable Extension
-- **Secondary in**: Barbell Bench Press; Chest Dip; Close-Grip Bench Press; Overhead Press; Rope Pushdown; Straight-Arm Pulldown
+- **Primary in**: Chest Dip; Close-Grip Bench Press; EZ-Bar Skull Crusher; Overhead Cable Extension; Push-Up; Rope Pushdown; Seated Dumbbell Shoulder Press
+- **Secondary in**: Barbell Bench Press; Dumbbell Bench Press; Machine Chest Press; Overhead Press; Straight-Arm Pulldown
+- **Steadies**: Lat Pulldown
 
 ### Lateral head of triceps brachii
 
@@ -172,8 +177,8 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **On the body**: The outer back of the upper arm, the horseshoe's outer arm
 - **Highlight**: skin, 2373 vertices per side
 - **Target**: Triceps lateral & medial (`triceps_short`)
-- **Primary in**: Chest Dip; Close-Grip Bench Press; EZ-Bar Skull Crusher; Rope Pushdown
-- **Secondary in**: Arnold Press; Barbell Bench Press; Dumbbell Bench Press; Incline Dumbbell Press; Machine Chest Press; Overhead Cable Extension; Overhead Press; Push-Up; Seated Dumbbell Shoulder Press
+- **Primary in**: Barbell Bench Press; Chest Dip; Close-Grip Bench Press; EZ-Bar Skull Crusher; Overhead Cable Extension; Rope Pushdown
+- **Secondary in**: Arnold Press; Dumbbell Bench Press; Incline Dumbbell Press; Machine Chest Press; Overhead Press; Push-Up; Seated Dumbbell Shoulder Press
 - **Steadies**: Knee Push-Up Plus [castelein-2016]
 
 ### Medial head of triceps brachii
@@ -185,8 +190,8 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **On the body**: Mostly covered; shows on both sides just above the elbow
 - **Highlight**: skin, 648 vertices per side
 - **Target**: Triceps lateral & medial (`triceps_short`)
-- **Primary in**: Chest Dip; Close-Grip Bench Press; EZ-Bar Skull Crusher; Rope Pushdown
-- **Secondary in**: Arnold Press; Barbell Bench Press; Dumbbell Bench Press; Incline Dumbbell Press; Machine Chest Press; Overhead Cable Extension; Overhead Press; Push-Up; Seated Dumbbell Shoulder Press
+- **Primary in**: Barbell Bench Press; Chest Dip; Close-Grip Bench Press; EZ-Bar Skull Crusher; Overhead Cable Extension; Rope Pushdown
+- **Secondary in**: Arnold Press; Dumbbell Bench Press; Incline Dumbbell Press; Machine Chest Press; Overhead Press; Push-Up; Seated Dumbbell Shoulder Press
 - **Steadies**: Knee Push-Up Plus [castelein-2016]
 
 ### Anconeus muscle
@@ -198,8 +203,8 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **On the body**: A small triangle at the outer back of the elbow
 - **Highlight**: skin, 490 vertices per side
 - **Target**: Triceps lateral & medial (`triceps_short`)
-- **Primary in**: Chest Dip; Close-Grip Bench Press; EZ-Bar Skull Crusher; Rope Pushdown
-- **Secondary in**: Arnold Press; Barbell Bench Press; Dumbbell Bench Press; Incline Dumbbell Press; Machine Chest Press; Overhead Cable Extension; Overhead Press; Push-Up; Seated Dumbbell Shoulder Press
+- **Primary in**: Barbell Bench Press; Chest Dip; Close-Grip Bench Press; EZ-Bar Skull Crusher; Overhead Cable Extension; Rope Pushdown
+- **Secondary in**: Arnold Press; Dumbbell Bench Press; Incline Dumbbell Press; Machine Chest Press; Overhead Press; Push-Up; Seated Dumbbell Shoulder Press
 - **Steadies**: Knee Push-Up Plus [castelein-2016]
 
 ## Forearm, front: flexors and pronators
@@ -236,8 +241,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Highlight**: skin, 1240 vertices per side
 - **Target**: Forearm flexors (`forearm_flexors`)
 - **Primary in**: Farmer's Carry; Hand Gripper Squeeze [hagg-1997]; Plate Pinch Hold [cooney-1985, date-2024]; Wrist Curl
-- **Secondary in**: Conventional Deadlift
-- **Steadies**: Barbell Curl; Barbell Shrug; Dumbbell Pronation & Supination [gordon-2004, basmajian-travill-1961, travill-basmajian-1961]; Hanging Knee Raise [andersson-1997]; Hanging Leg Raise [andersson-1997]; Kettlebell Swing; Romanian Deadlift
+- **Steadies**: Barbell Curl; Barbell Shrug; Conventional Deadlift; Dumbbell Pronation & Supination [gordon-2004, basmajian-travill-1961, travill-basmajian-1961]; EZ-Bar Skull Crusher; Hammer Curl; Hanging Knee Raise [andersson-1997]; Hanging Leg Raise [andersson-1997]; Kettlebell Swing; Romanian Deadlift
 
 ### Palmaris longus muscle
 
@@ -249,8 +253,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Highlight**: skin, 574 vertices per side
 - **Target**: Forearm flexors (`forearm_flexors`)
 - **Primary in**: Farmer's Carry; Hand Gripper Squeeze [hagg-1997]; Plate Pinch Hold [cooney-1985, date-2024]; Wrist Curl
-- **Secondary in**: Conventional Deadlift
-- **Steadies**: Barbell Curl; Barbell Shrug; Dumbbell Pronation & Supination [gordon-2004, basmajian-travill-1961, travill-basmajian-1961]; Hanging Knee Raise [andersson-1997]; Hanging Leg Raise [andersson-1997]; Kettlebell Swing; Romanian Deadlift
+- **Steadies**: Barbell Curl; Barbell Shrug; Conventional Deadlift; Dumbbell Pronation & Supination [gordon-2004, basmajian-travill-1961, travill-basmajian-1961]; EZ-Bar Skull Crusher; Hammer Curl; Hanging Knee Raise [andersson-1997]; Hanging Leg Raise [andersson-1997]; Kettlebell Swing; Romanian Deadlift
 
 ### Humeral head of flexor carpi ulnaris
 
@@ -262,8 +265,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Highlight**: skin, 964 vertices per side
 - **Target**: Forearm flexors (`forearm_flexors`)
 - **Primary in**: Farmer's Carry; Hand Gripper Squeeze [hagg-1997]; Plate Pinch Hold [cooney-1985, date-2024]; Wrist Curl
-- **Secondary in**: Conventional Deadlift
-- **Steadies**: Barbell Curl; Barbell Shrug; Dumbbell Pronation & Supination [gordon-2004, basmajian-travill-1961, travill-basmajian-1961]; Hanging Knee Raise [andersson-1997]; Hanging Leg Raise [andersson-1997]; Kettlebell Swing; Romanian Deadlift
+- **Steadies**: Barbell Curl; Barbell Shrug; Conventional Deadlift; Dumbbell Pronation & Supination [gordon-2004, basmajian-travill-1961, travill-basmajian-1961]; EZ-Bar Skull Crusher; Hammer Curl; Hanging Knee Raise [andersson-1997]; Hanging Leg Raise [andersson-1997]; Kettlebell Swing; Romanian Deadlift
 
 ### Ulnar head of flexor carpi ulnaris
 
@@ -275,8 +277,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Highlight**: skin, 515 vertices per side
 - **Target**: Forearm flexors (`forearm_flexors`)
 - **Primary in**: Farmer's Carry; Hand Gripper Squeeze [hagg-1997]; Plate Pinch Hold [cooney-1985, date-2024]; Wrist Curl
-- **Secondary in**: Conventional Deadlift
-- **Steadies**: Barbell Curl; Barbell Shrug; Dumbbell Pronation & Supination [gordon-2004, basmajian-travill-1961, travill-basmajian-1961]; Hanging Knee Raise [andersson-1997]; Hanging Leg Raise [andersson-1997]; Kettlebell Swing; Romanian Deadlift
+- **Steadies**: Barbell Curl; Barbell Shrug; Conventional Deadlift; Dumbbell Pronation & Supination [gordon-2004, basmajian-travill-1961, travill-basmajian-1961]; EZ-Bar Skull Crusher; Hammer Curl; Hanging Knee Raise [andersson-1997]; Hanging Leg Raise [andersson-1997]; Kettlebell Swing; Romanian Deadlift
 
 ### Humero-ulnar head of flexor digitorum superficialis
 
@@ -288,8 +289,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Highlight**: skin, 566 vertices per side
 - **Target**: Forearm flexors (`forearm_flexors`)
 - **Primary in**: Farmer's Carry; Hand Gripper Squeeze [hagg-1997]; Plate Pinch Hold [cooney-1985, date-2024]; Wrist Curl
-- **Secondary in**: Conventional Deadlift
-- **Steadies**: Barbell Curl; Barbell Shrug; Dumbbell Pronation & Supination [gordon-2004, basmajian-travill-1961, travill-basmajian-1961]; Hanging Knee Raise [andersson-1997]; Hanging Leg Raise [andersson-1997]; Kettlebell Swing; Romanian Deadlift
+- **Steadies**: Barbell Curl; Barbell Shrug; Conventional Deadlift; Dumbbell Pronation & Supination [gordon-2004, basmajian-travill-1961, travill-basmajian-1961]; EZ-Bar Skull Crusher; Hammer Curl; Hanging Knee Raise [andersson-1997]; Hanging Leg Raise [andersson-1997]; Kettlebell Swing; Romanian Deadlift
 
 ### Radial head of flexor digitorum superficialis
 
@@ -301,8 +301,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Highlight**: skin, 888 vertices per side
 - **Target**: Forearm flexors (`forearm_flexors`)
 - **Primary in**: Farmer's Carry; Hand Gripper Squeeze [hagg-1997]; Plate Pinch Hold [cooney-1985, date-2024]; Wrist Curl
-- **Secondary in**: Conventional Deadlift
-- **Steadies**: Barbell Curl; Barbell Shrug; Dumbbell Pronation & Supination [gordon-2004, basmajian-travill-1961, travill-basmajian-1961]; Hanging Knee Raise [andersson-1997]; Hanging Leg Raise [andersson-1997]; Kettlebell Swing; Romanian Deadlift
+- **Steadies**: Barbell Curl; Barbell Shrug; Conventional Deadlift; Dumbbell Pronation & Supination [gordon-2004, basmajian-travill-1961, travill-basmajian-1961]; EZ-Bar Skull Crusher; Hammer Curl; Hanging Knee Raise [andersson-1997]; Hanging Leg Raise [andersson-1997]; Kettlebell Swing; Romanian Deadlift
 
 ### Flexor digitorum profundus
 
@@ -314,8 +313,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Highlight**: x-ray (deep mesh)
 - **Target**: Forearm flexors (`forearm_flexors`)
 - **Primary in**: Farmer's Carry; Hand Gripper Squeeze [hagg-1997]; Plate Pinch Hold [cooney-1985, date-2024]; Wrist Curl
-- **Secondary in**: Conventional Deadlift
-- **Steadies**: Barbell Curl; Barbell Shrug; Dumbbell Pronation & Supination [gordon-2004, basmajian-travill-1961, travill-basmajian-1961]; Hanging Knee Raise [andersson-1997]; Hanging Leg Raise [andersson-1997]; Kettlebell Swing; Romanian Deadlift
+- **Steadies**: Barbell Curl; Barbell Shrug; Conventional Deadlift; Dumbbell Pronation & Supination [gordon-2004, basmajian-travill-1961, travill-basmajian-1961]; EZ-Bar Skull Crusher; Hammer Curl; Hanging Knee Raise [andersson-1997]; Hanging Leg Raise [andersson-1997]; Kettlebell Swing; Romanian Deadlift
 
 ### Flexor pollicis longus
 
@@ -327,8 +325,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Highlight**: x-ray (deep mesh)
 - **Target**: Forearm flexors (`forearm_flexors`)
 - **Primary in**: Farmer's Carry; Hand Gripper Squeeze [hagg-1997]; Plate Pinch Hold [cooney-1985, date-2024]; Wrist Curl
-- **Secondary in**: Conventional Deadlift
-- **Steadies**: Barbell Curl; Barbell Shrug; Dumbbell Pronation & Supination [gordon-2004, basmajian-travill-1961, travill-basmajian-1961]; Hanging Knee Raise [andersson-1997]; Hanging Leg Raise [andersson-1997]; Kettlebell Swing; Romanian Deadlift
+- **Steadies**: Barbell Curl; Barbell Shrug; Conventional Deadlift; Dumbbell Pronation & Supination [gordon-2004, basmajian-travill-1961, travill-basmajian-1961]; EZ-Bar Skull Crusher; Hammer Curl; Hanging Knee Raise [andersson-1997]; Hanging Leg Raise [andersson-1997]; Kettlebell Swing; Romanian Deadlift
 
 ### Pronator quadratus
 
@@ -353,7 +350,8 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Highlight**: skin, 2065 vertices per side
 - **Target**: Brachioradialis (`brachioradialis`)
 - **Primary in**: Hammer Curl
-- **Secondary in**: Barbell Curl; Dumbbell Pronation & Supination [gordon-2004, basmajian-travill-1961, travill-basmajian-1961]; Incline Dumbbell Curl; Preacher Curl; Pull-Up; Reverse Wrist Curl; Wide-Grip Upright Row
+- **Secondary in**: Barbell Curl; Chin-Up; Dumbbell Pronation & Supination [gordon-2004, basmajian-travill-1961, travill-basmajian-1961]; Incline Dumbbell Curl; Preacher Curl; Pull-Up; Wide-Grip Upright Row
+- **Steadies**: Reverse Wrist Curl
 
 ### Extensor carpi radialis longus
 

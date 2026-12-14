@@ -1,0 +1,93 @@
+{
+ "exercise_id": "serratus-punch",
+ "name": "Serratus Punch",
+ "in_library": true,
+ "variant_notes": "Supine dumbbell punch (scapular protraction) toward the ceiling. Castelein 2016: 26 adults, surface EMG of serratus anterior and fine-wire EMG of pectoralis minor.",
+ "rom": [
+  {
+   "joint": "scapula",
+   "motion": "protraction",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "punch",
+   "label": "Punch",
+   "range": "arm straight, scapula pushed forward",
+   "description": "Serratus protracts the scapula."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "serratus anterior",
+   "target": "serratus",
+   "role": "primary",
+   "action": "scapular protraction",
+   "how": "Highest serratus activity of three protraction exercises, and higher than pec minor.",
+   "by_phase": {
+    "punch": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "castelein-2016",
+    "note": "Range across the three exercises 15-43% MVIC; highest in the serratus punch."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "pectoralis minor",
+   "target": "pec_minor",
+   "role": "secondary",
+   "action": "scapular protraction / anterior tilt",
+   "how": "Active but lower than serratus in this exercise.",
+   "by_phase": {
+    "punch": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "castelein-2016",
+    "note": "Range 15-29% MVIC across exercises."
+   },
+   "rank": 2
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "The serratus punch gave the highest serratus activity of three protraction exercises, with serratus clearly above pectoralis minor [castelein-2016]."
+ ],
+ "variations": [
+  {
+   "change": "knee push-up plus",
+   "effect": "Lower serratus; serratus and pec minor similar",
+   "source": "castelein-2016"
+  }
+ ],
+ "studies": [
+  "castelein-2016"
+ ],
+ "confidence": "moderate",
+ "gaps": "Exact per-exercise values are in a closed full text. One study."
+}

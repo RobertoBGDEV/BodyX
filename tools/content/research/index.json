@@ -1,0 +1,1052 @@
+{
+ "generated": "2026-12-14",
+ "summary": {
+  "library_exercises": 100,
+  "done": 39,
+  "partial": 13,
+  "todo": 48,
+  "verified_studies": 133,
+  "status_rule": "done = exercise file built with moderate or high confidence; partial = file built but low confidence (thin or indirect evidence); todo = no file yet (studies_already_verified lists verified papers that cover it)"
+ },
+ "exercises": [
+  {
+   "exercise_id": "barbell-bench-press",
+   "name": "Barbell Bench Press",
+   "in_library": true,
+   "status": "done",
+   "n_studies": 15,
+   "confidence": "high"
+  },
+  {
+   "exercise_id": "incline-dumbbell-press",
+   "name": "Incline Dumbbell Press",
+   "in_library": true,
+   "status": "done",
+   "n_studies": 7,
+   "confidence": "moderate"
+  },
+  {
+   "exercise_id": "dumbbell-bench-press",
+   "name": "Dumbbell Bench Press",
+   "in_library": true,
+   "status": "done",
+   "n_studies": 2,
+   "confidence": "moderate"
+  },
+  {
+   "exercise_id": "cable-fly",
+   "name": "Cable Fly",
+   "in_library": true,
+   "status": "todo",
+   "n_studies": 2,
+   "confidence": null,
+   "studies_already_verified": [
+    "campos-2020",
+    "schutz-2022"
+   ]
+  },
+  {
+   "exercise_id": "low-to-high-cable-fly",
+   "name": "Low-to-High Cable Fly",
+   "in_library": true,
+   "status": "todo",
+   "n_studies": 0,
+   "confidence": null
+  },
+  {
+   "exercise_id": "push-up",
+   "name": "Push-Up",
+   "in_library": true,
+   "status": "done",
+   "n_studies": 7,
+   "confidence": "moderate"
+  },
+  {
+   "exercise_id": "chest-dip",
+   "name": "Chest Dip",
+   "in_library": true,
+   "status": "done",
+   "n_studies": 2,
+   "confidence": "moderate"
+  },
+  {
+   "exercise_id": "machine-chest-press",
+   "name": "Machine Chest Press",
+   "in_library": true,
+   "status": "done",
+   "n_studies": 2,
+   "confidence": "moderate"
+  },
+  {
+   "exercise_id": "overhead-press",
+   "name": "Overhead Press",
+   "in_library": true,
+   "status": "done",
+   "n_studies": 12,
+   "confidence": "moderate"
+  },
+  {
+   "exercise_id": "seated-dumbbell-press",
+   "name": "Seated Dumbbell Shoulder Press",
+   "in_library": true,
+   "status": "done",
+   "n_studies": 3,
+   "confidence": "moderate"
+  },
+  {
+   "exercise_id": "arnold-press",
+   "name": "Arnold Press",
+   "in_library": true,
+   "status": "todo",
+   "n_studies": 0,
+   "confidence": null
+  },
+  {
+   "exercise_id": "cable-lateral-raise",
+   "name": "Cable Lateral Raise",
+   "in_library": true,
+   "status": "done",
+   "n_studies": 2,
+   "confidence": "moderate"
+  },
+  {
+   "exercise_id": "dumbbell-lateral-raise",
+   "name": "Dumbbell Lateral Raise",
+   "in_library": true,
+   "status": "done",
+   "n_studies": 6,
+   "confidence": "moderate"
+  },
+  {
+   "exercise_id": "front-raise",
+   "name": "Front Raise",
+   "in_library": true,
+   "status": "partial",
+   "n_studies": 1,
+   "confidence": "low"
+  },
+  {
+   "exercise_id": "upright-row",
+   "name": "Wide-Grip Upright Row",
+   "in_library": true,
+   "status": "partial",
+   "n_studies": 1,
+   "confidence": "low"
+  },
+  {
+   "exercise_id": "reverse-pec-deck",
+   "name": "Reverse Pec Deck",
+   "in_library": true,
+   "status": "todo",
+   "n_studies": 1,
+   "confidence": null,
+   "studies_already_verified": [
+    "zhu-2025"
+   ]
+  },
+  {
+   "exercise_id": "face-pull",
+   "name": "Face Pull",
+   "in_library": true,
+   "status": "partial",
+   "n_studies": 2,
+   "confidence": "low"
+  },
+  {
+   "exercise_id": "cable-external-rotation",
+   "name": "Cable External Rotation",
+   "in_library": true,
+   "status": "done",
+   "n_studies": 2,
+   "confidence": "moderate"
+  },
+  {
+   "exercise_id": "pull-up",
+   "name": "Pull-Up",
+   "in_library": true,
+   "status": "done",
+   "n_studies": 3,
+   "confidence": "moderate"
+  },
+  {
+   "exercise_id": "chin-up",
+   "name": "Chin-Up",
+   "in_library": true,
+   "status": "done",
+   "n_studies": 3,
+   "confidence": "moderate"
+  },
+  {
+   "exercise_id": "lat-pulldown",
+   "name": "Lat Pulldown",
+   "in_library": true,
+   "status": "done",
+   "n_studies": 8,
+   "confidence": "moderate"
+  },
+  {
+   "exercise_id": "straight-arm-pulldown",
+   "name": "Straight-Arm Pulldown",
+   "in_library": true,
+   "status": "todo",
+   "n_studies": 1,
+   "confidence": null,
+   "studies_already_verified": [
+    "di-fonza-2026"
+   ]
+  },
+  {
+   "exercise_id": "barbell-row",
+   "name": "Barbell Row",
+   "in_library": true,
+   "status": "partial",
+   "n_studies": 3,
+   "confidence": "low"
+  },
+  {
+   "exercise_id": "chest-supported-row",
+   "name": "Chest-Supported Row",
+   "in_library": true,
+   "status": "todo",
+   "n_studies": 1,
+   "confidence": null,
+   "studies_already_verified": [
+    "fischer-2025b"
+   ]
+  },
+  {
+   "exercise_id": "seated-cable-row",
+   "name": "Seated Cable Row",
+   "in_library": true,
+   "status": "done",
+   "n_studies": 4,
+   "confidence": "moderate"
+  },
+  {
+   "exercise_id": "single-arm-dumbbell-row",
+   "name": "Single-Arm Dumbbell Row",
+   "in_library": true,
+   "status": "todo",
+   "n_studies": 1,
+   "confidence": null,
+   "studies_already_verified": [
+    "fenwick-2009"
+   ]
+  },
+  {
+   "exercise_id": "barbell-shrug",
+   "name": "Barbell Shrug",
+   "in_library": true,
+   "status": "todo",
+   "n_studies": 0,
+   "confidence": null
+  },
+  {
+   "exercise_id": "prone-y-raise",
+   "name": "Prone Y-Raise",
+   "in_library": true,
+   "status": "done",
+   "n_studies": 2,
+   "confidence": "moderate"
+  },
+  {
+   "exercise_id": "back-extension",
+   "name": "Back Extension",
+   "in_library": true,
+   "status": "done",
+   "n_studies": 1,
+   "confidence": "moderate"
+  },
+  {
+   "exercise_id": "barbell-curl",
+   "name": "Barbell Curl",
+   "in_library": true,
+   "status": "done",
+   "n_studies": 5,
+   "confidence": "moderate"
+  },
+  {
+   "exercise_id": "incline-dumbbell-curl",
+   "name": "Incline Dumbbell Curl",
+   "in_library": true,
+   "status": "partial",
+   "n_studies": 6,
+   "confidence": "low"
+  },
+  {
+   "exercise_id": "preacher-curl",
+   "name": "Preacher Curl",
+   "in_library": true,
+   "status": "done",
+   "n_studies": 6,
+   "confidence": "moderate"
+  },
+  {
+   "exercise_id": "hammer-curl",
+   "name": "Hammer Curl",
+   "in_library": true,
+   "status": "partial",
+   "n_studies": 3,
+   "confidence": "low"
+  },
+  {
+   "exercise_id": "rope-pushdown",
+   "name": "Rope Pushdown",
+   "in_library": true,
+   "status": "partial",
+   "n_studies": 2,
+   "confidence": "low"
+  },
+  {
+   "exercise_id": "overhead-cable-extension",
+   "name": "Overhead Cable Extension",
+   "in_library": true,
+   "status": "done",
+   "n_studies": 2,
+   "confidence": "moderate"
+  },
+  {
+   "exercise_id": "close-grip-bench-press",
+   "name": "Close-Grip Bench Press",
+   "in_library": true,
+   "status": "done",
+   "n_studies": 3,
+   "confidence": "moderate"
+  },
+  {
+   "exercise_id": "skull-crusher",
+   "name": "EZ-Bar Skull Crusher",
+   "in_library": true,
+   "status": "partial",
+   "n_studies": 2,
+   "confidence": "low"
+  },
+  {
+   "exercise_id": "wrist-curl",
+   "name": "Wrist Curl",
+   "in_library": true,
+   "status": "partial",
+   "n_studies": 0,
+   "confidence": "low"
+  },
+  {
+   "exercise_id": "reverse-wrist-curl",
+   "name": "Reverse Wrist Curl",
+   "in_library": true,
+   "status": "partial",
+   "n_studies": 0,
+   "confidence": "low"
+  },
+  {
+   "exercise_id": "farmers-carry",
+   "name": "Farmer's Carry",
+   "in_library": true,
+   "status": "todo",
+   "n_studies": 0,
+   "confidence": null
+  },
+  {
+   "exercise_id": "dumbbell-pronation-supination",
+   "name": "Dumbbell Pronation & Supination",
+   "in_library": true,
+   "status": "todo",
+   "n_studies": 0,
+   "confidence": null
+  },
+  {
+   "exercise_id": "plate-pinch",
+   "name": "Plate Pinch Hold",
+   "in_library": true,
+   "status": "todo",
+   "n_studies": 0,
+   "confidence": null
+  },
+  {
+   "exercise_id": "band-finger-extension",
+   "name": "Band Finger Extension",
+   "in_library": true,
+   "status": "todo",
+   "n_studies": 0,
+   "confidence": null
+  },
+  {
+   "exercise_id": "band-finger-spread",
+   "name": "Finger Spread & Squeeze",
+   "in_library": true,
+   "status": "todo",
+   "n_studies": 0,
+   "confidence": null
+  },
+  {
+   "exercise_id": "hand-gripper",
+   "name": "Hand Gripper Squeeze",
+   "in_library": true,
+   "status": "todo",
+   "n_studies": 0,
+   "confidence": null
+  },
+  {
+   "exercise_id": "cable-crunch",
+   "name": "Cable Crunch",
+   "in_library": true,
+   "status": "todo",
+   "n_studies": 0,
+   "confidence": null
+  },
+  {
+   "exercise_id": "hanging-leg-raise",
+   "name": "Hanging Leg Raise",
+   "in_library": true,
+   "status": "todo",
+   "n_studies": 2,
+   "confidence": null,
+   "studies_already_verified": [
+    "juan-2024",
+    "mandroukas-2022"
+   ]
+  },
+  {
+   "exercise_id": "plank",
+   "name": "Plank",
+   "in_library": true,
+   "status": "done",
+   "n_studies": 1,
+   "confidence": "moderate"
+  },
+  {
+   "exercise_id": "side-plank",
+   "name": "Side Plank",
+   "in_library": true,
+   "status": "todo",
+   "n_studies": 0,
+   "confidence": null
+  },
+  {
+   "exercise_id": "pallof-press",
+   "name": "Pallof Press",
+   "in_library": true,
+   "status": "todo",
+   "n_studies": 0,
+   "confidence": null
+  },
+  {
+   "exercise_id": "ab-wheel-rollout",
+   "name": "Ab Wheel Rollout",
+   "in_library": true,
+   "status": "todo",
+   "n_studies": 0,
+   "confidence": null
+  },
+  {
+   "exercise_id": "dead-bug",
+   "name": "Dead Bug",
+   "in_library": true,
+   "status": "todo",
+   "n_studies": 0,
+   "confidence": null
+  },
+  {
+   "exercise_id": "back-squat",
+   "name": "Back Squat",
+   "in_library": true,
+   "status": "done",
+   "n_studies": 12,
+   "confidence": "high"
+  },
+  {
+   "exercise_id": "front-squat",
+   "name": "Front Squat",
+   "in_library": true,
+   "status": "done",
+   "n_studies": 3,
+   "confidence": "moderate"
+  },
+  {
+   "exercise_id": "leg-press",
+   "name": "Leg Press",
+   "in_library": true,
+   "status": "done",
+   "n_studies": 4,
+   "confidence": "moderate"
+  },
+  {
+   "exercise_id": "bulgarian-split-squat",
+   "name": "Bulgarian Split Squat",
+   "in_library": true,
+   "status": "done",
+   "n_studies": 5,
+   "confidence": "moderate"
+  },
+  {
+   "exercise_id": "walking-lunge",
+   "name": "Walking Lunge",
+   "in_library": true,
+   "status": "done",
+   "n_studies": 3,
+   "confidence": "moderate"
+  },
+  {
+   "exercise_id": "step-up",
+   "name": "Step-Up",
+   "in_library": true,
+   "status": "partial",
+   "n_studies": 2,
+   "confidence": "low"
+  },
+  {
+   "exercise_id": "leg-extension",
+   "name": "Leg Extension",
+   "in_library": true,
+   "status": "done",
+   "n_studies": 3,
+   "confidence": "moderate"
+  },
+  {
+   "exercise_id": "romanian-deadlift",
+   "name": "Romanian Deadlift",
+   "in_library": true,
+   "status": "done",
+   "n_studies": 7,
+   "confidence": "moderate"
+  },
+  {
+   "exercise_id": "deadlift",
+   "name": "Conventional Deadlift",
+   "in_library": true,
+   "status": "done",
+   "n_studies": 7,
+   "confidence": "high"
+  },
+  {
+   "exercise_id": "good-morning",
+   "name": "Good Morning",
+   "in_library": true,
+   "status": "partial",
+   "n_studies": 1,
+   "confidence": "low"
+  },
+  {
+   "exercise_id": "hip-thrust",
+   "name": "Barbell Hip Thrust",
+   "in_library": true,
+   "status": "done",
+   "n_studies": 6,
+   "confidence": "moderate"
+  },
+  {
+   "exercise_id": "kettlebell-swing",
+   "name": "Kettlebell Swing",
+   "in_library": true,
+   "status": "partial",
+   "n_studies": 1,
+   "confidence": "low"
+  },
+  {
+   "exercise_id": "seated-leg-curl",
+   "name": "Seated Leg Curl",
+   "in_library": true,
+   "status": "done",
+   "n_studies": 3,
+   "confidence": "high"
+  },
+  {
+   "exercise_id": "lying-leg-curl",
+   "name": "Lying Leg Curl",
+   "in_library": true,
+   "status": "done",
+   "n_studies": 6,
+   "confidence": "moderate"
+  },
+  {
+   "exercise_id": "nordic-curl",
+   "name": "Nordic Curl",
+   "in_library": true,
+   "status": "done",
+   "n_studies": 4,
+   "confidence": "high"
+  },
+  {
+   "exercise_id": "cable-hip-abduction",
+   "name": "Cable Hip Abduction",
+   "in_library": true,
+   "status": "todo",
+   "n_studies": 0,
+   "confidence": null
+  },
+  {
+   "exercise_id": "hip-adduction-machine",
+   "name": "Hip Adduction Machine",
+   "in_library": true,
+   "status": "todo",
+   "n_studies": 0,
+   "confidence": null
+  },
+  {
+   "exercise_id": "standing-calf-raise",
+   "name": "Standing Calf Raise",
+   "in_library": true,
+   "status": "done",
+   "n_studies": 5,
+   "confidence": "moderate"
+  },
+  {
+   "exercise_id": "seated-calf-raise",
+   "name": "Seated Calf Raise",
+   "in_library": true,
+   "status": "done",
+   "n_studies": 2,
+   "confidence": "moderate"
+  },
+  {
+   "exercise_id": "tibialis-raise",
+   "name": "Tibialis Raise",
+   "in_library": true,
+   "status": "todo",
+   "n_studies": 0,
+   "confidence": null
+  },
+  {
+   "exercise_id": "neck-curl",
+   "name": "Plate Neck Curl",
+   "in_library": true,
+   "status": "todo",
+   "n_studies": 0,
+   "confidence": null
+  },
+  {
+   "exercise_id": "neck-extension",
+   "name": "Prone Neck Extension",
+   "in_library": true,
+   "status": "todo",
+   "n_studies": 0,
+   "confidence": null
+  },
+  {
+   "exercise_id": "hanging-knee-raise",
+   "name": "Hanging Knee Raise",
+   "in_library": true,
+   "status": "todo",
+   "n_studies": 1,
+   "confidence": null,
+   "studies_already_verified": [
+    "juan-2024"
+   ]
+  },
+  {
+   "exercise_id": "side-lying-hip-abduction",
+   "name": "Side-Lying Hip Abduction",
+   "in_library": true,
+   "status": "todo",
+   "n_studies": 0,
+   "confidence": null
+  },
+  {
+   "exercise_id": "clamshell",
+   "name": "Clamshell",
+   "in_library": true,
+   "status": "todo",
+   "n_studies": 0,
+   "confidence": null
+  },
+  {
+   "exercise_id": "lateral-band-walk",
+   "name": "Lateral Band Walk",
+   "in_library": true,
+   "status": "todo",
+   "n_studies": 0,
+   "confidence": null
+  },
+  {
+   "exercise_id": "side-plank-hip-abduction",
+   "name": "Side Plank Hip Abduction",
+   "in_library": true,
+   "status": "todo",
+   "n_studies": 0,
+   "confidence": null
+  },
+  {
+   "exercise_id": "hip-hitch",
+   "name": "Hip Hitch",
+   "in_library": true,
+   "status": "todo",
+   "n_studies": 0,
+   "confidence": null
+  },
+  {
+   "exercise_id": "single-leg-rdl",
+   "name": "Single-Leg Romanian Deadlift",
+   "in_library": true,
+   "status": "todo",
+   "n_studies": 0,
+   "confidence": null
+  },
+  {
+   "exercise_id": "single-leg-box-squat",
+   "name": "Single-Leg Box Squat",
+   "in_library": true,
+   "status": "todo",
+   "n_studies": 1,
+   "confidence": null,
+   "studies_already_verified": [
+    "mausehund-2019"
+   ]
+  },
+  {
+   "exercise_id": "seated-hip-external-rotation",
+   "name": "Seated Hip External Rotation",
+   "in_library": true,
+   "status": "todo",
+   "n_studies": 0,
+   "confidence": null
+  },
+  {
+   "exercise_id": "lying-leg-raise",
+   "name": "Lying Leg Raise",
+   "in_library": true,
+   "status": "done",
+   "n_studies": 2,
+   "confidence": "moderate"
+  },
+  {
+   "exercise_id": "cable-hip-flexion",
+   "name": "Standing Cable Hip Flexion",
+   "in_library": true,
+   "status": "todo",
+   "n_studies": 1,
+   "confidence": null,
+   "studies_already_verified": [
+    "juan-2024"
+   ]
+  },
+  {
+   "exercise_id": "copenhagen-adduction",
+   "name": "Copenhagen Adduction",
+   "in_library": true,
+   "status": "todo",
+   "n_studies": 0,
+   "confidence": null
+  },
+  {
+   "exercise_id": "band-hip-adduction",
+   "name": "Band Hip Adduction",
+   "in_library": true,
+   "status": "todo",
+   "n_studies": 0,
+   "confidence": null
+  },
+  {
+   "exercise_id": "resisted-foot-adduction",
+   "name": "Resisted Foot Adduction",
+   "in_library": true,
+   "status": "todo",
+   "n_studies": 0,
+   "confidence": null
+  },
+  {
+   "exercise_id": "band-foot-eversion",
+   "name": "Band Foot Eversion",
+   "in_library": true,
+   "status": "todo",
+   "n_studies": 0,
+   "confidence": null
+  },
+  {
+   "exercise_id": "short-foot",
+   "name": "Short Foot",
+   "in_library": true,
+   "status": "todo",
+   "n_studies": 0,
+   "confidence": null
+  },
+  {
+   "exercise_id": "toe-spread",
+   "name": "Toe Spread-Out",
+   "in_library": true,
+   "status": "todo",
+   "n_studies": 0,
+   "confidence": null
+  },
+  {
+   "exercise_id": "towel-toe-curl",
+   "name": "Towel Toe Curl",
+   "in_library": true,
+   "status": "todo",
+   "n_studies": 0,
+   "confidence": null
+  },
+  {
+   "exercise_id": "pelvic-floor-contraction",
+   "name": "Pelvic Floor Contraction",
+   "in_library": true,
+   "status": "todo",
+   "n_studies": 0,
+   "confidence": null
+  },
+  {
+   "exercise_id": "push-up-plus",
+   "name": "Knee Push-Up Plus",
+   "in_library": true,
+   "status": "done",
+   "n_studies": 2,
+   "confidence": "moderate"
+  },
+  {
+   "exercise_id": "serratus-punch",
+   "name": "Serratus Punch",
+   "in_library": true,
+   "status": "done",
+   "n_studies": 1,
+   "confidence": "moderate"
+  },
+  {
+   "exercise_id": "bird-dog",
+   "name": "Bird Dog",
+   "in_library": true,
+   "status": "todo",
+   "n_studies": 0,
+   "confidence": null
+  },
+  {
+   "exercise_id": "chin-tuck",
+   "name": "Chin Tuck",
+   "in_library": true,
+   "status": "todo",
+   "n_studies": 0,
+   "confidence": null
+  },
+  {
+   "exercise_id": "chin-tuck-against-resistance",
+   "name": "Chin Tuck Against Resistance",
+   "in_library": true,
+   "status": "todo",
+   "n_studies": 0,
+   "confidence": null
+  },
+  {
+   "exercise_id": "inspiratory-muscle-training",
+   "name": "Inspiratory Muscle Training",
+   "in_library": true,
+   "status": "todo",
+   "n_studies": 0,
+   "confidence": null
+  },
+  {
+   "exercise_id": "expiratory-muscle-training",
+   "name": "Expiratory Muscle Training",
+   "in_library": true,
+   "status": "todo",
+   "n_studies": 0,
+   "confidence": null
+  }
+ ],
+ "candidates": [
+  {
+   "exercise_id": "hack-squat",
+   "name": "Hack Squat",
+   "in_library": false,
+   "status": "todo",
+   "reason": "Very common machine squat; quad-dominant with fixed back support. No verified study yet.",
+   "studies_already_verified": []
+  },
+  {
+   "exercise_id": "pec-deck",
+   "name": "Pec Deck (Machine Fly)",
+   "in_library": false,
+   "status": "todo",
+   "reason": "Staple chest isolation machine; different resistance profile from cable and dumbbell flys.",
+   "studies_already_verified": []
+  },
+  {
+   "exercise_id": "machine-shoulder-press",
+   "name": "Machine Shoulder Press",
+   "in_library": false,
+   "status": "todo",
+   "reason": "Common pressing machine; Coratella 2022 found less deltoid EMG on a guided machine than a free barbell.",
+   "studies_already_verified": [
+    "coratella-2022"
+   ]
+  },
+  {
+   "exercise_id": "t-bar-row",
+   "name": "T-Bar Row",
+   "in_library": false,
+   "status": "todo",
+   "reason": "Popular chest-supported or landmine row; no open EMG study found yet.",
+   "studies_already_verified": []
+  },
+  {
+   "exercise_id": "cable-curl",
+   "name": "Cable Curl (incl. Bayesian curl)",
+   "in_library": false,
+   "status": "todo",
+   "reason": "Widely used; three verified studies already compare shoulder angle and EMG for cable curls.",
+   "studies_already_verified": [
+    "attarieh-2025",
+    "larsen-2026",
+    "parpa-2025"
+   ]
+  },
+  {
+   "exercise_id": "sumo-deadlift",
+   "name": "Sumo Deadlift",
+   "in_library": false,
+   "status": "todo",
+   "reason": "Major powerlifting variant; Escamilla 2002 (already verified) compares sumo and conventional.",
+   "studies_already_verified": [
+    "escamilla-2002"
+   ]
+  },
+  {
+   "exercise_id": "glute-bridge",
+   "name": "Glute Bridge",
+   "in_library": false,
+   "status": "todo",
+   "reason": "Common bodyweight/barbell glute exercise and rehab staple; several bridge EMG studies exist.",
+   "studies_already_verified": []
+  },
+  {
+   "exercise_id": "reverse-lunge",
+   "name": "Reverse Lunge",
+   "in_library": false,
+   "status": "todo",
+   "reason": "Common lunge variant with lower knee demand than the forward lunge.",
+   "studies_already_verified": []
+  },
+  {
+   "exercise_id": "incline-barbell-bench-press",
+   "name": "Incline Barbell Bench Press",
+   "in_library": false,
+   "status": "todo",
+   "reason": "Very common; bench-angle EMG studies already verified.",
+   "studies_already_verified": [
+    "lauver-2016",
+    "rodriguez-ridao-2020",
+    "coratella-2020"
+   ]
+  },
+  {
+   "exercise_id": "decline-bench-press",
+   "name": "Decline Bench Press",
+   "in_library": false,
+   "status": "todo",
+   "reason": "Common variant; covered by Coratella 2020 (already verified).",
+   "studies_already_verified": [
+    "coratella-2020"
+   ]
+  },
+  {
+   "exercise_id": "smith-machine-squat",
+   "name": "Smith Machine Squat",
+   "in_library": false,
+   "status": "todo",
+   "reason": "Very common in commercial gyms; fixed bar path changes trunk and hip demand.",
+   "studies_already_verified": []
+  },
+  {
+   "exercise_id": "smith-machine-bench-press",
+   "name": "Smith Machine Bench Press",
+   "in_library": false,
+   "status": "todo",
+   "reason": "Common; Saeterbakken 2011 (verified) compares Smith, barbell and dumbbells.",
+   "studies_already_verified": [
+    "saeterbakken-2011"
+   ]
+  },
+  {
+   "exercise_id": "inverted-row",
+   "name": "Inverted Row",
+   "in_library": false,
+   "status": "todo",
+   "reason": "Common bodyweight row; Fenwick 2009 (verified) shows high lat and upper-back EMG with low lumbar load.",
+   "studies_already_verified": [
+    "fenwick-2009"
+   ]
+  },
+  {
+   "exercise_id": "goblet-squat",
+   "name": "Goblet Squat",
+   "in_library": false,
+   "status": "todo",
+   "reason": "Popular beginner squat with a front-loaded dumbbell or kettlebell.",
+   "studies_already_verified": []
+  },
+  {
+   "exercise_id": "split-squat",
+   "name": "Split Squat",
+   "in_library": false,
+   "status": "todo",
+   "reason": "Basic unilateral squat; Mausehund 2019 and Song 2023 (verified) give EMG and moments.",
+   "studies_already_verified": [
+    "mausehund-2019",
+    "song-2023"
+   ]
+  },
+  {
+   "exercise_id": "single-leg-squat",
+   "name": "Single-Leg (Pistol) Squat",
+   "in_library": false,
+   "status": "todo",
+   "reason": "Mausehund 2019 and Muyor 2020 (verified) report high glute medius and quad EMG.",
+   "studies_already_verified": [
+    "mausehund-2019",
+    "muyor-2020"
+   ]
+  },
+  {
+   "exercise_id": "glute-ham-raise",
+   "name": "Glute-Ham Raise",
+   "in_library": false,
+   "status": "todo",
+   "reason": "Common hamstring exercise; McAllister 2014 (verified) found high hamstring EMG.",
+   "studies_already_verified": [
+    "mcallister-2014"
+   ]
+  },
+  {
+   "exercise_id": "crunch-sit-up",
+   "name": "Crunch / Sit-Up",
+   "in_library": false,
+   "status": "todo",
+   "reason": "Most common abdominal exercise; Mandroukas 2022 (verified) covers sit-ups.",
+   "studies_already_verified": [
+    "mandroukas-2022"
+   ]
+  },
+  {
+   "exercise_id": "dumbbell-pullover",
+   "name": "Dumbbell Pullover",
+   "in_library": false,
+   "status": "todo",
+   "reason": "Classic chest/lat exercise; lat and pec EMG studies exist.",
+   "studies_already_verified": []
+  },
+  {
+   "exercise_id": "concentration-curl",
+   "name": "Concentration Curl",
+   "in_library": false,
+   "status": "todo",
+   "reason": "Common biceps isolation exercise.",
+   "studies_already_verified": []
+  },
+  {
+   "exercise_id": "reverse-curl",
+   "name": "Reverse (Pronated) Curl",
+   "in_library": false,
+   "status": "todo",
+   "reason": "Common forearm/brachioradialis exercise; Chen 2026 (verified) shows lowest torque and biceps EMG in pronation.",
+   "studies_already_verified": [
+    "chen-2026"
+   ]
+  },
+  {
+   "exercise_id": "cable-kickback",
+   "name": "Cable Glute Kickback",
+   "in_library": false,
+   "status": "todo",
+   "reason": "Popular glute isolation exercise; Stevens 2022 (verified) covers kickbacks.",
+   "studies_already_verified": [
+    "stevens-2022"
+   ]
+  }
+ ]
+}

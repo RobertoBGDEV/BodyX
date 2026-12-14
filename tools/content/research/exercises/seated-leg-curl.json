@@ -1,0 +1,193 @@
+{
+ "exercise_id": "seated-leg-curl",
+ "name": "Seated Leg Curl",
+ "in_library": true,
+ "variant_notes": "Seated leg curl (hip flexed ~80-90 deg), so the biarticular hamstrings work at long lengths. Maeo 2021: 20 adults, 12 weeks, MRI.",
+ "rom": [
+  {
+   "joint": "knee",
+   "motion": "flexion",
+   "from_deg": 0,
+   "to_deg": 130,
+   "evidence": "measured",
+   "source": "mitsuya-2026",
+   "note": "Knee range used in the study at 80 deg hip flexion."
+  },
+  {
+   "joint": "hip",
+   "motion": "flexion",
+   "from_deg": 80,
+   "to_deg": 80,
+   "evidence": "measured",
+   "source": "mitsuya-2026",
+   "note": "Hip held at 80 deg in the most seated condition."
+  }
+ ],
+ "phases": [
+  {
+   "id": "extended",
+   "label": "Knee straight (start)",
+   "range": "knee 0-45 deg",
+   "description": "Biarticular hamstrings at their longest (hip flexed + knee straight)."
+  },
+  {
+   "id": "curled",
+   "label": "Knee bent",
+   "range": "knee 45-130 deg",
+   "description": "Hamstrings shorten at the knee but stay long at the hip."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "biceps femoris long head",
+   "target": "hamstrings",
+   "role": "primary",
+   "action": "knee flexion (also extends the hip)",
+   "how": "Grows more than in prone curls because it is lengthened at the hip.",
+   "by_phase": {
+    "extended": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "curled": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "maeo-2021",
+    "note": "Biarticular hamstrings +8-24% (seated) vs +4-19% (prone). Proximal BF-long most active at 40 deg hip flexion (Mitsuya 2026)."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "semitendinosus",
+   "target": "hamstrings",
+   "role": "primary",
+   "action": "knee flexion",
+   "how": "Most active hamstring in leg curls.",
+   "by_phase": {
+    "extended": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "curled": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "mitsuya-2026"
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "semimembranosus",
+   "target": "hamstrings",
+   "role": "primary",
+   "action": "knee flexion",
+   "how": "Biarticular; grows more than with prone curls.",
+   "by_phase": {
+    "extended": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "curled": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "maeo-2021"
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "biceps femoris short head",
+   "target": "hamstrings",
+   "role": "secondary",
+   "action": "knee flexion",
+   "how": "Monoarticular; grew the same seated or prone (+10% vs +9%).",
+   "by_phase": {
+    "extended": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "curled": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "maeo-2021"
+   },
+   "rank": 4
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "Seated leg curls grew the whole hamstrings more than prone curls (+14% vs +9%); the gain came from the biarticular heads, not the short head [maeo-2021].",
+  "Both seated and prone curl training equally protected against muscle damage from a later eccentric bout [maeo-2021].",
+  "Hip-flexed (lengthened-state) eccentric curls grew the hamstrings (+18% vs +11%) and BF long head (+19% vs +5%) more than Nordic curls [maeo-2024].",
+  "Hamstring activation is region-specific and depends on hip angle; perceived contraction did not match MRI activation [mitsuya-2026]."
+ ],
+ "variations": [
+  {
+   "change": "lying (prone) leg curl",
+   "effect": "Less hamstring growth",
+   "source": "maeo-2021"
+  },
+  {
+   "change": "Nordic curl",
+   "effect": "More growth of non-hip-extending knee flexors, less of BF long head",
+   "source": "maeo-2024"
+  }
+ ],
+ "studies": [
+  "maeo-2021",
+  "maeo-2024",
+  "mitsuya-2026"
+ ],
+ "confidence": "high",
+ "gaps": "No surface-EMG or angle-resolved data for the seated curl; evidence is MRI-based (volume and T2)."
+}

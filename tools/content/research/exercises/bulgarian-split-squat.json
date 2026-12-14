@@ -1,0 +1,369 @@
+{
+ "exercise_id": "bulgarian-split-squat",
+ "name": "Bulgarian Split Squat",
+ "in_library": true,
+ "variant_notes": "Rear-foot-elevated split squat; values are for the front (working) leg. Mausehund 2019: 6-8RM to failure (11 adults). Aygun-Polat 2025: 21 trained women, neutral trunk on the ground (load not stated in the extracted text; vastus medialis values above 100% MVIC suggest normalisation problems).",
+ "rom": [
+  {
+   "joint": "front knee",
+   "motion": "flexion",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Typically to ~90 deg or deeper; not reported in open text."
+  },
+  {
+   "joint": "front hip",
+   "motion": "flexion",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Increases with forward trunk lean."
+  }
+ ],
+ "phases": [
+  {
+   "id": "bottom",
+   "label": "Bottom (deepest point)",
+   "range": "front thigh about parallel, rear knee near the floor",
+   "description": "Front-leg quads and glute max at long length; the rear leg pushes back against the front hip extensors."
+  },
+  {
+   "id": "mid",
+   "label": "Drive (mid-range)",
+   "range": "front knee ~90 to ~45 deg",
+   "description": "Quads extend the knee; glute max and hamstrings extend the hip."
+  },
+  {
+   "id": "top",
+   "label": "Top (standing)",
+   "range": "front knee nearly straight",
+   "description": "Load falls as the joints straighten; glute medius keeps the pelvis level."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "vastus lateralis / medialis",
+   "target": "vasti",
+   "role": "primary",
+   "action": "knee extension (front leg)",
+   "how": "The highest-EMG muscles in the exercise.",
+   "by_phase": {
+    "bottom": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "mid": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "top": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 104.7,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "aygun-polat-2025",
+    "note": "Vastus lateralis, neutral trunk; peak vastus lateralis similar to split squat and single-leg squat (Mausehund 2019)."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "rectus femoris",
+   "target": "rectus_femoris",
+   "role": "secondary",
+   "action": "knee extension",
+   "how": "Active, higher with forward trunk flexion on the ground.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": 52.2,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "aygun-polat-2025",
+    "note": "75.9% with trunk flexion."
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "biceps femoris / semitendinosus",
+   "target": "hamstrings",
+   "role": "secondary",
+   "action": "hip extension (co-contraction at the knee)",
+   "how": "High co-activation at heavy loads: more than in the split squat.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 76.1,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "mausehund-2019",
+    "note": "Biceps femoris peak at 6-8RM (split squat 62.3%); H:Q ratio 0.83. At lighter load: BF 14.5%, ST 41.0% (Aygun-Polat 2025)."
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "gluteus maximus",
+   "target": "glute_max",
+   "role": "primary",
+   "action": "hip extension (front leg)",
+   "how": "Main hip extensor; the rear leg adds resistance against it, and leaning forward raises its EMG.",
+   "by_phase": {
+    "bottom": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "arakawa-2025",
+     "note": "Rear-leg-derived moment (49-86 Nm) supplies 62-98% of the external resistance to the front hip extensors (bodyweight)."
+    },
+    "mid": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "top": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "mausehund-2019",
+    "note": "Peak EMG similar across split squat, single-leg squat and RFESS; 16.3% MVIC neutral, 21.3% flexed trunk (Aygun-Polat 2025)."
+   },
+   "rank": 4
+  },
+  {
+   "muscle": "gluteus medius",
+   "target": "glute_med",
+   "role": "stabilizer",
+   "action": "frontal-plane pelvic control",
+   "how": "Keeps the pelvis level; lower than in a single-leg squat.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": 54.9,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "mausehund-2019",
+    "note": "Single-leg squat 81.9%, split squat 46.2%."
+   },
+   "rank": 5
+  },
+  {
+   "muscle": "erector spinae",
+   "target": "erectors",
+   "role": "stabilizer",
+   "action": "trunk extension",
+   "how": "Holds the trunk; higher with a suspended rear foot.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": 30.0,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "aygun-polat-2025"
+   },
+   "rank": null
+  },
+  {
+   "muscle": "adductor magnus",
+   "target": "adductors",
+   "role": "secondary",
+   "action": "hip extension / frontal-plane control",
+   "how": "Not measured.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "At 6-8RM the rear-foot-elevated split squat gave the same peak glute max and vastus lateralis EMG as split squats and single-leg squats [mausehund-2019].",
+  "It produced more hamstring co-activation (biceps femoris 76% MVIC, H:Q 0.83) than the split squat [mausehund-2019].",
+  "Glute medius demand is moderate (55% MVIC) and lower than in a single-leg squat (82%) [mausehund-2019].",
+  "The rear leg pushes against the front hip, supplying most of the resistance to the front hip extensors; a more upright trunk increased it in narrow stances [arakawa-2025].",
+  "Leaning the trunk forward raised glute max, biceps femoris and rectus femoris EMG [aygun-polat-2025]."
+ ],
+ "variations": [
+  {
+   "change": "longer split stance (split squat, front foot on floor)",
+   "effect": "Higher hip extension moment and glute max, hamstring and calf EMG; lower knee extension moment",
+   "source": "song-2023"
+  },
+  {
+   "change": "longer step in a forward lunge",
+   "effect": "More quad, hamstring, adductor and glute max EMG than a short step",
+   "source": "escamilla-2025"
+  },
+  {
+   "change": "forward trunk lean",
+   "effect": "More glute max, biceps femoris and rectus femoris",
+   "source": "aygun-polat-2025"
+  },
+  {
+   "change": "rear foot in a suspension strap",
+   "effect": "More erector spinae",
+   "source": "aygun-polat-2025"
+  },
+  {
+   "change": "stance width / trunk angle",
+   "effect": "Wide stance: larger rear-leg moment against the front hip; narrow stance: rises as the trunk becomes upright",
+   "source": "arakawa-2025"
+  },
+  {
+   "change": "single-leg squat / split squat",
+   "effect": "Single-leg squat: more glute medius; split squat: less hamstring",
+   "source": "mausehund-2019"
+  }
+ ],
+ "studies": [
+  "mausehund-2019",
+  "aygun-polat-2025",
+  "arakawa-2025",
+  "escamilla-2025",
+  "song-2023"
+ ],
+ "confidence": "moderate",
+ "gaps": "No phase-specific EMG; joint ROM was not reported in open text. Aygun-Polat 2025 shows vastus medialis at 176-208% MVIC, a sign of MVIC normalisation problems, so its quad numbers are approximate. Glute max and vastus %MVIC under heavy load are only in closed full text (Mausehund 2019)."
+}

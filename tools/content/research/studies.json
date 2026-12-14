@@ -1,0 +1,2229 @@
+{
+ "abelleira-lamela-2024": {
+  "authors": "Abelleira-Lamela T, Marcos-Pardo PJ, Abraldes JA, González-Gálvez N, Espeso-García A, Esparza-Ros F, Vaquero-Cristóbal R",
+  "design": "34 active young men, traditional seated chest-press machine vs two outdoor chest-press machines at several intensities",
+  "doi": "10.3390/s24237740",
+  "exercises_covered": [
+   "machine-chest-press"
+  ],
+  "journal": "Sensors (Basel, Switzerland)",
+  "method": "sEMG of anterior deltoid, pec major (clavicular, sternal), triceps (lateral, long)",
+  "pmcid": "PMC11644873",
+  "pmid": "39686276",
+  "source_of_numbers": "abstract",
+  "title": "Electromyographic Comparison of Traditional Fitness Machines, Outdoor Fitness Equipment Without Load Selectors, and Outdoor Fitness Equipment with Load Selectors in a Seated Chest Press Exercise in Trained Young Men",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2024
+ },
+ "alizadeh-2020": {
+  "authors": "Alizadeh S, Rayner M, Mahmoud MMI, Behm DG",
+  "design": "20 resistance-trained adults (10 men, 10 women), push-ups vs bench press at body-mass-matched load to failure",
+  "doi": null,
+  "exercises_covered": [
+   "barbell-bench-press",
+   "push-up"
+  ],
+  "journal": "Journal of sports science & medicine",
+  "method": "repetitions; sEMG %MVC by phase",
+  "pmcid": "PMC7196742",
+  "pmid": "32390722",
+  "source_of_numbers": "abstract",
+  "title": "Push-Ups vs. Bench Press Differences in Repetitions and Muscle Activation between Sexes",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2020
+ },
+ "alpert-2000": {
+  "authors": "Alpert SW, Pink MM, Jobe FW, McMahon PJ, Mathiyakom W",
+  "design": "fine-wire EMG, 16 asymptomatic volunteers, scapular-plane abduction with varying load and speed",
+  "doi": "10.1016/s1058-2746(00)90009-0",
+  "exercises_covered": [
+   "dumbbell-lateral-raise",
+   "front-raise"
+  ],
+  "journal": "Journal of shoulder and elbow surgery",
+  "method": "fine-wire EMG of deltoid and rotator cuff across 30-deg arcs",
+  "pmcid": null,
+  "pmid": "10717862",
+  "source_of_numbers": "abstract",
+  "title": "Electromyographic analysis of deltoid and rotator cuff function under varying loads and speeds",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2000
+ },
+ "andersen-2014": {
+  "authors": "Andersen V, Fimland MS, Wiik E, Skoglund A, Saeterbakken AH",
+  "design": "crossover sEMG + 6RM, 15 men, lat pull-down with 1x, 1.5x, 2x biacromial grip",
+  "doi": "10.1097/jsc.0000000000000232",
+  "exercises_covered": [
+   "lat-pulldown"
+  ],
+  "journal": "Journal of strength and conditioning research",
+  "method": "sEMG, whole movement and concentric/eccentric",
+  "pmcid": null,
+  "pmid": "24662157",
+  "source_of_numbers": "abstract",
+  "title": "Effects of grip width on muscle strength and activation in the lat pull-down",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2014
+ },
+ "andersen-2018": {
+  "authors": "Andersen V, Fimland MS, Mo DA, Iversen VM, Vederhus T, Rockland Hellebø LR, Nordaune KI, Saeterbakken AH",
+  "design": "crossover sEMG, 13 resistance-trained men, 1RM barbell deadlift, hex-bar deadlift and hip thrust",
+  "doi": "10.1519/jsc.0000000000001826",
+  "exercises_covered": [
+   "deadlift",
+   "hip-thrust"
+  ],
+  "journal": "Journal of strength and conditioning research",
+  "method": "sEMG whole concentric and lower/upper halves",
+  "pmcid": null,
+  "pmid": "28151780",
+  "source_of_numbers": "abstract",
+  "title": "Electromyographic Comparison of Barbell Deadlift, Hex Bar Deadlift, and Hip Thrust Exercises: A Cross-Over Study",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2018
+ },
+ "andersen-2019": {
+  "authors": "Andersen V, Fimland MS, Mo DA, Iversen VM, Larsen TM, Solheim F, Saeterbakken AH",
+  "design": "crossover sEMG, 15 resistance-trained men, 2RM deadlift with free weight vs free weight plus elastic bands",
+  "doi": "10.1371/journal.pone.0211021",
+  "exercises_covered": [
+   "deadlift"
+  ],
+  "journal": "PloS one",
+  "method": "sEMG RMS (mV) whole lift and lower/middle/upper phases",
+  "pmcid": "PMC6342300",
+  "pmid": "30668589",
+  "source_of_numbers": "abstract + open-access full text tables 1-2",
+  "title": "Electromyographic comparison of the barbell deadlift using constant versus variable resistance in healthy, trained men",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2019
+ },
+ "arakawa-2025": {
+  "authors": "Arakawa H, Nakashima H, Li X, Tanimoto M",
+  "design": "inverse dynamics, 9 trained men, bodyweight Bulgarian split squat with two stance widths and three trunk leans",
+  "doi": "10.70252/nexq5666",
+  "exercises_covered": [
+   "bulgarian-split-squat"
+  ],
+  "journal": "International journal of exercise science",
+  "method": "motion capture + force platforms; front-leg hip extension moment and rear-leg-derived moment",
+  "pmcid": "PMC12408075",
+  "pmid": "40909869",
+  "source_of_numbers": "abstract",
+  "title": "Rear Leg-derived Moment Contributes to Resistance Against Hip Extension in Bulgarian Split Squats",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2025
+ },
+ "attarieh-2025": {
+  "authors": "Attarieh P, Nunes JP, Khani S, Negahdar S, Goli A, Nazarirad H, Nazarirad S, Mojtahedi S, Nosaka K, Soori R",
+  "design": "within-subject RCT, 15 young men, 10 weeks, preacher vs Bayesian cable curl with matched resistance profiles",
+  "doi": "10.1002/ejsc.12279",
+  "exercises_covered": [
+   "incline-dumbbell-curl",
+   "preacher-curl"
+  ],
+  "journal": "European journal of sport science",
+  "method": "ultrasound muscle thickness (biceps, brachialis), 1RM",
+  "pmcid": "PMC11906226",
+  "pmid": "40082069",
+  "source_of_numbers": "abstract",
+  "title": "Comparison Between Shoulder Flexed and Extended Positions in Elbow Flexion Resistance Training on Regional Hypertrophy and Maximum Strength: Preacher versus Bayesian Cable Curls",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2025
+ },
+ "aygun-polat-2025": {
+  "authors": "Aygun-Polat E, Guzel NA, Guruhan S, Polat Y, Karatas N",
+  "design": "crossover sEMG, 21 trained female athletes, Bulgarian split squat: neutral vs flexed trunk, ground vs suspension rear foot",
+  "doi": "10.1186/s13102-025-01306-z",
+  "exercises_covered": [
+   "bulgarian-split-squat"
+  ],
+  "journal": "BMC sports science, medicine & rehabilitation",
+  "method": "sEMG %MVIC of 8 muscles",
+  "pmcid": "PMC12382192",
+  "pmid": "40867012",
+  "source_of_numbers": "open-access full text table 2",
+  "title": "Targeted muscle activation in Bulgarian split squat variations: effects of trunk position and suspension-based execution",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2025
+ },
+ "barakat-2019": {
+  "authors": "Barakat C, Barroso R, Alvarez M, Rauch J, Miller N, Bou-Sliman A, De Souza EO",
+  "design": "crossover, resistance-trained individuals, biceps curls with shoulder at 30 deg extension, neutral and 90 deg flexion vs neutral only",
+  "doi": "10.3390/sports7090204",
+  "exercises_covered": [
+   "barbell-curl",
+   "incline-dumbbell-curl",
+   "preacher-curl"
+  ],
+  "journal": "Sports (Basel, Switzerland)",
+  "method": "sEMG session amplitude, volume load, swelling",
+  "pmcid": "PMC6783981",
+  "pmid": "31487841",
+  "source_of_numbers": "abstract",
+  "title": "The Effects of Varying Glenohumeral Joint Angle on Acute Volume Load, Muscle Activation, Swelling, and Echo-Intensity on the Biceps Brachii in Resistance-Trained Individuals",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2019
+ },
+ "borreani-2015": {
+  "authors": "Borreani S, Calatayud J, Colado JC, Moya-Nájera D, Triplett NT, Martin F",
+  "design": "30 fit young men, floor push-ups vs four unstable devices",
+  "doi": "10.1016/j.jesf.2015.07.002",
+  "exercises_covered": [
+   "push-up"
+  ],
+  "journal": "Journal of exercise science and fitness",
+  "method": "sEMG %MVIC (AD, SA, multifidus, rectus femoris)",
+  "pmcid": "PMC5812863",
+  "pmid": "29541105",
+  "source_of_numbers": "abstract",
+  "title": "Muscle activation during push-ups performed under stable and unstable conditions",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2015
+ },
+ "bourne-2017": {
+  "authors": "Bourne MN, Williams MD, Opar DA, Al Najjar A, Kerr GK, Shield AJ",
+  "design": "sEMG (10 exercises) + functional MRI (2 exercises), 24 recreationally active men",
+  "doi": "10.1136/bjsports-2015-095739",
+  "exercises_covered": [
+   "back-extension",
+   "lying-leg-curl",
+   "nordic-curl",
+   "romanian-deadlift"
+  ],
+  "journal": "British journal of sports medicine",
+  "method": "sEMG lateral/medial hamstring ratios; MRI T2",
+  "pmcid": null,
+  "pmid": "27467123",
+  "source_of_numbers": "abstract",
+  "title": "Impact of exercise selection on hamstring muscle activation",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2017
+ },
+ "bozkurt-2025": {
+  "authors": "Bozkurt Ö, Erdağ D, Tinazci C, Burgul N, Bekiroğulları H",
+  "design": "12 resistance-trained men, front and back squats at 70% 1RM with flat, heel-elevated and forefoot-elevated stance",
+  "doi": "10.3389/fphys.2025.1727141",
+  "exercises_covered": [
+   "back-squat",
+   "front-squat"
+  ],
+  "journal": "Frontiers in physiology",
+  "method": "sEMG, joint kinematics, ground reaction force",
+  "pmcid": "PMC12820588",
+  "pmid": "41574199",
+  "source_of_numbers": "abstract",
+  "title": "Mechanobiological and neuromuscular responses to foot-position variations during front and back squat exercises",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2025
+ },
+ "bryanton-2012": {
+  "authors": "Bryanton MA, Kennedy MD, Carey JP, Chiu LZ",
+  "design": "inverse dynamics + isometric strength, 10 strength-trained women, squats 50-90% 1RM at several depths",
+  "doi": "10.1519/jsc.0b013e31826791a7",
+  "exercises_covered": [
+   "back-squat"
+  ],
+  "journal": "Journal of strength and conditioning research",
+  "method": "relative muscular effort (net joint moment / angle-matched max torque)",
+  "pmcid": null,
+  "pmid": "22797000",
+  "source_of_numbers": "abstract",
+  "title": "Effect of squat depth and barbell load on relative muscular effort in squatting",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2012
+ },
+ "bull-2001": {
+  "authors": "Büll ML, Vitti M, Freitas V, Rosa GJ",
+  "design": "sEMG, 24 men, military press variants with open and middle grip",
+  "doi": null,
+  "exercises_covered": [
+   "overhead-press"
+  ],
+  "journal": "Electromyography and clinical neurophysiology",
+  "method": "sEMG, qualitative intensity scale",
+  "pmcid": null,
+  "pmid": "11441637",
+  "source_of_numbers": "abstract",
+  "title": "Electromyographic validation of the trapezius and serratus anterior muscles in military press exercises with open and middle grip",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2001
+ },
+ "calatayud-2014": {
+  "authors": "Calatayud J, Borreani S, Colado JC, Martin F, Rogers ME",
+  "design": "29 fit young men, push-up variations vs bench press and cable press at 50-85% 1RM",
+  "doi": "10.3810/psm.2014.11.2097",
+  "exercises_covered": [
+   "barbell-bench-press",
+   "push-up"
+  ],
+  "journal": "The Physician and sportsmedicine",
+  "method": "sEMG %MVIC of 8 muscles",
+  "pmcid": null,
+  "pmid": "25419894",
+  "source_of_numbers": "abstract",
+  "title": "Muscle activity levels in upper-body push exercises with different loads and stability conditions",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2014
+ },
+ "camara-2016": {
+  "authors": "Camara KD, Coburn JW, Dunnick DD, Brown LE, Galpin AJ, Costa PB",
+  "design": "crossover sEMG + force plate, 20 men with deadlift experience, straight vs hexagonal bar at 65% and 85% 1RM",
+  "doi": "10.1519/jsc.0000000000001352",
+  "exercises_covered": [
+   "deadlift"
+  ],
+  "journal": "Journal of strength and conditioning research",
+  "method": "normalised sEMG (vastus lateralis, biceps femoris, erector spinae); peak force, power, velocity",
+  "pmcid": null,
+  "pmid": "26840440",
+  "source_of_numbers": "abstract",
+  "title": "An Examination of Muscle Activation and Power Characteristics While Performing the Deadlift Exercise With Straight and Hexagonal Barbells",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2016
+ },
+ "campos-2020": {
+  "authors": "Campos YAC, Vianna JM, Guimarães MP, Oliveira JLD, Hernández-Mosqueira C, da Silva SF, Marchetti PH",
+  "design": "crossover sEMG, 13 resistance-trained men, 12 reps at 60% 1RM; bench press, dumbbell fly, shoulder press, lateral raise",
+  "doi": "10.2478/hukin-2020-0033",
+  "exercises_covered": [
+   "barbell-bench-press",
+   "cable-fly",
+   "dumbbell-lateral-raise",
+   "overhead-press"
+  ],
+  "journal": "Journal of human kinetics",
+  "method": "sEMG %MVIC (RMS)",
+  "pmcid": "PMC7706677",
+  "pmid": "33312291",
+  "source_of_numbers": "abstract",
+  "title": "Different Shoulder Exercises Affect the Activation of Deltoid Portions in Resistance-Trained Individuals",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2020
+ },
+ "castelein-2016": {
+  "authors": "Castelein B, Cagnie B, Parlevliet T, Cools A",
+  "year": 2016,
+  "title": "Serratus anterior or pectoralis minor: Which muscle has the upper hand during protraction exercises?",
+  "journal": "Manual therapy",
+  "doi": "10.1016/j.math.2015.12.002",
+  "pmid": "26749459",
+  "pmcid": null,
+  "design": "26 adults, wall push-up plus, knee push-up plus and serratus punch",
+  "method": "surface EMG serratus anterior, fine-wire pectoralis minor",
+  "exercises_covered": [
+   "push-up-plus",
+   "serratus-punch"
+  ],
+  "verified_on": "Europe PMC 2026-12-13",
+  "source_of_numbers": "abstract"
+ },
+ "caterisano-2002": {
+  "authors": "Caterisano A, Moss RF, Pellinger TK, Woodruff K, Lewis VC, Booth W, Khadra T",
+  "design": "sEMG, 10 experienced lifters, partial, parallel and full squats at 100-125% body weight",
+  "doi": "10.1519/1533-4287(2002)016<0428:teobsd>2.0.co;2",
+  "exercises_covered": [
+   "back-squat"
+  ],
+  "journal": "Journal of strength and conditioning research",
+  "method": "integrated EMG expressed as % of the summed activity of 4 muscles",
+  "pmcid": null,
+  "pmid": "12173958",
+  "source_of_numbers": "abstract",
+  "title": "The effect of back squat depth on the EMG activity of 4 superficial hip and thigh muscles",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2002
+ },
+ "chen-2026": {
+  "authors": "Chen Y, Shen P, Dong G, Zou M, Huang S, Zhang Z, Liu C, Shi Z",
+  "design": "40 healthy young adults, maximal isometric elbow flexion at 4 elbow angles x 3 forearm positions",
+  "doi": "10.3389/fphys.2026.1741384",
+  "exercises_covered": [
+   "barbell-curl",
+   "hammer-curl",
+   "preacher-curl"
+  ],
+  "journal": "Frontiers in physiology",
+  "method": "isometric torque; biceps and brachioradialis sEMG RMS",
+  "pmcid": "PMC13777703",
+  "pmid": "43053970",
+  "source_of_numbers": "abstract",
+  "title": "Effects of elbow angle and forearm rotation on elbow flexion torque and elbow-flexor surface electromyographic amplitudes",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2026
+ },
+ "cogley-2005": {
+  "authors": "Cogley RM, Archambault TA, Fibeger JF, Koverman MM, Youdas JW, Hollman JH",
+  "design": "40 adults (11 men, 29 women), push-ups with shoulder-width, wide and narrow hand base",
+  "doi": "10.1519/15094.1",
+  "exercises_covered": [
+   "push-up"
+  ],
+  "journal": "Journal of strength and conditioning research",
+  "method": "sEMG of pectoralis major and triceps",
+  "pmcid": null,
+  "pmid": "16095413",
+  "source_of_numbers": "abstract",
+  "title": "Comparison of muscle activation using various hand positions during the push-up exercise",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2005
+ },
+ "contreras-2015": {
+  "authors": "Contreras B, Vigotsky AD, Schoenfeld BJ, Beardsley C, Cronin J",
+  "design": "crossover sEMG, 13 trained women, estimated 10RM back squat vs barbell hip thrust",
+  "doi": "10.1123/jab.2014-0301",
+  "exercises_covered": [
+   "back-squat",
+   "hip-thrust"
+  ],
+  "journal": "Journal of applied biomechanics",
+  "method": "sEMG mean and peak %MVIC (upper/lower glute max, biceps femoris, vastus lateralis)",
+  "pmcid": null,
+  "pmid": "26214739",
+  "source_of_numbers": "abstract",
+  "title": "A Comparison of Gluteus Maximus, Biceps Femoris, and Vastus Lateralis Electromyographic Activity in the Back Squat and Barbell Hip Thrust Exercises",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2015
+ },
+ "contreras-2016": {
+  "authors": "Contreras B, Vigotsky AD, Schoenfeld BJ, Beardsley C, Cronin J",
+  "design": "crossover sEMG, 13 trained women, 10RM parallel, full and front squats",
+  "doi": "10.1123/jab.2015-0113",
+  "exercises_covered": [
+   "back-squat",
+   "front-squat"
+  ],
+  "journal": "Journal of applied biomechanics",
+  "method": "sEMG mean and peak (upper/lower glute max, biceps femoris, vastus lateralis)",
+  "pmcid": null,
+  "pmid": "26252837",
+  "source_of_numbers": "abstract",
+  "title": "A Comparison of Gluteus Maximus, Biceps Femoris, and Vastus Lateralis Electromyography Amplitude in the Parallel, Full, and Front Squat Variations in Resistance-Trained Females",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2016
+ },
+ "coratella-2020": {
+  "authors": "Coratella G, Tornatore G, Longo S, Esposito F, Cè E",
+  "design": "crossover sEMG, 10 competitive bodybuilders, 80% 1RM flat/45 deg incline/-15 deg decline bench and chest-press machine",
+  "doi": "10.1080/17461391.2019.1655101",
+  "exercises_covered": [
+   "barbell-bench-press",
+   "incline-dumbbell-press",
+   "machine-chest-press"
+  ],
+  "journal": "European journal of sport science",
+  "method": "sEMG RMS normalised, concentric and eccentric phases",
+  "pmcid": null,
+  "pmid": "31397215",
+  "source_of_numbers": "abstract",
+  "title": "Specific prime movers' excitation during free-weight bench press variations and chest press machine in competitive bodybuilders",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2020
+ },
+ "coratella-2020b": {
+  "authors": "Coratella G, Tornatore G, Longo S, Esposito F, Cè E",
+  "design": "crossover sEMG, 10 competitive bodybuilders, lateral raise with external/neutral/internal humeral rotation and flexed elbow, plus frontal raise",
+  "doi": "10.3390/ijerph17176015",
+  "exercises_covered": [
+   "cable-lateral-raise",
+   "dumbbell-lateral-raise",
+   "front-raise"
+  ],
+  "journal": "International journal of environmental research and public health",
+  "method": "sEMG RMS normalised, concentric and eccentric",
+  "pmcid": "PMC7503819",
+  "pmid": "32824894",
+  "source_of_numbers": "abstract",
+  "title": "An Electromyographic Analysis of Lateral Raise Variations and Frontal Raise in Competitive Bodybuilders",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2020
+ },
+ "coratella-2021": {
+  "authors": "Coratella G, Tornatore G, Caccavale F, Longo S, Esposito F, Cè E",
+  "design": "crossover sEMG, 10 competitive bodybuilders, full, parallel, sumo, externally rotated sumo back squat and front squat at 80% 1RM",
+  "doi": "10.3390/ijerph18020772",
+  "exercises_covered": [
+   "back-squat",
+   "front-squat"
+  ],
+  "journal": "International journal of environmental research and public health",
+  "method": "sEMG RMS normalised, ascending vs descending",
+  "pmcid": "PMC7831128",
+  "pmid": "33477561",
+  "source_of_numbers": "abstract",
+  "title": "The Activation of Gluteal, Thigh, and Lower Back Muscles in Different Squat Variations Performed by Competitive Bodybuilders: Implications for Resistance Training",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2021
+ },
+ "coratella-2022": {
+  "authors": "Coratella G, Tornatore G, Longo S, Esposito F, Cè E",
+  "design": "crossover sEMG, 8 male competitive bodybuilders, seated front/back barbell press and front/back machine press",
+  "doi": "10.3389/fphys.2022.825880",
+  "exercises_covered": [
+   "overhead-press",
+   "seated-dumbbell-press"
+  ],
+  "journal": "Frontiers in physiology",
+  "method": "sEMG RMS normalised to MVIC, ascending vs descending phase",
+  "pmcid": "PMC9354811",
+  "pmid": "35936912",
+  "source_of_numbers": "abstract + open-access full text results (values only in figures; effect sizes in text)",
+  "title": "Front vs Back and Barbell vs Machine Overhead Press: An Electromyographic Analysis and Implications For Resistance Training",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2022
+ },
+ "coratella-2022b": {
+  "authors": "Coratella G, Tornatore G, Longo S, Esposito F, Cè E",
+  "design": "crossover sEMG, 10 competitive bodybuilders, Romanian, step-Romanian and stiff-leg deadlift at 80% 1RM",
+  "doi": "10.3390/ijerph19031903",
+  "exercises_covered": [
+   "romanian-deadlift"
+  ],
+  "journal": "International journal of environmental research and public health",
+  "method": "sEMG RMS normalised, ascending vs descending",
+  "pmcid": "PMC8835508",
+  "pmid": "35162922",
+  "source_of_numbers": "abstract",
+  "title": "An Electromyographic Analysis of Romanian, Step-Romanian, and Stiff-Leg Deadlift: Implication for Resistance Training",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2022
+ },
+ "di-fonza-2026": {
+  "authors": "Di Fonza D, Di Claudio G, Colantuono G, Persichini L, Cerulo N, Sangregorio B, Buonsenso A, Fiorilli G, Calcagno G, di Cagno A",
+  "design": "narrative review of latissimus dorsi EMG across pulling exercises (23 primary studies)",
+  "doi": "10.3390/jfmk11030315",
+  "exercises_covered": [
+   "barbell-row",
+   "chin-up",
+   "lat-pulldown",
+   "pull-up",
+   "seated-cable-row",
+   "straight-arm-pulldown"
+  ],
+  "journal": "Journal of functional morphology and kinesiology",
+  "method": "review of sEMG studies",
+  "pmcid": "PMC13510307",
+  "pmid": "42647355",
+  "source_of_numbers": "open-access full text tables 1 and 3",
+  "title": "Electromyographic Analysis of Latissimus Dorsi Activation During Common Resistance Training Exercises: A Narrative Review",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2026
+ },
+ "dickie-2017": {
+  "authors": "Dickie JA, Faulkner JA, Barnes MJ, Lark SD",
+  "design": "crossover sEMG, 19 strength-trained men, supinated, pronated, neutral and rope pull-ups",
+  "doi": "10.1016/j.jelekin.2016.11.004",
+  "exercises_covered": [
+   "chin-up",
+   "pull-up"
+  ],
+  "journal": "Journal of electromyography and kinesiology : official journal of the International Society of Electrophysiological Kinesiology",
+  "method": "sEMG peak and average %MVIC, concentric vs eccentric",
+  "pmcid": null,
+  "pmid": "28011412",
+  "source_of_numbers": "abstract",
+  "title": "Electromyographic analysis of muscle activation during pull-up variations",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2017
+ },
+ "dicus-2018": {
+  "authors": "Dicus JR, Holmstrup ME, Shuler KT, Rice TT, Raybuck SD, Siddons CA",
+  "design": "sEMG, 21 trained college students, single-arm overhead press with kettlebell vs dumbbell",
+  "doi": "10.70252/cudk5288",
+  "exercises_covered": [
+   "overhead-press",
+   "seated-dumbbell-press"
+  ],
+  "journal": "International journal of exercise science",
+  "method": "sEMG average peak amplitude %MVIC",
+  "pmcid": "PMC6033506",
+  "pmid": "29997723",
+  "source_of_numbers": "open-access full text table 2",
+  "title": "Stability of Resistance Training Implement alters EMG Activity during the Overhead Press",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2018
+ },
+ "dicus-2023": {
+  "authors": "Dicus JR, Ellestad SH, Sheaffer JE, Weber CA, Novak NC, Holmstrup ME",
+  "design": "crossover sEMG, trained adults, RDL vs reverse hyperextension vs cable pull-through at 50% 1RM",
+  "doi": "10.70252/zaoj6139",
+  "exercises_covered": [
+   "romanian-deadlift"
+  ],
+  "journal": "International journal of exercise science",
+  "method": "sEMG %MVIC (relative differences in abstract)",
+  "pmcid": "PMC10124728",
+  "pmid": "37113509",
+  "source_of_numbers": "abstract",
+  "title": "A Comparison of Muscle Recruitment Across Three Straight-Legged, Hinge-Pattern Resistance Training Exercises",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2023
+ },
+ "doma-2013": {
+  "authors": "Doma K, Deakin GB, Ness KF",
+  "design": "crossover sEMG + kinematics, chin-up vs lat pull-down",
+  "doi": "10.1080/14763141.2012.760204",
+  "exercises_covered": [
+   "chin-up",
+   "lat-pulldown"
+  ],
+  "journal": "Sports biomechanics",
+  "method": "normalised sEMG of 6 muscles, concentric and eccentric",
+  "pmcid": null,
+  "pmid": "24245055",
+  "source_of_numbers": "abstract",
+  "title": "Kinematic and electromyographic comparisons between chin-ups and lat-pull down exercises",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2013
+ },
+ "elliott-1989": {
+  "authors": "Elliott BC, Wilson GJ, Kerr GK",
+  "design": "3D cinematography + sEMG, 10 elite powerlifters, ~80%, 100% and failed supramaximal bench press",
+  "doi": "10.1249/00005768-198908000-00018",
+  "exercises_covered": [
+   "barbell-bench-press"
+  ],
+  "journal": "Medicine and science in sports and exercise",
+  "method": "moment arms about shoulder and elbow; sEMG pattern through ascent",
+  "pmcid": null,
+  "pmid": "2779404",
+  "source_of_numbers": "abstract",
+  "title": "A biomechanical analysis of the sticking region in the bench press",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 1989
+ },
+ "escamilla-1998": {
+  "authors": "Escamilla RF, Fleisig GS, Zheng N, Barrentine SW, Wilk KE, Andrews JR",
+  "design": "sEMG + inverse dynamics + muscle model, 10 men, 12RM squat, leg press and knee extension",
+  "doi": "10.1097/00005768-199804000-00014",
+  "exercises_covered": [
+   "back-squat",
+   "leg-extension",
+   "leg-press"
+  ],
+  "journal": "Medicine and science in sports and exercise",
+  "method": "sEMG and modelled knee forces across knee angles",
+  "pmcid": null,
+  "pmid": "9565938",
+  "source_of_numbers": "abstract",
+  "title": "Biomechanics of the knee during closed kinetic chain and open kinetic chain exercises",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 1998
+ },
+ "escamilla-2001": {
+  "authors": "Escamilla RF, Fleisig GS, Zheng N, Lander JE, Barrentine SW, Andrews JR, Bergemann BW, Moorman CT",
+  "design": "sEMG + knee force model, 10 experienced lifters, squat and high/low foot leg press with wide/narrow stance and 0/30 deg foot angles",
+  "doi": "10.1097/00005768-200109000-00020",
+  "exercises_covered": [
+   "back-squat",
+   "leg-press"
+  ],
+  "journal": "Medicine and science in sports and exercise",
+  "method": "sEMG and modelled knee forces",
+  "pmcid": null,
+  "pmid": "11528346",
+  "source_of_numbers": "abstract",
+  "title": "Effects of technique variations on knee biomechanics during the squat and leg press",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2001
+ },
+ "escamilla-2002": {
+  "authors": "Escamilla RF, Francisco AC, Kayes AV, Speer KP, Moorman CT",
+  "design": "sEMG + video, 13 collegiate football players, sumo vs conventional deadlift, 12RM, belt vs no belt",
+  "doi": "10.1097/00005768-200204000-00019",
+  "exercises_covered": [
+   "deadlift"
+  ],
+  "journal": "Medicine and science in sports and exercise",
+  "method": "sEMG of 16 muscles averaged in 30-deg knee-angle intervals",
+  "pmcid": null,
+  "pmid": "11932579",
+  "source_of_numbers": "abstract",
+  "title": "An electromyographic analysis of sumo and conventional style deadlifts",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2002
+ },
+ "escamilla-2025": {
+  "authors": "Escamilla RF, Thompson IS, Asuncion R, Bravo J, Chang T, Fournier T, Garcia H, Hockenbery E, Nagasawa K, Ozor J, Snoeberger H, Wilk KE, Bizzini M",
+  "design": "crossover, 20 adults, 12RM forward lunges with long vs short step, with vs without stride",
+  "doi": "10.3390/jfmk10010042",
+  "exercises_covered": [
+   "bulgarian-split-squat",
+   "walking-lunge"
+  ],
+  "journal": "Journal of functional morphology and kinesiology",
+  "method": "sEMG %MVIC by descent (0-90 deg knee) and ascent (90-0 deg)",
+  "pmcid": "PMC11843896",
+  "pmid": "39982282",
+  "source_of_numbers": "open-access full text tables 1-2",
+  "title": "Effects of Step Length and Stride Variation During Forward Lunges on Lower-Extremity Muscle Activity",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2025
+ },
+ "evangelista-2025": {
+  "authors": "Evangelista P, Rum L, Picerno P, Biscarini A",
+  "design": "theoretical link-chain model of bench press and overhead press, validated against bench press bar kinematics",
+  "doi": "10.3390/jfmk10030322",
+  "exercises_covered": [
+   "barbell-bench-press",
+   "overhead-press"
+  ],
+  "journal": "Journal of functional morphology and kinesiology",
+  "method": "analytical rigid-body model (shoulder and elbow torques), dynamic simulation",
+  "pmcid": "PMC12372072",
+  "pmid": "40843853",
+  "source_of_numbers": "open-access full text results text",
+  "title": "Decoding the Contribution of Shoulder and Elbow Mechanics to Barbell Kinematics and the Sticking Region in Bench and Overhead Press Exercises: A Link-Chain Model with Single- and Two-Joint Muscles",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2025
+ },
+ "fenwick-2009": {
+  "authors": "Fenwick CM, Brown SH, McGill SM",
+  "design": "sEMG + spine kinematics + joint moments, 7 healthy men, inverted row vs standing bent-over row vs 1-arm cable row",
+  "doi": "10.1519/jsc.0b013e3181b07334",
+  "exercises_covered": [
+   "barbell-row",
+   "single-arm-dumbbell-row"
+  ],
+  "journal": "Journal of strength and conditioning research",
+  "method": "sEMG of trunk and hip muscles; lumbar load and stiffness",
+  "pmcid": null,
+  "pmid": "19620925",
+  "source_of_numbers": "abstract",
+  "title": "Comparison of different rowing exercises: trunk muscle activation and lumbar spine motion, load, and stiffness",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2009
+ },
+ "fischer-2025": {
+  "authors": "Fischer J, Burger C, Manieu Seguel JA, Rodoplu C, Paternoster FK, Tilp M, Konrad A",
+  "design": "crossover sEMG, 19 men, 10RM bench press with full, upper-half and lower-half ROM",
+  "doi": "10.1038/s41598-025-98354-9",
+  "exercises_covered": [
+   "barbell-bench-press"
+  ],
+  "journal": "Scientific reports",
+  "method": "sEMG mean and peak amplitude, multi-site pec and triceps",
+  "pmcid": "PMC12019332",
+  "pmid": "40269203",
+  "source_of_numbers": "abstract",
+  "title": "Acute muscle excitation response across various bench press ranges of motion",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2025
+ },
+ "fischer-2025b": {
+  "authors": "Fischer J, Burger C, Seguel JM, Rodoplu C, Paternoster FK, Tilp M, Konrad A",
+  "design": "crossover sEMG, 16 resistance-trained men, 10RM prone barbell row with full, upper-half and lower-half ROM, 2 s/2 s tempo",
+  "doi": "10.1016/j.jelekin.2025.103025",
+  "exercises_covered": [
+   "barbell-row",
+   "chest-supported-row"
+  ],
+  "journal": "Journal of electromyography and kinesiology : official journal of the International Society of Electrophysiological Kinesiology",
+  "method": "sEMG mean and peak amplitude",
+  "pmcid": null,
+  "pmid": "40513198",
+  "source_of_numbers": "abstract",
+  "title": "Impact of different ranges of motion in the prone barbell row on muscle excitation",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2025
+ },
+ "goli-2026": {
+  "authors": "Goli A, Attarieh P, Nunes JP, Nehegadar S, Khani S, Fashi M, Ahmadizad S",
+  "design": "within-subject RCT, 16 untrained men, 10 weeks, standing calf raise to failure vs failure plus long-length partials",
+  "doi": "10.70252/ijes2026403",
+  "exercises_covered": [
+   "standing-calf-raise"
+  ],
+  "journal": "International journal of exercise science",
+  "method": "ultrasound gastrocnemius thickness",
+  "pmcid": "PMC13075556",
+  "pmid": "42006449",
+  "source_of_numbers": "abstract",
+  "title": "Does Performing Partial Repetitions Beyond Momentary Failure Enhance Muscle Hypertrophy in Volume-Load-Equated Calf-Raise Resistance Training?",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2026
+ },
+ "gullett-2009": {
+  "authors": "Gullett JC, Tillman MD, Gutierrez GM, Chow JW",
+  "design": "crossover inverse dynamics + sEMG, 15 trained adults, back vs front squat",
+  "doi": "10.1519/jsc.0b013e31818546bb",
+  "exercises_covered": [
+   "back-squat",
+   "front-squat"
+  ],
+  "journal": "Journal of strength and conditioning research",
+  "method": "knee kinetics and sEMG, ascending vs descending",
+  "pmcid": null,
+  "pmid": "19002072",
+  "source_of_numbers": "abstract",
+  "title": "A biomechanical comparison of back and front squats in healthy trained individuals",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2009
+ },
+ "gundersen-2026": {
+  "authors": "Gundersen AH, Krosshaug T, Mausehund L, van den Tillaar R, Larsen S",
+  "design": "inverse dynamics, 11 resistance-trained men, seated barbell press with narrow/medium/wide grips, 8RM to failure",
+  "doi": "10.1080/14763141.2025.2590028",
+  "exercises_covered": [
+   "overhead-press"
+  ],
+  "journal": "Sports biomechanics",
+  "method": "3D motion capture + force; net joint moments with statistical parametric mapping",
+  "pmcid": null,
+  "pmid": "41335596",
+  "source_of_numbers": "abstract",
+  "title": "The impact of grip width on kinetics and kinematics in the shoulder press among resistance-trained men",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2026
+ },
+ "hanen-2025": {
+  "authors": "Hanen NC, Ben Mansour K, Ertel GN, Duchene Y, Gauchard GC",
+  "design": "crossover 3D kinematics, inverse dynamics and sEMG, 30 experienced male lifters, conventional vs sumo deadlift at 85% 1RM",
+  "doi": "10.3389/fbioe.2025.1597209",
+  "exercises_covered": [
+   "deadlift"
+  ],
+  "journal": "Frontiers in bioengineering and biotechnology",
+  "method": "sEMG peak normalised to the task peak (dynamic normalisation); joint ROM and peak joint moments by phase (lift-off to knee; knee to lockout)",
+  "pmcid": "PMC12148905",
+  "pmid": "40497251",
+  "source_of_numbers": "open-access full text tables 1-3",
+  "title": "Biomechanical analysis of conventional and sumo deadlift",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2025
+ },
+ "havers-2025": {
+  "authors": "Havers T, Wagner N, Held S, Geisler S, Wiewelhove T",
+  "design": "within-subject RCT, 13 trained adults, 8 weeks, preacher curl partial (0-70 deg) vs full (0-140 deg) ROM",
+  "doi": "10.1002/ejsc.70087",
+  "exercises_covered": [
+   "preacher-curl"
+  ],
+  "journal": "European journal of sport science",
+  "method": "ultrasound muscle thickness, MVC at 40/100 deg, 1RM",
+  "pmcid": "PMC12621570",
+  "pmid": "41247250",
+  "source_of_numbers": "abstract",
+  "title": "Partial Range, Full Gains? The Effect of 8 Weeks of Partial Range of Motion Training at Long Muscle Lengths on Elbow Flexor Hypertrophy and Strength in Trained Individuals",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2025
+ },
+ "hegyi-2018": {
+  "authors": "Hegyi A, Péter A, Finni T, Cronin NJ",
+  "design": "HD-sEMG, 12 men, Nordic hamstring exercise vs stiff-leg deadlift (eccentric)",
+  "doi": "10.1111/sms.13016",
+  "exercises_covered": [
+   "nordic-curl",
+   "romanian-deadlift"
+  ],
+  "journal": "Scandinavian journal of medicine & science in sports",
+  "method": "high-density sEMG by proximal/middle/distal region",
+  "pmcid": null,
+  "pmid": "29143379",
+  "source_of_numbers": "abstract",
+  "title": "Region-dependent hamstrings activity in Nordic hamstring exercise and stiff-leg deadlift defined with high-density electromyography",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2018
+ },
+ "hernandez-belmonte-2021": {
+  "authors": "Hernández-Belmonte A, Martínez-Cava A, Morán-Navarro R, Courel-Ibáñez J, Pallarés JG",
+  "design": "velocity study, 48 subjects (cross-sectional) + 24 (10-week VBT), Smith-machine shoulder press",
+  "doi": "10.5114/biolsport.2020.98453",
+  "exercises_covered": [
+   "overhead-press"
+  ],
+  "journal": "Biology of sport",
+  "method": "linear position transducer: barbell velocity-time profile and sticking region",
+  "pmcid": "PMC8139344",
+  "pmid": "34079168",
+  "source_of_numbers": "abstract",
+  "title": "A comprehensive analysis of the velocity-based method in the shoulder press exercise: stability of the load-velocity relationship and sticking region parameters",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2021
+ },
+ "ichihashi-2014": {
+  "authors": "Ichihashi N, Ibuki S, Otsuka N, Takashima S, Matsumura A",
+  "design": "3D kinematics, 16 healthy men, military press with 2 kg vs shoulder flexion",
+  "doi": "10.1016/j.jse.2013.11.014",
+  "exercises_covered": [
+   "overhead-press"
+  ],
+  "journal": "Journal of shoulder and elbow surgery",
+  "method": "electromagnetic motion capture of scapula/clavicle every 10 deg 30-120 deg",
+  "pmcid": null,
+  "pmid": "24439246",
+  "source_of_numbers": "abstract",
+  "title": "Kinematic characteristics of the scapula and clavicle during military press exercise and shoulder flexion",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2014
+ },
+ "intziegianni-2026": {
+  "authors": "Intziegianni K, Katsamis E, Michaelides M, Parpa K",
+  "design": "crossover, 20 young males, standard vs diamond vs wide push-ups",
+  "doi": "10.3390/muscles5010018",
+  "exercises_covered": [
+   "push-up"
+  ],
+  "journal": "Muscles (Basel, Switzerland)",
+  "method": "sEMG RMS (mV) and RMS normalised to peak, eccentric vs concentric",
+  "pmcid": "PMC13029269",
+  "pmid": "41892990",
+  "source_of_numbers": "abstract",
+  "title": "Electromyographic Activation of the Pectoralis Major and Triceps Brachii Muscles During Standard, Diamond, and Wide Hand Position Push-Ups",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2026
+ },
+ "juan-2024": {
+  "authors": "Juan J, Leff G, Kevorken K, Jeanfavre M",
+  "year": 2024,
+  "title": "Hip Flexor Muscle Activation During Common Rehabilitation and Strength Exercises",
+  "journal": "Journal of clinical medicine",
+  "doi": "10.3390/jcm13216617",
+  "pmid": "39518756",
+  "pmcid": "PMC11546833",
+  "design": "systematic review of 9 EMG studies (109 adults) of iliopsoas activity during rehabilitation and strength exercises",
+  "method": "review of %MVIC ranges",
+  "exercises_covered": [
+   "cable-hip-flexion",
+   "hanging-knee-raise",
+   "hanging-leg-raise",
+   "lying-leg-raise"
+  ],
+  "verified_on": "Europe PMC 2026-12-13",
+  "source_of_numbers": "abstract"
+ },
+ "kassiano-2023": {
+  "authors": "Kassiano W, Costa B, Kunevaliki G, Soares D, Zacarias G, Manske I, Takaki Y, Ruggiero MF, Stavinski N, Francsuel J, Tricoli I, Carneiro MAS, Cyrino ES",
+  "design": "RCT, 42 young women, 8 weeks, calf raise full (-25 to +25 deg) vs initial vs final partial ROM",
+  "doi": "10.1519/jsc.0000000000004460",
+  "exercises_covered": [
+   "standing-calf-raise"
+  ],
+  "journal": "Journal of strength and conditioning research",
+  "method": "ultrasound gastrocnemius thickness",
+  "pmcid": null,
+  "pmid": "37015016",
+  "source_of_numbers": "abstract",
+  "title": "Greater Gastrocnemius Muscle Hypertrophy After Partial Range of Motion Training Performed at Long Muscle Lengths",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2023
+ },
+ "kassiano-2023b": {
+  "authors": "Kassiano W, Costa B, Kunevaliki G, Soares D, Stavinski N, Francsuel J, Carneiro MAS, Tricoli I, Nunes JP, Ribeiro AS, Cyrino ES",
+  "design": "crossover, 17 young women, straight-leg vs bent-leg calf raise, 4x20RM",
+  "doi": "10.1519/jsc.0000000000004491",
+  "exercises_covered": [
+   "seated-calf-raise",
+   "standing-calf-raise"
+  ],
+  "journal": "Journal of strength and conditioning research",
+  "method": "acute ultrasound muscle swelling (gastrocnemii, soleus)",
+  "pmcid": null,
+  "pmid": "37015022",
+  "source_of_numbers": "abstract",
+  "title": "Muscle Swelling of the Triceps Surae in Response to Straight-Leg and Bent-Leg Calf Raise Exercises in Young Women",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2023
+ },
+ "kennedy-2024": {
+  "authors": "Kennedy D, Casebolt JB, Farren GL, Fiaud V, Bartlett M, Strong L",
+  "design": "crossover sEMG, 10 men, barbell hip thrust vs barbell glute bridge",
+  "doi": "10.1080/14763141.2022.2074875",
+  "exercises_covered": [
+   "hip-thrust"
+  ],
+  "journal": "Sports biomechanics",
+  "method": "sEMG peak and mean",
+  "pmcid": null,
+  "pmid": "35586943",
+  "source_of_numbers": "abstract",
+  "title": "Electromyographic differences of the gluteus maximus, gluteus medius, biceps femoris, and vastus lateralis between the barbell hip thrust and barbell glute bridge",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2024
+ },
+ "kholinne-2018": {
+  "authors": "Kholinne E, Zulkarnain RF, Sun YC, Lim S, Chun JM, Jeon IH",
+  "design": "10 healthy adults, elbow extension at 0-180 deg shoulder elevation",
+  "doi": "10.1016/j.aott.2018.02.005",
+  "exercises_covered": [
+   "overhead-cable-extension",
+   "rope-pushdown",
+   "skull-crusher"
+  ],
+  "journal": "Acta orthopaedica et traumatologica turcica",
+  "method": "sEMG of three triceps heads + OpenSim musculoskeletal force estimates",
+  "pmcid": "PMC6136322",
+  "pmid": "29503079",
+  "source_of_numbers": "abstract",
+  "title": "The different role of each head of the triceps brachii muscle in elbow extension",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2018
+ },
+ "kikuchi-2017": {
+  "authors": "Kikuchi N, Nakazato K",
+  "design": "RCT, 18 men, 8 weeks, push-ups vs bench press at matched 40% 1RM load",
+  "doi": "10.1016/j.jesf.2017.06.003",
+  "exercises_covered": [
+   "barbell-bench-press",
+   "push-up"
+  ],
+  "journal": "Journal of exercise science and fitness",
+  "method": "ultrasound muscle thickness, 1RM",
+  "pmcid": "PMC5812864",
+  "pmid": "29541130",
+  "source_of_numbers": "abstract",
+  "title": "Low-load bench press and push-up induce similar muscle hypertrophy and strength gain",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2017
+ },
+ "kinoshita-2023": {
+  "authors": "Kinoshita M, Maeo S, Kobayashi Y, Eihara Y, Ono M, Sato M, Sugiyama T, Kanehisa H, Isaka T",
+  "design": "within-subject RCT, 14 untrained adults, 12 weeks, standing (knee straight) vs seated (knee 90 deg) calf raise",
+  "doi": "10.3389/fphys.2023.1272106",
+  "exercises_covered": [
+   "seated-calf-raise",
+   "standing-calf-raise"
+  ],
+  "journal": "Frontiers in physiology",
+  "method": "MRI muscle volume of gastrocnemii and soleus",
+  "pmcid": "PMC10753835",
+  "pmid": "38156065",
+  "source_of_numbers": "abstract",
+  "title": "Triceps surae muscle hypertrophy is greater after standing versus seated calf-raise training",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2023
+ },
+ "kinoshita-2026": {
+  "authors": "Kinoshita M, Maeo S, Kobayashi Y, Eihara Y, Nishizawa N, Kusagawa Y, Sugiyama T, Wakahara T, Kanehisa H, Isaka T",
+  "design": "12-week within-subject training study, 17 untrained adults, knee extension (one leg) vs leg press (other leg) at 70% 1RM, plus sEMG follow-up",
+  "doi": "10.1249/mss.0000000000003957",
+  "exercises_covered": [
+   "leg-extension",
+   "leg-press"
+  ],
+  "journal": "Medicine and science in sports and exercise",
+  "method": "MRI volume of 17 muscles; sEMG",
+  "pmcid": "PMC13215645",
+  "pmid": "41630124",
+  "source_of_numbers": "abstract",
+  "title": "Hypertrophic Effects of Single- versus Multi-Joint Exercise: A Direct Comparison between Knee Extension and Leg Press",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2026
+ },
+ "kompf-2017": {
+  "authors": "Kompf J, Arandjelović O",
+  "design": "narrative review of sticking-point research in bench press, squat and deadlift",
+  "doi": "10.1007/s40279-016-0615-9",
+  "exercises_covered": [
+   "back-squat",
+   "barbell-bench-press",
+   "deadlift"
+  ],
+  "journal": "Sports medicine (Auckland, N.Z.)",
+  "method": "review",
+  "pmcid": "PMC5357260",
+  "pmid": "27600146",
+  "source_of_numbers": "open-access full text (deadlift section, citing Hales et al.)",
+  "title": "The Sticking Point in the Bench Press, the Squat, and the Deadlift: Similarities and Differences, and Their Significance for Research and Practice",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2017
+ },
+ "kubo-2019": {
+  "authors": "Kubo K, Ikebukuro T, Yata H",
+  "design": "randomised training study, 17 men, 10 weeks full vs half squat",
+  "doi": "10.1007/s00421-019-04181-y",
+  "exercises_covered": [
+   "back-squat"
+  ],
+  "journal": "European journal of applied physiology",
+  "method": "MRI muscle volume",
+  "pmcid": null,
+  "pmid": "31230110",
+  "source_of_numbers": "abstract",
+  "title": "Effects of squat training with different depths on lower limb muscle volumes",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2019
+ },
+ "larsen-2020": {
+  "authors": "Larsen S, Gomo O, van den Tillaar R",
+  "design": "crossover, 14 bench-press-trained males, 1RM bench press with narrow, medium and wide grips",
+  "doi": "10.3389/fspor.2020.637066",
+  "exercises_covered": [
+   "barbell-bench-press",
+   "close-grip-bench-press"
+  ],
+  "journal": "Frontiers in sports and active living",
+  "method": "kinematics, horizontal force, joint moments and sEMG around the sticking region",
+  "pmcid": "PMC7862765",
+  "pmid": "33554113",
+  "source_of_numbers": "abstract",
+  "title": "A Biomechanical Analysis of Wide, Medium, and Narrow Grip Width Effects on Kinematics, Horizontal Kinetics, and Muscle Activity on the Sticking Region in Recreationally Trained Males During 1-RM Bench Pressing",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2020
+ },
+ "larsen-2021": {
+  "authors": "Larsen S, Kristiansen E, van den Tillaar R",
+  "design": "kinematics + inverse dynamics + sEMG, 25 recreationally trained lifters, last rep of 3RM back squat",
+  "doi": "10.3389/fspor.2021.691459",
+  "exercises_covered": [
+   "back-squat"
+  ],
+  "journal": "Frontiers in sports and active living",
+  "method": "sEMG of 12 muscles in pre-sticking, sticking, post-sticking regions; joint moment contributions",
+  "pmcid": "PMC8217455",
+  "pmid": "34169277",
+  "source_of_numbers": "abstract + open-access full text table 1 and results text",
+  "title": "New Insights About the Sticking Region in Back Squats: An Analysis of Kinematics, Kinetics, and Myoelectric Activity",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2021
+ },
+ "larsen-2022": {
+  "authors": "Larsen S, Haugen M, van den Tillaar R",
+  "design": "crossover sEMG + kinematics, 12 recreationally trained men, last rep of 1RM/3RM/6RM/10RM bench press",
+  "doi": "10.3390/ijerph192114238",
+  "exercises_covered": [
+   "barbell-bench-press"
+  ],
+  "journal": "International journal of environmental research and public health",
+  "method": "sEMG by sticking-region phase; barbell kinematics",
+  "pmcid": "PMC9658160",
+  "pmid": "36361121",
+  "source_of_numbers": "abstract + open-access full text table 1 (kinematics)",
+  "title": "Comparison of Kinematics and Electromyographic Activity in the Last Repetition during Different Repetition Maximums in the Bench Press Exercise",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2022
+ },
+ "larsen-2025": {
+  "authors": "Larsen S, Wolf M, Schoenfeld BJ, Sandberg NØ, Fredriksen AB, Kristiansen BS, van den Tillaar R, Swinton PA, Falch HN",
+  "design": "8-week within-participant training study, 24 resistance-trained adults, dumbbell vs cable lateral raises with matched ROM",
+  "doi": "10.3389/fphys.2025.1611468",
+  "exercises_covered": [
+   "cable-lateral-raise",
+   "dumbbell-lateral-raise"
+  ],
+  "journal": "Frontiers in physiology",
+  "method": "ultrasound muscle thickness (proximal and distal lateral deltoid)",
+  "pmcid": "PMC12277279",
+  "pmid": "40692697",
+  "source_of_numbers": "abstract",
+  "title": "Dumbbell versus cable lateral raises for lateral deltoid hypertrophy: an experimental study",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2025
+ },
+ "larsen-2026": {
+  "authors": "Larsen S, Sandvik Kristiansen B, Østerås Sandberg N, Bao Fredriksen A, van den Tillaar R, Wolf M, Swinton PA, Nygaard Falch H",
+  "design": "within-participant RCT, 24 untrained men, 10 weeks, cable curl with neutral vs maximally extended shoulder",
+  "doi": "10.3389/fphys.2026.1750722",
+  "exercises_covered": [
+   "incline-dumbbell-curl"
+  ],
+  "journal": "Frontiers in physiology",
+  "method": "ultrasound elbow-flexor thickness (Bayesian)",
+  "pmcid": "PMC13076143",
+  "pmid": "41988507",
+  "source_of_numbers": "abstract",
+  "title": "The effects of shoulder extension angle on elbow flexor hypertrophy in the cable curl exercise",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2026
+ },
+ "lauver-2016": {
+  "authors": "Lauver JD, Cayot TE, Scheuermann BW",
+  "design": "crossover sEMG, 14 resistance-trained men, 65% 1RM at 0, 30, 45 and -15 deg; concentric split into 25% time bins",
+  "doi": "10.1080/17461391.2015.1022605",
+  "exercises_covered": [
+   "barbell-bench-press",
+   "incline-dumbbell-press"
+  ],
+  "journal": "European journal of sport science",
+  "method": "sEMG %MVIC by 25% bins of the concentric phase",
+  "pmcid": null,
+  "pmid": "25799093",
+  "source_of_numbers": "abstract",
+  "title": "Influence of bench angle on upper extremity muscular activation during bench press exercise",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2016
+ },
+ "lee-2018": {
+  "authors": "Lee S, Schultz J, Timgren J, Staelgraeve K, Miller M, Liu Y",
+  "design": "crossover sEMG + inverse dynamics, 21 men, conventional vs Romanian deadlift at 70% of RDL 1RM",
+  "doi": "10.1016/j.jesf.2018.08.001",
+  "exercises_covered": [
+   "deadlift",
+   "romanian-deadlift"
+  ],
+  "journal": "Journal of exercise science and fitness",
+  "method": "sEMG normalised to peak dynamic activation; net joint torques",
+  "pmcid": "PMC6323186",
+  "pmid": "30662500",
+  "source_of_numbers": "abstract",
+  "title": "An electromyographic and kinetic comparison of conventional and Romanian deadlifts",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2018
+ },
+ "lehman-2004": {
+  "authors": "Lehman GJ, Buchan DD, Lundy A, Myers N, Nalborczyk A",
+  "design": "sEMG, healthy adults, 10-s isometric holds in wide-grip pulldown, reverse-grip pulldown and seated row with/without scapular retraction",
+  "doi": "10.1186/1476-5918-3-4",
+  "exercises_covered": [
+   "lat-pulldown",
+   "seated-cable-row"
+  ],
+  "journal": "Dynamic medicine : DM",
+  "method": "sEMG %MVC (latissimus, biceps, middle trapezius/rhomboids)",
+  "pmcid": "PMC449729",
+  "pmid": "15228624",
+  "source_of_numbers": "open-access full text table 1",
+  "title": "Variations in muscle activation levels during traditional latissimus dorsi weight training exercises: An experimental study",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2004
+ },
+ "lin-2026": {
+  "authors": "Lin YC, Chiang TL, Chan SH, Lin KF, Hsu CH",
+  "design": "crossover, 19 trained men, push-ups at five body angles (+30 to -30 deg) on TRX and stable surface",
+  "doi": "10.1186/s13102-026-01582-3",
+  "exercises_covered": [
+   "push-up"
+  ],
+  "journal": "BMC sports science, medicine & rehabilitation",
+  "method": "sEMG %MVIC (PM, AD, TRI, UT, SA)",
+  "pmcid": "PMC13005487",
+  "pmid": "41673781",
+  "source_of_numbers": "open-access full text table 1",
+  "title": "Angle-specific upper body muscle activation in suspension push-ups: an electromyographic analysis across different body angles",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2026
+ },
+ "lu-2026": {
+  "authors": "Lu D, Chen C, He T, He J, Sun J, Li D",
+  "design": "randomised crossover sEMG, 16 resistance-trained men, front lat pulldown at 70% 1RM with straight bar, wide V-handle, cambered bar and rope",
+  "doi": "10.52082/jssm.2026.934",
+  "exercises_covered": [
+   "lat-pulldown"
+  ],
+  "journal": "Journal of sports science & medicine",
+  "method": "sEMG %MVIC in lifting and lowering intervals, mixed models",
+  "pmcid": null,
+  "pmid": "43129335",
+  "source_of_numbers": "abstract",
+  "title": "Effects of Attachment Type on Phase-Specific Surface Electromyographic Amplitude During The Front Lat Pulldown: A Randomized Crossover Study",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2026
+ },
+ "luczak-2013": {
+  "authors": "Luczak J, Bosak A, Riemann BL",
+  "design": "crossover sEMG, 24 women (12 trained, 12 novice), dumbbell flat bench, incline and shoulder press",
+  "doi": "10.1155/2013/612650",
+  "exercises_covered": [
+   "dumbbell-bench-press",
+   "incline-dumbbell-press",
+   "seated-dumbbell-press"
+  ],
+  "journal": "Journal of sports medicine (Hindawi Publishing Corporation)",
+  "method": "sEMG normalised to the flat dumbbell bench mean; concentric vs eccentric",
+  "pmcid": "PMC4590897",
+  "pmid": "26464884",
+  "source_of_numbers": "open-access full text table 3",
+  "title": "Shoulder Muscle Activation of Novice and Resistance Trained Women during Variations of Dumbbell Press Exercises",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2013
+ },
+ "maeo-2021": {
+  "authors": "Maeo S, Huang M, Wu Y, Sakurai H, Kusagawa Y, Sugiyama T, Kanehisa H, Isaka T",
+  "design": "within-subject RCT, 20 adults, 12 weeks, seated vs prone leg curl at 70% 1RM; follow-up eccentric damage test",
+  "doi": "10.1249/mss.0000000000002523",
+  "exercises_covered": [
+   "lying-leg-curl",
+   "seated-leg-curl"
+  ],
+  "journal": "Medicine and science in sports and exercise",
+  "method": "MRI muscle volume and T2 of individual hamstrings",
+  "pmcid": "PMC7969179",
+  "pmid": "33009197",
+  "source_of_numbers": "abstract",
+  "title": "Greater Hamstrings Muscle Hypertrophy but Similar Damage Protection after Training at Long versus Short Muscle Lengths",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2021
+ },
+ "maeo-2023": {
+  "authors": "Maeo S, Wu Y, Huang M, Sakurai H, Kusagawa Y, Sugiyama T, Kanehisa H, Isaka T",
+  "design": "within-subject RCT, 21 adults, 12 weeks, cable elbow extension (90-0 deg) with arm overhead vs neutral",
+  "doi": "10.1080/17461391.2022.2100279",
+  "exercises_covered": [
+   "overhead-cable-extension",
+   "rope-pushdown",
+   "skull-crusher"
+  ],
+  "journal": "European journal of sport science",
+  "method": "MRI muscle volume of triceps heads, 1RM",
+  "pmcid": null,
+  "pmid": "35819335",
+  "source_of_numbers": "abstract",
+  "title": "Triceps brachii hypertrophy is substantially greater after elbow extension training performed in the overhead versus neutral arm position",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2023
+ },
+ "maeo-2024": {
+  "authors": "Maeo S, Balshaw TG, Nin DZ, Mc Dermott EJ, Osborne T, Cooper NB, Massey GJ, Kong PW, Pain MTG, Folland JP",
+  "design": "RCT, 42 young men, 12 weeks, Nordic hamstring training vs lengthened-state eccentric (hip-flexed) training vs control",
+  "doi": "10.1249/mss.0000000000003490",
+  "exercises_covered": [
+   "nordic-curl",
+   "seated-leg-curl"
+  ],
+  "journal": "Medicine and science in sports and exercise",
+  "method": "MRI muscle volume of 7 knee flexors, BFlh aponeurosis, knee flexion torque",
+  "pmcid": "PMC11419281",
+  "pmid": "38857522",
+  "source_of_numbers": "abstract",
+  "title": "Hamstrings Hypertrophy Is Specific to the Training Exercise: Nordic Hamstring versus Lengthened State Eccentric Training",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2024
+ },
+ "mandroukas-2022": {
+  "authors": "Mandroukas A, Michailidis Y, Kyranoudis AE, Christoulas K, Metaxas T",
+  "year": 2022,
+  "title": "Surface Electromyographic Activity of the Rectus Abdominis and External Oblique during Isometric and Dynamic Exercises",
+  "journal": "Journal of functional morphology and kinesiology",
+  "doi": "10.3390/jfmk7030067",
+  "pmid": "36135425",
+  "pmcid": "PMC9505236",
+  "design": "35 male university soccer players, eleven abdominal exercises",
+  "method": "integrated sEMG of upper/lower rectus abdominis and external oblique",
+  "exercises_covered": [
+   "hanging-leg-raise",
+   "lying-leg-raise"
+  ],
+  "verified_on": "Europe PMC 2026-12-13",
+  "source_of_numbers": "abstract"
+ },
+ "marchetti-2016": {
+  "authors": "Marchetti PH, Jarbas da Silva J, Jon Schoenfeld B, Nardi PS, Pecoraro SL, D'Andréa Greve JM, Hartigan E",
+  "design": "sEMG, 15 resistance-trained men, maximal isometric back squat at 20, 90, 140 deg knee flexion",
+  "doi": "10.1155/2016/3846123",
+  "exercises_covered": [
+   "back-squat"
+  ],
+  "journal": "Journal of sports medicine (Hindawi Publishing Corporation)",
+  "method": "sEMG",
+  "pmcid": "PMC4967668",
+  "pmid": "27504484",
+  "source_of_numbers": "abstract",
+  "title": "Muscle Activation Differs between Three Different Knee Joint-Angle Positions during a Maximal Isometric Back Squat Exercise",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2016
+ },
+ "marcolin-2018": {
+  "authors": "Marcolin G, Panizzolo FA, Petrone N, Moro T, Grigoletto D, Piccolo D, Paoli A",
+  "design": "crossover, 12 participants, dumbbell vs straight-bar vs EZ-bar curl at 65% 1RM",
+  "doi": "10.7717/peerj.5165",
+  "exercises_covered": [
+   "barbell-curl",
+   "hammer-curl"
+  ],
+  "journal": "PeerJ",
+  "method": "sEMG of biceps and brachioradialis with electrogoniometer-defined phases",
+  "pmcid": "PMC6047503",
+  "pmid": "30013836",
+  "source_of_numbers": "abstract",
+  "title": "Differences in electromyographic activity of biceps brachii and brachioradialis while performing three variants of curl",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2018
+ },
+ "martin-fuentes-2020": {
+  "authors": "Martín-Fuentes I, Oliva-Lozano JM, Muyor JM",
+  "design": "systematic review of deadlift sEMG studies",
+  "doi": "10.1371/journal.pone.0229507",
+  "exercises_covered": [
+   "deadlift",
+   "romanian-deadlift"
+  ],
+  "journal": "PloS one",
+  "method": "review of sEMG studies",
+  "pmcid": "PMC7046193",
+  "pmid": "32107499",
+  "source_of_numbers": "abstract",
+  "title": "Electromyographic activity in deadlift exercise and its variants. A systematic review",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2020
+ },
+ "mausehund-2019": {
+  "authors": "Mausehund L, Skard AE, Krosshaug T",
+  "design": "crossover sEMG, 11 moderately strength-trained adults, 6-8RM to failure: split squat, single-leg squat, rear-foot-elevated split squat",
+  "doi": "10.1519/jsc.0000000000002617",
+  "exercises_covered": [
+   "bulgarian-split-squat",
+   "single-leg-box-squat",
+   "walking-lunge"
+  ],
+  "journal": "Journal of strength and conditioning research",
+  "method": "sEMG peak %MVIC; hamstring:quadriceps ratios",
+  "pmcid": null,
+  "pmid": "29870422",
+  "source_of_numbers": "abstract",
+  "title": "Muscle Activation in Unilateral Barbell Exercises: Implications for Strength Training and Rehabilitation",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2019
+ },
+ "mausehund-2023": {
+  "authors": "Mausehund L, Krosshaug T",
+  "design": "inverse dynamics + sEMG, 34 adults (12 powerlifters), 6-8RM bench press",
+  "doi": "10.1519/jsc.0000000000004191",
+  "exercises_covered": [
+   "barbell-bench-press"
+  ],
+  "journal": "Journal of strength and conditioning research",
+  "method": "net joint moments, moment arms, sEMG of 6 muscles",
+  "pmcid": null,
+  "pmid": "35157403",
+  "source_of_numbers": "abstract",
+  "title": "Understanding Bench Press Biomechanics-Training Expertise and Sex Affect Lifting Technique and Net Joint Moments",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2023,
+  "finding": "In a 6-8RM bench press, powerlifters and men were more shoulder-dominant than recreational lifters and women; women showed more long-head triceps and less sternocostal and abdominal pec activity than men."
+ },
+ "mcallister-2013": {
+  "authors": "McAllister MJ, Schilling BK, Hammond KG, Weiss LW, Farney TM",
+  "year": 2013,
+  "title": "Effect of grip width on electromyographic activity during the upright row",
+  "journal": "Journal of strength and conditioning research",
+  "doi": "10.1519/jsc.0b013e31824f23ad",
+  "pmid": "22362088",
+  "pmcid": null,
+  "design": "16 weight-trained men, upright row at 50, 100 and 200% biacromial grip width, 85% 1RM",
+  "method": "peak sEMG of deltoid heads, upper/middle trapezius, biceps by phase",
+  "exercises_covered": [
+   "upright-row"
+  ],
+  "verified_on": "Europe PMC 2026-12-13",
+  "source_of_numbers": "abstract"
+ },
+ "mcallister-2014": {
+  "authors": "McAllister MJ, Hammond KG, Schilling BK, Ferreria LC, Reed JP, Weiss LW",
+  "design": "crossover sEMG, 12 weight-trained men, 85% 1RM leg curl, good morning, glute-ham raise and RDL",
+  "doi": "10.1519/jsc.0000000000000302",
+  "exercises_covered": [
+   "good-morning",
+   "lying-leg-curl",
+   "romanian-deadlift"
+  ],
+  "journal": "Journal of strength and conditioning research",
+  "method": "sEMG, eccentric vs concentric",
+  "pmcid": null,
+  "pmid": "24149748",
+  "source_of_numbers": "abstract",
+  "title": "Muscle activation during various hamstring exercises",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2014
+ },
+ "mckenzie-2022": {
+  "authors": "McKenzie A, Crowley-McHattan Z, Meir R, Whitting J, Volschenk W",
+  "design": "crossover, 13 experienced males, bodyweight bench vs bar vs ring dips, 3D motion capture + sEMG of 9 muscles",
+  "doi": "10.3390/ijerph192013211",
+  "exercises_covered": [
+   "chest-dip"
+  ],
+  "journal": "International journal of environmental research and public health",
+  "method": "3D kinematics; peak sEMG amplitude (mV)",
+  "pmcid": "PMC9603242",
+  "pmid": "36293792",
+  "source_of_numbers": "abstract + open-access full text (results text; EMG in figure 4)",
+  "title": "Bench, Bar, and Ring Dips: Do Kinematics and Muscle Activity Differ?",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2022
+ },
+ "mckenzie-2022b": {
+  "authors": "McKenzie A, Crowley-McHattan Z, Meir R, Whitting J, Volschenk W",
+  "design": "15 healthy males, one set of bar dips to exhaustion, non-fatigued vs fatigued repetitions",
+  "doi": "10.3390/ijerph192114390",
+  "exercises_covered": [
+   "chest-dip"
+  ],
+  "journal": "International journal of environmental research and public health",
+  "method": "3D kinematics; sEMG normalised to non-fatigued peak",
+  "pmcid": "PMC9659300",
+  "pmid": "36361276",
+  "source_of_numbers": "open-access full text tables 1-2",
+  "title": "Fatigue Increases Muscle Activations but Does Not Change Maximal Joint Angles during the Bar Dip",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2022
+ },
+ "mendez-rebolledo-2024": {
+  "authors": "Mendez-Rebolledo G, Araya-Quintanilla F, Guzmán-Muñoz E, Salazar-Mendez J, Cruz-Montecinos C, Berckmans KR, Calatayud J",
+  "year": 2024,
+  "title": "Comparative Electromyographic Study of Scapular Stabilizing Muscles During Five Main Rehabilitation Exercises",
+  "journal": "American journal of physical medicine & rehabilitation",
+  "doi": "10.1097/phm.0000000000002394",
+  "pmid": "38261765",
+  "pmcid": null,
+  "design": "27 healthy adults, five scapular rehabilitation exercises incl. prone horizontal abduction with external rotation",
+  "method": "sEMG amplitude, ratios and onset of serratus and trapezius",
+  "exercises_covered": [
+   "prone-y-raise",
+   "push-up-plus"
+  ],
+  "verified_on": "Europe PMC 2026-12-13",
+  "source_of_numbers": "abstract"
+ },
+ "mitsuya-2026": {
+  "authors": "Mitsuya H, Nakazato K, Okada T",
+  "design": "9 male bodybuilders, unilateral leg curl (0-130 deg knee) at hip flexion 0, 40 and 80 deg",
+  "doi": "10.1186/s13102-026-01910-7",
+  "exercises_covered": [
+   "lying-leg-curl",
+   "seated-leg-curl"
+  ],
+  "journal": "BMC sports science, medicine & rehabilitation",
+  "method": "MRI T2 activation of hamstring regions; perceived contraction",
+  "pmcid": "PMC13718140",
+  "pmid": "42958421",
+  "source_of_numbers": "abstract",
+  "title": "Region-specific hamstring activation and its dissociation from subjective contraction sensation during leg curl exercise at different hip flexion angles",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2026
+ },
+ "muyor-2020": {
+  "authors": "Muyor JM, Martín-Fuentes I, Rodríguez-Ridao D, Antequera-Vique JA",
+  "design": "20 physically active adults, monopodal squat, forward lunge and lateral step-up (40 cm box) at 60% 5RM",
+  "doi": "10.1371/journal.pone.0230841",
+  "exercises_covered": [
+   "step-up",
+   "walking-lunge"
+  ],
+  "journal": "PloS one",
+  "method": "sEMG of 6 thigh/hip muscles, concentric vs eccentric",
+  "pmcid": "PMC7112217",
+  "pmid": "32236133",
+  "source_of_numbers": "abstract + open-access full text table 2 (ranks only; units ambiguous)",
+  "title": "Electromyographic activity in the gluteus medius, gluteus maximus, biceps femoris, vastus lateralis, vastus medialis and rectus femoris during the Monopodal Squat, Forward Lunge and Lateral Step-Up exercises",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2020
+ },
+ "neto-2019": {
+  "authors": "Neto WK, Vieira TL, Gama EF",
+  "design": "systematic review, 12 studies on barbell hip thrust EMG and transfer",
+  "doi": null,
+  "exercises_covered": [
+   "hip-thrust"
+  ],
+  "journal": "Journal of sports science & medicine",
+  "method": "review of sEMG and training studies",
+  "pmcid": "PMC6544005",
+  "pmid": "31191088",
+  "source_of_numbers": "abstract",
+  "title": "Barbell Hip Thrust, Muscular Activation and Performance: A Systematic Review",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2019
+ },
+ "noteboom-2024": {
+  "authors": "Noteboom L, Belli I, Hoozemans MJM, Seth A, Veeger HEJ, Van Der Helm FCT",
+  "design": "OpenSim musculoskeletal model, 10 experienced strength athletes, 21 bench press technique variations",
+  "doi": "10.3389/fphys.2024.1393235",
+  "exercises_covered": [
+   "barbell-bench-press"
+  ],
+  "journal": "Frontiers in physiology",
+  "method": "musculoskeletal model: joint reaction forces and rotator-cuff activity",
+  "pmcid": "PMC11224528",
+  "pmid": "38974522",
+  "source_of_numbers": "abstract + open-access full text results text",
+  "title": "Effects of bench press technique variations on musculoskeletal shoulder loads and potential injury risk",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2024
+ },
+ "otsuka-2021": {
+  "authors": "Otsuka M, Honjo T, Nagano A, Isaka T",
+  "design": "inverse dynamics, 11 well-trained male sprinters, 6RM hip thrust vs deadlift vs back squat",
+  "doi": "10.1371/journal.pone.0251418",
+  "exercises_covered": [
+   "back-squat",
+   "deadlift",
+   "hip-thrust"
+  ],
+  "journal": "PloS one",
+  "method": "motion capture + force plates; lumbosacral, hip and knee moments and power",
+  "pmcid": "PMC8248606",
+  "pmid": "34197487",
+  "source_of_numbers": "abstract + open-access full text table 2",
+  "title": "Kinetics in lumbosacral and lower-limb joints of sprinters during barbell hip thrust compared to deadlift and back squat",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2021
+ },
+ "padovan-2024": {
+  "authors": "Padovan R, Toninelli N, Longo S, Tornatore G, Esposito F, Cè E, Coratella G",
+  "design": "crossover HD-sEMG, 14 resistance-trained men, 8RM front vs behind-neck lat pull-down",
+  "doi": "10.5114/jhk/185211",
+  "exercises_covered": [
+   "lat-pulldown"
+  ],
+  "journal": "Journal of human kinetics",
+  "method": "high-density sEMG amplitude and centroid, ascending vs descending",
+  "pmcid": "PMC11057623",
+  "pmid": "38689585",
+  "source_of_numbers": "abstract",
+  "title": "High-Density Electromyography Excitation in Front vs. Back Lat Pull-Down Prime Movers",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2024
+ },
+ "padovan-2025": {
+  "authors": "Padovan R, Cè E, Longo S, Tornatore G, Esposito F, Coratella G",
+  "design": "crossover HD-sEMG, 14 resistance-trained men, 8RM seated row with fixed vs free scapulae",
+  "doi": "10.3390/jfmk11010006",
+  "exercises_covered": [
+   "seated-cable-row"
+  ],
+  "journal": "Journal of functional morphology and kinesiology",
+  "method": "HD-sEMG amplitude and centroid, concentric vs eccentric",
+  "pmcid": "PMC12821611",
+  "pmid": "41562724",
+  "source_of_numbers": "abstract",
+  "title": "High-Density Surface Electromyography Excitation of Prime Movers Across Scapular Positions in the Seated Row",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2025
+ },
+ "padovan-2026": {
+  "authors": "Padovan R, Toninelli N, Longo S, Tornatore G, Esposito F, Cè E, Coratella G",
+  "design": "crossover HD-sEMG, 14 resistance-trained men, 8RM, front vs behind-neck press",
+  "doi": "10.5114/jhk/205466",
+  "exercises_covered": [
+   "overhead-press"
+  ],
+  "journal": "Journal of human kinetics",
+  "method": "high-density sEMG RMS normalised to MVIC, ascending vs descending",
+  "pmcid": "PMC13551356",
+  "pmid": "42713087",
+  "source_of_numbers": "open-access full text results text",
+  "title": "High-Density Surface Electromyography Excitation in Front vs. Back Overhead Press Prime Movers",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2026
+ },
+ "padovan-2026b": {
+  "authors": "Padovan R, Cè E, Longo S, Tornatore G, Trentin C, Esposito F, Coratella G",
+  "design": "crossover HD-sEMG, 14 resistance-trained men, 8RM seated row with narrow vs wide grip",
+  "doi": "10.5114/jhk/209550",
+  "exercises_covered": [
+   "seated-cable-row"
+  ],
+  "journal": "Journal of human kinetics",
+  "method": "HD-sEMG amplitude and centroid, concentric vs eccentric",
+  "pmcid": "PMC13795292",
+  "pmid": "43081124",
+  "source_of_numbers": "abstract",
+  "title": "High-Density Surface Electromyography Excitation of Prime Movers in the Narrow vs. Wide Grip Seated Row Exercise",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2026
+ },
+ "paoli-2009": {
+  "authors": "Paoli A, Marcolin G, Petrone N",
+  "design": "sEMG, 6 experienced lifters, back squat at 3 stance widths and 3 loads",
+  "doi": "10.1519/jsc.0b013e3181876811",
+  "exercises_covered": [
+   "back-squat"
+  ],
+  "journal": "Journal of strength and conditioning research",
+  "method": "sEMG of 8 thigh muscles",
+  "pmcid": null,
+  "pmid": "19130646",
+  "source_of_numbers": "abstract",
+  "title": "The effect of stance width on the electromyographical activity of eight superficial thigh muscles during back squat with different bar loads",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2009
+ },
+ "paoli-2010": {
+  "authors": "Paoli A, Marcolin G, Petrone N",
+  "design": "sEMG, 6 experienced lifters, seated military press at 3 ranges of motion and 3 loads",
+  "doi": "10.1519/jsc.0b013e3181d756ea",
+  "exercises_covered": [
+   "overhead-press"
+  ],
+  "journal": "Journal of strength and conditioning research",
+  "method": "sEMG RMS",
+  "pmcid": null,
+  "pmid": "20508462",
+  "source_of_numbers": "abstract",
+  "title": "Influence of different ranges of motion on selective recruitment of shoulder muscles in the sitting military press: an electromyographic study",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2010
+ },
+ "park-2026": {
+  "authors": "Park JH, Lei S, Cho HY, Kim SH",
+  "design": "crossover sEMG, 22 trained men, high-bar vs low-bar back squat to 50, 90, 130 deg knee flexion at 80% 1RM",
+  "doi": "10.3390/medicina62071339",
+  "exercises_covered": [
+   "back-squat"
+  ],
+  "journal": "Medicina (Kaunas, Lithuania)",
+  "method": "sEMG %MVIC, eccentric and concentric phases",
+  "pmcid": "PMC13413768",
+  "pmid": "42512881",
+  "source_of_numbers": "open-access full text tables 3 and 6",
+  "title": "Effects of Barbell Position and Squat Depth on Trunk and Lower-Extremity Muscle Activation During the Back Squat in Healthy Adult Men",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2026
+ },
+ "parpa-2025": {
+  "authors": "Parpa K, Vasiliou A, Michaelides M, Govindasamy K, Chernov A, Intziegianni K",
+  "design": "crossover, 11 volunteers, dumbbell curl vs Bayesian cable curl at 80% 1RM",
+  "doi": "10.3390/muscles4040045",
+  "exercises_covered": [
+   "barbell-curl",
+   "incline-dumbbell-curl"
+  ],
+  "journal": "Muscles (Basel, Switzerland)",
+  "method": "sEMG biceps normalised to MVC",
+  "pmcid": "PMC12550948",
+  "pmid": "41133617",
+  "source_of_numbers": "abstract",
+  "title": "An Exploratory Study of Biceps Brachii Electromyographic Activity During Traditional Dumbbell Versus Bayesian Cable Curls",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2025
+ },
+ "pedrosa-2022": {
+  "authors": "Pedrosa GF, Lima FV, Schoenfeld BJ, Lacerda LT, Simões MG, Pereira MR, Diniz RCR, Chagas MH",
+  "design": "RCT, 45 untrained women, knee extension full (100-30 deg) vs initial (100-65) vs final (65-30) vs varied partial ROM",
+  "doi": "10.1080/17461391.2021.1927199",
+  "exercises_covered": [
+   "leg-extension"
+  ],
+  "journal": "European journal of sport science",
+  "method": "ultrasound CSA of rectus femoris and vastus lateralis at 40-70% femur, 1RM",
+  "pmcid": null,
+  "pmid": "33977835",
+  "source_of_numbers": "abstract",
+  "title": "Partial range of motion training elicits favorable improvements in muscular adaptations when carried out at long muscle lengths",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2022
+ },
+ "pedrosa-2023": {
+  "authors": "Pedrosa GF, Simões MG, Figueiredo MOC, Lacerda LT, Schoenfeld BJ, Lima FV, Chagas MH, Diniz RCR",
+  "design": "within-participant RCT, 19 untrained women, 8 weeks, preacher curl initial (0-68 deg) vs final (68-135 deg) ROM",
+  "doi": "10.3390/sports11020039",
+  "exercises_covered": [
+   "barbell-curl",
+   "preacher-curl"
+  ],
+  "journal": "Sports (Basel, Switzerland)",
+  "method": "biceps CSA at 50/70% humerus, 1RM",
+  "pmcid": "PMC9960616",
+  "pmid": "36828324",
+  "source_of_numbers": "abstract",
+  "title": "Training in the Initial Range of Motion Promotes Greater Muscle Adaptations Than at Final in the Arm Curl",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2023
+ },
+ "plotkin-2023": {
+  "authors": "Plotkin DL, Rodas MA, Vigotsky AD, McIntosh MC, Breeze E, Ubrik R, Robitzsch C, Agyin-Birikorang A, Mattingly ML, Michel JM, Kontos NJ, Lennon S, Frugé AD, Wilburn CM, Weimar WH, Bashir A, Beyers RJ, Henselmans M, Contreras BM, Roberts MD",
+  "design": "9-week randomised training study, 34 untrained adults, hip thrust vs back squat (set-volume equated)",
+  "doi": "10.3389/fphys.2023.1279170",
+  "exercises_covered": [
+   "back-squat",
+   "hip-thrust"
+  ],
+  "journal": "Frontiers in physiology",
+  "method": "MRI muscle cross-sectional area, 3RM, first-session sEMG",
+  "pmcid": "PMC10593473",
+  "pmid": "37877099",
+  "source_of_numbers": "abstract",
+  "title": "Hip thrust and back squat training elicit similar gluteus muscle hypertrophy and transfer similarly to the deadlift",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2023
+ },
+ "purzel-2025": {
+  "authors": "Pürzel A, Kaufmann P, Koller W, Pöhlmann L, Baca A, Kainz H",
+  "design": "OpenSim musculoskeletal model, 29 elite powerlifters, squats at 70-90% 1RM",
+  "doi": "10.1111/sms.70058",
+  "exercises_covered": [
+   "back-squat"
+  ],
+  "journal": "Scandinavian journal of medicine & science in sports",
+  "method": "motion capture + force plates; estimated muscle forces",
+  "pmcid": null,
+  "pmid": "40275729",
+  "source_of_numbers": "abstract",
+  "title": "Muscle Force Dynamics Across Increasing Squat Intensity Conditions in Elite Powerlifters",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2025
+ },
+ "purzel-2026": {
+  "authors": "Pürzel A, Kaufmann P, Koller W, Deimel D, Baca A, Kainz H",
+  "design": "inverse dynamics, 29 elite powerlifters, low-bar squat 70-90% 1RM",
+  "doi": "10.1038/s41598-026-43999-3",
+  "exercises_covered": [
+   "back-squat"
+  ],
+  "journal": "Scientific reports",
+  "method": "hip, knee and ankle net joint moments (absolute and relative)",
+  "pmcid": "PMC13111623",
+  "pmid": "41826687",
+  "source_of_numbers": "abstract",
+  "title": "Differences in hip, knee, and ankle joint moments during squats across load intensities, gender classes, and performance level in elite powerlifters",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2026
+ },
+ "reed-2013": {
+  "authors": "Reed D, Cathers I, Halaki M, Ginn K",
+  "design": "EMG onset timing, 14 volunteers, abduction in three planes at 25/50/75% max load",
+  "doi": "10.1016/j.jelekin.2012.11.008",
+  "exercises_covered": [
+   "dumbbell-lateral-raise"
+  ],
+  "journal": "Journal of electromyography and kinesiology : official journal of the International Society of Electrophysiological Kinesiology",
+  "method": "surface and fine-wire EMG onset",
+  "pmcid": null,
+  "pmid": "23265661",
+  "source_of_numbers": "abstract",
+  "title": "Does supraspinatus initiate shoulder abduction?",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2013
+ },
+ "riemann-2011": {
+  "authors": "Riemann BL, Limbaugh GK, Eitner JD, LeFavi RG",
+  "design": "20 trained adults, free-weight heel raise with neutral, toes-in and toes-out foot positions",
+  "doi": "10.1519/jsc.0b013e3181cc22b8",
+  "exercises_covered": [
+   "standing-calf-raise"
+  ],
+  "journal": "Journal of strength and conditioning research",
+  "method": "sEMG %MVIC of medial and lateral gastrocnemius by phase",
+  "pmcid": null,
+  "pmid": "20581696",
+  "source_of_numbers": "abstract",
+  "title": "Medial and lateral gastrocnemius activation differences during heel-raise exercise with three different foot positions",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2011
+ },
+ "rodriguez-ridao-2020": {
+  "authors": "Rodríguez-Ridao D, Antequera-Vique JA, Martín-Fuentes I, Muyor JM",
+  "design": "crossover sEMG, 30 trained adults, 60% 1RM bench press at 0, 15, 30, 45, 60 deg",
+  "doi": "10.3390/ijerph17197339",
+  "exercises_covered": [
+   "barbell-bench-press",
+   "incline-dumbbell-press"
+  ],
+  "journal": "International journal of environmental research and public health",
+  "method": "sEMG %MVIC, three pec regions, anterior deltoid, triceps medial head",
+  "pmcid": "PMC7579505",
+  "pmid": "33049982",
+  "source_of_numbers": "abstract + open-access full text (values in figures)",
+  "title": "Effect of Five Bench Inclinations on the Electromyographic Activity of the Pectoralis Major, Anterior Deltoid, and Triceps Brachii during the Bench Press Exercise",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2020
+ },
+ "saeki-2025": {
+  "authors": "Saeki Y, Kubota A, Kishimoto K, Inoue M, Inoue T, Takazawa Y",
+  "design": "12 healthy men (24 arms), band external rotation at low, medium and high load with equal workload",
+  "doi": "10.3389/fspor.2025.1527296",
+  "exercises_covered": [
+   "cable-external-rotation"
+  ],
+  "journal": "Frontiers in sports and active living",
+  "method": "ER torque; EMG of infraspinatus, teres minor, posterior deltoid in 30 deg intervals",
+  "pmcid": "PMC11876379",
+  "pmid": "40040777",
+  "source_of_numbers": "abstract",
+  "title": "Effect of different load of shoulder external rotation exercises on changes in muscle activity and exerted torque",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2025
+ },
+ "saeterbakken-2011": {
+  "authors": "Saeterbakken AH, van den Tillaar R, Fimland MS",
+  "design": "crossover sEMG + 1RM, 12 resistance-trained men, Smith machine vs barbell vs dumbbell chest press",
+  "doi": "10.1080/02640414.2010.543916",
+  "exercises_covered": [
+   "barbell-bench-press",
+   "dumbbell-bench-press",
+   "incline-dumbbell-press"
+  ],
+  "journal": "Journal of sports sciences",
+  "method": "sEMG",
+  "pmcid": null,
+  "pmid": "21225489",
+  "source_of_numbers": "abstract",
+  "title": "A comparison of muscle activity and 1-RM strength of three chest-press exercises with different stability requirements",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2011
+ },
+ "saeterbakken-2013": {
+  "authors": "Saeterbakken AH, Fimland MS",
+  "design": "crossover sEMG + 1RM, 15 healthy men, 80% 1RM, seated/standing barbell/dumbbell press",
+  "doi": "10.1519/jsc.0b013e318276b873",
+  "exercises_covered": [
+   "overhead-press",
+   "seated-dumbbell-press"
+  ],
+  "journal": "Journal of strength and conditioning research",
+  "method": "sEMG normalised; relative differences between conditions",
+  "pmcid": null,
+  "pmid": "23096062",
+  "source_of_numbers": "abstract",
+  "title": "Effects of body position and loading modality on muscle activity and strength in shoulder presses",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2013
+ },
+ "saeterbakken-2021": {
+  "authors": "Saeterbakken AH, Stien N, Pedersen H, Solstad TEJ, Cumming KT, Andersen V",
+  "design": "crossover, 28 men (resistance-trained and novice), 6RM bench press with narrow, medium and wide grips",
+  "doi": "10.3390/ijerph18126444",
+  "exercises_covered": [
+   "barbell-bench-press",
+   "close-grip-bench-press"
+  ],
+  "journal": "International journal of environmental research and public health",
+  "method": "sEMG %MVIC of 8 upper-body muscles; 6RM loads",
+  "pmcid": "PMC8296276",
+  "pmid": "34198674",
+  "source_of_numbers": "open-access full text table 2",
+  "title": "The Effect of Grip Width on Muscle Strength and Electromyographic Activity in Bench Press among Novice- and Resistance-Trained Men",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2021
+ },
+ "saglam-2026": {
+  "authors": "Sağlam AF, Aydın EM, Demirkan E, Gündoğan B, Favre M",
+  "year": 2026,
+  "title": "Effects of Surface Stability on Muscle Activation during Plank Exercise",
+  "journal": "Journal of human kinetics",
+  "doi": "10.5114/jhk/203417",
+  "pmid": "42211810",
+  "pmcid": "PMC13215240",
+  "design": "16 recreationally active men, plank on floor vs Bosu vs rings vs both",
+  "method": "sEMG %MVIC of upper/lower rectus abdominis and anterior deltoid",
+  "exercises_covered": [
+   "plank"
+  ],
+  "verified_on": "Europe PMC 2026-12-13",
+  "source_of_numbers": "open-access full text table 2"
+ },
+ "schoenfeld-2015": {
+  "authors": "Schoenfeld BJ, Contreras B, Tiryaki-Sonmez G, Wilson JM, Kolber MJ, Peterson MD",
+  "design": "crossover sEMG, 10 resistance-trained men, stiff-legged deadlift vs lying leg curl at 8RM to failure",
+  "doi": "10.1519/jsc.0000000000000598",
+  "exercises_covered": [
+   "lying-leg-curl",
+   "romanian-deadlift"
+  ],
+  "journal": "Journal of strength and conditioning research",
+  "method": "sEMG upper/lower medial and lateral hamstrings",
+  "pmcid": null,
+  "pmid": "24978835",
+  "source_of_numbers": "abstract",
+  "title": "Regional differences in muscle activation during hamstrings exercise",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2015
+ },
+ "schutz-2022": {
+  "authors": "Schütz P, Zimmer P, Zeidler F, Plüss M, Oberhofer K, List R, Lorenzetti SR",
+  "design": "inverse dynamics, 20 healthy adults, flat and incline bench, cable cross-over and cable press at 15% and 30% body weight",
+  "doi": "10.3390/sports10020019",
+  "exercises_covered": [
+   "barbell-bench-press",
+   "cable-fly",
+   "incline-dumbbell-press"
+  ],
+  "journal": "Sports (Basel, Switzerland)",
+  "method": "motion capture + force plates/load cells; joint ROM and moments",
+  "pmcid": "PMC8877248",
+  "pmid": "35202059",
+  "source_of_numbers": "open-access full text tables 1-2",
+  "title": "Chest Exercises: Movement and Loading of Shoulder, Elbow and Wrist Joints",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2022
+ },
+ "signorile-2002": {
+  "authors": "Signorile JF, Zink AJ, Szwed SP",
+  "design": "crossover sEMG, 10 men, 10RM lat pull-down with close, supinated, wide-front and wide-behind grips",
+  "doi": "10.1519/1533-4287(2002)016<0539:aceiom>2.0.co;2",
+  "exercises_covered": [
+   "lat-pulldown"
+  ],
+  "journal": "Journal of strength and conditioning research",
+  "method": "sEMG RMS normalised to MVC, concentric and eccentric",
+  "pmcid": null,
+  "pmid": "12423182",
+  "source_of_numbers": "abstract",
+  "title": "A comparative electromyographical investigation of muscle utilization patterns using various hand positions during the lat pull-down",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2002
+ },
+ "snyder-2009": {
+  "authors": "Snyder BJ, Leech JR",
+  "design": "sEMG, 8 untrained women, wide-grip front pull-down at 30% max before vs after technique instruction",
+  "doi": "10.1519/jsc.0b013e3181bb7213",
+  "exercises_covered": [
+   "lat-pulldown"
+  ],
+  "journal": "Journal of strength and conditioning research",
+  "method": "sEMG RMS normalised to maximal isometric",
+  "pmcid": null,
+  "pmid": "19826307",
+  "source_of_numbers": "abstract",
+  "title": "Voluntary increase in latissimus dorsi muscle activity during the lat pull-down following expert instruction",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2009
+ },
+ "song-2023": {
+  "authors": "Song Q, Ma M, Liu H, Wei X, Chen X",
+  "design": "20 male college students, split squat at 50/70/100/120% leg-length step",
+  "doi": "10.3389/fbioe.2023.1277493",
+  "exercises_covered": [
+   "bulgarian-split-squat",
+   "walking-lunge"
+  ],
+  "journal": "Frontiers in bioengineering and biotechnology",
+  "method": "3D kinematics, joint moments, sEMG",
+  "pmcid": "PMC10667687",
+  "pmid": "38026855",
+  "source_of_numbers": "open-access full text tables 1-2",
+  "title": "Effects of step lengths on biomechanical characteristics of lower extremity during split squat movement",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2023
+ },
+ "song-2026": {
+  "authors": "Song J, Kim U, Lee H",
+  "year": 2026,
+  "title": "Differential Effects of Abdominal Bracing and Hollowing on Scapular Muscle Activation Patterns During the Y-Raise Exercise",
+  "journal": "Journal of clinical medicine",
+  "doi": "10.3390/jcm15187282",
+  "pmid": "42796054",
+  "pmcid": "PMC13607870",
+  "design": "36 adults with rounded shoulders, Y-raise with normal breathing vs abdominal bracing vs hollowing",
+  "method": "sEMG %MVIC of upper/lower trapezius and serratus anterior",
+  "exercises_covered": [
+   "prone-y-raise"
+  ],
+  "verified_on": "Europe PMC 2026-12-13",
+  "source_of_numbers": "open-access full text table 2"
+ },
+ "stastny-2017": {
+  "authors": "Stastny P, Gołaś A, Blazek D, Maszczyk A, Wilk M, Pietraszewski P, Petr M, Uhlir P, Zając A",
+  "design": "systematic review of 14 bench press sEMG studies",
+  "doi": "10.1371/journal.pone.0171632",
+  "exercises_covered": [
+   "barbell-bench-press"
+  ],
+  "journal": "PloS one",
+  "method": "review of sEMG studies",
+  "pmcid": "PMC5295722",
+  "pmid": "28170449",
+  "source_of_numbers": "abstract",
+  "title": "A systematic review of surface electromyography analyses of the bench press movement task",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2017
+ },
+ "stevens-2022": {
+  "authors": "Stevens BM, Nichols BR, Doty HI, Korak JA",
+  "design": "15 trained women, RDL, step-up, hip extension, kickback, Nordic and leg curl at 75% e1RM",
+  "doi": "10.70252/dwmb8342",
+  "exercises_covered": [
+   "lying-leg-curl",
+   "nordic-curl",
+   "romanian-deadlift",
+   "step-up"
+  ],
+  "journal": "International journal of exercise science",
+  "method": "sEMG %MVIC of three biceps femoris regions and gluteus maximus",
+  "pmcid": "PMC9362892",
+  "pmid": "35989703",
+  "source_of_numbers": "abstract",
+  "title": "Muscle Activation Patterns of the Proximal Medial and Distal Biceps Femoris and Gluteus Maximus Among 6 Hip Extension and Knee Flexion Exercises in Trained Women",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2022
+ },
+ "sung-2026": {
+  "authors": "Sung JH, Kim GT, Shin H, Lee D, Wang J",
+  "design": "13 healthy men, standing elastic-band external rotation at 0, 45 and 90 deg abduction, low vs moderate resistance",
+  "doi": "10.1038/s41598-025-34767-w",
+  "exercises_covered": [
+   "cable-external-rotation",
+   "face-pull"
+  ],
+  "journal": "Scientific reports",
+  "method": "surface and fine-wire EMG %MVIC of 7 shoulder muscles",
+  "pmcid": "PMC12868783",
+  "pmid": "41559205",
+  "source_of_numbers": "open-access full text table 2",
+  "title": "The effects of shoulder abduction angle and elastic band resistance on shoulder muscle activity during external rotation exercises",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2026
+ },
+ "tanimoto-2023": {
+  "authors": "Tanimoto M, Arakawa H, Sato M, Nagano A",
+  "design": "7 trained and 7 untrained men, 10RM bench press with wide (81 cm) vs narrow (40 cm) grip",
+  "doi": "10.3390/sports11080154",
+  "exercises_covered": [
+   "close-grip-bench-press"
+  ],
+  "journal": "Sports (Basel, Switzerland)",
+  "method": "lateral bar force; pec major / triceps sEMG ratio",
+  "pmcid": "PMC10458411",
+  "pmid": "37624134",
+  "source_of_numbers": "abstract",
+  "title": "Lateral Force and EMG Activity in Wide- and Narrow-Grip Bench Press in Various Conditions",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2023
+ },
+ "topcu-2026": {
+  "authors": "Topçu H, Arabacı M, Rodoplu C, Fischer J, Button DC, Konrad A",
+  "design": "randomised crossover sEMG, 18 resistance-trained men, 6RM leg press vs flywheel squat",
+  "doi": "10.3389/fphys.2026.1982568",
+  "exercises_covered": [
+   "leg-press"
+  ],
+  "journal": "Frontiers in physiology",
+  "method": "sEMG %MVC over whole repetitions (rectus femoris, vastus lateralis, vastus medialis)",
+  "pmcid": "PMC13773756",
+  "pmid": "43047382",
+  "source_of_numbers": "open-access full text table 1",
+  "title": "Whole-repetition quadriceps sEMG during flywheel squat and leg press: a randomized crossover study",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2026
+ },
+ "trebs-2010": {
+  "authors": "Trebs AA, Brandenburg JP, Pitney WA",
+  "design": "crossover sEMG, 15 men, 70% 1RM chest press at 0, 28, 44, 56 deg",
+  "doi": "10.1519/jsc.0b013e3181ddfae7",
+  "exercises_covered": [
+   "barbell-bench-press",
+   "incline-dumbbell-press"
+  ],
+  "journal": "Journal of strength and conditioning research",
+  "method": "sEMG",
+  "pmcid": null,
+  "pmid": "20512064",
+  "source_of_numbers": "abstract",
+  "title": "An electromyography analysis of 3 muscles surrounding the shoulder joint during the performance of a chest press exercise at several angles",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2010,
+  "finding": "At 70% 1RM, the clavicular pec was most active at 44 deg of incline, the sternocostal pec on the flat bench, and the front delt at every incline above flat; flat and incline pressing are both needed to cover the chest."
+ },
+ "uysal-2026": {
+  "authors": "Uysal A, Karaduman B, Soslu R, Lök S, Govindasamy K, Tejaswi J, Uysal HŞ",
+  "design": "crossover, 12 resistance-trained males, barbell curl with supinated, semi-supinated and neutral grips",
+  "doi": "10.1186/s13102-026-01867-7",
+  "exercises_covered": [
+   "barbell-curl",
+   "hammer-curl"
+  ],
+  "journal": "BMC sports science, medicine & rehabilitation",
+  "method": "sEMG %MVIC by concentric / eccentric phase (Bayesian)",
+  "pmcid": "PMC13640259",
+  "pmid": "42426831",
+  "source_of_numbers": "open-access full text tables 1-2",
+  "title": "Effects of grip variation on biceps brachii and brachioradialis electromyographic activity during concentric and eccentric phases of the barbell curl exercise",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2026
+ },
+ "van-den-tillaar-2013": {
+  "authors": "van den Tillaar R, Ettema G",
+  "design": "crossover sEMG + kinematics, 11 men, 1RM counter-movement vs pure concentric bench press",
+  "doi": "10.2478/hukin-2013-0046",
+  "exercises_covered": [
+   "barbell-bench-press"
+  ],
+  "journal": "Journal of human kinetics",
+  "method": "sEMG in pre-sticking, sticking and post-sticking regions",
+  "pmcid": "PMC3827767",
+  "pmid": "24235985",
+  "source_of_numbers": "abstract + open-access full text results text (EMG values only in figures)",
+  "title": "A comparison of muscle activity in concentric and counter movement maximum bench press",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2013
+ },
+ "van-gelder-2015": {
+  "authors": "Van Gelder LH, Hoogenboom BJ, Alonzo B, Briggs D, Hatzel B",
+  "year": 2015,
+  "title": "EMG Analysis and Sagittal Plane Kinematics of the Two-Handed and Single-Handed Kettlebell Swing: A Descriptive Study",
+  "journal": "International journal of sports physical therapy",
+  "doi": null,
+  "pmid": "26618061",
+  "pmcid": "PMC4637916",
+  "design": "23 healthy college-age adults, two-handed and single-handed kettlebell swings",
+  "method": "sEMG %MVIC (gluteus maximus, gluteus medius, biceps femoris), timing, sagittal kinematics",
+  "exercises_covered": [
+   "kettlebell-swing"
+  ],
+  "verified_on": "Europe PMC 2026-12-13",
+  "source_of_numbers": "abstract"
+ },
+ "wickham-2010": {
+  "authors": "Wickham J, Pizzari T, Stansfeld K, Burnside A, Watson L",
+  "design": "surface + fine-wire EMG, 24 healthy adults, 15 shoulder muscles during coronal-plane abduction 0-166 deg with a light dumbbell",
+  "doi": "10.1016/j.jelekin.2009.06.004",
+  "exercises_covered": [
+   "dumbbell-lateral-raise"
+  ],
+  "journal": "Journal of electromyography and kinesiology : official journal of the International Society of Electrophysiological Kinesiology",
+  "method": "EMG onset timing, peak timing and %MVC",
+  "pmcid": null,
+  "pmid": "19625195",
+  "source_of_numbers": "abstract",
+  "title": "Quantifying 'normal' shoulder muscle activity during abduction",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2010
+ },
+ "williams-2020": {
+  "authors": "Williams MR, Hendricks DS, Dannen MJ, Arnold AM, Lawrence MA",
+  "design": "sEMG + fine-wire, 12 men, 50% 1RM standing press: stable bar vs two unstable bars",
+  "doi": "10.1519/jsc.0000000000002660",
+  "exercises_covered": [
+   "overhead-press"
+  ],
+  "journal": "Journal of strength and conditioning research",
+  "method": "surface and indwelling EMG; force plate centre of pressure",
+  "pmcid": null,
+  "pmid": "29889776",
+  "source_of_numbers": "abstract",
+  "title": "Activity of Shoulder Stabilizers and Prime Movers During an Unstable Overhead Press",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2020
+ },
+ "youdas-2010": {
+  "authors": "Youdas JW, Amundson CL, Cicero KS, Hahn JJ, Harezlak DT, Hollman JH",
+  "design": "crossover sEMG + elbow motion analysis, 25 adults (21 men, 4 women), pull-up vs chin-up vs rotating-handle pull-up",
+  "doi": "10.1519/jsc.0b013e3181f1598c",
+  "exercises_covered": [
+   "chin-up",
+   "pull-up"
+  ],
+  "journal": "Journal of strength and conditioning research",
+  "method": "sEMG %MVIC (average) and timing of peak activation within the cycle",
+  "pmcid": null,
+  "pmid": "21068680",
+  "source_of_numbers": "abstract",
+  "title": "Surface electromyographic activation patterns and elbow joint motion during a pull-up, chin-up, or perfect-pullup™ rotational exercise",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2010
+ },
+ "zabaleta-korta-2023": {
+  "authors": "Zabaleta-Korta A, Fernández-Peña E, Torres-Unda J, Francés M, Zubillaga A, Santos-Concejero J",
+  "design": "RCT, 38 recreationally trained women, 9 weeks, incline curl vs preacher curl",
+  "doi": "10.5114/jhk/163561",
+  "exercises_covered": [
+   "incline-dumbbell-curl",
+   "preacher-curl"
+  ],
+  "journal": "Journal of human kinetics",
+  "method": "ultrasound regional biceps thickness",
+  "pmcid": "PMC10407320",
+  "pmid": "37559762",
+  "source_of_numbers": "abstract",
+  "title": "Regional Hypertrophy: The Effect of Exercises at Long and Short Muscle Lengths in Recreationally Trained Women",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2023
+ },
+ "zhu-2025": {
+  "authors": "Zhu Q, Chen Z, Feng L",
+  "design": "10 healthy males, bent-over dumbbell lateral raise vs standing face pull vs bent-over dumbbell row",
+  "doi": "10.37190/abb/217836",
+  "exercises_covered": [
+   "face-pull",
+   "reverse-pec-deck"
+  ],
+  "journal": "Acta of bioengineering and biomechanics",
+  "method": "OpenSim inverse kinematics + static optimisation; posterior deltoid force",
+  "pmcid": null,
+  "pmid": "41964926",
+  "source_of_numbers": "abstract",
+  "title": "Biomechanical evaluation of posterior deltoid exercises and kinematic trajectory modeling",
+  "verified_on": "Europe PMC 2026-12-13",
+  "year": 2025
+ }
+}

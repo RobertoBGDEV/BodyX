@@ -1,0 +1,188 @@
+{
+ "exercise_id": "nordic-curl",
+ "name": "Nordic Curl",
+ "in_library": true,
+ "variant_notes": "Kneeling Nordic hamstring exercise (eccentric lowering with ankles anchored).",
+ "rom": [
+  {
+   "joint": "knee",
+   "motion": "extension (eccentric)",
+   "from_deg": 90,
+   "to_deg": 0,
+   "evidence": "expert",
+   "source": null,
+   "note": "From kneeling upright toward the floor; how far lifters can control varies; not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "top",
+   "label": "Upright",
+   "range": "knee ~90 deg",
+   "description": "Low torque; hamstrings start braking."
+  },
+  {
+   "id": "lowering",
+   "label": "Lowering",
+   "range": "knee opening toward straight",
+   "description": "Torque rises as the body leans forward; hamstrings work eccentrically near their limit."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "semitendinosus",
+   "target": "hamstrings",
+   "role": "primary",
+   "action": "eccentric knee flexion",
+   "how": "Dominant hamstring in the Nordic.",
+   "by_phase": {
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "lowering": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "hegyi-2018",
+     "note": "ST overall activity substantially higher than BF long head (d = 1.06)."
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "bourne-2017",
+    "note": "fMRI: semitendinosus T2 rise greater than other hamstrings."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "biceps femoris long head",
+   "target": "hamstrings",
+   "role": "primary",
+   "action": "eccentric knee flexion",
+   "how": "Less active than semitendinosus; distal region most active.",
+   "by_phase": {
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "lowering": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "hegyi-2018"
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "maeo-2024",
+    "note": "BF long head grew only +5% after 12 weeks of Nordics."
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "biceps femoris short head / gracilis / sartorius",
+   "target": "hamstrings",
+   "role": "secondary",
+   "action": "knee flexion",
+   "how": "Knee-only flexors grew more with Nordics than with hip-flexed eccentrics.",
+   "by_phase": {
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "lowering": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "maeo-2024",
+    "note": "1.9-fold greater growth than lengthened-state eccentric training."
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "gluteus maximus / erector spinae",
+   "target": "glute_max",
+   "role": "stabilizer",
+   "action": "keep the hips extended",
+   "how": "Hold a straight line from knees to head.",
+   "by_phase": {
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "lowering": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "stevens-2022"
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "The Nordic favours semitendinosus over biceps femoris long head [hegyi-2018] [bourne-2017].",
+  "Nordic training grew the hamstrings +11% and BF long head only +5%, less than hip-flexed eccentric curls (+18%, +19%) [maeo-2024].",
+  "Nordic training grew knee flexors that do not extend the hip (e.g. BF short head) 1.9-fold more than hip-flexed eccentrics [maeo-2024].",
+  "The Nordic produced the highest biceps femoris EMG of six hamstring exercises in trained women [stevens-2022]."
+ ],
+ "variations": [
+  {
+   "change": "hip-flexed eccentric leg curl",
+   "effect": "More BF long head and total hamstring growth",
+   "source": "maeo-2024"
+  },
+  {
+   "change": "stiff-leg deadlift",
+   "effect": "More even BF/ST activity",
+   "source": "hegyi-2018"
+  }
+ ],
+ "studies": [
+  "hegyi-2018",
+  "bourne-2017",
+  "maeo-2024",
+  "stevens-2022"
+ ],
+ "confidence": "high",
+ "gaps": "No open %MVIC values or knee-angle-resolved EMG."
+}

@@ -4,11 +4,15 @@ Source of truth for BodyX training content -> Content/content.json
 Run:  python3 tools/content/build_content.py [path/to/catalog.json]
 With a catalog, every target's anatomical base names are validated against the sculpture.
 
-Activation curves are synthesised from the cited studies and biomechanics: they show relative
-%MVIC shape across the rep, not measurements from a single trial. "share" values are modelled
-estimates and carry a low confidence label in the app.
+Research (tools/content/research/: one file per exercise, every paper checked on Europe PMC) is attached to
+its exercise: range of motion, phases, each muscle's level per phase (measured where a study gives it,
+otherwise biomechanics), whole-rep values with their units and sources, the sticking point, takeaways,
+variations and the gaps in the evidence. Where the research names a muscle, its role (primary, secondary,
+stabiliser) replaces the hand-written one. A lab's activation curves are drawn from those phase levels: they
+show the relative shape across the rep, not one trial's measurements. Labs carry no share-of-work bars, since
+no study measured force shares for these lifts.
 """
-import json, os, sys
+import glob, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 P, S, X = 'primary', 'secondary', 'stabilizer'
@@ -156,7 +160,7 @@ EXERCISES = [
     E('barbell-bench-press', 'Barbell Bench Press', ['barbell', 'bench'], 'horizontal_push', 'compound', 'intermediate',
       [('pec_mid', P), ('pec_upper', S), ('delt_front', S), ('triceps_short', S), ('triceps_long', S), ('serratus', X)],
       ['Shoulder blades pinned back and down', 'Bar touches the lower chest, forearms vertical', 'Drive feet into the floor'],
-      'The heaviest horizontal press; the sternocostal chest does most of the work, triceps finish it.', ['bench', 'flat bench'], 'bench-press'),
+      'The heaviest horizontal press: the chest and front delt both work near their maximum, the triceps finish it.', ['bench', 'flat bench'], 'bench-press'),
     E('incline-dumbbell-press', 'Incline Dumbbell Press', ['dumbbells', 'bench'], 'incline_push', 'compound', 'beginner',
       [('pec_upper', P), ('pec_mid', S), ('delt_front', S), ('triceps_short', S)],
       ['Bench at 15–30°', 'Elbows about 45° from the torso', 'Lower until a deep chest stretch'],
@@ -185,7 +189,7 @@ EXERCISES = [
       [('delt_front', P), ('delt_side', P), ('triceps_short', S), ('triceps_long', S), ('pec_upper', S), ('traps_upper', X), ('serratus', X),
        ('traps_lower', X), ('rectus_abdominis', X), ('glute_max', X)],
       ['Glutes tight, ribs down', 'Head back, then through once the bar passes', 'Shrug up at lockout'],
-      'The classic standing press: front delt leads, side delt and triceps finish overhead.', ['ohp', 'military press', 'press militar', 'shoulder press'], 'overhead-press'),
+      'The classic standing press: front and side delts drive it together, the triceps finish overhead.', ['ohp', 'military press', 'press militar', 'shoulder press'], 'overhead-press'),
     E('seated-dumbbell-press', 'Seated Dumbbell Shoulder Press', ['dumbbells', 'bench'], 'vertical_push', 'compound', 'beginner',
       [('delt_front', P), ('delt_side', S), ('triceps_short', S), ('pec_upper', S)],
       ['Back supported, elbows slightly forward'], 'More stable than standing, so load can go up; dumbbells raise front-delt activity.'),
@@ -771,12 +775,240 @@ LABS = [
 ]
 
 
+# ------------------------------------------------------------------ research (tools/content/research)
+# One file per exercise, written from verified papers: range of motion, phases, per-muscle activation by phase
+# (measured %MVIC where a study gives it, expert where it does not), the sticking point, takeaways, variations and
+# the gaps in the evidence. studies.json holds every paper with its PMID/DOI, checked on Europe PMC.
+RESEARCH = os.path.join(ROOT, 'tools', 'content', 'research')
+CITE = re.compile(r'\s*\[([a-z][a-z0-9\-]*(?:\s*[,;]\s*[a-z][a-z0-9\-]*)*)\]')
+
+
+def cited(text):
+    """'Lats exceed ... [youdas-2010].' -> ('Lats exceed ....', ['youdas-2010'])"""
+    ids = [i.strip() for g in CITE.findall(text or '') for i in re.split(r'[,;]', g)]
+    return CITE.sub('', text or '').strip(), ids
+
+
+def app_text(o):
+    """The research files sometimes compare a value with the infographic the research started from, or with
+    the app's labs as they were before this data replaced them; the app shows the studies only, so those
+    clauses are dropped."""
+    if isinstance(o, dict):
+        return {k: app_text(v) for k, v in o.items()}
+    if isinstance(o, list):
+        return [app_text(v) for v in o]
+    if not isinstance(o, str) or not re.search(r"infographic|\bthe app\b|\bapp's\b", o, re.I):
+        return o
+    o = re.sub(r',? so the infographic .*?(?=\.(?:\s|$))', '', o)
+    o = re.sub(r"\s*\(the app's [^)]*\)", '', o)
+    o = re.sub(r", so the app's share bars are unsupported", ', so no share percentages are given', o)
+    o = re.sub(r";\s*the app's .*?(?=\.(?:\s|$))", '', o)
+    o = ' '.join(s for s in re.split(r'(?<=\.)\s+(?=[A-Z])', o) if not re.search(r"\bthe app\b|\bapp's\b", s, re.I))
+    parts = [p for p in re.split(r'(?<=[.;])\s+', o) if 'infographic' not in p.lower()]
+    out = ' '.join(parts).strip()
+    return out[:1].upper() + out[1:]
+
+
+def ids(source):
+    """'saeterbakken-2021; larsen-2020' -> ['saeterbakken-2021', 'larsen-2020']"""
+    return [i.strip() for i in re.split(r'[,;]', source or '') if i.strip()]
+
+
+def level(v):
+    if not v:
+        return None
+    return dict(level=v.get('level'), value=v.get('value'), unit=v.get('unit'), evidence=v.get('evidence') or 'none',
+                studies=ids(v.get('source')), note=v.get('note'))
+
+
+def load_research():
+    """-> ({exercise id: research}, {study id: study dict in the app's shape})"""
+    if not os.path.isdir(RESEARCH):
+        return {}, {}
+    raw = json.load(open(os.path.join(RESEARCH, 'studies.json')))
+    per, finding, notes = {}, {}, {}
+    for f in sorted(glob.glob(os.path.join(RESEARCH, 'exercises', '*.json'))):
+        d = json.load(open(f))
+        order = [p['id'] for p in d['phases']]
+        takeaways = []
+        for t in d.get('takeaways') or []:
+            text, refs = cited(t)
+            takeaways.append(dict(text=text, studies=refs))
+            for i in refs:
+                finding.setdefault(i, text)
+        for v in d.get('variations') or []:
+            for i in ids(v.get('source')):
+                finding.setdefault(i, '%s: %s.' % (v['change'][:1].upper() + v['change'][1:], v['effect'].rstrip('.')))
+        sp = d.get('sticking_point')
+        if sp:
+            where, r1 = cited(sp.get('where'))
+            why, r2 = cited(sp.get('why'))
+            sp = dict(where=where, why=why, studies=list(dict.fromkeys(ids(sp.get('source')) + r1 + r2)))
+        muscles = []
+        for m in sorted(d['muscles'], key=lambda m: m.get('rank') or 99):
+            o = level(m.get('overall'))
+            for i in (o['studies'] if o and o['value'] is not None and o['note'] else []):
+                finding.setdefault(i, '%s: %s %s. %s' % (m['muscle'][:1].upper() + m['muscle'][1:], o['value'], o['unit'], o['note']))
+            for k, v in list((m.get('by_phase') or {}).items()) + [('overall', m.get('overall'))]:
+                for i in ids((v or {}).get('source')):
+                    if v.get('note'):
+                        notes.setdefault(i, '%s (%s): %s' % (m['muscle'][:1].upper() + m['muscle'][1:], k, v['note']))
+            muscles.append(dict(name=m['muscle'], target=m['target'], role=m['role'], action=m.get('action'), how=m.get('how'),
+                                phases=[dict(phase=k, **level(m['by_phase'][k])) for k in order if (m.get('by_phase') or {}).get(k)],
+                                overall=o))
+        for r in d.get('rom') or []:
+            for i in ids(r.get('source')):
+                if r.get('note'):
+                    notes.setdefault(i, '%s %s: %s' % (r['joint'][:1].upper() + r['joint'][1:], r['motion'], r['note']))
+        if sp:
+            for i in sp['studies']:
+                notes.setdefault(i, 'Sticking point: %s. %s' % (sp['where'], sp['why']))
+        curves = [dict(muscle=c['muscle'], unit=c.get('unit'), studies=ids(c.get('source')), note=c.get('note'),
+                       points=[dict(label=str(q['x']), value=q['value']) for q in c['points']]) for c in d.get('curve') or []]
+        per[d['exercise_id']] = app_text(dict(
+            confidence=d.get('confidence') or 'low', notes=d.get('variant_notes'),
+            rom=[dict(joint=r['joint'], motion=r['motion'], fromDeg=r.get('from_deg'), toDeg=r.get('to_deg'),
+                      evidence=r.get('evidence') or 'none', studies=ids(r.get('source')), note=r.get('note')) for r in d.get('rom') or []],
+            phases=[dict(id=p['id'], name=p['label'], range=p.get('range'), description=p.get('description')) for p in d['phases']],
+            muscles=muscles, stickingPoint=sp, takeaways=takeaways,
+            variations=[dict(change=v['change'], effect=v['effect'], studies=ids(v.get('source'))) for v in d.get('variations') or []],
+            curves=curves, gaps=d.get('gaps'), studies=d.get('studies') or []))
+    studies = {}
+    for k, v in raw.items():
+        studies[k] = dict(id=k, authors=v['authors'], year=v['year'], title=v['title'].rstrip('.'), journal=v['journal'],
+                          design=v.get('design') or v.get('method') or '',
+                          finding=v.get('finding') or finding.get(k) or notes.get(k) or ('Method: %s.' % v['method'].rstrip('.') if v.get('method') else ''),
+                          pmid=v.get('pmid'), doi=v.get('doi'))
+    return per, studies
+
+
+# ------------------------------------------------------------------ labs from the research
+# A lab's curves are drawn from the research's per-phase levels (each phase's level at the lab phase's focus,
+# straight lines between). Its notes are those levels, and its evidence is the studies' own numbers. The old
+# share-of-work bars are gone: no study measured force shares for these lifts.
+LEVEL = dict(minimal=12, low=35, moderate=62, high=92)
+GRADE = dict(high='A', moderate='B', low='C')
+LAB_EVIDENCE = {
+    'overhead-press': (['campos-2020', 'hernandez-belmonte-2021', 'saeterbakken-2013', 'coratella-2022'],
+        'Front and side delts are both prime movers: 33% and 28% MVIC at 60% 1RM, far above the rear delt (11%). '
+        'The bar slows most at mid-press, about 46% of its travel, as shoulder drive fades before the triceps take over. '
+        'No study has measured activation angle by angle through a loaded press.'),
+    'bench-press': (['saeterbakken-2021', 'elliott-1989', 'larsen-2022', 'lauver-2016'],
+        'At 6RM the sternal chest (98% MVIC), front delt (96%) and clavicular chest (89%) all work near maximum, with the '
+        'triceps long head at 69%. In heavy lifts the prime movers reach full activation early in the press and hold it to '
+        'lockout; the triceps ramp up after the sticking region, 5–20 cm off the chest.'),
+    'back-squat': (['park-2026', 'larsen-2021', 'kubo-2019'],
+        'The quads dominate: vastus lateralis and medialis reach about 95% MVIC in deep squats at 80% 1RM, glute max about '
+        '29%. Quad activity falls after the sticking region while glute max and the hamstrings rise. Full squats still grew '
+        'the glutes and adductors more than half squats.'),
+    'romanian-deadlift': (['lee-2018', 'mcallister-2014', 'martin-fuentes-2020'],
+        'A hamstring-and-glute hinge with little quad work: rectus femoris activity is less than half that of a '
+        'conventional deadlift. Hamstring activity is among the highest of the hamstring exercises, erector activity '
+        'lower than the hamstrings.'),
+    'pull-up': (['youdas-2010', 'dickie-2017'],
+        'The lats exceed their isometric maximum (117–130% MVIC), followed by the biceps (78–96%). Activity is '
+        'sequential: the lower traps and chest peak first, the biceps and lats finish the rep. Grip changes the arms more '
+        'than the back.'),
+    'hip-thrust': (['contreras-2015', 'otsuka-2021', 'plotkin-2023'],
+        'More than double the glute max activity of a back squat at 10RM (lower glutes 87% vs 45% MVIC), with the quads '
+        'as active as in the squat. The hip extension moment peaks at the bottom. Even so, 9 weeks of hip thrusts grew the '
+        'glutes no more than squats did.'),
+    'lateral-raise': (['campos-2020', 'reed-2013', 'coratella-2020b', 'wickham-2010'],
+        'The side delt leads (30% MVIC at 60% 1RM), with the rear delt (24%) ahead of the front (21%). The supraspinatus '
+        'does not start the raise: it switches on with the deltoid. A neutral upper arm gives the most side-delt work.'),
+}
+
+
+def first_sentence(text, cap=150):
+    t = re.split(r'(?<=\.)\s+(?=[A-Z])', (text or '').strip())[0]
+    return t if len(t) <= cap else t[:cap - 1].rsplit(' ', 1)[0] + '…'
+
+
+def lab_from_research(lab, r):
+    lp, rp = lab['phases'], r['phases']
+    assert len(lp) == len(rp), lab['id']
+    xs = lab['activation']['x']
+
+    def at(m, k):
+        lv = next((p for p in m['phases'] if p['phase'] == rp[k]['id']), None)
+        return lv if lv and lv['level'] in LEVEL else None
+
+    def interp(xv, pts):
+        if xv <= pts[0][0]:
+            return pts[0][1]
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+            if xv <= x1:
+                return round(y0 + (y1 - y0) * (xv - x0) / max(x1 - x0, 1e-9))
+        return pts[-1][1]
+    series, seen = [], set()
+    for m in r['muscles']:
+        pts = [(lp[k]['focus'], LEVEL[at(m, k)['level']]) for k in range(len(rp)) if at(m, k)]
+        if len(pts) >= 2 and m['target'] not in seen:
+            seen.add(m['target'])
+            series.append(dict(target=m['target'], values=[interp(xv, pts) for xv in xs]))
+    for k, p in enumerate(lp):
+        notes, done = [], set()
+        for m in sorted(r['muscles'], key=lambda m: -LEVEL[at(m, k)['level']] if at(m, k) else 0):
+            lv = at(m, k)
+            if not lv or m['target'] in done or len(notes) == 4:
+                continue
+            done.add(m['target'])
+            text = '— %s%s.' % (lv['level'], ', measured' if lv['evidence'] == 'measured' else '')
+            if lv.get('note'):
+                text += ' ' + first_sentence(lv['note'])
+            notes.append(dict(target=m['target'], text=text))
+        p['notes'] = notes
+    studies, summary = LAB_EVIDENCE[lab['id']]
+    lab['activation'] = dict(x=xs, series=series[:7], confidence=r['confidence'],
+                             method='drawn from the per-phase levels in the studies (measured where marked, otherwise biomechanics)')
+    lab['share'], lab['shareConfidence'] = [], 'none'
+    lab['evidence'] = dict(grade=GRADE.get(r['confidence'], 'C'), studies=studies, summary=summary)
+
+
+def merge_roles(e, r):
+    """The research's role for every muscle it names; the app's other muscles stay; new ones are added."""
+    order = {P: 0, S: 1, X: 2}
+    res = {}
+    for m in r['muscles']:
+        if m['target'] not in res or order[m['role']] < order[res[m['target']]]:
+            res[m['target']] = m['role']
+    out = [dict(target=m['target'], role=res.pop(m['target'], m['role'])) for m in e['muscles']]
+    return out + [dict(target=t, role=ro) for t, ro in res.items()]
+
+
 def main():
     catalog_path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'Assets', 'Anatomy', 'catalog.json')
     tids = {t['id'] for t in TARGETS}
+    research, rstudies = load_research()
+    for st in STUDIES:                                   # the same paper: take its PMID/DOI
+        r = rstudies.pop(st['id'], None)
+        if r:
+            st['pmid'], st['doi'] = r['pmid'], r['doi']
+    STUDIES.extend(sorted(rstudies.values(), key=lambda st: st['id']))
     sids = {s['id'] for s in STUDIES}
     lids = {l['id'] for l in LABS}
     errors = []
+    eids = {e['id'] for e in EXERCISES}
+    labs = {l['id']: l for l in LABS}
+    for e in EXERCISES:
+        if e['id'] in research:
+            e['research'] = research[e['id']]
+            e['muscles'] = merge_roles(e, e['research'])
+            if e['lab'] in labs:
+                lab_from_research(labs[e['lab']], e['research'])
+    for k, r in research.items():
+        if k not in eids:
+            errors.append(f'research for an exercise not in the library: {k}')
+        refs = list(r['studies']) + [i for x in r['takeaways'] + r['variations'] + r['rom'] + r['curves'] for i in x['studies']]
+        refs += (r['stickingPoint'] or {}).get('studies', [])
+        for m in r['muscles']:
+            if m['target'] not in tids:
+                errors.append(f'{k}: research names an unknown target {m["target"]}')
+            refs += [i for p in m['phases'] + ([m['overall']] if m['overall'] else []) for i in p['studies']]
+        errors += [f'{k}: research cites an unknown study {i}' for i in sorted({i for i in refs if i and i not in sids})]
+    for st in STUDIES:
+        if not st['finding']:
+            errors.append(f"study {st['id']} has no finding")
     for e in EXERCISES:
         for m in e['muscles']:
             if m['target'] not in tids:
@@ -810,7 +1042,8 @@ def main():
     os.makedirs(os.path.join(ROOT, 'Content'), exist_ok=True)
     with open(os.path.join(ROOT, 'Content', 'content.json'), 'w') as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
-    print(f'wrote Content/content.json: {len(TARGETS)} targets, {len(EXERCISES)} exercises, {len(LABS)} labs, {len(STUDIES)} studies')
+    print(f'wrote Content/content.json: {len(TARGETS)} targets, {len(EXERCISES)} exercises ({len(research)} with research), '
+          f'{len(LABS)} labs, {len(STUDIES)} studies')
 
 
 if __name__ == '__main__':

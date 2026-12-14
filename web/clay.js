@@ -149,6 +149,7 @@ for (const l of selectable) {
   labelsOfBase.get(b).push(l.i);
 }
 const targetsById = content ? Object.fromEntries(content.targets.map((t) => [t.id, t])) : {};
+const studiesById = content ? Object.fromEntries(content.studies.map((s) => [s.id, s])) : {};
 
 // ---------------------------------------------------------------- the surface
 const colors = new Float32Array(nV * 3);
@@ -377,8 +378,65 @@ function selectExercise(ex) {
   paint(roles, deepRoles);
   const legend = ['primary', 'secondary', 'stabilizer'].filter((r) => roles[r].length)
     .map((r) => `<span style="--c:#${ROLE_COLOR[r].getHexString()}">${r[0].toUpperCase() + r.slice(1)}</span>`).join('');
-  card(`<h2>${esc(ex.name)}</h2><p>${esc(ex.summary || '')}</p><div class="legend">${legend}</div>`);
+  card(`<h2>${esc(ex.name)}</h2><p>${esc(ex.summary || '')}</p><div class="legend">${legend}</div>${researchHtml(ex.research)}`);
   renderList();
+}
+
+// what the studies show (Content/content.json exercise.research): range of motion, each muscle's level per phase
+// (solid = measured, outlined = biomechanics), measured activation, sticking point, findings, what changes it
+const LEVEL = { minimal: 0.12, low: 0.35, moderate: 0.62, high: 0.92 };
+const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : '');
+const shortCite = (st) => {
+  const first = st.authors.split(',')[0].trim(), w = first.split(' ');
+  const surname = w.length > 1 && /^[A-Z.\-]+$/.test(w[w.length - 1]) ? w.slice(0, -1).join(' ') : first;
+  return `${surname}${st.authors.includes(',') ? ' et al.' : ''} ${st.year}`;
+};
+const cites = (ids) => {
+  const ss = (ids || []).map((i) => studiesById[i]).filter(Boolean);
+  return ss.length ? `<cite>${ss.map((st) => esc(shortCite(st))).join(' · ')}</cite>` : '';
+};
+const bar = (lv) => {
+  const w = LEVEL[lv?.level];
+  if (w == null) return '<td class="na">–</td>';
+  return `<td title="${esc(lv.level)}${lv.evidence === 'measured' ? ', measured' : ', biomechanics'}"><i class="lv ${lv.evidence === 'measured' ? 'm' : 'e'}" style="width:${Math.round(w * 100)}%"></i></td>`;
+};
+function researchHtml(r) {
+  if (!r) return '';
+  const out = [];
+  if (r.rom.length) {
+    out.push('<h4>Range of motion</h4><ul class="rom">' + r.rom.map((x) =>
+      `<li><b>${esc(cap(x.joint))}</b> ${esc(x.motion)}<span>${x.fromDeg != null && x.toDeg != null ? `${Math.round(x.fromDeg)}° → ${Math.round(x.toDeg)}°` : '–'}</span></li>`).join('') + '</ul>');
+  }
+  const rows = r.muscles.filter((m) => m.phases.some((p) => LEVEL[p.level] != null));
+  if (rows.length) {
+    out.push('<h4>Through the rep</h4><table class="grid"><tr><th></th>' + r.phases.map((p) => `<th>${esc(p.name)}</th>`).join('') + '</tr>' +
+      rows.map((m) => `<tr><th>${esc(cap(m.name))}</th>${r.phases.map((p) => bar(m.phases.find((x) => x.phase === p.id))).join('')}</tr>`).join('') +
+      '</table><p class="key"><i class="lv m"></i>measured <i class="lv e"></i>biomechanics</p>');
+  }
+  const meas = r.muscles.filter((m) => m.overall && m.overall.evidence === 'measured' && m.overall.value != null && m.overall.unit);
+  const units = {};
+  for (const m of meas) units[m.overall.unit] = (units[m.overall.unit] || 0) + 1;
+  const unit = Object.keys(units).sort((a, b) => units[b] - units[a] || (b === '%MVIC') - (a === '%MVIC'))[0];
+  const bars = meas.filter((m) => m.overall.unit === unit).sort((a, b) => b.overall.value - a.overall.value);
+  if (bars.length >= 2) {
+    const top = Math.max(...bars.map((m) => m.overall.value), 1);
+    const src = new Set(bars.flatMap((m) => m.overall.studies));
+    out.push(`<h4>Measured activation <span>${esc(unit)}</span></h4><table class="bars">` + bars.map((m) =>
+      `<tr><th>${esc(cap(m.name))}</th><td><i style="width:${Math.round(100 * Math.min(m.overall.value / top, 1))}%"></i></td><td>${m.overall.value >= 10 ? Math.round(m.overall.value) : m.overall.value.toFixed(1)}</td></tr>`).join('') +
+      `</table><p class="key">${src.size > 1 ? `From ${src.size} studies with different loads and set-ups: compare within a study, not across.` : 'From ' + cites([...src])}</p>`);
+  }
+  if (r.stickingPoint) out.push(`<div class="stick"><h4>Sticking point</h4><b>${esc(r.stickingPoint.where)}</b><p>${esc(r.stickingPoint.why)}</p>${cites(r.stickingPoint.studies)}</div>`);
+  if (r.takeaways.length) out.push('<h4>Key findings</h4><ul class="tk">' + r.takeaways.map((t) => `<li>${esc(t.text)}${cites(t.studies)}</li>`).join('') + '</ul>');
+  if (r.variations.length) out.push('<h4>What changes it</h4><ul class="tk">' + r.variations.map((v) => `<li><b>${esc(cap(v.change))}</b>: ${esc(v.effect)}${cites(v.studies)}</li>`).join('') + '</ul>');
+  if (r.gaps) out.push(`<h4>Where the evidence runs out</h4><p>${esc(r.gaps)}</p>`);
+  const ss = r.studies.map((i) => studiesById[i]).filter(Boolean);
+  if (ss.length) {
+    out.push(`<h4>${ss.length} studies</h4><ul class="st">` + ss.map((st) => {
+      const url = st.pmid ? `https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(st.pmid)}/` : `https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(st.title)}`;
+      return `<li><a href="${url}" target="_blank" rel="noopener">${esc(shortCite(st))}</a> ${esc(st.title)}. <i>${esc(st.journal)}</i></li>`;
+    }).join('') + '</ul>');
+  }
+  return `<details class="research"><summary>What the studies show <span>${esc(r.confidence)} confidence</span></summary>${out.join('')}</details>`;
 }
 function clearSelection() { current = null; paint({}); card(''); renderChips(); renderList(); }
 // the exercises that train a muscle (content targets name catalog bases), strongest role first

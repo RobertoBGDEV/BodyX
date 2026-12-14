@@ -1,0 +1,271 @@
+{
+ "exercise_id": "barbell-curl",
+ "name": "Barbell Curl",
+ "in_library": true,
+ "variant_notes": "Standing curl with a straight or EZ bar, supinated grip, upper arm at the side. Phase %MVIC values are from Uysal 2026 (12 trained men, supinated barbell grip).",
+ "rom": [
+  {
+   "joint": "elbow",
+   "motion": "flexion",
+   "from_deg": 0,
+   "to_deg": 140,
+   "evidence": "expert",
+   "source": null,
+   "note": "Full elbow flexion range; Havers 2025 defined full ROM as 0-140 deg in a preacher curl."
+  }
+ ],
+ "phases": [
+  {
+   "id": "bottom",
+   "label": "Bottom (arms long)",
+   "range": "elbow 0-50 deg flexion",
+   "description": "Biceps at its longest; the forearm is near vertical so the load's lever arm is short."
+  },
+  {
+   "id": "mid",
+   "label": "Mid-range",
+   "range": "elbow 50-110 deg",
+   "description": "Forearm passes horizontal (~90 deg), where the bar's lever arm and required torque are largest."
+  },
+  {
+   "id": "top",
+   "label": "Top",
+   "range": "elbow 110-140 deg",
+   "description": "Forearm vertical again; little torque needed."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "biceps brachii",
+   "target": "biceps",
+   "role": "primary",
+   "action": "elbow flexion and forearm supination",
+   "how": "Main elbow flexor; about twice as active lifting as lowering.",
+   "by_phase": {
+    "bottom": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "mid": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null,
+     "note": "Largest external torque near 90 deg."
+    },
+    "top": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": 59.6,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "uysal-2026",
+    "note": "Concentric, supinated grip; eccentric 27.9% MVIC."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "brachialis",
+   "target": "brachialis",
+   "role": "primary",
+   "action": "elbow flexion (any forearm position)",
+   "how": "Deep to the biceps; not reachable with surface EMG.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null,
+    "note": "Major elbow flexor by anatomy; no surface-EMG data."
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "brachioradialis",
+   "target": "brachioradialis",
+   "role": "secondary",
+   "action": "elbow flexion",
+   "how": "As active as the biceps lifting and more active lowering.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 67.4,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "uysal-2026",
+    "note": "Concentric, supinated grip; eccentric 38.0% (greater than biceps)."
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "forearm flexors",
+   "target": "forearm_flexors",
+   "role": "stabilizer",
+   "action": "grip and wrist stabilisation",
+   "how": "Hold the bar and keep the wrist neutral.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": null
+  },
+  {
+   "muscle": "anterior deltoid",
+   "target": "delt_front",
+   "role": "stabilizer",
+   "action": "holds the upper arm at the side",
+   "how": "Works more if the elbows drift forward.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": {
+  "where": "around 90 deg elbow flexion",
+  "why": "The forearm is horizontal, so the bar's lever arm about the elbow is longest. Isometric elbow-flexion torque capacity is broadly high from 75-105 deg and lower at 60 deg.",
+  "source": "chen-2026"
+ },
+ "takeaways": [
+  "Biceps and brachioradialis are about twice as active lifting (60-67% MVIC) as lowering (28-38%) [uysal-2026].",
+  "Brachioradialis activity matched biceps when lifting and exceeded it when lowering [uysal-2026].",
+  "The EZ bar produced more biceps and brachioradialis EMG than dumbbell curls; straight and EZ bars differed little [marcolin-2018].",
+  "Training the first part of the range (0-68 deg) built more distal biceps and more strength than training the last part [pedrosa-2023].",
+  "Elbow-flexion strength is lowest near extension (60 deg) and broadly high from 75-105 deg [chen-2026]."
+ ],
+ "variations": [
+  {
+   "change": "EZ bar vs dumbbells",
+   "effect": "Higher biceps and brachioradialis EMG with the EZ bar",
+   "source": "marcolin-2018"
+  },
+  {
+   "change": "neutral or semi-supinated grip",
+   "effect": "Similar biceps and brachioradialis EMG to the supinated grip",
+   "source": "uysal-2026"
+  },
+  {
+   "change": "changing shoulder angle across sets",
+   "effect": "Higher total session biceps EMG with similar volume load",
+   "source": "barakat-2019"
+  }
+ ],
+ "studies": [
+  "uysal-2026",
+  "marcolin-2018",
+  "chen-2026",
+  "pedrosa-2023",
+  "barakat-2019"
+ ],
+ "confidence": "moderate",
+ "gaps": "No angle-resolved EMG through the dynamic curl and no measured ROM in a standing curl. Brachialis cannot be measured with surface EMG. Marcolin 2018 values are in figures."
+}

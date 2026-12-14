@@ -1,0 +1,213 @@
+{
+ "exercise_id": "cable-lateral-raise",
+ "name": "Cable Lateral Raise",
+ "in_library": true,
+ "variant_notes": "Single-arm cable lateral raise. Larsen 2025 matched shoulder abduction ROM between cable and dumbbell raises (24 trained adults, 8 weeks). EMG patterns for humerus rotation come from dumbbell raises (Coratella 2020b).",
+ "rom": [
+  {
+   "joint": "shoulder",
+   "motion": "abduction",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Matched between conditions in Larsen 2025; exact range not in the abstract."
+  }
+ ],
+ "phases": [
+  {
+   "id": "bottom",
+   "label": "Bottom",
+   "range": "arm by the side or slightly across the body",
+   "description": "Cable keeps tension on the lateral delt even at the bottom, unlike a dumbbell."
+  },
+  {
+   "id": "top",
+   "label": "Top",
+   "range": "arm near shoulder height",
+   "description": "Lateral delt shortest."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "lateral deltoid",
+   "target": "delt_side",
+   "role": "primary",
+   "action": "shoulder abduction",
+   "how": "Main mover; grew the same as with dumbbells.",
+   "by_phase": {
+    "bottom": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null,
+     "note": "Cable resistance is present at the bottom."
+    },
+    "top": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "larsen-2025",
+    "note": "Thickness +3.3-4.6% over 8 weeks, no difference from dumbbells."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "anterior deltoid",
+   "target": "delt_front",
+   "role": "secondary",
+   "action": "shoulder abduction / flexion",
+   "how": "Rises if the humerus is turned out.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "coratella-2020b"
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "upper trapezius",
+   "target": "traps_upper",
+   "role": "secondary",
+   "action": "scapular upward rotation",
+   "how": "Rises with internal rotation.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "coratella-2020b"
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "posterior deltoid",
+   "target": "delt_rear",
+   "role": "secondary",
+   "action": "shoulder abduction / horizontal abduction",
+   "how": "Rises with internal rotation.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "coratella-2020b"
+   },
+   "rank": 4
+  },
+  {
+   "muscle": "supraspinatus",
+   "target": "rotator_cuff",
+   "role": "stabilizer",
+   "action": "abduction / humeral head control",
+   "how": "Active throughout abduction.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "Cable and dumbbell lateral raises grew the lateral deltoid equally (3.3-4.6% in 8 weeks) when range of motion was matched [larsen-2025].",
+  "A neutral humerus maximises lateral delt activity; internal rotation shifts work to rear delt, upper trap and triceps [coratella-2020b]."
+ ],
+ "variations": [
+  {
+   "change": "dumbbell lateral raise",
+   "effect": "Same lateral-delt growth",
+   "source": "larsen-2025"
+  },
+  {
+   "change": "internal rotation (\"pouring\")",
+   "effect": "More rear delt, upper trap, triceps",
+   "source": "coratella-2020b"
+  }
+ ],
+ "studies": [
+  "larsen-2025",
+  "coratella-2020b"
+ ],
+ "confidence": "moderate",
+ "gaps": "No EMG study of the cable lateral raise itself; humerus-rotation effects are from dumbbells. No resistance-profile measurement."
+}

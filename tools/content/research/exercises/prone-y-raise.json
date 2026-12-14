@@ -1,0 +1,183 @@
+{
+ "exercise_id": "prone-y-raise",
+ "name": "Prone Y-Raise",
+ "in_library": true,
+ "variant_notes": "Arms raised overhead in a Y while prone. Song 2026: 36 adults with rounded shoulders (values = normal breathing, mean of both sides). Mendez-Rebolledo 2024 tested a related prone horizontal abduction with external rotation (\"T\").",
+ "rom": [
+  {
+   "joint": "shoulder",
+   "motion": "flexion / abduction (scapular plane)",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Arms lifted overhead at ~120-135 deg; not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "lift",
+   "label": "Lift",
+   "range": "arms raised from the bench to in line with the body",
+   "description": "Lower trapezius rotates and depresses the scapula."
+  },
+  {
+   "id": "hold",
+   "label": "Top hold",
+   "range": "arms in line with the trunk",
+   "description": "Lower trapezius and serratus hold the scapula."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "lower trapezius",
+   "target": "traps_lower",
+   "role": "primary",
+   "action": "scapular depression / upward rotation",
+   "how": "Main target; rose about 30% with abdominal bracing.",
+   "by_phase": {
+    "lift": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "hold": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": 21.3,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "song-2026",
+    "note": "Normal breathing (left 21.7, right 20.9); bracing 27.4%."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "serratus anterior",
+   "target": "serratus",
+   "role": "secondary",
+   "action": "scapular upward rotation",
+   "how": "Rose with bracing or hollowing.",
+   "by_phase": {
+    "lift": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "hold": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": 20.0,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "song-2026",
+    "note": "Normal breathing (left 21.7, right 18.3)."
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "upper trapezius",
+   "target": "traps_upper",
+   "role": "secondary",
+   "action": "scapular elevation / upward rotation",
+   "how": "Stayed similar whatever the breathing cue.",
+   "by_phase": {
+    "lift": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "hold": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "minimal",
+    "value": 16.8,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "song-2026"
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "posterior and lateral deltoid",
+   "target": "delt_rear",
+   "role": "primary",
+   "action": "shoulder flexion / abduction",
+   "how": "Lift the arms; not measured.",
+   "by_phase": {
+    "lift": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "hold": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "In adults with rounded shoulders the Y-raise produced about 21% MVIC in lower trapezius and serratus and 17% in upper trapezius [song-2026].",
+  "Bracing the abdomen raised lower trapezius activity and lowered the upper/lower trapezius ratio; upper trapezius did not change [song-2026].",
+  "Prone horizontal abduction with external rotation gave middle and lower trapezius above 50% MVIC with upper trapezius below 20% [mendez-rebolledo-2024]."
+ ],
+ "variations": [
+  {
+   "change": "abdominal bracing cue",
+   "effect": "Lower trapezius +~30%; better UT/LT ratio",
+   "source": "song-2026"
+  },
+  {
+   "change": "prone horizontal abduction with external rotation (T)",
+   "effect": "Middle and lower trapezius >50% MVIC, upper trap <20%",
+   "source": "mendez-rebolledo-2024"
+  }
+ ],
+ "studies": [
+  "song-2026",
+  "mendez-rebolledo-2024"
+ ],
+ "confidence": "moderate",
+ "gaps": "Song 2026 participants had rounded shoulders, and the load and posture differ from a gym Y-raise with dumbbells. No ROM data."
+}

@@ -1,0 +1,388 @@
+{
+ "exercise_id": "seated-cable-row",
+ "name": "Seated Cable Row",
+ "in_library": true,
+ "variant_notes": "Seated cable row with a narrow neutral (V) handle unless noted. %MVC values from Lehman 2004 are isometric holds; dynamic data (Padovan 2025, 2026b: 14 trained men, 8RM) are relative comparisons.",
+ "rom": [
+  {
+   "joint": "shoulder",
+   "motion": "extension",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Not measured."
+  },
+  {
+   "joint": "elbow",
+   "motion": "flexion",
+   "from_deg": 0,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "bottom",
+   "label": "Reach (start)",
+   "range": "arms extended forward, scapulae protracted",
+   "description": "Lats and mid traps lengthened; trunk upright."
+  },
+  {
+   "id": "mid",
+   "label": "Pull (mid-range)",
+   "range": "elbows travelling to the torso",
+   "description": "Lats and rear delts extend the shoulder while the elbow flexors work."
+  },
+  {
+   "id": "top",
+   "label": "Squeeze (end)",
+   "range": "handle at the abdomen, scapulae retracted",
+   "description": "Middle trapezius and rhomboids retract the scapulae; lats near their shortest."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "latissimus dorsi",
+   "target": "lats",
+   "role": "primary",
+   "action": "shoulder extension and adduction",
+   "how": "Main mover; highest with a narrow grip and when the scapulae are held fixed.",
+   "by_phase": {
+    "bottom": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "mid": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "top": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": 37.1,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "lehman-2004",
+    "note": "Isometric hold with retracted scapulae (30.1% without). Narrow grip > wide grip in both phases (Padovan 2026b)."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "middle trapezius / rhomboids",
+   "target": "traps_mid",
+   "role": "primary",
+   "action": "scapular retraction",
+   "how": "The highest mid-trap/rhomboid activity of four lat exercises; wider grips raise it further.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": 35.5,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "lehman-2004",
+    "note": "Isometric hold, retracted (29.8% slack); active retraction did not change it significantly."
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "rhomboids",
+   "target": "rhomboids",
+   "role": "primary",
+   "action": "scapular retraction",
+   "how": "Recorded together with the middle trapezius (surface EMG cannot separate them).",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "posterior deltoid",
+   "target": "delt_rear",
+   "role": "secondary",
+   "action": "shoulder extension / horizontal abduction",
+   "how": "Assists shoulder extension; higher with fixed scapulae.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "padovan-2025",
+    "note": "Fixed scapula > free scapula in the concentric phase (ES 0.66)."
+   },
+   "rank": 4
+  },
+  {
+   "muscle": "biceps brachii",
+   "target": "biceps",
+   "role": "secondary",
+   "action": "elbow flexion",
+   "how": "Moderate and unaffected by row or pulldown variant.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": 19.9,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "lehman-2004"
+   },
+   "rank": 5
+  },
+  {
+   "muscle": "upper and lower trapezius",
+   "target": "traps_upper",
+   "role": "stabilizer",
+   "action": "scapular elevation / depression and retraction",
+   "how": "Rise with a wide grip.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "padovan-2026b",
+    "note": "Wide grip: upper (ES 1.35 concentric), lower (ES 0.90) trapezius higher."
+   },
+   "rank": null
+  },
+  {
+   "muscle": "lateral deltoid",
+   "target": "delt_side",
+   "role": "stabilizer",
+   "action": "shoulder abduction (wide grip)",
+   "how": "Higher with a wide grip.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "padovan-2026b"
+   },
+   "rank": null
+  },
+  {
+   "muscle": "erector spinae",
+   "target": "erectors",
+   "role": "stabilizer",
+   "action": "trunk extension",
+   "how": "Keeps the trunk upright; slightly higher with a wide grip while lowering.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "padovan-2026b"
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "In isometric holds the seated row produced the highest lat (37% MVC) and middle trapezius/rhomboid (36%) activity of four lat exercises, with modest biceps (20%) [lehman-2004].",
+  "Consciously retracting the scapulae did not raise mid-trap/rhomboid activity [lehman-2004].",
+  "A narrow grip favours the lats; a wide grip favours the whole trapezius and lateral delt [padovan-2026b].",
+  "Holding the scapulae fixed raised rear-delt EMG on the pull and lat and mid-trap EMG on the return [padovan-2025]."
+ ],
+ "variations": [
+  {
+   "change": "wide vs narrow grip",
+   "effect": "Wide: more upper/middle/lower trapezius and lateral delt; narrow: more lats",
+   "source": "padovan-2026b"
+  },
+  {
+   "change": "fixed vs free scapulae",
+   "effect": "Fixed: more rear delt (concentric), lats and mid traps (eccentric)",
+   "source": "padovan-2025"
+  },
+  {
+   "change": "wide-grip pulldown instead",
+   "effect": "Lower lat (26%) and mid-trap (23%) isometric activity than the retracted seated row",
+   "source": "lehman-2004"
+  }
+ ],
+ "studies": [
+  "lehman-2004",
+  "padovan-2025",
+  "padovan-2026b",
+  "di-fonza-2026"
+ ],
+ "confidence": "moderate",
+ "gaps": "Only isometric %MVC values are open; dynamic HD-sEMG values are in figures. No phase-by-range EMG, ROM or force-share data were found."
+}

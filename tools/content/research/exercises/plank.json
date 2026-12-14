@@ -1,0 +1,117 @@
+{
+ "exercise_id": "plank",
+ "name": "Plank",
+ "in_library": true,
+ "variant_notes": "Forearm plank on the floor. Sağlam 2026: 16 recreationally active men; floor vs Bosu vs rings vs both.",
+ "rom": [],
+ "phases": [
+  {
+   "id": "hold",
+   "label": "Isometric hold",
+   "range": "body straight on forearms and toes",
+   "description": "All muscles work isometrically to resist trunk extension."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "rectus abdominis",
+   "target": "rectus_abdominis",
+   "role": "primary",
+   "action": "anti-extension of the trunk",
+   "how": "Main target; upper and lower parts equally active on the floor.",
+   "by_phase": {
+    "hold": {
+     "level": "moderate",
+     "value": 36.2,
+     "unit": "%MVIC",
+     "evidence": "measured",
+     "source": "saglam-2026",
+     "note": "Upper part; lower part 35.3%."
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": 36.2,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "saglam-2026"
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "anterior deltoid",
+   "target": "delt_front",
+   "role": "secondary",
+   "action": "shoulder flexion (holding the forearms in place)",
+   "how": "Highest on a stable floor.",
+   "by_phase": {
+    "hold": {
+     "level": "low",
+     "value": 29.6,
+     "unit": "%MVIC",
+     "evidence": "measured",
+     "source": "saglam-2026"
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": 29.6,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "saglam-2026"
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "external / internal oblique, transversus abdominis",
+   "target": "obliques",
+   "role": "stabilizer",
+   "action": "trunk stabilisation",
+   "how": "Not measured in this study.",
+   "by_phase": {
+    "hold": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "A floor plank produced about 36% MVIC in the rectus abdominis and 30% in the front delt [saglam-2026].",
+  "Feet in rings plus forearms on a Bosu ball doubled upper rectus abdominis activity (77% MVIC) and lowered front-delt activity [saglam-2026]."
+ ],
+ "variations": [
+  {
+   "change": "feet in gymnastics rings",
+   "effect": "Upper RA 58% MVIC",
+   "source": "saglam-2026"
+  },
+  {
+   "change": "rings + Bosu (dual instability)",
+   "effect": "Upper RA 77%, lower RA 64%, front delt 19% MVIC",
+   "source": "saglam-2026"
+  },
+  {
+   "change": "forearms on Bosu only",
+   "effect": "No meaningful change",
+   "source": "saglam-2026"
+  }
+ ],
+ "studies": [
+  "saglam-2026"
+ ],
+ "confidence": "moderate",
+ "gaps": "Obliques, transversus and erectors were not measured in the open study found."
+}

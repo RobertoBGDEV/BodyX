@@ -1,0 +1,196 @@
+{
+ "exercise_id": "incline-dumbbell-curl",
+ "name": "Incline Dumbbell Curl",
+ "in_library": true,
+ "variant_notes": "Seated on an incline bench, arms hanging behind the torso (shoulder extended), supinated dumbbell curl. No study measured the dumbbell incline curl with EMG; evidence is from training trials and shoulder-angle studies.",
+ "rom": [
+  {
+   "joint": "elbow",
+   "motion": "flexion",
+   "from_deg": 0,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Not measured."
+  },
+  {
+   "joint": "shoulder",
+   "motion": "extension",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Shoulder held extended by the bench angle; not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "bottom",
+   "label": "Bottom (stretched)",
+   "range": "elbow 0-50 deg, shoulder extended",
+   "description": "Biceps long at both shoulder and elbow; low load because the forearm is vertical."
+  },
+  {
+   "id": "mid",
+   "label": "Mid-range",
+   "range": "elbow 50-110 deg",
+   "description": "Highest torque demand near 90 deg."
+  },
+  {
+   "id": "top",
+   "label": "Top",
+   "range": "elbow 110-140 deg",
+   "description": "Low torque demand."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "biceps brachii (long head)",
+   "target": "biceps",
+   "role": "primary",
+   "action": "elbow flexion with the shoulder extended",
+   "how": "Shoulder extension lengthens the biceps; hypertrophy evidence for an advantage is mixed.",
+   "by_phase": {
+    "bottom": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "mid": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "top": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "parpa-2025",
+    "note": "Standing dumbbell curl 111% MVC vs Bayesian (shoulder-extended) cable curl 93% at 80% 1RM."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "brachialis",
+   "target": "brachialis",
+   "role": "primary",
+   "action": "elbow flexion",
+   "how": "Deep; no surface-EMG data.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "brachioradialis",
+   "target": "brachioradialis",
+   "role": "secondary",
+   "action": "elbow flexion",
+   "how": "Assists.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 3
+  }
+ ],
+ "sticking_point": {
+  "where": "around 90 deg elbow flexion",
+  "why": "Forearm horizontal, so the dumbbell lever arm is longest.",
+  "source": "chen-2026"
+ },
+ "takeaways": [
+  "Ten weeks of cable curls with the shoulder fully extended grew the elbow flexors no more than curls with the shoulder neutral [larsen-2026].",
+  "Shoulder-extended (Bayesian) and shoulder-flexed (preacher) cable curls gave the same growth when resistance profiles were matched [attarieh-2025].",
+  "In trained women, incline curls produced no significant regional growth over 9 weeks, while preacher curls grew the distal biceps [zabaleta-korta-2023].",
+  "The shoulder-extended cable curl produced less biceps EMG than a standard dumbbell curl [parpa-2025]."
+ ],
+ "variations": [
+  {
+   "change": "standard standing dumbbell curl",
+   "effect": "Higher biceps EMG than the shoulder-extended cable curl",
+   "source": "parpa-2025"
+  },
+  {
+   "change": "mixing shoulder angles across sets",
+   "effect": "Higher total session biceps EMG",
+   "source": "barakat-2019"
+  }
+ ],
+ "studies": [
+  "larsen-2026",
+  "attarieh-2025",
+  "zabaleta-korta-2023",
+  "parpa-2025",
+  "barakat-2019",
+  "chen-2026"
+ ],
+ "confidence": "low",
+ "gaps": "No EMG or kinematic study of the dumbbell incline curl itself. The popular claim that it preferentially grows the long head is not supported by the trials found."
+}

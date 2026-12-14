@@ -1,0 +1,358 @@
+{
+ "exercise_id": "incline-dumbbell-press",
+ "name": "Incline Dumbbell Press",
+ "in_library": true,
+ "variant_notes": "Dumbbell press on a ~30-45 deg incline. Only one dumbbell-specific incline study (Luczak 2013, 24 women) exists; its values are normalised to the flat dumbbell bench, not to MVIC. Bench-angle effects come from barbell studies (Lauver 2016, Rodriguez-Ridao 2020, Trebs 2010, Coratella 2020).",
+ "rom": [
+  {
+   "joint": "elbow",
+   "motion": "flexion-extension",
+   "from_deg": 84,
+   "to_deg": 0,
+   "evidence": "measured",
+   "source": "schutz-2022",
+   "note": "Incline barbell bench: 84.3 deg elbow ROM at 15% body weight (81.4 deg at 30% BW). Dumbbells allow a deeper bottom position (not measured)."
+  },
+  {
+   "joint": "shoulder",
+   "motion": "flexion / horizontal adduction",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Not measured for dumbbells."
+  }
+ ],
+ "phases": [
+  {
+   "id": "bottom",
+   "label": "Bottom (stretch)",
+   "range": "dumbbells at chest level, elbows below the bench line",
+   "description": "Clavicular pec and front delt stretched; start of the press."
+  },
+  {
+   "id": "mid",
+   "label": "Press (mid-range)",
+   "range": "~25-75% of the concentric",
+   "description": "Clavicular-pec EMG gains most from the incline in this part of the press (26-50% bin)."
+  },
+  {
+   "id": "top",
+   "label": "Lockout (top)",
+   "range": "arms near vertical over the shoulders",
+   "description": "Triceps finish elbow extension; pec and delt moment arms shrink."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "pectoralis major, clavicular head",
+   "target": "pec_upper",
+   "role": "primary",
+   "action": "shoulder flexion and horizontal adduction",
+   "how": "The incline's target: more active than on a flat bench, mainly mid-press and at 30-45 deg.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": "high",
+     "value": 122.5,
+     "unit": "%MVIC",
+     "evidence": "measured",
+     "source": "lauver-2016",
+     "note": "Barbell, 30 deg incline, 26-50% of the concentric (124% at 45 deg vs 98% flat)."
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 175.0,
+    "unit": "% of flat dumbbell bench mean",
+    "evidence": "measured",
+    "source": "luczak-2013",
+    "note": "Concentric, incline dumbbell press (flat = 130.5). Peak clavicular EMG at 30 deg in Rodriguez-Ridao 2020."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "anterior deltoid",
+   "target": "delt_front",
+   "role": "primary",
+   "action": "shoulder flexion",
+   "how": "Rises steeply with incline; about twice the flat-bench level on a dumbbell incline.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 264.1,
+    "unit": "% of flat dumbbell bench mean",
+    "evidence": "measured",
+    "source": "luczak-2013",
+    "note": "Concentric (flat = 132.8; dumbbell shoulder press = 354.5). Barbell: front delt greater at 28, 44 and 56 deg than flat (Trebs 2010)."
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "pectoralis major, sternocostal head",
+   "target": "pec_mid",
+   "role": "secondary",
+   "action": "shoulder horizontal adduction",
+   "how": "Still active but lower than on a flat bench, falling further at 45 deg and above.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": 114.3,
+    "unit": "% of flat dumbbell bench mean",
+    "evidence": "measured",
+    "source": "luczak-2013",
+    "note": "Concentric (flat = 127.2). Barbell: 86.6% MVIC at 30 deg and 71.9% at 45 deg vs 100.1% flat (Lauver 2016)."
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "triceps brachii",
+   "target": "triceps_short",
+   "role": "secondary",
+   "action": "elbow extension",
+   "how": "Similar across bench angles; lower with dumbbells than with a barbell.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "rodriguez-ridao-2020",
+    "note": "Medial head similar at all inclines (barbell). Dumbbells lowered triceps EMG vs barbell on a flat bench (Saeterbakken 2011)."
+   },
+   "rank": 4
+  },
+  {
+   "muscle": "upper trapezius",
+   "target": "traps_upper",
+   "role": "stabilizer",
+   "action": "scapular elevation / stabilisation",
+   "how": "Rises sharply with incline (3.7x the flat level).",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": 374.0,
+    "unit": "% of flat dumbbell bench mean",
+    "evidence": "measured",
+    "source": "luczak-2013",
+    "note": "Concentric (flat = 103.5). Large SD (201.7)."
+   },
+   "rank": 5
+  },
+  {
+   "muscle": "biceps brachii",
+   "target": "biceps",
+   "role": "stabilizer",
+   "action": "elbow stabilisation (co-contraction)",
+   "how": "Dumbbells raise biceps co-activation to control the free weights.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "saeterbakken-2011",
+    "note": "Flat bench data: dumbbells > barbell > Smith."
+   },
+   "rank": null
+  },
+  {
+   "muscle": "lateral deltoid",
+   "target": "delt_side",
+   "role": "stabilizer",
+   "action": "shoulder abduction (stabilises)",
+   "how": "Measured on a barbell incline only.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "coratella-2020",
+    "note": "Free-weight presses > chest-press machine."
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "A 30 deg incline produced the highest upper-pec EMG of five bench angles; 45-60 deg mostly adds front-delt work [rodriguez-ridao-2020].",
+  "The clavicular-pec gain from inclining is concentrated mid-press (26-50% of the concentric: ~123% vs 98% MVIC) [lauver-2016].",
+  "On a dumbbell incline the front delt roughly doubled versus the flat dumbbell bench, while the sternal pec dropped ~10% [luczak-2013].",
+  "Sternal-pec EMG falls as the bench rises, sharply at 45 deg (72% vs 100% MVIC) [lauver-2016].",
+  "Dumbbells match the barbell for pec and front-delt EMG but lower triceps and raise biceps activity [saeterbakken-2011]."
+ ],
+ "variations": [
+  {
+   "change": "15-30 deg vs 45-60 deg incline",
+   "effect": "30 deg maximises clavicular pec; 45-60 deg shifts work to the front delt and reduces pec",
+   "source": "rodriguez-ridao-2020"
+  },
+  {
+   "change": "barbell instead of dumbbells",
+   "effect": "More triceps, less biceps; ~17% higher 1RM (flat bench data)",
+   "source": "saeterbakken-2011"
+  },
+  {
+   "change": "incline 45 deg barbell vs flat",
+   "effect": "Clavicular pec higher, sternal pec lower in competitive bodybuilders",
+   "source": "coratella-2020"
+  }
+ ],
+ "studies": [
+  "luczak-2013",
+  "lauver-2016",
+  "rodriguez-ridao-2020",
+  "trebs-2010",
+  "coratella-2020",
+  "saeterbakken-2011",
+  "schutz-2022"
+ ],
+ "confidence": "moderate",
+ "gaps": "Only one dumbbell-specific incline EMG study, in women, with non-MVIC normalisation; an abstract-table discrepancy exists in it (the abstract says the flat bench gave greater concentric clavicular-pec activation, while table 3 marks the incline value 175.0 as greater). Angle-specific data come from barbell studies. No ROM or force-share data for the dumbbell version."
+}

@@ -1,0 +1,176 @@
+{
+ "exercise_id": "kettlebell-swing",
+ "name": "Kettlebell Swing",
+ "in_library": true,
+ "variant_notes": "Two-handed (and single-handed) hip-hinge kettlebell swing. Van Gelder 2015: 23 college-age adults; values are averages of peak %MVIC across both swing types.",
+ "rom": [
+  {
+   "joint": "hip",
+   "motion": "flexion to extension",
+   "from_deg": null,
+   "to_deg": 0,
+   "evidence": "expert",
+   "source": null,
+   "note": "Sagittal kinematics recorded but not given as numbers in the abstract."
+  }
+ ],
+ "phases": [
+  {
+   "id": "backswing",
+   "label": "Backswing / hinge",
+   "range": "kettlebell between the legs, hips flexed",
+   "description": "Hamstrings and glutes load eccentrically."
+  },
+  {
+   "id": "hip-drive",
+   "label": "Hip drive",
+   "range": "hips snap to extension, bell floats forward",
+   "description": "Hamstrings peak first, then glutes."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "biceps femoris",
+   "target": "hamstrings",
+   "role": "primary",
+   "action": "hip extension",
+   "how": "Highest average peak and the first muscle to peak.",
+   "by_phase": {
+    "backswing": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "hip-drive": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "van-gelder-2015",
+     "note": "Peaks before glute max and medius."
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 79.0,
+    "unit": "% of MVIC (average peak)",
+    "evidence": "measured",
+    "source": "van-gelder-2015"
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "gluteus maximus",
+   "target": "glute_max",
+   "role": "primary",
+   "action": "hip extension",
+   "how": "High, and higher in people with longer (more flexible) hip flexors.",
+   "by_phase": {
+    "backswing": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "hip-drive": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "van-gelder-2015"
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 75.0,
+    "unit": "% of MVIC (average peak)",
+    "evidence": "measured",
+    "source": "van-gelder-2015"
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "gluteus medius",
+   "target": "glute_med",
+   "role": "secondary",
+   "action": "pelvic stabilisation",
+   "how": "Substantial activity.",
+   "by_phase": {
+    "backswing": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "hip-drive": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": 55.5,
+    "unit": "% of MVIC (average peak)",
+    "evidence": "measured",
+    "source": "van-gelder-2015"
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "erector spinae",
+   "target": "erectors",
+   "role": "stabilizer",
+   "action": "keep the spine neutral",
+   "how": "Not measured.",
+   "by_phase": {
+    "backswing": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "hip-drive": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "Average peak activity was 79% MVIC for biceps femoris, 75% for glute max and 55% for glute medius across one- and two-handed swings [van-gelder-2015].",
+  "The biceps femoris reached its peak before the glutes [van-gelder-2015].",
+  "People with longer (more flexible) hip flexors used more glute max during the swing (r = 0.42-0.48) [van-gelder-2015]."
+ ],
+ "variations": [
+  {
+   "change": "single-handed swing",
+   "effect": "Similar recruitment; hamstrings still peak first",
+   "source": "van-gelder-2015"
+  }
+ ],
+ "studies": [
+  "van-gelder-2015"
+ ],
+ "confidence": "low",
+ "gaps": "One descriptive study with large variability (SD about 55-70% of the mean). No erector, quad or core data and no phase-resolved values."
+}

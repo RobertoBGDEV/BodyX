@@ -1,0 +1,401 @@
+{
+ "exercise_id": "dumbbell-lateral-raise",
+ "name": "Dumbbell Lateral Raise",
+ "in_library": true,
+ "variant_notes": "Standing dumbbell raise in the coronal/scapular plane to ~90 deg, elbows almost straight, humerus neutral. %MVIC from Campos 2020 (13 trained men, 60% 1RM, exercise-specific MVIC).",
+ "rom": [
+  {
+   "joint": "shoulder",
+   "motion": "abduction",
+   "from_deg": 0,
+   "to_deg": 90,
+   "evidence": "expert",
+   "source": null,
+   "note": "Typical gym range; Wickham 2010 studied 0-166 deg with a light dumbbell."
+  }
+ ],
+ "phases": [
+  {
+   "id": "bottom",
+   "label": "Start (0-30 deg)",
+   "range": "arm by the side to ~30 deg abduction",
+   "description": "All prime movers and scapular muscles switch on before the arm moves; the dumbbell's moment arm is still short."
+  },
+  {
+   "id": "mid",
+   "label": "Raise (30-60 deg)",
+   "range": "~30-60 deg",
+   "description": "Lateral deltoid and supraspinatus carry most of the abduction torque; added load raises EMG in this first 90 deg."
+  },
+  {
+   "id": "top",
+   "label": "Top (60-90 deg)",
+   "range": "~60-90 deg, arm near horizontal",
+   "description": "External moment of the dumbbell peaks at 90 deg; upper trapezius and serratus rotate the scapula upward."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "lateral (medial) deltoid",
+   "target": "delt_side",
+   "role": "primary",
+   "action": "shoulder abduction",
+   "how": "The prime mover; among the first muscles to reach peak amplitude and the highest %MVC in abduction.",
+   "by_phase": {
+    "bottom": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "reed-2013",
+     "note": "Active before the arm moves, together with supraspinatus and other shoulder muscles."
+    },
+    "mid": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "alpert-2000",
+     "note": "Added load raised deltoid and cuff EMG during the first 90 deg of scaption."
+    },
+    "top": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null,
+     "note": "Largest external moment at 90 deg (physics)."
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 30.3,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "campos-2020",
+    "note": "Not different from the shoulder press (27.9%); neutral rotation beat external rotation (Coratella 2020b)."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "supraspinatus",
+   "target": "rotator_cuff",
+   "role": "secondary",
+   "action": "shoulder abduction / humeral head compression",
+   "how": "Co-prime mover with the lateral deltoid; it does not, however, start abduction before the other muscles.",
+   "by_phase": {
+    "bottom": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "reed-2013",
+     "note": "Activates before movement but not earlier than deltoid, infraspinatus or the trapezius."
+    },
+    "mid": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "alpert-2000"
+    },
+    "top": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "wickham-2010",
+    "note": "Fine-wire: among the highest %MVC and earliest peaks with the middle deltoid."
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "posterior deltoid",
+   "target": "delt_rear",
+   "role": "secondary",
+   "action": "horizontal abduction / abduction (with internal rotation)",
+   "how": "Surprisingly active in a lateral raise; internal rotation (\"pinky up\") raises it further.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": 24.0,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "campos-2020",
+    "note": "Higher than in the shoulder press (11.4%)."
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "anterior deltoid",
+   "target": "delt_front",
+   "role": "secondary",
+   "action": "shoulder flexion / abduction",
+   "how": "Assists, more with external rotation (thumb up).",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": 21.2,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "campos-2020"
+   },
+   "rank": 4
+  },
+  {
+   "muscle": "upper trapezius",
+   "target": "traps_upper",
+   "role": "stabilizer",
+   "action": "scapular upward rotation and elevation",
+   "how": "Rotates the scapula upward as the arm rises; internal rotation raises it.",
+   "by_phase": {
+    "bottom": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "mid": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "top": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "coratella-2020b",
+    "note": "Highest with internal rotation."
+   },
+   "rank": 5
+  },
+  {
+   "muscle": "middle trapezius",
+   "target": "traps_mid",
+   "role": "stabilizer",
+   "action": "scapular stabilisation",
+   "how": "Pre-activates just before the arm moves.",
+   "by_phase": {
+    "bottom": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "wickham-2010",
+     "note": "Onset 19 ms before movement."
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": null,
+    "value": null,
+    "unit": null,
+    "evidence": "none",
+    "source": null
+   },
+   "rank": null
+  },
+  {
+   "muscle": "serratus anterior",
+   "target": "serratus",
+   "role": "stabilizer",
+   "action": "scapular upward rotation",
+   "how": "Upward rotator; activates before movement onset with the other scapular muscles.",
+   "by_phase": {
+    "bottom": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "reed-2013"
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": null,
+    "value": null,
+    "unit": null,
+    "evidence": "none",
+    "source": null
+   },
+   "rank": null
+  },
+  {
+   "muscle": "infraspinatus",
+   "target": "rotator_cuff",
+   "role": "stabilizer",
+   "action": "humeral head stabilisation / external rotation",
+   "how": "Stabilises the humeral head; activation timing similar to supraspinatus.",
+   "by_phase": {
+    "bottom": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "reed-2013"
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": null,
+    "value": null,
+    "unit": null,
+    "evidence": "none",
+    "source": null
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": {
+  "where": "Near the top (arm horizontal, ~90 deg)",
+  "why": "The dumbbell's moment arm about the shoulder is greatest when the arm is horizontal (physics); with heavier loads EMG fell during the final 30 deg of scaption [alpert-2000].",
+  "source": "alpert-2000"
+ },
+ "takeaways": [
+  "Lateral deltoid EMG in the lateral raise (30% MVIC) matched the shoulder press (28%) at 60% 1RM, while the rear delt worked twice as hard (24% vs 11%) [campos-2020].",
+  "A neutral humerus gives the most lateral-delt EMG; internal rotation shifts work to the rear delt, upper traps and triceps; external rotation favours the front delt [coratella-2020b].",
+  "Supraspinatus does not initiate abduction: it switches on at the same time as the deltoid, infraspinatus and scapular muscles [reed-2013].",
+  "Middle deltoid and supraspinatus reach the highest %MVC and peak earliest during abduction [wickham-2010].",
+  "Dumbbell and cable lateral raises produced the same lateral-delt growth over 8 weeks [larsen-2025]."
+ ],
+ "variations": [
+  {
+   "change": "cable instead of dumbbell",
+   "effect": "Same lateral-deltoid hypertrophy with matched ROM",
+   "source": "larsen-2025"
+  },
+  {
+   "change": "internal rotation (\"pouring\")",
+   "effect": "More rear delt, upper traps and triceps; less lateral delt than neutral",
+   "source": "coratella-2020b"
+  },
+  {
+   "change": "external rotation (thumb up)",
+   "effect": "More front delt",
+   "source": "coratella-2020b"
+  },
+  {
+   "change": "bent elbow",
+   "effect": "Less lateral-delt EMG than straight-arm neutral raise",
+   "source": "coratella-2020b"
+  },
+  {
+   "change": "heavier load / faster",
+   "effect": "More EMG in the first 60-90 deg, less in the final 30-60 deg",
+   "source": "alpert-2000"
+  }
+ ],
+ "studies": [
+  "campos-2020",
+  "coratella-2020b",
+  "wickham-2010",
+  "reed-2013",
+  "alpert-2000",
+  "larsen-2025"
+ ],
+ "confidence": "moderate",
+ "gaps": "No study gives %MVIC per angle band for a loaded gym lateral raise (Alpert 2000 and Wickham 2010 use light loads or scaption; their arc values are in closed full text). Serratus and trapezius levels are timing-only. No force-share model was found."
+}

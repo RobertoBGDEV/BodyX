@@ -1,0 +1,161 @@
+{
+ "exercise_id": "preacher-curl",
+ "name": "Preacher Curl",
+ "in_library": true,
+ "variant_notes": "Curl with the upper arm resting on a preacher pad (shoulder flexed ~45-50 deg).",
+ "rom": [
+  {
+   "joint": "elbow",
+   "motion": "flexion",
+   "from_deg": 0,
+   "to_deg": 135,
+   "evidence": "measured",
+   "source": "pedrosa-2023",
+   "note": "Full ROM used in the training study (0 = elbow straight); Havers 2025 used 0-140 deg."
+  }
+ ],
+ "phases": [
+  {
+   "id": "bottom",
+   "label": "Bottom (stretched)",
+   "range": "elbow 0-70 deg",
+   "description": "Elbow flexors long; with a free weight the forearm is close to horizontal, so this is where the load is hardest."
+  },
+  {
+   "id": "top",
+   "label": "Top",
+   "range": "elbow 70-135 deg",
+   "description": "Forearm approaches vertical; load falls away."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "biceps brachii",
+   "target": "biceps",
+   "role": "primary",
+   "action": "elbow flexion",
+   "how": "Main mover; trained hard at long lengths.",
+   "by_phase": {
+    "bottom": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "top": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "pedrosa-2023",
+    "note": "Initial-ROM training (0-68 deg) grew distal biceps more than final-ROM training."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "brachialis",
+   "target": "brachialis",
+   "role": "primary",
+   "action": "elbow flexion",
+   "how": "Grew about 10% in 10 weeks of cable preacher curls.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "attarieh-2025",
+    "note": "Hypertrophy similar to the Bayesian curl."
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "brachioradialis",
+   "target": "brachioradialis",
+   "role": "secondary",
+   "action": "elbow flexion",
+   "how": "Assists.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 3
+  }
+ ],
+ "sticking_point": {
+  "where": "first part of the lift (elbow near straight)",
+  "why": "With the arm on the pad, a free weight's lever arm is longest near the bottom, so the strain is highest where the elbow flexors are long (authors' description, not measured).",
+  "source": "zabaleta-korta-2023"
+ },
+ "takeaways": [
+  "Training only the first half of the range (0-68 deg) grew the distal biceps more and raised 1RM more than training the second half [pedrosa-2023].",
+  "In trained lifters, half-range (0-70 deg) and full-range preacher curls grew the biceps similarly; full range gave slightly more strength at 100 deg [havers-2025].",
+  "Preacher curls grew the distal biceps where incline curls did not, in trained women [zabaleta-korta-2023].",
+  "With matched resistance profiles, preacher and Bayesian (shoulder-extended) cable curls gave the same biceps and brachialis growth [attarieh-2025]."
+ ],
+ "variations": [
+  {
+   "change": "Bayesian / incline curl (shoulder extended)",
+   "effect": "Same growth when the resistance profile is matched",
+   "source": "attarieh-2025; larsen-2026"
+  },
+  {
+   "change": "partial range at long lengths",
+   "effect": "Similar or slightly more distal growth",
+   "source": "havers-2025; pedrosa-2023"
+  }
+ ],
+ "studies": [
+  "pedrosa-2023",
+  "havers-2025",
+  "zabaleta-korta-2023",
+  "attarieh-2025",
+  "chen-2026",
+  "larsen-2026"
+ ],
+ "confidence": "moderate",
+ "gaps": "No EMG study of the preacher curl was found; evidence is from hypertrophy trials. Torque profile is described, not measured."
+}

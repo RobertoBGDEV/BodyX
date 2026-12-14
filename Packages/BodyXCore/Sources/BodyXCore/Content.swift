@@ -52,6 +52,8 @@ public struct Exercise: Codable, Identifiable, Hashable, Sendable {
     public var cues: [String]
     public var summary: String
     public var lab: String?
+    /// What the studies say about this exercise (tools/content/research): range of motion, phases, per-muscle activation.
+    public var research: ExerciseResearch? = nil
     /// Studies behind the muscle roles and cues (ids in ContentBundle.studies); a lab carries its own.
     public var studies: [String]? = nil
 
@@ -144,15 +146,157 @@ public struct Study: Codable, Identifiable, Hashable, Sendable {
     public var journal: String
     public var design: String
     public var finding: String
+    public var pmid: String? = nil
+    public var doi: String? = nil
 
-    /// PubMed search link built from the title (always resolves, no fragile ids).
+    /// The paper's PubMed page when its PMID is known, else a PubMed search for the title.
     public var link: URL? {
+        if let pmid, !pmid.isEmpty, pmid.allSatisfy(\.isNumber) { return URL(string: "https://pubmed.ncbi.nlm.nih.gov/\(pmid)/") }
         var c = URLComponents(string: "https://pubmed.ncbi.nlm.nih.gov/")
         c?.queryItems = [URLQueryItem(name: "term", value: title)]
         return c?.url
     }
 
     public var citation: String { "\(authors) (\(year)). \(title). \(journal)." }
+
+    /// "Campos et al. 2020": the first author's surname (initials dropped) and the year.
+    public var shortCite: String {
+        let first = authors.split(separator: ",").first.map { $0.trimmingCharacters(in: .whitespaces) } ?? authors
+        let words = first.split(separator: " ")
+        let initials = words.count > 1 && words.last!.allSatisfy { $0.isUppercase || $0 == "-" || $0 == "." }
+        let surname = initials ? words.dropLast().joined(separator: " ") : first
+        return "\(surname)\(authors.contains(",") ? " et al." : "") \(year)"
+    }
+}
+
+// ---- research: what the studies measured for one exercise ----------------------------------------------------
+
+/// How hard a muscle works, in one phase of the rep or over the whole rep. `evidence` is "measured" (a study's number
+/// or ranking), "expert" (biomechanics, no study) or "none"; `value` and `unit` are the study's own (often %MVIC).
+public struct ActivationLevel: Codable, Hashable, Sendable {
+    public var phase: String? = nil
+    public var level: String?
+    public var value: Double?
+    public var unit: String?
+    public var evidence: String
+    public var studies: [String]
+    public var note: String?
+
+    public var isMeasured: Bool { evidence == "measured" }
+    /// 0…1 for drawing: minimal, low, moderate, high.
+    public var strength: Double? {
+        switch level {
+        case "minimal": return 0.12
+        case "low": return 0.35
+        case "moderate": return 0.62
+        case "high": return 0.92
+        default: return nil
+        }
+    }
+    /// "33 %MVIC" (whole numbers above 10).
+    public var valueLabel: String? {
+        guard let value else { return nil }
+        let v = value >= 10 ? String(Int(value.rounded())) : String(format: "%.1f", value)
+        return unit.map { "\(v) \($0)" } ?? v
+    }
+}
+
+public struct ResearchMuscle: Codable, Hashable, Sendable {
+    public var name: String
+    public var target: String
+    public var role: MuscleRole
+    public var action: String?
+    public var how: String?
+    public var phases: [ActivationLevel]
+    public var overall: ActivationLevel?
+
+    public func level(in phase: String) -> ActivationLevel? { phases.first { $0.phase == phase } }
+}
+
+public struct RangeOfMotion: Codable, Hashable, Sendable {
+    public var joint: String
+    public var motion: String
+    public var fromDeg: Double?
+    public var toDeg: Double?
+    public var evidence: String
+    public var studies: [String]
+    public var note: String?
+
+    /// "30° → 170°", or nil when the studies give no angles.
+    public var degrees: String? {
+        guard let a = fromDeg, let b = toDeg else { return nil }
+        return "\(Int(a.rounded()))° → \(Int(b.rounded()))°"
+    }
+}
+
+public struct ResearchPhase: Codable, Identifiable, Hashable, Sendable {
+    public var id: String
+    public var name: String
+    public var range: String?
+    public var description: String?
+}
+
+public struct StickingPoint: Codable, Hashable, Sendable {
+    public var location: String
+    public var why: String
+    public var studies: [String]
+    enum CodingKeys: String, CodingKey { case location = "where", why, studies }
+}
+
+public struct Takeaway: Codable, Hashable, Sendable {
+    public var text: String
+    public var studies: [String]
+}
+
+public struct ResearchVariation: Codable, Hashable, Sendable {
+    public var change: String
+    public var effect: String
+    public var studies: [String]
+}
+
+public struct ResearchCurve: Codable, Hashable, Sendable {
+    public struct Point: Codable, Hashable, Sendable { public var label: String; public var value: Double }
+    public var muscle: String
+    public var unit: String?
+    public var studies: [String]
+    public var note: String?
+    public var points: [Point]
+}
+
+public struct ExerciseResearch: Codable, Hashable, Sendable {
+    /// high, moderate or low: how well the studies cover this exercise
+    public var confidence: String
+    public var notes: String?
+    public var rom: [RangeOfMotion]
+    public var phases: [ResearchPhase]
+    public var muscles: [ResearchMuscle]
+    public var stickingPoint: StickingPoint?
+    public var takeaways: [Takeaway]
+    public var variations: [ResearchVariation]
+    public var curves: [ResearchCurve]
+    public var gaps: String?
+    public var studies: [String]
+
+    /// Whole-rep values a study measured, in the unit most of them share (usually %MVIC), strongest first:
+    /// the bar chart. Values from different studies used different set-ups, so the chart names each source.
+    public var measured: (unit: String, muscles: [(muscle: ResearchMuscle, level: ActivationLevel)])? {
+        let rows = muscles.compactMap { m -> (ResearchMuscle, ActivationLevel)? in
+            guard let o = m.overall, o.isMeasured, o.value != nil, let u = o.unit, !u.isEmpty else { return nil }
+            return (m, o)
+        }
+        var count: [String: Int] = [:]
+        for (_, o) in rows { count[o.unit!, default: 0] += 1 }
+        let unit = count.keys.max { a, b in            // most rows; on a tie %MVIC, then by name
+            let ka = (count[a]!, a == "%MVIC" ? 1 : 0), kb = (count[b]!, b == "%MVIC" ? 1 : 0)
+            return ka != kb ? ka < kb : a > b
+        }
+        guard let unit else { return nil }
+        let pick = rows.filter { $0.1.unit == unit }.sorted { ($0.1.value ?? 0) > ($1.1.value ?? 0) }
+        return pick.count >= 2 ? (unit: unit, muscles: pick.map { (muscle: $0.0, level: $0.1) }) : nil
+    }
+
+    /// Muscles with at least one phase level, in rank order: the phase grid.
+    public var phaseMuscles: [ResearchMuscle] { muscles.filter { m in m.phases.contains { $0.strength != nil } } }
 }
 
 public struct ContentBundle: Codable, Sendable {

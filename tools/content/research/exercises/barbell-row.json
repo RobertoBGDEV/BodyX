@@ -1,0 +1,391 @@
+{
+ "exercise_id": "barbell-row",
+ "name": "Barbell Row",
+ "in_library": true,
+ "variant_notes": "Standing bent-over barbell row, torso roughly 30-60 deg above horizontal. Direct EMG data are scarce: Fenwick 2009 (n=7, qualitative in abstract) for the standing row and Fischer 2025b for the prone (chest-supported) barbell row. Swann & Barry 2025 (grip width, cited in Di Fonza 2026) could not be found on Europe PMC and is not used.",
+ "rom": [
+  {
+   "joint": "shoulder",
+   "motion": "extension (from ~flexed/hanging to beside the torso)",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "No measured ROM found."
+  },
+  {
+   "joint": "elbow",
+   "motion": "flexion",
+   "from_deg": 0,
+   "to_deg": 100,
+   "evidence": "expert",
+   "source": null,
+   "note": "Approximate; not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "bottom",
+   "label": "Hang (bottom)",
+   "range": "arms straight below the shoulders, scapulae protracted",
+   "description": "Lats and rhomboids start from a stretched position; the erectors and hamstrings hold the hinge."
+  },
+  {
+   "id": "mid",
+   "label": "Pull (mid-range)",
+   "range": "elbows travel from below the shoulders to the torso line",
+   "description": "Shoulder extension by the lats and rear delts, elbow flexion by biceps and brachialis."
+  },
+  {
+   "id": "top",
+   "label": "Contraction (top)",
+   "range": "bar touching the lower ribs, scapulae retracted",
+   "description": "Mid traps and rhomboids retract the scapulae; lats are near their shortest."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "latissimus dorsi",
+   "target": "lats",
+   "role": "primary",
+   "action": "shoulder extension and adduction",
+   "how": "Main shoulder extensor; in the prone row its mean EMG was higher in the upper half of the range.",
+   "by_phase": {
+    "bottom": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "fischer-2025b",
+     "note": "Lower-half partials: lower lat EMG than upper-half partials (prone row, 10RM)."
+    },
+    "mid": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "top": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "fischer-2025b",
+     "note": "Upper-half ROM gave higher mean lat EMG than lower-half (d=0.59) and full ROM (d=0.58)."
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "fenwick-2009",
+    "note": "Standing bent-over row produced large activation symmetrically across the back (qualitative)."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "middle trapezius",
+   "target": "traps_mid",
+   "role": "primary",
+   "action": "scapular retraction",
+   "how": "Retracts the scapulae; in the prone row its peak EMG was lower in upper-half-only reps.",
+   "by_phase": {
+    "bottom": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "fischer-2025b",
+     "note": "Transverse trapezius peak higher in lower-half and full ROM than upper-half ROM."
+    },
+    "mid": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "top": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "fenwick-2009",
+    "note": "\"Upper back\" activation large (qualitative)."
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "rhomboids",
+   "target": "rhomboids",
+   "role": "primary",
+   "action": "scapular retraction and downward rotation",
+   "how": "Works with the mid traps to pull the scapulae together; not measured with surface EMG in row studies found.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "posterior deltoid",
+   "target": "delt_rear",
+   "role": "secondary",
+   "action": "shoulder extension / horizontal abduction",
+   "how": "Assists shoulder extension; unaffected by ROM in the prone row.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "fischer-2025b",
+    "note": "No ROM effect."
+   },
+   "rank": 4
+  },
+  {
+   "muscle": "biceps brachii",
+   "target": "biceps",
+   "role": "secondary",
+   "action": "elbow flexion",
+   "how": "Flexes the elbow; unaffected by ROM in the prone row.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "fischer-2025b",
+    "note": "No ROM effect."
+   },
+   "rank": 5
+  },
+  {
+   "muscle": "brachialis",
+   "target": "brachialis",
+   "role": "secondary",
+   "action": "elbow flexion",
+   "how": "Pure elbow flexor; no row-specific EMG.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": null
+  },
+  {
+   "muscle": "lumbar erector spinae",
+   "target": "erectors",
+   "role": "stabilizer",
+   "action": "isometric spinal extension",
+   "how": "Holds the bent-over torso; the standing row gave the largest lumbar spine load and stiffness of three rows.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "fenwick-2009",
+    "note": "Bench support reduced erector EMG in a 3-person pilot (Di Fonza 2026 review)."
+   },
+   "rank": 6
+  },
+  {
+   "muscle": "hamstrings and glute max",
+   "target": "hamstrings",
+   "role": "stabilizer",
+   "action": "isometric hip extension",
+   "how": "Hold the hip hinge; the inverted row produced higher hip-extensor EMG than the bent-over row.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "fenwick-2009"
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "The standing bent-over row activates the back symmetrically from upper to lower back but gives the largest lumbar load of three row types [fenwick-2009].",
+  "An inverted (bodyweight) row produced higher lat, upper-back and hip-extensor EMG with less lumbar load than the bent-over row [fenwick-2009].",
+  "In the prone barbell row, upper-half reps raised mean lat EMG; lower-half and full reps gave higher mid-trap peaks; rear delt and biceps did not change [fischer-2025b].",
+  "Evidence on row set-up (grip, torso angle) is limited and of low certainty; no configuration is strongly supported for lats [di-fonza-2026]."
+ ],
+ "variations": [
+  {
+   "change": "inverted row",
+   "effect": "Higher lat, upper-back and hip-extensor EMG, lower lumbar load",
+   "source": "fenwick-2009"
+  },
+  {
+   "change": "one-arm cable row",
+   "effect": "Challenges trunk torsional control",
+   "source": "fenwick-2009"
+  },
+  {
+   "change": "chest-supported (prone) row, partial ROM",
+   "effect": "Upper half: more lat; lower half/full: more mid-trap peak",
+   "source": "fischer-2025b"
+  }
+ ],
+ "studies": [
+  "fenwick-2009",
+  "fischer-2025b",
+  "di-fonza-2026"
+ ],
+ "confidence": "low",
+ "gaps": "No open study reports %MVIC for each muscle in a standing barbell row, and none gives phase-specific EMG for it. Rhomboids, brachialis and teres major were not measured. No force or moment shares exist. Everything per-phase is expert unless marked; numbers would need closed full texts (Fenwick 2009) or new studies."
+}

@@ -1,0 +1,316 @@
+{
+ "exercise_id": "leg-press",
+ "name": "Leg Press",
+ "in_library": true,
+ "variant_notes": "45-deg or horizontal sled leg press, feet mid-platform, shoulder width. %MVC from Topcu 2026 (18 trained men, 6RM) are averaged over whole repetitions including the lowering phase.",
+ "rom": [
+  {
+   "joint": "knee",
+   "motion": "flexion to extension",
+   "from_deg": 90,
+   "to_deg": 0,
+   "evidence": "expert",
+   "source": null,
+   "note": "Commonly ~90 deg or deeper to near-full extension; Escamilla 1998 analysed the knee-flexing and knee-extending phases across this range (values in closed text)."
+  }
+ ],
+ "phases": [
+  {
+   "id": "bottom",
+   "label": "Bottom (deep knee flexion)",
+   "range": "knee ~90 deg or deeper",
+   "description": "Quad EMG and knee compressive forces are highest near full flexion in closed-chain exercises."
+  },
+  {
+   "id": "mid",
+   "label": "Press (mid-range)",
+   "range": "knee ~90 to ~45 deg",
+   "description": "Vasti drive knee extension; glute max and adductor magnus extend the hip."
+  },
+  {
+   "id": "top",
+   "label": "Lockout (top)",
+   "range": "knee ~45 to ~0 deg",
+   "description": "Quad demand falls as the knee straightens (opposite of the leg extension machine)."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "vastus lateralis / medialis",
+   "target": "vasti",
+   "role": "primary",
+   "action": "knee extension",
+   "how": "The main movers; quad activity peaks near full knee flexion and drops toward lockout.",
+   "by_phase": {
+    "bottom": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "escamilla-1998",
+     "note": "Quadriceps activity greatest near full knee flexion in closed-chain exercises."
+    },
+    "mid": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "top": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "escamilla-1998"
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": 48.6,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "topcu-2026",
+    "note": "Vastus lateralis, whole-rep average at 6RM (VM 48.3%). Vasti grew +4.4-6.2% in 12 weeks, like knee extensions (Kinoshita 2026)."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "gluteus maximus",
+   "target": "glute_max",
+   "role": "secondary",
+   "action": "hip extension",
+   "how": "Grows markedly with leg press training even though it is rarely seen as a quad exercise.",
+   "by_phase": {
+    "bottom": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null,
+     "note": "Hip most flexed at the bottom."
+    },
+    "mid": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "top": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "kinoshita-2026",
+    "note": "+15.4% volume after 12 weeks (knee extension: no change); EMG mirrored the hypertrophy pattern."
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "adductor magnus",
+   "target": "adductors",
+   "role": "secondary",
+   "action": "hip extension",
+   "how": "Extends the hip with glute max; grows with leg press training.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "kinoshita-2026",
+    "note": "+6.2% volume after 12 weeks."
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "rectus femoris",
+   "target": "rectus_femoris",
+   "role": "secondary",
+   "action": "knee extension (hip flexion opposes)",
+   "how": "Active but limited: it did not grow with leg press training.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": 37.0,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "topcu-2026",
+    "note": "Whole-rep average at 6RM; volume +1.1% (n.s.) vs +13.2% with knee extensions (Kinoshita 2026). Open-chain knee extension produced more rectus femoris activity (Escamilla 1998)."
+   },
+   "rank": 4
+  },
+  {
+   "muscle": "hamstrings",
+   "target": "hamstrings",
+   "role": "stabilizer",
+   "action": "hip extension / knee co-contraction",
+   "how": "Low: about half the hamstring activity of a squat; a wide, high foot position raised it.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "escamilla-1998",
+    "note": "Squat generated ~2x the hamstring activity of the leg press."
+   },
+   "rank": null
+  },
+  {
+   "muscle": "gastrocnemius / soleus",
+   "target": "soleus",
+   "role": "stabilizer",
+   "action": "ankle plantar flexion",
+   "how": "Stabilise the ankle against the platform; not measured for the leg press.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": {
+  "where": "Bottom of the rep (deepest knee flexion)",
+  "why": "Quad EMG and knee forces peak near full flexion in closed-chain exercises [escamilla-1998]; no sticking-region study specific to the leg press was found.",
+  "source": "escamilla-1998"
+ },
+ "takeaways": [
+  "Leg press grew the vasti as much as knee extensions but did not grow rectus femoris (+1.1% vs +13.2%) [kinoshita-2026].",
+  "Leg press also grew glute max (+15.4%) and adductor magnus (+6.2%), which knee extensions did not [kinoshita-2026].",
+  "Quadriceps activity is greatest near full knee flexion in the leg press and squat, and near full extension in the leg extension [escamilla-1998].",
+  "The squat produced more quadriceps and hamstring activity than either high- or low-foot leg press; foot angle made no difference [escamilla-2001].",
+  "Whole-rep quad EMG in a 6RM leg press: vastus lateralis ~49%, vastus medialis ~48%, rectus femoris ~37% MVC [topcu-2026]."
+ ],
+ "variations": [
+  {
+   "change": "high vs low foot placement",
+   "effect": "No difference in knee forces; wide high stance raised hamstring activity vs narrow",
+   "source": "escamilla-2001"
+  },
+  {
+   "change": "feet turned out 30 deg",
+   "effect": "No change in muscle activity or knee forces",
+   "source": "escamilla-2001"
+  },
+  {
+   "change": "knee extension machine",
+   "effect": "Grows rectus femoris; leg press does not",
+   "source": "kinoshita-2026"
+  },
+  {
+   "change": "flywheel squat",
+   "effect": "Similar quad EMG; point estimates favoured leg press for rectus femoris",
+   "source": "topcu-2026"
+  }
+ ],
+ "studies": [
+  "kinoshita-2026",
+  "escamilla-1998",
+  "escamilla-2001",
+  "topcu-2026"
+ ],
+ "confidence": "moderate",
+ "gaps": "Knee-angle-specific EMG values (Escamilla 1998/2001) are in closed full texts; only directions are available. No measured ROM or force shares. Glute and adductor involvement is inferred from hypertrophy and the follow-up EMG described in the abstract, without numbers."
+}

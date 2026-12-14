@@ -1,0 +1,294 @@
+{
+ "exercise_id": "dumbbell-bench-press",
+ "name": "Dumbbell Bench Press",
+ "in_library": true,
+ "variant_notes": "Flat dumbbell press. Saeterbakken 2011: 12 trained men, 1RM, dumbbell vs barbell vs Smith. Luczak 2013: 24 women, phase values normalised to the flat dumbbell bench mean (not %MVIC).",
+ "rom": [
+  {
+   "joint": "shoulder",
+   "motion": "horizontal abduction / adduction",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Dumbbells allow the hands to descend below chest level and come together at the top; not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "lowering",
+   "label": "Lowering (eccentric)",
+   "range": "arms straight -> dumbbells at chest level",
+   "description": "Pecs and front delts lengthen under load."
+  },
+  {
+   "id": "pressing",
+   "label": "Pressing (concentric)",
+   "range": "dumbbells at chest -> arms straight",
+   "description": "About twice the activity of lowering."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "pectoralis major, sternocostal head",
+   "target": "pec_mid",
+   "role": "primary",
+   "action": "horizontal adduction",
+   "how": "Same EMG as the barbell bench press.",
+   "by_phase": {
+    "lowering": {
+     "level": "moderate",
+     "value": 73.5,
+     "unit": "% of task mean",
+     "evidence": "measured",
+     "source": "luczak-2013"
+    },
+    "pressing": {
+     "level": "high",
+     "value": 127.2,
+     "unit": "% of task mean",
+     "evidence": "measured",
+     "source": "luczak-2013"
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "saeterbakken-2011",
+    "note": "No difference from barbell or Smith machine."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "pectoralis major, clavicular head",
+   "target": "pec_upper",
+   "role": "primary",
+   "action": "shoulder flexion / horizontal adduction",
+   "how": "Higher in the flat press than the incline press when pressing.",
+   "by_phase": {
+    "lowering": {
+     "level": "moderate",
+     "value": 70.6,
+     "unit": "% of task mean",
+     "evidence": "measured",
+     "source": "luczak-2013"
+    },
+    "pressing": {
+     "level": "high",
+     "value": 130.5,
+     "unit": "% of task mean",
+     "evidence": "measured",
+     "source": "luczak-2013"
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "luczak-2013"
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "anterior deltoid",
+   "target": "delt_front",
+   "role": "primary",
+   "action": "shoulder flexion",
+   "how": "Same as barbell; roughly doubles on an incline.",
+   "by_phase": {
+    "lowering": {
+     "level": "moderate",
+     "value": 68.1,
+     "unit": "% of task mean",
+     "evidence": "measured",
+     "source": "luczak-2013"
+    },
+    "pressing": {
+     "level": "high",
+     "value": 132.8,
+     "unit": "% of task mean",
+     "evidence": "measured",
+     "source": "luczak-2013"
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "saeterbakken-2011"
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "triceps brachii",
+   "target": "triceps_long",
+   "role": "secondary",
+   "action": "elbow extension",
+   "how": "Lower than with a barbell or Smith machine.",
+   "by_phase": {
+    "lowering": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "pressing": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "saeterbakken-2011"
+   },
+   "rank": 4
+  },
+  {
+   "muscle": "biceps brachii",
+   "target": "biceps",
+   "role": "stabilizer",
+   "action": "elbow and shoulder stabilisation",
+   "how": "Higher than with barbell or Smith machine (more instability).",
+   "by_phase": {
+    "lowering": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "pressing": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "saeterbakken-2011"
+   },
+   "rank": 5
+  },
+  {
+   "muscle": "upper trapezius",
+   "target": "traps_upper",
+   "role": "stabilizer",
+   "action": "scapular stabilisation",
+   "how": "Low on the flat bench.",
+   "by_phase": {
+    "lowering": {
+     "level": "low",
+     "value": 96.6,
+     "unit": "% of task mean",
+     "evidence": "measured",
+     "source": "luczak-2013"
+    },
+    "pressing": {
+     "level": "low",
+     "value": 103.5,
+     "unit": "% of task mean",
+     "evidence": "measured",
+     "source": "luczak-2013"
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "luczak-2013"
+   },
+   "rank": null
+  }
+ ],
+ "curve": [
+  {
+   "muscle": "pectoralis major sternal",
+   "x": "phase",
+   "unit": "% of flat dumbbell bench whole-rep mean",
+   "points": [
+    {
+     "x": "lowering",
+     "value": 73.5
+    },
+    {
+     "x": "pressing",
+     "value": 127.2
+    }
+   ],
+   "source": "luczak-2013"
+  },
+  {
+   "muscle": "pectoralis major clavicular",
+   "x": "phase",
+   "unit": "% of flat dumbbell bench whole-rep mean",
+   "points": [
+    {
+     "x": "lowering",
+     "value": 70.6
+    },
+    {
+     "x": "pressing",
+     "value": 130.5
+    }
+   ],
+   "source": "luczak-2013"
+  },
+  {
+   "muscle": "anterior deltoid",
+   "x": "phase",
+   "unit": "% of flat dumbbell bench whole-rep mean",
+   "points": [
+    {
+     "x": "lowering",
+     "value": 68.1
+    },
+    {
+     "x": "pressing",
+     "value": 132.8
+    }
+   ],
+   "source": "luczak-2013"
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "Pec and front-delt EMG were the same with dumbbells, barbell and Smith machine; triceps was lower and biceps higher with dumbbells [saeterbakken-2011].",
+  "Dumbbell 1RM was 17% lower than barbell and 14% lower than Smith machine [saeterbakken-2011].",
+  "Pec and front-delt activity in the pressing phase was nearly twice that of the lowering phase [luczak-2013]."
+ ],
+ "variations": [
+  {
+   "change": "barbell",
+   "effect": "Same pec and front delt; more triceps; ~17% heavier 1RM",
+   "source": "saeterbakken-2011"
+  },
+  {
+   "change": "incline dumbbell press",
+   "effect": "Front delt and upper trap up; sternal pec slightly lower",
+   "source": "luczak-2013"
+  }
+ ],
+ "studies": [
+  "saeterbakken-2011",
+  "luczak-2013"
+ ],
+ "confidence": "moderate",
+ "gaps": "No %MVIC values in open text for the flat dumbbell press (Luczak values are relative to the task itself). No ROM or angle-resolved data."
+}

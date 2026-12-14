@@ -1,0 +1,371 @@
+{
+ "exercise_id": "walking-lunge",
+ "name": "Walking Lunge",
+ "in_library": true,
+ "variant_notes": "No study measured the walking lunge itself. Values are from Escamilla 2025 forward lunges at 12RM (20 adults), \"long step with stride\" (step forward, then push back to the start), the closest tested form. Walking lunges push forward instead of back.",
+ "rom": [
+  {
+   "joint": "knee",
+   "motion": "flexion",
+   "from_deg": 0,
+   "to_deg": 96,
+   "evidence": "measured",
+   "source": "song-2023",
+   "note": "Front-knee peak flexion in a split squat with a step of 100% leg length (95-104 deg across step lengths)."
+  },
+  {
+   "joint": "hip",
+   "motion": "flexion",
+   "from_deg": 0,
+   "to_deg": 98,
+   "evidence": "measured",
+   "source": "song-2023",
+   "note": "Front-hip peak flexion at 100% leg-length step."
+  }
+ ],
+ "phases": [
+  {
+   "id": "descent",
+   "label": "Step and lower",
+   "range": "knee 0-90 deg flexion",
+   "description": "Front leg brakes the body; quads and glutes work eccentrically."
+  },
+  {
+   "id": "ascent",
+   "label": "Drive up",
+   "range": "knee 90-0 deg",
+   "description": "Front leg extends hip and knee; the most demanding phase."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "vastus lateralis / medialis",
+   "target": "vasti",
+   "role": "primary",
+   "action": "knee extension",
+   "how": "Highest activity of all muscles when driving up; a long step with a stride pushes them near maximal.",
+   "by_phase": {
+    "descent": {
+     "level": "moderate",
+     "value": 40,
+     "unit": "%MVIC",
+     "evidence": "measured",
+     "source": "escamilla-2025",
+     "note": "VL, long step (VM 39)."
+    },
+    "ascent": {
+     "level": "high",
+     "value": 99,
+     "unit": "%MVIC",
+     "evidence": "measured",
+     "source": "escamilla-2025",
+     "note": "VL, long step with stride (VM 97)."
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "escamilla-2025"
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "gluteus maximus",
+   "target": "glute_max",
+   "role": "primary",
+   "action": "hip extension",
+   "how": "Second main mover; more active with a stride.",
+   "by_phase": {
+    "descent": {
+     "level": "low",
+     "value": 23,
+     "unit": "%MVIC",
+     "evidence": "measured",
+     "source": "escamilla-2025",
+     "note": "Long step."
+    },
+    "ascent": {
+     "level": "high",
+     "value": 64,
+     "unit": "%MVIC",
+     "evidence": "measured",
+     "source": "escamilla-2025",
+     "note": "With stride (48% without)."
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "escamilla-2025"
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "rectus femoris",
+   "target": "rectus_femoris",
+   "role": "secondary",
+   "action": "knee extension",
+   "how": "Doubles when a stride is added.",
+   "by_phase": {
+    "descent": {
+     "level": "low",
+     "value": 21,
+     "unit": "%MVIC",
+     "evidence": "measured",
+     "source": "escamilla-2025"
+    },
+    "ascent": {
+     "level": "high",
+     "value": 66,
+     "unit": "%MVIC",
+     "evidence": "measured",
+     "source": "escamilla-2025",
+     "note": "Long step with stride (32% without)."
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "escamilla-2025"
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "adductor longus / magnus",
+   "target": "adductors",
+   "role": "secondary",
+   "action": "hip extension and stabilisation",
+   "how": "More active with a long step.",
+   "by_phase": {
+    "descent": {
+     "level": "moderate",
+     "value": 33,
+     "unit": "%MVIC",
+     "evidence": "measured",
+     "source": "escamilla-2025",
+     "note": "Adductor longus, long step with stride."
+    },
+    "ascent": {
+     "level": "moderate",
+     "value": 32,
+     "unit": "%MVIC",
+     "evidence": "measured",
+     "source": "escamilla-2025",
+     "note": "Long step."
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "escamilla-2025"
+   },
+   "rank": 4
+  },
+  {
+   "muscle": "hamstrings (biceps femoris, semitendinosus)",
+   "target": "hamstrings",
+   "role": "secondary",
+   "action": "hip extension, knee stabilisation",
+   "how": "Low-moderate; roughly double with a long step.",
+   "by_phase": {
+    "descent": {
+     "level": "low",
+     "value": 18,
+     "unit": "%MVIC",
+     "evidence": "measured",
+     "source": "escamilla-2025",
+     "note": "BF, long step (8% short)."
+    },
+    "ascent": {
+     "level": "low",
+     "value": 31,
+     "unit": "%MVIC",
+     "evidence": "measured",
+     "source": "escamilla-2025",
+     "note": "BF, long step with stride."
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "escamilla-2025"
+   },
+   "rank": 5
+  },
+  {
+   "muscle": "gluteus medius",
+   "target": "glute_med",
+   "role": "stabilizer",
+   "action": "frontal-plane pelvic control",
+   "how": "Keeps the pelvis level on one leg; higher with a stride.",
+   "by_phase": {
+    "descent": {
+     "level": "low",
+     "value": 21,
+     "unit": "%MVIC",
+     "evidence": "measured",
+     "source": "escamilla-2025"
+    },
+    "ascent": {
+     "level": "low",
+     "value": 27,
+     "unit": "%MVIC",
+     "evidence": "measured",
+     "source": "escamilla-2025",
+     "note": "With stride (20% without)."
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "escamilla-2025"
+   },
+   "rank": 6
+  },
+  {
+   "muscle": "gastrocnemius",
+   "target": "gastrocnemius",
+   "role": "stabilizer",
+   "action": "ankle stabilisation",
+   "how": "Low; higher with a long step.",
+   "by_phase": {
+    "descent": {
+     "level": "low",
+     "value": 26,
+     "unit": "%MVIC",
+     "evidence": "measured",
+     "source": "escamilla-2025"
+    },
+    "ascent": {
+     "level": "low",
+     "value": 29,
+     "unit": "%MVIC",
+     "evidence": "measured",
+     "source": "escamilla-2025"
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "escamilla-2025"
+   },
+   "rank": 7
+  }
+ ],
+ "curve": [
+  {
+   "muscle": "vastus lateralis",
+   "x": "phase",
+   "unit": "%MVIC",
+   "points": [
+    {
+     "x": "descent",
+     "value": 40
+    },
+    {
+     "x": "ascent",
+     "value": 99
+    }
+   ],
+   "source": "escamilla-2025",
+   "note": "Long step; ascent value is long step with stride."
+  },
+  {
+   "muscle": "gluteus maximus",
+   "x": "phase",
+   "unit": "%MVIC",
+   "points": [
+    {
+     "x": "descent",
+     "value": 23
+    },
+    {
+     "x": "ascent",
+     "value": 64
+    }
+   ],
+   "source": "escamilla-2025",
+   "note": "Descent: long step; ascent: with stride (collapsed across step lengths)."
+  },
+  {
+   "muscle": "rectus femoris",
+   "x": "phase",
+   "unit": "%MVIC",
+   "points": [
+    {
+     "x": "descent",
+     "value": 21
+    },
+    {
+     "x": "ascent",
+     "value": 66
+    }
+   ],
+   "source": "escamilla-2025",
+   "note": null
+  },
+  {
+   "muscle": "biceps femoris",
+   "x": "phase",
+   "unit": "%MVIC",
+   "points": [
+    {
+     "x": "descent",
+     "value": 18
+    },
+    {
+     "x": "ascent",
+     "value": 31
+    }
+   ],
+   "source": "escamilla-2025",
+   "note": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "Quads reach near-maximal activity driving up from a long lunge with a stride (VL 99%, VM 97% MVIC) [escamilla-2025].",
+  "A long step raised quad, hamstring, adductor, calf and glute activity compared with a short step [escamilla-2025].",
+  "Stepping (stride) rather than lunging in place raised gluteus maximus (64 vs 48% MVIC) and medius activity when driving up [escamilla-2025].",
+  "Longer split stances raise the hip extension moment and lower the knee extension moment [song-2023].",
+  "Quads were the most active muscles in the forward lunge, followed by glute medius and maximus; all were higher in the concentric phase [muyor-2020]."
+ ],
+ "variations": [
+  {
+   "change": "short step",
+   "effect": "Less quad, hamstring, glute max, adductor and calf activity; more knee flexion",
+   "source": "escamilla-2025; song-2023"
+  },
+  {
+   "change": "lunge in place (no stride)",
+   "effect": "Lower glute max and medius when rising; lower quads with a long step",
+   "source": "escamilla-2025"
+  },
+  {
+   "change": "longer split stance",
+   "effect": "Higher hip extension moment, lower knee extension moment",
+   "source": "song-2023"
+  }
+ ],
+ "studies": [
+  "escamilla-2025",
+  "song-2023",
+  "muyor-2020"
+ ],
+ "confidence": "moderate",
+ "gaps": "No study of the walking lunge itself; values come from a forward lunge with return. ROM is from a static split squat. Moment and EMG data for the trailing leg are missing."
+}

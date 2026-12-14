@@ -3,8 +3,8 @@ import Charts
 import SwiftData
 import BodyXCore
 
-/// Exercise page: which muscles work, and (for flagship lifts) the Exercise Lab — scrub the rep
-/// and watch the sculpture re-tint along each muscle's activation curve.
+/// Exercise page: which muscles work, (for flagship lifts) the Exercise Lab — scrub the rep and watch the
+/// sculpture re-tint along each muscle's activation curve — and what the studies show (ResearchSection).
 struct ExerciseDetailView: View {
     @EnvironmentObject private var app: AppModel
     @Environment(\.modelContext) private var modelContext
@@ -35,7 +35,10 @@ struct ExerciseDetailView: View {
                 musclesSection
                 if let lab {
                     LabSection(lab: lab, x: $x)
-                } else if let studies = app.library?.studies(for: exercise), !studies.isEmpty {
+                }
+                if let research = exercise.research {
+                    ResearchSection(research: research)
+                } else if lab == nil, let studies = app.library?.studies(for: exercise), !studies.isEmpty {
                     StudiesCard(studies: studies)
                 }
                 cuesSection
@@ -180,7 +183,7 @@ struct LabSection: View {
             scrubber
             if let phase { phaseNotes(phase) }
             ActivationChartView(lab: lab, x: x)
-            shareSection
+            if !lab.share.isEmpty { shareSection }
             EvidenceCard(lab: lab)
         }
         .padding(16)

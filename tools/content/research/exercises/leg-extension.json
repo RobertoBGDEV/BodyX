@@ -1,0 +1,125 @@
+{
+ "exercise_id": "leg-extension",
+ "name": "Leg Extension",
+ "in_library": true,
+ "variant_notes": "Seated knee extension machine. Kinoshita 2026: 17 untrained adults, 12 weeks, MRI, vs leg press. Pedrosa 2022: 45 untrained women, partial vs full ROM (0 deg = straight knee). Escamilla 1998: 12RM biomechanics and EMG.",
+ "rom": [
+  {
+   "joint": "knee",
+   "motion": "extension",
+   "from_deg": 100,
+   "to_deg": 30,
+   "evidence": "measured",
+   "source": "pedrosa-2022",
+   "note": "Full ROM in the training study (100 to 30 deg knee flexion); many machines go to near 0 deg."
+  }
+ ],
+ "phases": [
+  {
+   "id": "bent",
+   "label": "Knee bent (stretched)",
+   "range": "knee 100-65 deg flexion",
+   "description": "Quads at their longest."
+  },
+  {
+   "id": "straight",
+   "label": "Near lockout",
+   "range": "knee 65-0 deg flexion",
+   "description": "Quads shortest; quad EMG peaks near full extension."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "rectus femoris",
+   "target": "rectus_femoris",
+   "role": "primary",
+   "action": "knee extension (also flexes the hip)",
+   "how": "Strongly trained by knee extensions but not by the leg press.",
+   "by_phase": {
+    "bent": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "straight": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 13.2,
+    "unit": "% volume increase (12 wk)",
+    "evidence": "measured",
+    "source": "kinoshita-2026",
+    "note": "Leg press: +1.1%. Knee extension produced more rectus femoris EMG than squat/leg press (Escamilla 1998)."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "vastus lateralis / medialis / intermedius",
+   "target": "vasti",
+   "role": "primary",
+   "action": "knee extension",
+   "how": "Grew as much as with the leg press.",
+   "by_phase": {
+    "bent": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "pedrosa-2022",
+     "note": "Training only 100-65 deg grew vastus lateralis and rectus femoris more in several regions than full ROM."
+    },
+    "straight": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "escamilla-1998",
+     "note": "Quad EMG greatest near full extension in the knee extension."
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "kinoshita-2026",
+    "note": "Vasti +5.0-7.2% (leg press +4.4-6.2%)."
+   },
+   "rank": 2
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "Knee extensions grew the rectus femoris (+13.2%) while the leg press barely did (+1.1%); vasti grew similarly in both [kinoshita-2026].",
+  "Quadriceps EMG in the knee extension is greatest near full extension, the opposite of squats and leg presses [escamilla-1998].",
+  "Training only the bent-knee half (100-65 deg) produced more regional quad growth than full or extended-half ROM [pedrosa-2022].",
+  "Knee extensions load the ACL near full extension, whereas squats and leg presses do not [escamilla-1998]."
+ ],
+ "variations": [
+  {
+   "change": "leg press",
+   "effect": "Vasti growth similar; no rectus femoris growth; adds glute max and adductor magnus growth",
+   "source": "kinoshita-2026"
+  },
+  {
+   "change": "partial ROM in the stretched half",
+   "effect": "More regional quad hypertrophy than full ROM",
+   "source": "pedrosa-2022"
+  }
+ ],
+ "studies": [
+  "kinoshita-2026",
+  "escamilla-1998",
+  "pedrosa-2022"
+ ],
+ "confidence": "moderate",
+ "gaps": "Angle-specific EMG values (Escamilla 1998) are in a closed full text. Hip angle (seat back) effects were not found in Europe PMC open texts."
+}

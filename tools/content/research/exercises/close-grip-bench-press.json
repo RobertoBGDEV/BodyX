@@ -1,0 +1,377 @@
+{
+ "exercise_id": "close-grip-bench-press",
+ "name": "Close-Grip Bench Press",
+ "in_library": true,
+ "variant_notes": "Barbell bench press with a narrow grip. Saeterbakken 2021 (28 men, 6RM) narrow grip as defined by its protocol; Larsen 2020 (14 trained men, 1RM); Tanimoto 2023 narrow = 40 cm.",
+ "rom": [
+  {
+   "joint": "elbow",
+   "motion": "flexion-extension",
+   "from_deg": null,
+   "to_deg": 0,
+   "evidence": "expert",
+   "source": null,
+   "note": "Not reported for the narrow grip in open text; the narrow grip moves the elbows through more flexion than a wide grip."
+  }
+ ],
+ "phases": [
+  {
+   "id": "bottom",
+   "label": "Bottom",
+   "range": "bar on the lower chest, elbows tucked",
+   "description": "Shoulder extended; triceps and pec stretched."
+  },
+  {
+   "id": "sticking",
+   "label": "Sticking region",
+   "range": "early-mid ascent",
+   "description": "Bar velocity drops after the initial push."
+  },
+  {
+   "id": "top",
+   "label": "Lockout",
+   "range": "elbows straight",
+   "description": "Triceps finish the lift."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "pectoralis major, sternocostal head",
+   "target": "pec_mid",
+   "role": "primary",
+   "action": "horizontal adduction / shoulder flexion",
+   "how": "Still the most active muscle with a narrow grip.",
+   "by_phase": {
+    "bottom": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "sticking": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "top": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 100.0,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "saeterbakken-2021",
+    "note": "Narrow grip, 6RM; 97.9% medium."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "anterior deltoid",
+   "target": "delt_front",
+   "role": "primary",
+   "action": "shoulder flexion",
+   "how": "Slightly lower than medium grip.",
+   "by_phase": {
+    "bottom": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "sticking": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "top": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 90.0,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "saeterbakken-2021",
+    "note": "95.8% medium (significantly higher)."
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "pectoralis major, clavicular head",
+   "target": "pec_upper",
+   "role": "primary",
+   "action": "shoulder flexion / horizontal adduction",
+   "how": "Similar to other grips.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "sticking": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 88.0,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "saeterbakken-2021"
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "triceps brachii",
+   "target": "triceps_long",
+   "role": "primary",
+   "action": "elbow extension",
+   "how": "Higher than with a wide grip; medial head higher in the sticking region with narrow and medium grips.",
+   "by_phase": {
+    "bottom": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "sticking": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "larsen-2020",
+     "note": "Triceps medial head greater with medium and narrow grips than wide."
+    },
+    "top": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 70.3,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "saeterbakken-2021",
+    "note": "Narrow grip (69.2% medium; 62.7% wide, significantly lower)."
+   },
+   "rank": 4
+  },
+  {
+   "muscle": "lateral deltoid",
+   "target": "delt_side",
+   "role": "stabilizer",
+   "action": "shoulder stabilisation",
+   "how": "Unchanged by grip.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "sticking": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": 29.4,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "saeterbakken-2021"
+   },
+   "rank": 5
+  },
+  {
+   "muscle": "latissimus dorsi",
+   "target": "lats",
+   "role": "stabilizer",
+   "action": "shoulder stabilisation",
+   "how": "Low.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "sticking": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": 21.4,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "saeterbakken-2021"
+   },
+   "rank": 6
+  },
+  {
+   "muscle": "biceps brachii",
+   "target": "biceps",
+   "role": "stabilizer",
+   "action": "elbow co-contraction",
+   "how": "Lowest with the narrow grip.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "sticking": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "minimal",
+    "value": 12.6,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "saeterbakken-2021",
+    "note": "24.9% with a wide grip."
+   },
+   "rank": 7
+  },
+  {
+   "muscle": "posterior deltoid",
+   "target": "delt_rear",
+   "role": "stabilizer",
+   "action": "shoulder stabilisation",
+   "how": "Minimal.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "sticking": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "minimal",
+    "value": 11.6,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "saeterbakken-2021"
+   },
+   "rank": 8
+  }
+ ],
+ "sticking_point": {
+  "where": "early-mid ascent, as in the standard bench press",
+  "why": "Narrow grips produce smaller horizontal shoulder moments in the sticking region, and lifters push the bar slightly inward (about 8.5-10% of vertical force).",
+  "source": "larsen-2020"
+ },
+ "takeaways": [
+  "A narrow grip keeps pec activity as high as a medium grip (about 100% MVIC sternal) while raising triceps relative to a wide grip (70% vs 63%) [saeterbakken-2021].",
+  "The narrow grip lowered the 1RM slightly (103.7 vs 108.9 kg medium) and gave more triceps medial-head activity in the sticking region than the wide grip [larsen-2020].",
+  "Lifters push a narrow bar inward (~10% of vertical force) and a wide bar outward (~30%); the pec-to-triceps EMG ratio barely changed with grip [tanimoto-2023]."
+ ],
+ "variations": [
+  {
+   "change": "medium grip",
+   "effect": "Similar pec; slightly more front delt; heavier 1RM",
+   "source": "saeterbakken-2021; larsen-2020"
+  },
+  {
+   "change": "wide grip",
+   "effect": "Lower triceps, higher biceps, outward bar force",
+   "source": "saeterbakken-2021; tanimoto-2023"
+  }
+ ],
+ "studies": [
+  "saeterbakken-2021",
+  "larsen-2020",
+  "tanimoto-2023"
+ ],
+ "confidence": "moderate",
+ "gaps": "No measured joint ROM for the narrow grip in open text. Grip widths were set from body measurements in each study; very close (hands touching) grips were not tested."
+}

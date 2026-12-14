@@ -1,0 +1,155 @@
+{
+ "exercise_id": "seated-calf-raise",
+ "name": "Seated Calf Raise",
+ "in_library": true,
+ "variant_notes": "Calf raise with the knee bent ~90 deg (Kinoshita 2023: 70% 1RM, 12 weeks).",
+ "rom": [
+  {
+   "joint": "knee",
+   "motion": "flexion",
+   "from_deg": 90,
+   "to_deg": 90,
+   "evidence": "measured",
+   "source": "kinoshita-2023",
+   "note": "Knee fixed at 90 deg flexion in the training study."
+  },
+  {
+   "joint": "ankle",
+   "motion": "dorsiflexion to plantarflexion",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "bottom",
+   "label": "Stretched (heel down)",
+   "range": "ankle dorsiflexed",
+   "description": "Soleus at its longest; gastrocnemius slack because the knee is bent."
+  },
+  {
+   "id": "top",
+   "label": "Raised",
+   "range": "ankle plantarflexed",
+   "description": "Soleus shortest."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "soleus",
+   "target": "soleus",
+   "role": "primary",
+   "action": "ankle plantarflexion",
+   "how": "Main mover with the knee bent; grew as much as with standing raises.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 2.9,
+    "unit": "% volume increase (12 wk)",
+    "evidence": "measured",
+    "source": "kinoshita-2023",
+    "note": "Bent-leg raises swelled the soleus more than straight-leg raises (+15.4% vs +7.7%; Kassiano 2023b)."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "gastrocnemius",
+   "target": "gastrocnemius",
+   "role": "secondary",
+   "action": "ankle plantarflexion",
+   "how": "Shortened by the bent knee; did not grow significantly.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": 0.6,
+    "unit": "% volume increase (12 wk)",
+    "evidence": "measured",
+    "source": "kinoshita-2023",
+    "note": "Medial head; lateral +1.7% (both not significant)."
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "deep calf muscles",
+   "target": "deep_calf",
+   "role": "stabilizer",
+   "action": "ankle stabilisation",
+   "how": "Assist and stabilise.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "Seated calf raises grew the soleus (+2.9%) as much as standing raises (+2.1%) but barely grew the gastrocnemii (+0.6-1.7%) [kinoshita-2023].",
+  "Bent-leg raises swelled the soleus more and the gastrocnemii less than straight-leg raises [kassiano-2023b]."
+ ],
+ "variations": [
+  {
+   "change": "standing / knee straight",
+   "effect": "Much more gastrocnemius growth; soleus similar",
+   "source": "kinoshita-2023"
+  }
+ ],
+ "studies": [
+  "kinoshita-2023",
+  "kassiano-2023b"
+ ],
+ "confidence": "moderate",
+ "gaps": "No EMG or ROM data for the seated calf raise in open texts."
+}

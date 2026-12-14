@@ -250,6 +250,45 @@ final class AssetValidationTests: XCTestCase {
         XCTAssertTrue(keys("gripper").contains("hand-gripper"), "gripper: \(keys("gripper"))")
     }
 
+    // MARK: - research
+
+    func testResearchDecodesAndCitesKnownStudies() throws {
+        let lib = try library()
+        let withResearch = lib.exercises.filter { $0.research != nil }
+        XCTAssertGreaterThanOrEqual(withResearch.count, 50)
+        for e in withResearch {
+            let r = e.research!
+            XCTAssertFalse(r.phases.isEmpty, "\(e.id): no phases")
+            XCTAssertFalse(r.muscles.isEmpty, "\(e.id): no muscles")
+            let phaseIds = Set(r.phases.map(\.id))
+            var cited = r.studies + r.takeaways.flatMap(\.studies) + r.variations.flatMap(\.studies) + r.rom.flatMap(\.studies)
+            for m in r.muscles {
+                XCTAssertNotNil(lib.targetsById[m.target], "\(e.id): unknown target \(m.target)")
+                for p in m.phases { XCTAssertTrue(phaseIds.contains(p.phase ?? ""), "\(e.id): \(m.name) in unknown phase \(p.phase ?? "-")") }
+                cited += m.phases.flatMap(\.studies) + (m.overall?.studies ?? [])
+            }
+            for id in cited { XCTAssertNotNil(lib.studiesById[id], "\(e.id) cites unknown study \(id)") }
+        }
+        // the overhead press: the studies' own numbers, front and side delt both prime movers, rear delt far behind
+        let ohp = try XCTUnwrap(lib.exercisesById["overhead-press"]?.research)
+        let bars = try XCTUnwrap(ohp.measured)
+        XCTAssertEqual(bars.unit, "%MVIC")
+        let v = Dictionary(bars.muscles.map { ($0.muscle.target, $0.level.value ?? 0) }, uniquingKeysWith: max)
+        XCTAssertEqual(v["delt_front"] ?? 0, 33.3, accuracy: 0.05)
+        XCTAssertEqual(v["delt_side"] ?? 0, 27.9, accuracy: 0.05)
+        XCTAssertLessThan(v["delt_rear"] ?? 99, 15)
+        XCTAssertEqual(ohp.stickingPoint?.studies.first, "hernandez-belmonte-2021")
+        // a study with a PMID links to its own PubMed page
+        XCTAssertEqual(lib.studiesById["campos-2020"]?.link?.absoluteString, "https://pubmed.ncbi.nlm.nih.gov/33312291/")
+        XCTAssertEqual(lib.studiesById["campos-2020"]?.shortCite, "Campos et al. 2020")
+        XCTAssertEqual(lib.studiesById["van-den-tillaar-2013"]?.shortCite.hasPrefix("van den Tillaar"), true)
+        // labs are drawn from the research: no share bars, every curve a muscle the research rates per phase
+        for lab in lib.bundle.labs {
+            XCTAssertTrue(lab.share.isEmpty, "\(lab.id) still has share bars")
+            XCTAssertFalse(lab.activation.series.isEmpty, "\(lab.id) has no curves")
+        }
+    }
+
     // MARK: - cutaways
 
     func planner(_ cat: AnatomyCatalog, _ lib: ContentLibrary) -> CutawayPlanner {

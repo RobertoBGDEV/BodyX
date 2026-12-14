@@ -1,0 +1,149 @@
+{
+ "exercise_id": "skull-crusher",
+ "name": "EZ-Bar Skull Crusher",
+ "in_library": true,
+ "variant_notes": "Lying elbow extension with an EZ bar, upper arm near vertical (shoulder flexed ~90 deg). No direct EMG or training study of the skull crusher was found; inference is limited to shoulder-angle studies.",
+ "rom": [
+  {
+   "joint": "elbow",
+   "motion": "extension",
+   "from_deg": null,
+   "to_deg": 0,
+   "evidence": "expert",
+   "source": null,
+   "note": "From deep flexion (bar near the forehead) to straight; not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "bottom",
+   "label": "Bottom",
+   "range": "elbow deeply flexed, bar near the head",
+   "description": "Triceps stretched; forearm horizontal near the bottom, so torque is high here."
+  },
+  {
+   "id": "top",
+   "label": "Lockout",
+   "range": "elbow straight, arms vertical",
+   "description": "Little torque demand."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "triceps brachii, lateral and medial heads",
+   "target": "triceps_short",
+   "role": "primary",
+   "action": "elbow extension",
+   "how": "Main movers; in a model the medial head led at 90 deg shoulder elevation.",
+   "by_phase": {
+    "bottom": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "top": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "kholinne-2018",
+    "note": "Medial head had the highest modelled force at 90 deg shoulder elevation (unloaded)."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "triceps brachii, long head",
+   "target": "triceps_long",
+   "role": "primary",
+   "action": "elbow extension",
+   "how": "Moderately lengthened by the flexed shoulder.",
+   "by_phase": {
+    "bottom": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "top": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "forearm flexors",
+   "target": "forearm_flexors",
+   "role": "stabilizer",
+   "action": "grip",
+   "how": "Hold the bar.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": {
+  "where": "bottom (elbow deeply flexed)",
+  "why": "With the upper arm vertical, the forearm is near horizontal at the bottom, so the bar's lever arm about the elbow is longest there (mechanics, not measured).",
+  "source": null
+ },
+ "takeaways": [
+  "Training the triceps with the shoulder flexed overhead grew it more than with the arm at the side [maeo-2023]; the skull crusher sits between these positions and was not tested.",
+  "At 90 deg shoulder elevation, a musculoskeletal model gave the medial head the largest share of elbow-extension force [kholinne-2018]."
+ ],
+ "variations": [
+  {
+   "change": "overhead cable extension",
+   "effect": "More shoulder flexion; triceps growth advantage shown for the overhead position",
+   "source": "maeo-2023"
+  }
+ ],
+ "studies": [
+  "kholinne-2018",
+  "maeo-2023"
+ ],
+ "confidence": "low",
+ "gaps": "No skull-crusher EMG, ROM or hypertrophy study found in Europe PMC."
+}

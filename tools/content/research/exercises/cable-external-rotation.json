@@ -1,0 +1,284 @@
+{
+ "exercise_id": "cable-external-rotation",
+ "name": "Cable External Rotation",
+ "in_library": true,
+ "variant_notes": "Standing external rotation against a cable or band, elbow bent 90 deg, arm at the side (0 deg abduction) unless noted. Values from Sung 2026 (13 men, fine-wire EMG for the cuff).",
+ "rom": [
+  {
+   "joint": "shoulder",
+   "motion": "external rotation",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Not reported in open text."
+  }
+ ],
+ "phases": [
+  {
+   "id": "start",
+   "label": "Start (internal rotation)",
+   "range": "forearm across the body",
+   "description": "Cuff lengthened; low resistance."
+  },
+  {
+   "id": "end",
+   "label": "End (external rotation)",
+   "range": "forearm rotated out",
+   "description": "Infraspinatus and teres minor shortest; band tension highest."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "infraspinatus",
+   "target": "rotator_cuff",
+   "role": "primary",
+   "action": "external rotation",
+   "how": "Main external rotator; most active at 45 deg abduction.",
+   "by_phase": {
+    "start": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "end": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": 22.7,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "sung-2026",
+    "note": "0 deg abduction; 44.1% at 45 deg, 31.2% at 90 deg (fine wire)."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "supraspinatus",
+   "target": "rotator_cuff",
+   "role": "secondary",
+   "action": "humeral head stabilisation / abduction",
+   "how": "Rises when the arm is abducted.",
+   "by_phase": {
+    "start": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "end": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": 17.2,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "sung-2026",
+    "note": "26.7% at 45 deg, 24.7% at 90 deg."
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "teres minor",
+   "target": "rotator_cuff",
+   "role": "primary",
+   "action": "external rotation",
+   "how": "Similar across abduction angles.",
+   "by_phase": {
+    "start": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "end": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": 14.1,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "sung-2026"
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "lower trapezius",
+   "target": "traps_lower",
+   "role": "stabilizer",
+   "action": "scapular stabilisation",
+   "how": "Low-moderate.",
+   "by_phase": {
+    "start": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "end": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": 14.5,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "sung-2026"
+   },
+   "rank": 4
+  },
+  {
+   "muscle": "upper trapezius",
+   "target": "traps_upper",
+   "role": "stabilizer",
+   "action": "scapular elevation",
+   "how": "Rises sharply at 90 deg abduction (27.6%).",
+   "by_phase": {
+    "start": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "end": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": 13.4,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "sung-2026"
+   },
+   "rank": 5
+  },
+  {
+   "muscle": "posterior deltoid",
+   "target": "delt_rear",
+   "role": "secondary",
+   "action": "external rotation / horizontal abduction",
+   "how": "Low; rises as the cuff fatigues.",
+   "by_phase": {
+    "start": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "end": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": 10.7,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "sung-2026",
+    "note": "After low-load ER exercise posterior deltoid EMG rose while cuff EMG did not (Saeki 2025)."
+   },
+   "rank": 6
+  },
+  {
+   "muscle": "serratus anterior",
+   "target": "serratus",
+   "role": "stabilizer",
+   "action": "scapular stabilisation",
+   "how": "Minimal at the side; 20.6% at 90 deg abduction.",
+   "by_phase": {
+    "start": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "end": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "minimal",
+    "value": 5.7,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "sung-2026"
+   },
+   "rank": 7
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "With the arm at the side, infraspinatus (23% MVIC) led, followed by supraspinatus, lower trapezius and teres minor (14-17%) [sung-2026].",
+  "At 45 deg abduction infraspinatus activity roughly doubled (44%) and the supraspinatus/infraspinatus co-contraction rose [sung-2026].",
+  "At 90 deg abduction upper trapezius and serratus anterior activity rose sharply [sung-2026].",
+  "Moderate band resistance raised upper and lower trapezius, supraspinatus and infraspinatus activity compared with low resistance [sung-2026].",
+  "After low-load external rotation exercise, posterior deltoid EMG rose while infraspinatus and teres minor EMG did not change [saeki-2025]."
+ ],
+ "variations": [
+  {
+   "change": "45 deg abduction",
+   "effect": "Infraspinatus and supraspinatus higher",
+   "source": "sung-2026"
+  },
+  {
+   "change": "90 deg abduction",
+   "effect": "Upper trapezius and serratus higher",
+   "source": "sung-2026"
+  },
+  {
+   "change": "heavier band",
+   "effect": "Cuff and trapezius activity higher",
+   "source": "sung-2026"
+  }
+ ],
+ "studies": [
+  "sung-2026",
+  "saeki-2025"
+ ],
+ "confidence": "moderate",
+ "gaps": "Elastic bands, not cables; bands get harder toward the end range, unlike most cable set-ups. No ROM or angle-resolved EMG."
+}

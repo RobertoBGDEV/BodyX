@@ -1,0 +1,174 @@
+{
+ "exercise_id": "good-morning",
+ "name": "Good Morning",
+ "in_library": true,
+ "variant_notes": "Barbell good morning (hip hinge with the bar on the back). McAllister 2014: 12 trained men, single reps at 85% 1RM, vs leg curl, glute-ham raise and RDL.",
+ "rom": [
+  {
+   "joint": "hip",
+   "motion": "flexion",
+   "from_deg": 0,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Not reported in the abstract."
+  }
+ ],
+ "phases": [
+  {
+   "id": "descent",
+   "label": "Hinge down",
+   "range": "hips back, torso toward horizontal",
+   "description": "Hamstrings and erectors lengthen under load."
+  },
+  {
+   "id": "ascent",
+   "label": "Hinge up",
+   "range": "torso back to upright",
+   "description": "Hip extensors and erectors drive up."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "hamstrings (biceps femoris, semitendinosus)",
+   "target": "hamstrings",
+   "role": "primary",
+   "action": "hip extension",
+   "how": "Active, but less than in the RDL and glute-ham raise.",
+   "by_phase": {
+    "descent": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "ascent": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "mcallister-2014"
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "erector spinae",
+   "target": "erectors",
+   "role": "primary",
+   "action": "trunk extension (isometric)",
+   "how": "Hold the spine neutral with the bar on the back.",
+   "by_phase": {
+    "descent": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "ascent": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "mcallister-2014",
+    "note": "Erector activity differed between the four lifts."
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "gluteus maximus",
+   "target": "glute_max",
+   "role": "primary",
+   "action": "hip extension",
+   "how": "Main hip extensor; not measured.",
+   "by_phase": {
+    "descent": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "ascent": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "gluteus medius",
+   "target": "glute_med",
+   "role": "stabilizer",
+   "action": "pelvic stabilisation",
+   "how": "Measured; differed between lifts concentrically.",
+   "by_phase": {
+    "descent": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "ascent": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "mcallister-2014"
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "Among the leg curl, good morning, glute-ham raise and RDL, hamstring EMG was highest in the RDL and glute-ham raise [mcallister-2014]."
+ ],
+ "variations": [
+  {
+   "change": "Romanian deadlift",
+   "effect": "Higher hamstring EMG",
+   "source": "mcallister-2014"
+  }
+ ],
+ "studies": [
+  "mcallister-2014"
+ ],
+ "confidence": "low",
+ "gaps": "One study; per-exercise values are in a closed full text. No ROM or phase data."
+}

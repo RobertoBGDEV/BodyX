@@ -1,0 +1,516 @@
+{
+ "exercise_id": "back-squat",
+ "name": "Back Squat",
+ "in_library": true,
+ "variant_notes": "High-bar back squat to depth (knee ~125-130 deg) unless noted. %MVIC values: Park 2026 (22 trained men, 80% habitual 1RM, concentric phase, 130 deg knee flexion, high bar). Phase patterns: Larsen 2021 (25 lifters, last rep of a 3RM).",
+ "rom": [
+  {
+   "joint": "knee",
+   "motion": "flexion to extension",
+   "from_deg": 125,
+   "to_deg": 0,
+   "evidence": "measured",
+   "source": "larsen-2021",
+   "note": "125 deg knee flexion at the bottom of a 3RM; 85 deg at minimum bar velocity; lockout ~0 deg (expert)."
+  },
+  {
+   "joint": "hip",
+   "motion": "flexion to extension",
+   "from_deg": 112,
+   "to_deg": 0,
+   "evidence": "measured",
+   "source": "larsen-2021",
+   "note": "112 deg at the bottom; 92.5 deg at minimum velocity."
+  },
+  {
+   "joint": "ankle",
+   "motion": "dorsiflexion (plantar-flexion angle 105 deg at bottom to 87 deg at second velocity peak)",
+   "from_deg": 105,
+   "to_deg": 87,
+   "evidence": "measured",
+   "source": "larsen-2021",
+   "note": "Reported as plantar-flexion angle; see table 1 of the paper."
+  }
+ ],
+ "phases": [
+  {
+   "id": "bottom",
+   "label": "Out of the hole (bottom)",
+   "range": "bar 0-6 cm; knee ~125-115 deg, hip ~112-108 deg (start to first velocity peak)",
+   "description": "Quads and adductors reverse the descent; bar accelerates briefly."
+  },
+  {
+   "id": "mid",
+   "label": "Sticking region (mid-range)",
+   "range": "bar ~6-24 cm; knee ~115-85 deg, hip ~108-92 deg (first peak to minimum velocity)",
+   "description": "Torso leans forward, the hip moment arm and hip share of the total moment rise while the knee share falls; bar slows."
+  },
+  {
+   "id": "top",
+   "label": "Post-sticking to lockout (top)",
+   "range": "bar ~24 cm to standing; knee <85 deg",
+   "description": "Quad and soleus EMG drop while glute max and biceps femoris EMG rise to finish hip extension."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "vastus lateralis",
+   "target": "vasti",
+   "role": "primary",
+   "action": "knee extension",
+   "how": "The highest-EMG muscle in the squat; works hardest from the hole through the sticking region.",
+   "by_phase": {
+    "bottom": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "larsen-2021"
+    },
+    "mid": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "larsen-2021"
+    },
+    "top": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "larsen-2021",
+     "note": "Decreased from pre-sticking and sticking to post-sticking."
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 94.9,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "park-2026",
+    "note": "84.4% at 90 deg depth, 61.6% at 50 deg."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "vastus medialis",
+   "target": "vasti",
+   "role": "primary",
+   "action": "knee extension",
+   "how": "Same pattern as vastus lateralis.",
+   "by_phase": {
+    "bottom": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "larsen-2021"
+    },
+    "mid": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "larsen-2021"
+    },
+    "top": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "larsen-2021"
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 92.8,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "park-2026"
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "erector spinae",
+   "target": "erectors",
+   "role": "stabilizer",
+   "action": "trunk extension (isometric)",
+   "how": "Holds the torso angle; rises with depth and is higher with a low bar.",
+   "by_phase": {
+    "bottom": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "larsen-2021",
+     "note": "No region effect (iliocostalis, longissimus)."
+    },
+    "mid": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "larsen-2021"
+    },
+    "top": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "larsen-2021"
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 73.5,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "park-2026",
+    "note": "77.9% with a low bar."
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "rectus femoris",
+   "target": "rectus_femoris",
+   "role": "secondary",
+   "action": "knee extension (and hip flexion, which opposes the lift)",
+   "how": "Active with the vasti but limited by its hip-flexor role; it did not grow with squat training.",
+   "by_phase": {
+    "bottom": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "larsen-2021"
+    },
+    "mid": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "larsen-2021"
+    },
+    "top": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "larsen-2021"
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": 63.9,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "park-2026",
+    "note": "No volume gain after 10 weeks of full or half squats (Kubo 2019)."
+   },
+   "rank": 4
+  },
+  {
+   "muscle": "biceps femoris",
+   "target": "hamstrings",
+   "role": "secondary",
+   "action": "hip extension (knee flexion opposes)",
+   "how": "Moderate; rises after the sticking region as the hip finishes extending.",
+   "by_phase": {
+    "bottom": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "larsen-2021"
+    },
+    "mid": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "larsen-2021"
+    },
+    "top": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "larsen-2021",
+     "note": "Increased from pre-sticking and sticking to post-sticking."
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": 32.7,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "park-2026",
+    "note": "Semitendinosus 22.4%; no hamstring growth with squat training (Kubo 2019)."
+   },
+   "rank": 5
+  },
+  {
+   "muscle": "gluteus maximus",
+   "target": "glute_max",
+   "role": "primary",
+   "action": "hip extension",
+   "how": "Moderate EMG that rises late in the rep; its share of summed EMG rises with depth.",
+   "by_phase": {
+    "bottom": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "larsen-2021",
+     "note": "Lower in pre-sticking than post-sticking."
+    },
+    "mid": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "larsen-2021"
+    },
+    "top": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "larsen-2021",
+     "note": "Increased from pre-sticking to post-sticking."
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": 28.8,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "park-2026",
+    "note": "Despite modest EMG, full squats grew glute max 6.7% in 10 weeks (Kubo 2019)."
+   },
+   "rank": 6
+  },
+  {
+   "muscle": "adductor longus / adductor magnus",
+   "target": "adductors",
+   "role": "secondary",
+   "action": "hip extension (magnus) and adduction",
+   "how": "Adductor longus EMG showed no region effect; wide stances raised it; full-depth training grew the adductors most.",
+   "by_phase": {
+    "bottom": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "larsen-2021",
+     "note": "Adductor longus, no region effect."
+    },
+    "mid": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "larsen-2021"
+    },
+    "top": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "larsen-2021"
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null,
+    "note": "No %MVIC in an open source; adductor magnus (main hip extensor) not measured with surface EMG. Adductor volume +6.2% after full squats vs +2.7% after half squats (Kubo 2019)."
+   },
+   "rank": 7
+  },
+  {
+   "muscle": "soleus",
+   "target": "soleus",
+   "role": "stabilizer",
+   "action": "ankle plantar flexion",
+   "how": "Supports the ankle; EMG falls after the sticking region.",
+   "by_phase": {
+    "bottom": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "larsen-2021"
+    },
+    "mid": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "larsen-2021"
+    },
+    "top": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "larsen-2021"
+    }
+   },
+   "overall": {
+    "level": null,
+    "value": null,
+    "unit": null,
+    "evidence": "none",
+    "source": null
+   },
+   "rank": null
+  },
+  {
+   "muscle": "gluteus medius",
+   "target": "glute_med",
+   "role": "stabilizer",
+   "action": "hip abduction / pelvic stability",
+   "how": "Stabilises the pelvis; no region effect.",
+   "by_phase": {
+    "bottom": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "larsen-2021"
+    },
+    "mid": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "larsen-2021"
+    },
+    "top": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "larsen-2021"
+    }
+   },
+   "overall": {
+    "level": null,
+    "value": null,
+    "unit": null,
+    "evidence": "none",
+    "source": null
+   },
+   "rank": null
+  },
+  {
+   "muscle": "rectus abdominis",
+   "target": "rectus_abdominis",
+   "role": "stabilizer",
+   "action": "trunk bracing",
+   "how": "Very low EMG; bracing relies on intra-abdominal pressure more than on rectus activity.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "minimal",
+    "value": 7.8,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "park-2026"
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": {
+  "where": "~6-24 cm of bar rise; knee ~115-85 deg, hip ~108-92 deg [larsen-2021]",
+  "why": "Torso lean, hip moment arm and the hip share of the total support moment increase while the knee share falls; hip-extensor EMG is still relatively low there, creating a weak region [larsen-2021]. At heavier loads elite lifters shift moment further toward the hip [purzel-2026], and modelled hamstring, calf and vasti forces barely increase in the sticking region [purzel-2025].",
+  "source": "larsen-2021"
+ },
+ "takeaways": [
+  "Quads dominate the EMG picture: vastus lateralis ~95% and medialis ~93% MVIC in deep high-bar squats at 80% 1RM, versus ~29% for glute max [park-2026].",
+  "Deeper squats raise quad, rectus femoris and erector EMG; glute max EMG barely changes with depth [park-2026].",
+  "Quad EMG falls after the sticking region while glute max and biceps femoris rise [larsen-2021].",
+  "Knee-extensor effort rises with depth but not load; hip-extensor effort rises with both [bryanton-2012].",
+  "Full squats grew glute max (+6.7%) and adductors (+6.2%) more than half squats; neither grew rectus femoris or hamstrings [kubo-2019].",
+  "In a musculoskeletal model the vasti produced the highest absolute muscle forces, and glute max and semitendinosus forces rose most with load [purzel-2025].",
+  "The glute max share of summed EMG rose from 17% (partial) to 28% (parallel) to 35% (full) [caterisano-2002]."
+ ],
+ "variations": [
+  {
+   "change": "low bar vs high bar",
+   "effect": "Low bar: more erector and hamstring EMG; high bar: more quad (especially rectus femoris) EMG at depth",
+   "source": "park-2026"
+  },
+  {
+   "change": "wide stance",
+   "effect": "More glute max EMG at 0 and 70% 1RM; other thigh muscles unchanged",
+   "source": "paoli-2009"
+  },
+  {
+   "change": "sumo stance (bodybuilders)",
+   "effect": "More vastus lateralis and adductor longus EMG on the ascent",
+   "source": "coratella-2021"
+  },
+  {
+   "change": "front squat",
+   "effect": "Similar overall muscle EMG with lower knee compressive forces and extensor moments",
+   "source": "gullett-2009"
+  },
+  {
+   "change": "parallel vs full vs front (10RM, women)",
+   "effect": "No EMG differences in glute max, biceps femoris or vastus lateralis",
+   "source": "contreras-2016"
+  },
+  {
+   "change": "isometric at 90 vs 140 deg knee angle",
+   "effect": "Quads highest at 90 deg; glute max and vastus lateralis lowest at 140 deg",
+   "source": "marchetti-2016"
+  },
+  {
+   "change": "full vs half squat training (10 weeks)",
+   "effect": "Full squats: larger glute max and adductor growth and full-squat 1RM gains",
+   "source": "kubo-2019"
+  }
+ ],
+ "studies": [
+  "park-2026",
+  "larsen-2021",
+  "purzel-2025",
+  "purzel-2026",
+  "bryanton-2012",
+  "kubo-2019",
+  "caterisano-2002",
+  "paoli-2009",
+  "coratella-2021",
+  "gullett-2009",
+  "contreras-2016",
+  "marchetti-2016"
+ ],
+ "confidence": "high",
+ "gaps": "Muscle-force shares from musculoskeletal models (Purzel 2025) are only available in closed full text, so no share percentages are given; the app's 35-45% vasti / 20-30% glute share is unverified. Adductor magnus (a major hip extensor in deep squats) has no surface-EMG data. Phase EMG values sit in figures; only directions of change are reported here. Glute max surface EMG is low relative to its MVIC, but it still hypertrophies with deep squats: EMG amplitude is not a proxy for force or growth."
+}

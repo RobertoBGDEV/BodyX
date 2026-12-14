@@ -1,0 +1,364 @@
+{
+ "exercise_id": "push-up",
+ "name": "Push-Up",
+ "in_library": true,
+ "variant_notes": "Standard floor push-up, hands about shoulder width, body straight. Lin 2026 \"0 deg\" stable-surface condition (19 trained men) is used for %MVIC values; +30 deg = hands elevated (incline), -30 deg = feet elevated (decline).",
+ "rom": [
+  {
+   "joint": "elbow",
+   "motion": "flexion",
+   "from_deg": 0,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Not measured in an open study; chest typically near the floor."
+  },
+  {
+   "joint": "shoulder",
+   "motion": "horizontal abduction",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "top",
+   "label": "Top",
+   "range": "elbows straight, scapulae protracted",
+   "description": "Body supported on straight arms; serratus holds the scapulae against the ribcage."
+  },
+  {
+   "id": "mid",
+   "label": "Mid-range",
+   "range": "elbows ~45-90° flexion",
+   "description": "Lowering and pressing through the middle of the range."
+  },
+  {
+   "id": "bottom",
+   "label": "Bottom",
+   "range": "chest near the floor",
+   "description": "Pecs and front delts at their longest; elbows most flexed."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "anterior deltoid",
+   "target": "delt_front",
+   "role": "primary",
+   "action": "shoulder flexion / horizontal adduction",
+   "how": "Highest %MVIC of the muscles measured in the standard push-up.",
+   "by_phase": {
+    "top": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "mid": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "bottom": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 49.1,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "lin-2026"
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "pectoralis major",
+   "target": "pec_mid",
+   "role": "primary",
+   "action": "horizontal adduction of the shoulder",
+   "how": "Main pressing muscle; highest with level or hands-elevated body angles.",
+   "by_phase": {
+    "top": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "mid": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "bottom": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null,
+     "note": "Stretched; largest horizontal-adduction torque."
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": 40.8,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "lin-2026"
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "triceps brachii",
+   "target": "triceps_long",
+   "role": "primary",
+   "action": "elbow extension",
+   "how": "Straightens the elbow; highest with a narrow (diamond) hand position.",
+   "by_phase": {
+    "top": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "mid": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "bottom": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": 34.5,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "lin-2026"
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "serratus anterior",
+   "target": "serratus",
+   "role": "stabilizer",
+   "action": "scapular protraction / upward rotation",
+   "how": "Holds the scapula on the ribcage; rises sharply as the feet are raised.",
+   "by_phase": {
+    "top": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null,
+     "note": "Protraction at the top; higher with a push-up plus."
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": 34.2,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "lin-2026"
+   },
+   "rank": 4
+  },
+  {
+   "muscle": "upper trapezius",
+   "target": "traps_upper",
+   "role": "stabilizer",
+   "action": "scapular elevation / upward rotation",
+   "how": "Low in the standard push-up.",
+   "by_phase": {
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "minimal",
+    "value": 10.1,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "lin-2026"
+   },
+   "rank": 5
+  },
+  {
+   "muscle": "rectus abdominis / obliques",
+   "target": "rectus_abdominis",
+   "role": "stabilizer",
+   "action": "anti-extension of the trunk",
+   "how": "Keeps the hips from sagging; higher on suspension straps.",
+   "by_phase": {
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "calatayud-2014",
+    "note": "Suspended push-ups were the most effective variant for the abdominals."
+   },
+   "rank": null
+  },
+  {
+   "muscle": "biceps brachii",
+   "target": "biceps",
+   "role": "stabilizer",
+   "action": "elbow and shoulder co-contraction",
+   "how": "Lower than in the bench press during the pressing phase.",
+   "by_phase": {
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "alizadeh-2020"
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "In trained men the standard push-up produced about 49% MVIC in the front delt, 41% in the pec, 35% in the triceps and 34% in the serratus [lin-2026].",
+  "Raising the feet (-30°) lowered pec activity (27% MVIC) and raised front delt, triceps, serratus and upper trapezius activity; raising the hands kept the pec at about the same level [lin-2026].",
+  "Narrow hand placement produced more pec and triceps EMG than wide placement [cogley-2005]; diamond push-ups gave the highest relative pec and triceps activation [intziegianni-2026].",
+  "At a matched load (40% 1RM) eight weeks of push-ups grew the pec and triceps as much as the bench press [kikuchi-2017].",
+  "Elastic-band-loaded push-ups reached prime-mover EMG similar to a heavy bench press [calatayud-2014].",
+  "At the same body-mass load, triceps and biceps EMG were lower in the push-up than the bench press during pressing [alizadeh-2020]."
+ ],
+ "variations": [
+  {
+   "change": "feet elevated (decline, -30°)",
+   "effect": "Pec lower (27% vs 41% MVIC); front delt, triceps, serratus and upper trap higher",
+   "source": "lin-2026"
+  },
+  {
+   "change": "suspension straps (TRX)",
+   "effect": "Higher pec activity at level and inclined angles; more abdominal activity",
+   "source": "lin-2026; calatayud-2014"
+  },
+  {
+   "change": "narrow / diamond hands",
+   "effect": "More pec and triceps activity than wide hands",
+   "source": "cogley-2005; intziegianni-2026"
+  },
+  {
+   "change": "unstable devices (wobble board, dome, disc)",
+   "effect": "More serratus activity than the floor; front delt unchanged",
+   "source": "borreani-2015"
+  },
+  {
+   "change": "elastic band resistance",
+   "effect": "Prime-mover EMG similar to bench press at 85% 1RM",
+   "source": "calatayud-2014"
+  }
+ ],
+ "studies": [
+  "lin-2026",
+  "cogley-2005",
+  "intziegianni-2026",
+  "kikuchi-2017",
+  "calatayud-2014",
+  "alizadeh-2020",
+  "borreani-2015"
+ ],
+ "confidence": "moderate",
+ "gaps": "No open study gives joint ROM or angle-by-angle EMG through the push-up; phase levels are expert. Lin 2026 is the only open %MVIC table. Hand-position values (Cogley 2005) are in a closed full text."
+}

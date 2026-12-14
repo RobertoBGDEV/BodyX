@@ -1,0 +1,210 @@
+{
+ "exercise_id": "lying-leg-raise",
+ "name": "Lying Leg Raise",
+ "in_library": true,
+ "variant_notes": "Supine straight-leg raise of both legs. Evidence: Juan 2024 systematic review of iliopsoas EMG (9 studies); Mandroukas 2022 (35 male soccer players, 11 abdominal exercises).",
+ "rom": [
+  {
+   "joint": "hip",
+   "motion": "flexion",
+   "from_deg": 0,
+   "to_deg": 90,
+   "evidence": "expert",
+   "source": null,
+   "note": "Legs raised from the floor to vertical; not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "low",
+   "label": "Legs low",
+   "range": "hip 0-30 deg flexion",
+   "description": "Longest lever; abdominals must hold the pelvis against the hip-flexor pull."
+  },
+  {
+   "id": "mid",
+   "label": "Mid-range",
+   "range": "hip 30-60 deg",
+   "description": "Iliopsoas activity is highest here."
+  },
+  {
+   "id": "high",
+   "label": "Legs high",
+   "range": "hip 60-90 deg",
+   "description": "Lever arm shortens; load falls."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "iliopsoas",
+   "target": "hip_flexors",
+   "role": "primary",
+   "action": "hip flexion",
+   "how": "Main mover; highest around 30-60 deg of hip flexion.",
+   "by_phase": {
+    "low": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "juan-2024",
+     "note": ">60% MVIC reported around 60 deg in the active straight leg raise; 40-60% around 45 deg."
+    },
+    "high": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "juan-2024"
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "rectus femoris",
+   "target": "rectus_femoris",
+   "role": "secondary",
+   "action": "hip flexion",
+   "how": "Assists hip flexion.",
+   "by_phase": {
+    "low": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "high": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "rectus abdominis",
+   "target": "rectus_abdominis",
+   "role": "stabilizer",
+   "action": "posterior pelvic tilt / anti-extension",
+   "how": "Leg movements from lying produced more rectus abdominis than external oblique activity.",
+   "by_phase": {
+    "low": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "mid": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "high": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "mandroukas-2022"
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "external oblique",
+   "target": "obliques",
+   "role": "stabilizer",
+   "action": "trunk stabilisation",
+   "how": "Lower than rectus abdominis in leg movements.",
+   "by_phase": {
+    "low": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "high": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "mandroukas-2022"
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "Iliopsoas activity is highest between 30 and 60 deg of hip flexion; leg raises around 60 deg exceed 60% MVIC [juan-2024].",
+  "Leg movements from a lying position activated the rectus abdominis more than the external oblique, while sit-ups favoured the external oblique [mandroukas-2022]."
+ ],
+ "variations": [
+  {
+   "change": "sit-up",
+   "effect": "External oblique dominant",
+   "source": "mandroukas-2022"
+  }
+ ],
+ "studies": [
+  "juan-2024",
+  "mandroukas-2022"
+ ],
+ "confidence": "moderate",
+ "gaps": "Iliopsoas data come from fine-wire studies pooled in a review; exact exercise matches vary. No ROM measured."
+}

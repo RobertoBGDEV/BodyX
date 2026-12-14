@@ -482,3 +482,50 @@ These borders fall between two region passes, and a pass can move only its own s
 - **App**: a group highlight is the union of its muscles' skin, feathered across the outline, so the web and
   iOS highlights follow the new lines with no renderer change.
 
+
+### Exercise research: range of motion, phases and muscle activation (December 14)
+
+- **Goal**: the exercise cards say which muscles work, how hard and in which part of the rep, using
+  published studies. The overhead-press infographic the user shared was the model.
+- **Data**: `tools/content/research/` holds one file per exercise, `studies.json` and `index.json`. A
+  research agent wrote them and `progress.md` logs how. Every study was checked against its Europe PMC
+  record (title, authors, journal, year, PMID, DOI), and numbers come only from abstracts or open-access
+  full text. Spot checks of 6 random studies, and of the 14 papers the app already cited, all matched.
+  - 52 of the 100 library exercises are covered: 5 at high confidence, 34 moderate and 13 low.
+  - Each exercise has range of motion for each joint (77 rows), the phases of the rep, and for each muscle
+    its role, its action, how it works and its level in each phase (751 phase rows).
+  - Each level is marked as measured (EMG, MRI or a model) or as biomechanics where no study measured it.
+  - Each exercise also has the sticking point and its cause, key findings, what changes it (grip, stance,
+    incline, depth), and where the evidence runs out.
+  - Every claim cites its studies.
+- **Build**: `build_content.py` attaches the research to each exercise in `Content/content.json`:
+  - the research role of a muscle replaces the app's; app-only muscles are kept and research-only muscles
+    are added (172 roles changed, each downgrade reviewed);
+  - the 7 phase labs are redrawn from the per-phase levels, with summaries grounded in the study numbers;
+  - the force-share bars are removed, because no study measures how force is shared between the
+    muscles of these lifts;
+  - 119 new studies join the 42 the app had, 161 in all, and 133 of them link to PubMed by PMID;
+  - the build fails if a research muscle, phase or cited study is unknown, or if a study has no finding.
+- **What the studies changed**:
+  - Overhead press: the side delt is a prime mover with the front delt (about 28 vs 33% MVIC); the rear
+    delt does little (about 11%). The sticking region is mid-press, at about 46% of bar travel.
+  - Bench press: the chest and front delt both work near maximal (89–98% MVIC) and hold that to lockout.
+  - Back squat: the vasti dominate (about 95% MVIC), with the glute max far lower (about 29%).
+  - Hip thrust: the vasti work near maximal as well as the glutes.
+  - Lateral raise: the supraspinatus does not start the lift alone, and the rear delt works more than the
+    front.
+  - Pull-up: the lats stay active through the top of the rep.
+- **App**: a "What the studies show" section on the exercise card in web and iOS (`ResearchSection.swift`)
+  shows:
+  - range of motion and a phase grid (solid = measured, outlined = biomechanics);
+  - measured activation bars in one unit;
+  - the sticking point, key findings, what changes the exercise and the evidence gaps;
+  - the studies, with links.
+  `testResearchDecodesAndCitesKnownStudies` checks the decoded data against known values.
+- **Gaps**:
+  - 48 library exercises have no research file yet (mostly core, rehab, neck, flys, rows, shrugs and
+    carries), and `index.json` lists 22 candidate exercises.
+  - The wrist curl and reverse wrist curl have no studies.
+  - Phase-by-angle EMG is rare: most phase levels are biomechanics, and many numbers sit in closed full
+    text.
+  - The iOS view is not compiled here, because there is no Xcode.

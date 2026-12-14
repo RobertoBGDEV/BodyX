@@ -1,0 +1,166 @@
+{
+ "exercise_id": "overhead-cable-extension",
+ "name": "Overhead Cable Extension",
+ "in_library": true,
+ "variant_notes": "Cable elbow extension with the upper arm overhead (shoulder fully flexed). Maeo 2023 trained 90-0 deg elbow extension with the arm overhead vs at the side (21 adults, 12 weeks, MRI).",
+ "rom": [
+  {
+   "joint": "elbow",
+   "motion": "extension",
+   "from_deg": 90,
+   "to_deg": 0,
+   "evidence": "measured",
+   "source": "maeo-2023",
+   "note": "Trained range in the study (90 deg flexion to straight)."
+  },
+  {
+   "joint": "shoulder",
+   "motion": "flexion",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Arm held overhead (~150-180 deg); not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "bottom",
+   "label": "Stretched (elbow bent)",
+   "range": "elbow ~90 deg or more, arm overhead",
+   "description": "Long head lengthened at both shoulder and elbow."
+  },
+  {
+   "id": "top",
+   "label": "Lockout",
+   "range": "elbow straight",
+   "description": "Triceps shortened; the long head stays relatively long because the shoulder is flexed."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "triceps brachii, long head",
+   "target": "triceps_long",
+   "role": "primary",
+   "action": "elbow extension (also crosses the shoulder)",
+   "how": "Lengthened by the overhead arm position; grew 1.5-fold more than with the arm at the side.",
+   "by_phase": {
+    "bottom": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "top": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 28.5,
+    "unit": "% volume increase (12 wk)",
+    "evidence": "measured",
+    "source": "maeo-2023",
+    "note": "Overhead +28.5% vs neutral +19.6% muscle volume."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "triceps brachii, lateral and medial heads",
+   "target": "triceps_short",
+   "role": "primary",
+   "action": "elbow extension",
+   "how": "Also grew more overhead (+14.6% vs +10.5%). In a musculoskeletal model the medial head produced the most force at 90 deg or more of shoulder elevation.",
+   "by_phase": {
+    "bottom": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "top": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 14.6,
+    "unit": "% volume increase (12 wk)",
+    "evidence": "measured",
+    "source": "maeo-2023",
+    "note": "Kholinne 2018 model: medial head force highest at 90-180 deg shoulder elevation."
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "core (rectus abdominis, obliques)",
+   "target": "rectus_abdominis",
+   "role": "stabilizer",
+   "action": "resists trunk extension",
+   "how": "Keeps the ribs down while the arms are overhead.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": null
+  }
+ ],
+ "share": [
+  {
+   "target": "triceps_short",
+   "label": "medial head dominant at >=90 deg shoulder elevation",
+   "value": null,
+   "unit": null,
+   "source": "kholinne-2018",
+   "note": "OpenSim estimate from unloaded elbow extension; per-head force values not open."
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "Twelve weeks of overhead cable extensions grew the whole triceps about 1.4 times more than the same exercise with the arm at the side (+19.9% vs +13.9%), even with 34-39% lighter loads [maeo-2023].",
+  "The long head gained most (+28.5% vs +19.6%), but the short heads also grew more overhead [maeo-2023].",
+  "In a musculoskeletal model, the medial head produced the most force once the shoulder was elevated 90 deg or more [kholinne-2018]."
+ ],
+ "variations": [
+  {
+   "change": "arm at the side (pushdown-style)",
+   "effect": "Less triceps growth; heavier loads usable",
+   "source": "maeo-2023"
+  }
+ ],
+ "studies": [
+  "maeo-2023",
+  "kholinne-2018"
+ ],
+ "confidence": "moderate",
+ "gaps": "No EMG study of the loaded overhead cable extension; ROM is the trained range, not a measured movement. Kholinne 2018 was unloaded and its per-head forces are not open."
+}

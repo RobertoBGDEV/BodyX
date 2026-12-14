@@ -1,0 +1,264 @@
+{
+ "exercise_id": "face-pull",
+ "name": "Face Pull",
+ "in_library": true,
+ "variant_notes": "Standing cable face pull with a rope at face height, elbows high, finishing in external rotation. No EMG study of the face pull was found; one musculoskeletal-model study (Zhu 2025) estimated posterior deltoid force.",
+ "rom": [
+  {
+   "joint": "shoulder",
+   "motion": "horizontal abduction",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Not measured."
+  },
+  {
+   "joint": "shoulder",
+   "motion": "external rotation",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Ends in external rotation at ~90 deg abduction; not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "start",
+   "label": "Arms forward",
+   "range": "arms extended toward the cable, scapulae protracted",
+   "description": "Rear delts and mid traps lengthened."
+  },
+  {
+   "id": "pull",
+   "label": "Pull",
+   "range": "elbows travel back and out at shoulder height",
+   "description": "Horizontal abduction and scapular retraction."
+  },
+  {
+   "id": "end",
+   "label": "Finish",
+   "range": "hands beside the face, shoulders externally rotated",
+   "description": "External rotators and lower traps finish the movement."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "posterior deltoid",
+   "target": "delt_rear",
+   "role": "primary",
+   "action": "horizontal abduction / external rotation",
+   "how": "Main mover; modelled force matched the bent-over rear-delt raise.",
+   "by_phase": {
+    "start": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "pull": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "end": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 58.2,
+    "unit": "N (OpenSim RMS force)",
+    "evidence": "measured",
+    "source": "zhu-2025",
+    "note": "Model estimate: face pull 58.2 N, bent-over lateral raise 58.6 N, bent-over row 47.9 N."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "middle trapezius / rhomboids",
+   "target": "traps_mid",
+   "role": "primary",
+   "action": "scapular retraction",
+   "how": "Pull the shoulder blades together.",
+   "by_phase": {
+    "start": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "pull": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "end": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": null,
+    "value": null,
+    "unit": null,
+    "evidence": "none",
+    "source": null,
+    "note": "No face-pull data."
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "infraspinatus / teres minor",
+   "target": "rotator_cuff",
+   "role": "secondary",
+   "action": "external rotation",
+   "how": "Turn the arms out at the finish.",
+   "by_phase": {
+    "start": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "pull": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "end": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": null,
+    "value": null,
+    "unit": null,
+    "evidence": "none",
+    "source": null,
+    "note": "No face-pull data; see cable external rotation for ER values at 90 deg abduction."
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "lower trapezius",
+   "target": "traps_lower",
+   "role": "secondary",
+   "action": "scapular depression / upward rotation",
+   "how": "Controls the scapula with the arms high.",
+   "by_phase": {
+    "start": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "pull": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "end": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": null,
+    "value": null,
+    "unit": null,
+    "evidence": "none",
+    "source": null
+   },
+   "rank": 4
+  },
+  {
+   "muscle": "upper trapezius",
+   "target": "traps_upper",
+   "role": "stabilizer",
+   "action": "scapular elevation",
+   "how": "Active with elbows high.",
+   "by_phase": {
+    "start": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "pull": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "end": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": null,
+    "value": null,
+    "unit": null,
+    "evidence": "none",
+    "source": null
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "A musculoskeletal model estimated similar posterior deltoid force in the face pull (58.2 N) and bent-over rear-delt raise (58.6 N), both higher than the bent-over row (47.9 N) [zhu-2025].",
+  "External rotation with the arm at 90 deg abduction (the face-pull finish) raised upper trapezius and serratus activity compared with 0 deg [sung-2026]."
+ ],
+ "variations": [
+  {
+   "change": "bent-over dumbbell rear-delt raise",
+   "effect": "Similar modelled posterior deltoid force",
+   "source": "zhu-2025"
+  },
+  {
+   "change": "bent-over dumbbell row",
+   "effect": "Lower modelled posterior deltoid force",
+   "source": "zhu-2025"
+  }
+ ],
+ "studies": [
+  "zhu-2025",
+  "sung-2026"
+ ],
+ "confidence": "low",
+ "gaps": "No EMG, ROM or training study of the face pull in Europe PMC. Roles of mid traps, rhomboids and rotator cuff are expert opinion. Zhu 2025 is a model, not EMG."
+}

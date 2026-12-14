@@ -1,0 +1,222 @@
+{
+ "exercise_id": "hammer-curl",
+ "name": "Hammer Curl",
+ "in_library": true,
+ "variant_notes": "Dumbbell curl with a neutral (thumbs-up) forearm. No study tested the dumbbell hammer curl directly; evidence comes from a neutral-grip barbell curl (Uysal 2026) and isometric elbow flexion in a neutral forearm (Chen 2026).",
+ "rom": [
+  {
+   "joint": "elbow",
+   "motion": "flexion",
+   "from_deg": 0,
+   "to_deg": 140,
+   "evidence": "expert",
+   "source": null,
+   "note": "Not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "bottom",
+   "label": "Bottom",
+   "range": "elbow 0-50 deg",
+   "description": "Elbow flexors long; little torque needed."
+  },
+  {
+   "id": "mid",
+   "label": "Mid-range",
+   "range": "elbow 50-110 deg",
+   "description": "Forearm horizontal near 90 deg: highest torque demand."
+  },
+  {
+   "id": "top",
+   "label": "Top",
+   "range": "elbow 110-140 deg",
+   "description": "Low torque demand."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "brachioradialis",
+   "target": "brachioradialis",
+   "role": "primary",
+   "action": "elbow flexion with the forearm in neutral",
+   "how": "Strongly active; more than the biceps when lowering.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 70.8,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "uysal-2026",
+    "note": "Neutral-grip barbell curl, concentric; eccentric 40.9%."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "biceps brachii",
+   "target": "biceps",
+   "role": "primary",
+   "action": "elbow flexion",
+   "how": "Still about as active as in a supinated curl; only a pronated forearm lowers it.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": 60.3,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "uysal-2026",
+    "note": "Neutral grip, concentric; eccentric 29.6%. Isometric biceps RMS: neutral = supination > pronation (Chen 2026)."
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "brachialis",
+   "target": "brachialis",
+   "role": "primary",
+   "action": "elbow flexion",
+   "how": "Deep muscle; no surface-EMG data.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "forearm flexors and extensors",
+   "target": "forearm_flexors",
+   "role": "stabilizer",
+   "action": "grip and wrist stabilisation",
+   "how": "Hold the dumbbell and the wrist straight.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": {
+  "where": "around 90 deg elbow flexion",
+  "why": "Forearm horizontal, so the dumbbell's lever arm is longest; isometric torque capacity is highest in a neutral forearm at every elbow angle tested.",
+  "source": "chen-2026"
+ },
+ "takeaways": [
+  "With the forearm in neutral, isometric elbow-flexion torque was higher than with supination or pronation at every angle tested [chen-2026].",
+  "Biceps EMG fell only with a pronated forearm; neutral and supinated were similar [chen-2026].",
+  "In a neutral-grip barbell curl, brachioradialis (71% MVIC) and biceps (60%) were both highly active when lifting [uysal-2026]."
+ ],
+ "variations": [
+  {
+   "change": "supinated grip (standard curl)",
+   "effect": "Similar biceps and brachioradialis EMG; lower isometric torque",
+   "source": "uysal-2026; chen-2026"
+  },
+  {
+   "change": "pronated grip (reverse curl)",
+   "effect": "Lower biceps EMG and lowest torque",
+   "source": "chen-2026"
+  }
+ ],
+ "studies": [
+  "uysal-2026",
+  "chen-2026",
+  "marcolin-2018"
+ ],
+ "confidence": "low",
+ "gaps": "No dynamic dumbbell hammer-curl EMG study found. The common claim that the hammer curl targets the brachialis is not testable with surface EMG and is unverified."
+}

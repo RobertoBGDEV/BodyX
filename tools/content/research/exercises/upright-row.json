@@ -1,0 +1,237 @@
+{
+ "exercise_id": "upright-row",
+ "name": "Wide-Grip Upright Row",
+ "in_library": true,
+ "variant_notes": "Barbell upright row. McAllister 2013: 16 trained men at 85% 1RM with grips of 50, 100 and 200% of biacromial breadth; the library wide grip is closest to 200%.",
+ "rom": [
+  {
+   "joint": "shoulder",
+   "motion": "abduction",
+   "from_deg": 0,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Elbows rise to about shoulder height; not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "lowering",
+   "label": "Lowering",
+   "range": "bar from chest height to thighs",
+   "description": "Eccentric phase; grip width had most effects here."
+  },
+  {
+   "id": "lifting",
+   "label": "Lifting",
+   "range": "bar from thighs to chest height",
+   "description": "Shoulders abduct, scapulae elevate and rotate upward."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "lateral deltoid",
+   "target": "delt_side",
+   "role": "primary",
+   "action": "shoulder abduction",
+   "how": "More active with the wide (200%) grip in both phases.",
+   "by_phase": {
+    "lowering": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "mcallister-2013",
+     "note": "Different at every grip width."
+    },
+    "lifting": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "mcallister-2013",
+     "note": "200% > 50% and 100% grip."
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "mcallister-2013"
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "upper trapezius",
+   "target": "traps_upper",
+   "role": "primary",
+   "action": "scapular elevation / upward rotation",
+   "how": "Higher with a wide grip when lowering.",
+   "by_phase": {
+    "lowering": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "mcallister-2013"
+    },
+    "lifting": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "mcallister-2013"
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "anterior deltoid",
+   "target": "delt_front",
+   "role": "secondary",
+   "action": "shoulder abduction / flexion",
+   "how": "Changes with grip only when lowering.",
+   "by_phase": {
+    "lowering": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "lifting": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "mcallister-2013"
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "posterior deltoid",
+   "target": "delt_rear",
+   "role": "secondary",
+   "action": "shoulder abduction",
+   "how": "Higher with a wide grip when lifting.",
+   "by_phase": {
+    "lowering": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "lifting": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "mcallister-2013"
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "mcallister-2013"
+   },
+   "rank": 4
+  },
+  {
+   "muscle": "middle trapezius",
+   "target": "traps_mid",
+   "role": "secondary",
+   "action": "scapular stabilisation",
+   "how": "Higher with the wide grip when lowering.",
+   "by_phase": {
+    "lowering": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "mcallister-2013"
+    },
+    "lifting": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "mcallister-2013"
+   },
+   "rank": 5
+  },
+  {
+   "muscle": "biceps brachii",
+   "target": "biceps",
+   "role": "secondary",
+   "action": "elbow flexion",
+   "how": "Lower with a wide grip.",
+   "by_phase": {
+    "lowering": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "lifting": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "mcallister-2013"
+   },
+   "rank": 6
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "Widening the grip to twice shoulder (biacromial) width raised lateral and posterior deltoid and trapezius activity and lowered biceps activity [mcallister-2013]."
+ ],
+ "variations": [
+  {
+   "change": "narrow grip (50-100% biacromial)",
+   "effect": "Less lateral/posterior delt and trapezius, more biceps",
+   "source": "mcallister-2013"
+  }
+ ],
+ "studies": [
+  "mcallister-2013"
+ ],
+ "confidence": "low",
+ "gaps": "One study; %MVIC values are in a closed full text. No ROM, impingement-risk or hypertrophy data found in Europe PMC open texts."
+}

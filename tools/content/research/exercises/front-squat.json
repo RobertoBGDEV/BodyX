@@ -1,0 +1,251 @@
+{
+ "exercise_id": "front-squat",
+ "name": "Front Squat",
+ "in_library": true,
+ "variant_notes": "Barbell on the front of the shoulders. Gullett 2009: 15 trained adults, front vs back squat at 70% back-squat 1RM; Contreras 2016: 13 women, 10RM front vs full vs parallel back squat; Bozkurt 2025: 12 trained men, foot positions.",
+ "rom": [
+  {
+   "joint": "knee",
+   "motion": "flexion",
+   "from_deg": 0,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Typically to or below parallel; not reported in open text."
+  }
+ ],
+ "phases": [
+  {
+   "id": "descent",
+   "label": "Descent",
+   "range": "standing -> bottom",
+   "description": "Muscles lengthen under load; lower activity than the ascent."
+  },
+  {
+   "id": "ascent",
+   "label": "Ascent",
+   "range": "bottom -> standing",
+   "description": "Quads and glutes drive up; highest activity."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "vastus lateralis / medialis",
+   "target": "vasti",
+   "role": "primary",
+   "action": "knee extension",
+   "how": "Main movers; as active as in the back squat.",
+   "by_phase": {
+    "descent": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "ascent": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "gullett-2009",
+     "note": "Ascent > descent; no front/back difference."
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "contreras-2016",
+    "note": "No difference from full or parallel back squat at 10RM."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "rectus femoris",
+   "target": "rectus_femoris",
+   "role": "secondary",
+   "action": "knee extension",
+   "how": "Same as back squat.",
+   "by_phase": {
+    "descent": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "ascent": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "gullett-2009"
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "gluteus maximus (upper and lower)",
+   "target": "glute_max",
+   "role": "primary",
+   "action": "hip extension",
+   "how": "Same as back squat in women at 10RM.",
+   "by_phase": {
+    "descent": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "ascent": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "contreras-2016"
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "erector spinae",
+   "target": "erectors",
+   "role": "stabilizer",
+   "action": "trunk extension",
+   "how": "Keeps the torso upright; not different from the back squat despite the expectation.",
+   "by_phase": {
+    "descent": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "ascent": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "gullett-2009"
+   },
+   "rank": 4
+  },
+  {
+   "muscle": "biceps femoris",
+   "target": "hamstrings",
+   "role": "stabilizer",
+   "action": "hip extension / knee stabilisation",
+   "how": "Similar to back squat.",
+   "by_phase": {
+    "descent": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "ascent": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "contreras-2016"
+   },
+   "rank": 5
+  },
+  {
+   "muscle": "upper back (traps, rhomboids)",
+   "target": "traps_mid",
+   "role": "stabilizer",
+   "action": "hold the rack position",
+   "how": "Keep the elbows up and the bar in place.",
+   "by_phase": {
+    "descent": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "ascent": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "Front and back squats produced the same muscle activity, but the front squat had lower knee compressive forces and knee extensor moments [gullett-2009].",
+  "In women at 10RM, front, full and parallel squats produced the same glute max, biceps femoris and vastus lateralis EMG despite lighter front-squat loads [contreras-2016].",
+  "Elevating the forefoot reduced quad activity; flat or heel-elevated stances kept quads higher, especially on the ascent [bozkurt-2025]."
+ ],
+ "variations": [
+  {
+   "change": "back squat",
+   "effect": "Same EMG; higher knee compressive force and extensor moment",
+   "source": "gullett-2009"
+  },
+  {
+   "change": "forefoot elevated",
+   "effect": "Lower quad activity; load shifts toward the posterior chain",
+   "source": "bozkurt-2025"
+  },
+  {
+   "change": "heel elevated",
+   "effect": "More ankle dorsiflexion and depth; quads stay high",
+   "source": "bozkurt-2025"
+  }
+ ],
+ "studies": [
+  "gullett-2009",
+  "contreras-2016",
+  "bozkurt-2025"
+ ],
+ "confidence": "moderate",
+ "gaps": "No open %MVIC values or joint ROM for the front squat. No angle-resolved EMG or sticking-region data."
+}

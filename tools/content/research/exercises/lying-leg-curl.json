@@ -1,0 +1,188 @@
+{
+ "exercise_id": "lying-leg-curl",
+ "name": "Lying Leg Curl",
+ "in_library": true,
+ "variant_notes": "Prone leg curl (hip extended). Maeo 2021: 20 adults, 12 weeks, prone vs seated leg curl, MRI.",
+ "rom": [
+  {
+   "joint": "knee",
+   "motion": "flexion",
+   "from_deg": 0,
+   "to_deg": 130,
+   "evidence": "measured",
+   "source": "mitsuya-2026",
+   "note": "Knee range used in the study (0-130 deg), at hip flexion 0 deg (prone-like)."
+  }
+ ],
+ "phases": [
+  {
+   "id": "extended",
+   "label": "Knee straight (start)",
+   "range": "knee 0-45 deg",
+   "description": "Hamstrings at their longest for this exercise (still short at the hip)."
+  },
+  {
+   "id": "curled",
+   "label": "Knee bent",
+   "range": "knee 45-130 deg",
+   "description": "Hamstrings shortening; semitendinosus dominates."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "semitendinosus",
+   "target": "hamstrings",
+   "role": "primary",
+   "action": "knee flexion",
+   "how": "Most active hamstring in leg curls, especially its distal part when the hip is straight.",
+   "by_phase": {
+    "extended": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "curled": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "mitsuya-2026",
+    "note": "T2: ST > other hamstrings at all hip angles; distal > proximal at 0 deg hip flexion."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "biceps femoris (long and short heads)",
+   "target": "hamstrings",
+   "role": "primary",
+   "action": "knee flexion",
+   "how": "Works, but the leg curl has a low lateral/medial ratio.",
+   "by_phase": {
+    "extended": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "curled": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "bourne-2017",
+    "note": "Lowest BF/MH EMG ratio concentrically (with bent-knee bridge)."
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "semimembranosus",
+   "target": "hamstrings",
+   "role": "primary",
+   "action": "knee flexion",
+   "how": "Grows from prone curls but less than seated.",
+   "by_phase": {
+    "extended": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "curled": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "gastrocnemius",
+   "target": "gastrocnemius",
+   "role": "secondary",
+   "action": "knee flexion",
+   "how": "Assists knee flexion (anatomy); its activity differed between leg curl, good morning, glute-ham raise and RDL, but the abstract gives no ranking.",
+   "by_phase": {
+    "extended": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "curled": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 4
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "Seated leg curls grew the whole hamstrings more than prone curls (+14% vs +9%), mainly in the biarticular heads [maeo-2021].",
+  "Lying leg curls activated the lower (distal) hamstrings more than stiff-legged deadlifts [schoenfeld-2015].",
+  "Semitendinosus was the most active hamstring during leg curls at every hip angle [mitsuya-2026].",
+  "The leg curl produced more distal and proximal biceps femoris EMG than RDLs and step-ups in trained women [stevens-2022]."
+ ],
+ "variations": [
+  {
+   "change": "seated leg curl (hip flexed)",
+   "effect": "More hamstring growth (+14% vs +9%)",
+   "source": "maeo-2021"
+  },
+  {
+   "change": "stiff-legged deadlift / RDL",
+   "effect": "More proximal, less distal hamstring activity",
+   "source": "schoenfeld-2015"
+  }
+ ],
+ "studies": [
+  "maeo-2021",
+  "schoenfeld-2015",
+  "mitsuya-2026",
+  "bourne-2017",
+  "stevens-2022",
+  "mcallister-2014"
+ ],
+ "confidence": "moderate",
+ "gaps": "No angle-resolved EMG through the curl. Mitsuya 2026 is a small bodybuilder sample using MRI T2, not EMG."
+}

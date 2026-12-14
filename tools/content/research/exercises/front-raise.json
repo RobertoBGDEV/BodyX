@@ -1,0 +1,179 @@
+{
+ "exercise_id": "front-raise",
+ "name": "Front Raise",
+ "in_library": true,
+ "variant_notes": "Dumbbell front (frontal-plane flexion) raise. Coratella 2020b: 10 competitive bodybuilders, front raise vs four lateral-raise variants.",
+ "rom": [
+  {
+   "joint": "shoulder",
+   "motion": "flexion",
+   "from_deg": 0,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "From the side to about shoulder height; not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "bottom",
+   "label": "Bottom",
+   "range": "arm by the side",
+   "description": "Low torque."
+  },
+  {
+   "id": "top",
+   "label": "Top",
+   "range": "arm near shoulder height",
+   "description": "Largest lever arm and torque at shoulder height."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "anterior deltoid",
+   "target": "delt_front",
+   "role": "primary",
+   "action": "shoulder flexion",
+   "how": "Highest front-delt activity of the raises tested.",
+   "by_phase": {
+    "bottom": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "top": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "coratella-2020b",
+    "note": "Greater than all lateral-raise variants."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "pectoralis major, clavicular head",
+   "target": "pec_upper",
+   "role": "primary",
+   "action": "shoulder flexion",
+   "how": "Much more active than in lateral raises.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "coratella-2020b"
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "lateral deltoid",
+   "target": "delt_side",
+   "role": "secondary",
+   "action": "shoulder flexion / abduction",
+   "how": "Lower than in a neutral lateral raise.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "coratella-2020b"
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "upper trapezius / serratus anterior",
+   "target": "traps_upper",
+   "role": "stabilizer",
+   "action": "scapular upward rotation",
+   "how": "Rotate the scapula as the arm rises.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": {
+  "where": "near shoulder height (top)",
+  "why": "With a straight arm the dumbbell's lever arm about the shoulder is longest when the arm is horizontal (mechanics, not measured).",
+  "source": null
+ },
+ "takeaways": [
+  "The front raise produced more anterior delt and pectoralis major activity than any lateral-raise variant [coratella-2020b].",
+  "Lateral delt activity was lower in the front raise than in a neutral lateral raise [coratella-2020b]."
+ ],
+ "variations": [
+  {
+   "change": "lateral raise (neutral)",
+   "effect": "More lateral delt, less front delt and pec",
+   "source": "coratella-2020b"
+  }
+ ],
+ "studies": [
+  "coratella-2020b"
+ ],
+ "confidence": "low",
+ "gaps": "One EMG study (bodybuilders, abstract only, no %MVIC values). No ROM or grip comparisons."
+}

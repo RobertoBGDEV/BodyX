@@ -21,8 +21,8 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **On the body**: The whole buttock; its lower border makes the gluteal fold
 - **Highlight**: skin, 4247 vertices per side
 - **Target**: Glute max (`glute_max`)
-- **Primary in**: Back Extension [bourne-2017, ekstrom-2008]; Back Squat; Barbell Hip Thrust; Bulgarian Split Squat; Conventional Deadlift; Good Morning; Kettlebell Swing; Romanian Deadlift; Single-Leg Box Squat [distefano-2009, boren-2011]; Single-Leg Romanian Deadlift [distefano-2009]; Step-Up; Walking Lunge
-- **Secondary in**: Bird Dog [ekstrom-2008]; Cable Hip Abduction [moore-2020]; Clamshell [selkowitz-2013, kim-2026, distefano-2009]; Front Squat; Lateral Band Walk [selkowitz-2013]; Leg Press; Seated Hip External Rotation [hodges-2014]; Side Plank Hip Abduction [boren-2011]
+- **Primary in**: Back Extension [bourne-2017, ekstrom-2008]; Back Squat; Barbell Hip Thrust; Bulgarian Split Squat; Conventional Deadlift; Front Squat; Good Morning; Kettlebell Swing; Romanian Deadlift; Single-Leg Box Squat [distefano-2009, boren-2011]; Single-Leg Romanian Deadlift [distefano-2009]; Step-Up; Walking Lunge
+- **Secondary in**: Bird Dog [ekstrom-2008]; Cable Hip Abduction [moore-2020]; Clamshell [selkowitz-2013, kim-2026, distefano-2009]; Lateral Band Walk [selkowitz-2013]; Leg Press; Seated Hip External Rotation [hodges-2014]; Side Plank Hip Abduction [boren-2011]
 - **Steadies**: Barbell Row; Nordic Curl [bourne-2017]; Overhead Press; Plank
 
 ### Gluteus medius muscle
@@ -35,8 +35,8 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Highlight**: skin, 1378 vertices per side
 - **Target**: Glute med & min (`glute_med`)
 - **Primary in**: Cable Hip Abduction [moore-2020]; Clamshell [selkowitz-2013, kim-2026, distefano-2009]; Hip Hitch [moore-2020]; Lateral Band Walk [selkowitz-2013]; Side Plank Hip Abduction [boren-2011]; Side-Lying Hip Abduction [distefano-2009, kim-2026, moore-2020]; Single-Leg Box Squat [distefano-2009, boren-2011]
-- **Secondary in**: Barbell Hip Thrust; Side Plank; Single-Leg Romanian Deadlift [distefano-2009]; Walking Lunge
-- **Steadies**: Bulgarian Split Squat; Copenhagen Adduction [serner-2014, haroy-2019]; Farmer's Carry; Step-Up
+- **Secondary in**: Kettlebell Swing; Side Plank; Single-Leg Romanian Deadlift [distefano-2009]; Step-Up
+- **Steadies**: Back Squat; Barbell Hip Thrust; Bulgarian Split Squat; Conventional Deadlift; Copenhagen Adduction [serner-2014, haroy-2019]; Farmer's Carry; Good Morning; Romanian Deadlift; Walking Lunge
 
 ### Gluteus minimus muscle
 
@@ -48,8 +48,8 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Highlight**: x-ray (deep mesh)
 - **Target**: Glute med & min (`glute_med`)
 - **Primary in**: Cable Hip Abduction [moore-2020]; Clamshell [selkowitz-2013, kim-2026, distefano-2009]; Hip Hitch [moore-2020]; Lateral Band Walk [selkowitz-2013]; Side Plank Hip Abduction [boren-2011]; Side-Lying Hip Abduction [distefano-2009, kim-2026, moore-2020]; Single-Leg Box Squat [distefano-2009, boren-2011]
-- **Secondary in**: Barbell Hip Thrust; Side Plank; Single-Leg Romanian Deadlift [distefano-2009]; Walking Lunge
-- **Steadies**: Bulgarian Split Squat; Copenhagen Adduction [serner-2014, haroy-2019]; Farmer's Carry; Step-Up
+- **Secondary in**: Kettlebell Swing; Side Plank; Single-Leg Romanian Deadlift [distefano-2009]; Step-Up
+- **Steadies**: Back Squat; Barbell Hip Thrust; Bulgarian Split Squat; Conventional Deadlift; Copenhagen Adduction [serner-2014, haroy-2019]; Farmer's Carry; Good Morning; Romanian Deadlift; Walking Lunge
 
 ### Tensor fasciae latae
 
@@ -183,7 +183,8 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Highlight**: skin, 3530 vertices per side
 - **Target**: Rectus femoris (`rectus_femoris`)
 - **Primary in**: Leg Extension
-- **Secondary in**: Back Squat; Bulgarian Split Squat; Front Squat; Hanging Leg Raise [andersson-1997]; Leg Press; Lying Leg Raise [andersson-1997]; Single-Leg Box Squat [distefano-2009, boren-2011]; Standing Cable Hip Flexion; Walking Lunge
+- **Secondary in**: Back Squat; Bulgarian Split Squat; Front Squat; Hanging Leg Raise [andersson-1997]; Leg Press; Lying Leg Raise [andersson-1997]; Single-Leg Box Squat [distefano-2009, boren-2011]; Standing Cable Hip Flexion; Step-Up; Walking Lunge
+- **Steadies**: Romanian Deadlift
 
 ### Vastus lateralis muscle
 
@@ -242,8 +243,8 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **On the body**: The ridge of the inner groin, below the pubis
 - **Highlight**: skin, 478 vertices per side
 - **Target**: Adductors (`adductors`)
-- **Primary in**: Back Squat; Band Hip Adduction [serner-2014]; Copenhagen Adduction [serner-2014, haroy-2019]; Hip Adduction Machine
-- **Secondary in**: Barbell Hip Thrust; Bulgarian Split Squat; Conventional Deadlift; Front Squat; Leg Press; Romanian Deadlift; Single-Leg Box Squat [distefano-2009, boren-2011]; Single-Leg Romanian Deadlift [distefano-2009]; Walking Lunge
+- **Primary in**: Band Hip Adduction [serner-2014]; Copenhagen Adduction [serner-2014, haroy-2019]; Hip Adduction Machine
+- **Secondary in**: Back Squat; Barbell Hip Thrust; Bulgarian Split Squat; Conventional Deadlift; Front Squat; Leg Press; Romanian Deadlift; Single-Leg Box Squat [distefano-2009, boren-2011]; Single-Leg Romanian Deadlift [distefano-2009]; Walking Lunge
 
 ### Adductor brevis
 
@@ -254,8 +255,8 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **On the body**: Deep: behind pectineus and adductor longus
 - **Highlight**: x-ray (deep mesh)
 - **Target**: Adductors (`adductors`)
-- **Primary in**: Back Squat; Band Hip Adduction [serner-2014]; Copenhagen Adduction [serner-2014, haroy-2019]; Hip Adduction Machine
-- **Secondary in**: Barbell Hip Thrust; Bulgarian Split Squat; Conventional Deadlift; Front Squat; Leg Press; Romanian Deadlift; Single-Leg Box Squat [distefano-2009, boren-2011]; Single-Leg Romanian Deadlift [distefano-2009]; Walking Lunge
+- **Primary in**: Band Hip Adduction [serner-2014]; Copenhagen Adduction [serner-2014, haroy-2019]; Hip Adduction Machine
+- **Secondary in**: Back Squat; Barbell Hip Thrust; Bulgarian Split Squat; Conventional Deadlift; Front Squat; Leg Press; Romanian Deadlift; Single-Leg Box Squat [distefano-2009, boren-2011]; Single-Leg Romanian Deadlift [distefano-2009]; Walking Lunge
 
 ### Adductor magnus
 
@@ -266,8 +267,8 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **On the body**: The back of the inner thigh, between gracilis and the hamstrings
 - **Highlight**: skin, 365 vertices per side
 - **Target**: Adductors (`adductors`)
-- **Primary in**: Back Squat; Band Hip Adduction [serner-2014]; Copenhagen Adduction [serner-2014, haroy-2019]; Hip Adduction Machine
-- **Secondary in**: Barbell Hip Thrust; Bulgarian Split Squat; Conventional Deadlift; Front Squat; Leg Press; Romanian Deadlift; Single-Leg Box Squat [distefano-2009, boren-2011]; Single-Leg Romanian Deadlift [distefano-2009]; Walking Lunge
+- **Primary in**: Band Hip Adduction [serner-2014]; Copenhagen Adduction [serner-2014, haroy-2019]; Hip Adduction Machine
+- **Secondary in**: Back Squat; Barbell Hip Thrust; Bulgarian Split Squat; Conventional Deadlift; Front Squat; Leg Press; Romanian Deadlift; Single-Leg Box Squat [distefano-2009, boren-2011]; Single-Leg Romanian Deadlift [distefano-2009]; Walking Lunge
 
 ### Adductor minimus
 
@@ -278,8 +279,8 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **On the body**: Deep: under gluteus maximus and quadratus femoris
 - **Highlight**: x-ray (deep mesh)
 - **Target**: Adductors (`adductors`)
-- **Primary in**: Back Squat; Band Hip Adduction [serner-2014]; Copenhagen Adduction [serner-2014, haroy-2019]; Hip Adduction Machine
-- **Secondary in**: Barbell Hip Thrust; Bulgarian Split Squat; Conventional Deadlift; Front Squat; Leg Press; Romanian Deadlift; Single-Leg Box Squat [distefano-2009, boren-2011]; Single-Leg Romanian Deadlift [distefano-2009]; Walking Lunge
+- **Primary in**: Band Hip Adduction [serner-2014]; Copenhagen Adduction [serner-2014, haroy-2019]; Hip Adduction Machine
+- **Secondary in**: Back Squat; Barbell Hip Thrust; Bulgarian Split Squat; Conventional Deadlift; Front Squat; Leg Press; Romanian Deadlift; Single-Leg Box Squat [distefano-2009, boren-2011]; Single-Leg Romanian Deadlift [distefano-2009]; Walking Lunge
 
 ### Gracilis muscle
 
@@ -290,8 +291,8 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **On the body**: A long thin strip down the inner thigh to the knee
 - **Highlight**: skin, 1204 vertices per side
 - **Target**: Adductors (`adductors`)
-- **Primary in**: Back Squat; Band Hip Adduction [serner-2014]; Copenhagen Adduction [serner-2014, haroy-2019]; Hip Adduction Machine
-- **Secondary in**: Barbell Hip Thrust; Bulgarian Split Squat; Conventional Deadlift; Front Squat; Leg Press; Romanian Deadlift; Single-Leg Box Squat [distefano-2009, boren-2011]; Single-Leg Romanian Deadlift [distefano-2009]; Walking Lunge
+- **Primary in**: Band Hip Adduction [serner-2014]; Copenhagen Adduction [serner-2014, haroy-2019]; Hip Adduction Machine
+- **Secondary in**: Back Squat; Barbell Hip Thrust; Bulgarian Split Squat; Conventional Deadlift; Front Squat; Leg Press; Romanian Deadlift; Single-Leg Box Squat [distefano-2009, boren-2011]; Single-Leg Romanian Deadlift [distefano-2009]; Walking Lunge
 
 ### Pectineus muscle
 
@@ -302,8 +303,8 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **On the body**: A small patch in the groin between iliopsoas and adductor longus
 - **Highlight**: skin, 279 vertices per side
 - **Target**: Adductors (`adductors`)
-- **Primary in**: Back Squat; Band Hip Adduction [serner-2014]; Copenhagen Adduction [serner-2014, haroy-2019]; Hip Adduction Machine
-- **Secondary in**: Barbell Hip Thrust; Bulgarian Split Squat; Conventional Deadlift; Front Squat; Leg Press; Romanian Deadlift; Single-Leg Box Squat [distefano-2009, boren-2011]; Single-Leg Romanian Deadlift [distefano-2009]; Walking Lunge
+- **Primary in**: Band Hip Adduction [serner-2014]; Copenhagen Adduction [serner-2014, haroy-2019]; Hip Adduction Machine
+- **Secondary in**: Back Squat; Barbell Hip Thrust; Bulgarian Split Squat; Conventional Deadlift; Front Squat; Leg Press; Romanian Deadlift; Single-Leg Box Squat [distefano-2009, boren-2011]; Single-Leg Romanian Deadlift [distefano-2009]; Walking Lunge
 
 ### Long head of biceps femoris
 
@@ -314,9 +315,9 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **On the body**: The outer hamstring on the back of the thigh
 - **Highlight**: skin, 2945 vertices per side
 - **Target**: Hamstrings (`hamstrings`)
-- **Primary in**: Conventional Deadlift; Good Morning; Kettlebell Swing; Lying Leg Curl; Nordic Curl [bourne-2017]; Romanian Deadlift; Seated Leg Curl [maeo-2021]; Single-Leg Romanian Deadlift [distefano-2009]
-- **Secondary in**: Back Extension [bourne-2017, ekstrom-2008]; Barbell Hip Thrust
-- **Steadies**: Back Squat; Barbell Row; Walking Lunge
+- **Primary in**: Back Extension [bourne-2017, ekstrom-2008]; Conventional Deadlift; Good Morning; Kettlebell Swing; Lying Leg Curl; Nordic Curl [bourne-2017]; Romanian Deadlift; Seated Leg Curl [maeo-2021]; Single-Leg Romanian Deadlift [distefano-2009]
+- **Secondary in**: Back Squat; Barbell Hip Thrust; Bulgarian Split Squat; Walking Lunge
+- **Steadies**: Barbell Row; Front Squat; Leg Press; Step-Up
 
 ### Short head of biceps femoris
 
@@ -327,9 +328,9 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **On the body**: Lower outer back of the thigh, beside the long-head tendon
 - **Highlight**: skin, 540 vertices per side
 - **Target**: Hamstrings (`hamstrings`)
-- **Primary in**: Conventional Deadlift; Good Morning; Kettlebell Swing; Lying Leg Curl; Nordic Curl [bourne-2017]; Romanian Deadlift; Seated Leg Curl [maeo-2021]; Single-Leg Romanian Deadlift [distefano-2009]
-- **Secondary in**: Back Extension [bourne-2017, ekstrom-2008]; Barbell Hip Thrust
-- **Steadies**: Back Squat; Barbell Row; Walking Lunge
+- **Primary in**: Back Extension [bourne-2017, ekstrom-2008]; Conventional Deadlift; Good Morning; Kettlebell Swing; Lying Leg Curl; Nordic Curl [bourne-2017]; Romanian Deadlift; Seated Leg Curl [maeo-2021]; Single-Leg Romanian Deadlift [distefano-2009]
+- **Secondary in**: Back Squat; Barbell Hip Thrust; Bulgarian Split Squat; Walking Lunge
+- **Steadies**: Barbell Row; Front Squat; Leg Press; Step-Up
 
 ### Semitendinosus muscle
 
@@ -340,9 +341,9 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **On the body**: The inner hamstring, with a long cord-like tendon at the knee
 - **Highlight**: skin, 1177 vertices per side
 - **Target**: Hamstrings (`hamstrings`)
-- **Primary in**: Conventional Deadlift; Good Morning; Kettlebell Swing; Lying Leg Curl; Nordic Curl [bourne-2017]; Romanian Deadlift; Seated Leg Curl [maeo-2021]; Single-Leg Romanian Deadlift [distefano-2009]
-- **Secondary in**: Back Extension [bourne-2017, ekstrom-2008]; Barbell Hip Thrust
-- **Steadies**: Back Squat; Barbell Row; Walking Lunge
+- **Primary in**: Back Extension [bourne-2017, ekstrom-2008]; Conventional Deadlift; Good Morning; Kettlebell Swing; Lying Leg Curl; Nordic Curl [bourne-2017]; Romanian Deadlift; Seated Leg Curl [maeo-2021]; Single-Leg Romanian Deadlift [distefano-2009]
+- **Secondary in**: Back Squat; Barbell Hip Thrust; Bulgarian Split Squat; Walking Lunge
+- **Steadies**: Barbell Row; Front Squat; Leg Press; Step-Up
 
 ### Semimembranosus muscle
 
@@ -353,9 +354,9 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **On the body**: Under semitendinosus, bulging either side of it above the knee
 - **Highlight**: skin, 701 vertices per side
 - **Target**: Hamstrings (`hamstrings`)
-- **Primary in**: Conventional Deadlift; Good Morning; Kettlebell Swing; Lying Leg Curl; Nordic Curl [bourne-2017]; Romanian Deadlift; Seated Leg Curl [maeo-2021]; Single-Leg Romanian Deadlift [distefano-2009]
-- **Secondary in**: Back Extension [bourne-2017, ekstrom-2008]; Barbell Hip Thrust
-- **Steadies**: Back Squat; Barbell Row; Walking Lunge
+- **Primary in**: Back Extension [bourne-2017, ekstrom-2008]; Conventional Deadlift; Good Morning; Kettlebell Swing; Lying Leg Curl; Nordic Curl [bourne-2017]; Romanian Deadlift; Seated Leg Curl [maeo-2021]; Single-Leg Romanian Deadlift [distefano-2009]
+- **Secondary in**: Back Squat; Barbell Hip Thrust; Bulgarian Split Squat; Walking Lunge
+- **Steadies**: Barbell Row; Front Squat; Leg Press; Step-Up
 
 ## Lower leg
 
@@ -370,6 +371,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Target**: Gastrocnemius (`gastrocnemius`)
 - **Primary in**: Standing Calf Raise [kulig-2004]
 - **Secondary in**: Lying Leg Curl; Nordic Curl [bourne-2017]; Seated Calf Raise; Seated Leg Curl [maeo-2021]
+- **Steadies**: Conventional Deadlift; Walking Lunge
 
 ### Lateral head of gastrocnemius
 
@@ -382,6 +384,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Target**: Gastrocnemius (`gastrocnemius`)
 - **Primary in**: Standing Calf Raise [kulig-2004]
 - **Secondary in**: Lying Leg Curl; Nordic Curl [bourne-2017]; Seated Calf Raise; Seated Leg Curl [maeo-2021]
+- **Steadies**: Conventional Deadlift; Walking Lunge
 
 ### Soleus muscle
 
@@ -393,7 +396,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Highlight**: skin, 726 vertices per side
 - **Target**: Soleus (`soleus`)
 - **Primary in**: Seated Calf Raise; Standing Calf Raise [kulig-2004]
-- **Steadies**: Back Squat
+- **Steadies**: Back Squat; Leg Press
 
 ### Plantaris muscle
 
@@ -406,6 +409,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Target**: Gastrocnemius (`gastrocnemius`)
 - **Primary in**: Standing Calf Raise [kulig-2004]
 - **Secondary in**: Lying Leg Curl; Nordic Curl [bourne-2017]; Seated Calf Raise; Seated Leg Curl [maeo-2021]
+- **Steadies**: Conventional Deadlift; Walking Lunge
 
 ### Popliteus muscle
 
@@ -428,7 +432,8 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Highlight**: x-ray (deep mesh)
 - **Target**: Deep calf (`deep_calf`)
 - **Primary in**: Resisted Foot Adduction [kulig-2004]
-- **Secondary in**: Seated Calf Raise; Standing Calf Raise [kulig-2004]; Towel Toe Curl
+- **Secondary in**: Towel Toe Curl
+- **Steadies**: Seated Calf Raise; Standing Calf Raise [kulig-2004]
 
 ### Flexor digitorum longus
 
@@ -440,7 +445,8 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Highlight**: skin, 562 vertices per side
 - **Target**: Deep calf (`deep_calf`)
 - **Primary in**: Resisted Foot Adduction [kulig-2004]
-- **Secondary in**: Seated Calf Raise; Standing Calf Raise [kulig-2004]; Towel Toe Curl
+- **Secondary in**: Towel Toe Curl
+- **Steadies**: Seated Calf Raise; Standing Calf Raise [kulig-2004]
 
 ### Flexor hallucis longus
 
@@ -452,7 +458,8 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Highlight**: skin, 270 vertices per side
 - **Target**: Deep calf (`deep_calf`)
 - **Primary in**: Resisted Foot Adduction [kulig-2004]
-- **Secondary in**: Seated Calf Raise; Standing Calf Raise [kulig-2004]; Towel Toe Curl
+- **Secondary in**: Towel Toe Curl
+- **Steadies**: Seated Calf Raise; Standing Calf Raise [kulig-2004]
 
 ### Tibialis anterior muscle
 

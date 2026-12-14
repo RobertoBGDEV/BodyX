@@ -1,0 +1,334 @@
+{
+ "exercise_id": "seated-dumbbell-press",
+ "name": "Seated Dumbbell Shoulder Press",
+ "in_library": true,
+ "variant_notes": "Seated dumbbell overhead press. Saeterbakken 2013: 15 men at 80% 1RM, seated vs standing, dumbbell vs barbell. Luczak 2013: 24 women, dumbbell shoulder press vs incline vs flat press (values relative to the flat dumbbell bench).",
+ "rom": [
+  {
+   "joint": "shoulder",
+   "motion": "abduction / flexion",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "From dumbbells at shoulder height to arms overhead; not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "lowering",
+   "label": "Lowering (eccentric)",
+   "range": "arms overhead -> dumbbells at shoulder level",
+   "description": "Delts and triceps control the descent."
+  },
+  {
+   "id": "pressing",
+   "label": "Pressing (concentric)",
+   "range": "dumbbells at shoulder level -> arms overhead",
+   "description": "Front and side delts with triceps press up; upper traps rotate the scapula upward."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "anterior deltoid",
+   "target": "delt_front",
+   "role": "primary",
+   "action": "shoulder flexion / abduction",
+   "how": "Prime mover; higher with dumbbells than a barbell.",
+   "by_phase": {
+    "lowering": {
+     "level": "high",
+     "value": 252.3,
+     "unit": "% of task mean",
+     "evidence": "measured",
+     "source": "luczak-2013",
+     "note": "About 3.7x the flat dumbbell bench."
+    },
+    "pressing": {
+     "level": "high",
+     "value": 354.5,
+     "unit": "% of task mean",
+     "evidence": "measured",
+     "source": "luczak-2013"
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "saeterbakken-2013",
+    "note": "~11% higher than the seated barbell press; ~8% lower than standing dumbbells (trend)."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "lateral deltoid",
+   "target": "delt_side",
+   "role": "primary",
+   "action": "shoulder abduction",
+   "how": "Works hard; 15% lower seated than standing.",
+   "by_phase": {
+    "lowering": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "pressing": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "saeterbakken-2013"
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "triceps brachii",
+   "target": "triceps_long",
+   "role": "primary",
+   "action": "elbow extension",
+   "how": "Locks out the press; lower with dumbbells than a barbell.",
+   "by_phase": {
+    "lowering": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "pressing": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "saeterbakken-2013"
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "upper trapezius",
+   "target": "traps_upper",
+   "role": "secondary",
+   "action": "scapular upward rotation / elevation",
+   "how": "Far higher than in bench or incline presses.",
+   "by_phase": {
+    "lowering": {
+     "level": "high",
+     "value": 951.7,
+     "unit": "% of task mean",
+     "evidence": "measured",
+     "source": "luczak-2013"
+    },
+    "pressing": {
+     "level": "high",
+     "value": 1164.7,
+     "unit": "% of task mean",
+     "evidence": "measured",
+     "source": "luczak-2013",
+     "note": "About 11x the flat dumbbell bench."
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "luczak-2013"
+   },
+   "rank": 4
+  },
+  {
+   "muscle": "pectoralis major, clavicular head",
+   "target": "pec_upper",
+   "role": "secondary",
+   "action": "shoulder flexion",
+   "how": "Assists, less than in bench presses.",
+   "by_phase": {
+    "lowering": {
+     "level": "moderate",
+     "value": 76.7,
+     "unit": "% of task mean",
+     "evidence": "measured",
+     "source": "luczak-2013"
+    },
+    "pressing": {
+     "level": "moderate",
+     "value": 90.8,
+     "unit": "% of task mean",
+     "evidence": "measured",
+     "source": "luczak-2013"
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "luczak-2013"
+   },
+   "rank": 5
+  },
+  {
+   "muscle": "posterior deltoid",
+   "target": "delt_rear",
+   "role": "stabilizer",
+   "action": "shoulder stabilisation",
+   "how": "About 24% lower seated than standing.",
+   "by_phase": {
+    "lowering": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "pressing": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "saeterbakken-2013"
+   },
+   "rank": 6
+  },
+  {
+   "muscle": "pectoralis major, sternal head",
+   "target": "pec_mid",
+   "role": "stabilizer",
+   "action": "shoulder adduction",
+   "how": "Low.",
+   "by_phase": {
+    "lowering": {
+     "level": "low",
+     "value": 38.7,
+     "unit": "% of task mean",
+     "evidence": "measured",
+     "source": "luczak-2013"
+    },
+    "pressing": {
+     "level": "low",
+     "value": 40.0,
+     "unit": "% of task mean",
+     "evidence": "measured",
+     "source": "luczak-2013"
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "luczak-2013"
+   },
+   "rank": null
+  }
+ ],
+ "curve": [
+  {
+   "muscle": "anterior deltoid",
+   "x": "phase",
+   "unit": "% of flat dumbbell bench whole-rep mean",
+   "points": [
+    {
+     "x": "lowering",
+     "value": 252.3
+    },
+    {
+     "x": "pressing",
+     "value": 354.5
+    }
+   ],
+   "source": "luczak-2013"
+  },
+  {
+   "muscle": "upper trapezius",
+   "x": "phase",
+   "unit": "% of flat dumbbell bench whole-rep mean",
+   "points": [
+    {
+     "x": "lowering",
+     "value": 951.7
+    },
+    {
+     "x": "pressing",
+     "value": 1164.7
+    }
+   ],
+   "source": "luczak-2013"
+  },
+  {
+   "muscle": "pectoralis major clavicular",
+   "x": "phase",
+   "unit": "% of flat dumbbell bench whole-rep mean",
+   "points": [
+    {
+     "x": "lowering",
+     "value": 76.7
+    },
+    {
+     "x": "pressing",
+     "value": 90.8
+    }
+   ],
+   "source": "luczak-2013"
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "Seated dumbbell pressing lowered lateral delt (-15%), posterior delt (-24%) and biceps activity compared with standing dumbbells, but allowed ~10% heavier 1RM [saeterbakken-2013].",
+  "Dumbbells gave ~11% more front-delt EMG than a seated barbell press [saeterbakken-2013].",
+  "Compared with flat and incline dumbbell presses, the shoulder press greatly raised front delt and upper trapezius and lowered sternal pec activity [luczak-2013].",
+  "A dumbbell produced more front-delt EMG than a kettlebell in a single-arm overhead press (63.3 vs 57.9% MVIC) [dicus-2018]."
+ ],
+ "variations": [
+  {
+   "change": "standing",
+   "effect": "More lateral and posterior delt; ~10% lower 1RM",
+   "source": "saeterbakken-2013"
+  },
+  {
+   "change": "barbell",
+   "effect": "Less front delt; more triceps and biceps",
+   "source": "saeterbakken-2013"
+  },
+  {
+   "change": "kettlebell",
+   "effect": "Slightly less front delt",
+   "source": "dicus-2018"
+  }
+ ],
+ "studies": [
+  "saeterbakken-2013",
+  "luczak-2013",
+  "dicus-2018"
+ ],
+ "confidence": "moderate",
+ "gaps": "No %MVIC values for the seated dumbbell press in open text (Saeterbakken values are relative differences; Luczak relative to the flat press). No angle-resolved EMG or ROM."
+}

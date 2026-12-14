@@ -1,0 +1,216 @@
+{
+ "exercise_id": "step-up",
+ "name": "Step-Up",
+ "in_library": true,
+ "variant_notes": "Weighted step-up onto a box. The only open EMG data are for the lateral step-up onto a 40 cm box (Muyor 2020, 20 adults, 60% 5RM); Stevens 2022 compared a forward step-up with hip-hinge and curl exercises in trained women.",
+ "rom": [
+  {
+   "joint": "knee",
+   "motion": "flexion",
+   "from_deg": null,
+   "to_deg": 0,
+   "evidence": "expert",
+   "source": null,
+   "note": "Depends on box height; not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "drive",
+   "label": "Step up (concentric)",
+   "range": "lead knee bent -> straight",
+   "description": "Lead leg lifts the body; quads and glutes work hardest."
+  },
+  {
+   "id": "lower",
+   "label": "Step down (eccentric)",
+   "range": "lead knee straight -> bent",
+   "description": "Lead leg lowers the body; about half the activity of stepping up."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "vastus medialis / lateralis",
+   "target": "vasti",
+   "role": "primary",
+   "action": "knee extension",
+   "how": "Most active muscles in the lateral step-up.",
+   "by_phase": {
+    "drive": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "muyor-2020",
+     "note": "About 1.8x the eccentric value."
+    },
+    "lower": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "muyor-2020"
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "muyor-2020",
+    "note": "Highest-ranked muscles."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "rectus femoris",
+   "target": "rectus_femoris",
+   "role": "secondary",
+   "action": "knee extension",
+   "how": "Similar to the vasti in the lateral step-up.",
+   "by_phase": {
+    "drive": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "muyor-2020"
+    },
+    "lower": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "muyor-2020"
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "muyor-2020"
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "gluteus medius",
+   "target": "glute_med",
+   "role": "secondary",
+   "action": "pelvic stabilisation / hip abduction",
+   "how": "Ranked after the quads; drops by about half when stepping down.",
+   "by_phase": {
+    "drive": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "muyor-2020"
+    },
+    "lower": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "muyor-2020"
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "muyor-2020"
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "gluteus maximus",
+   "target": "glute_max",
+   "role": "primary",
+   "action": "hip extension",
+   "how": "Ranked after glute medius in the lateral step-up; in trained women its EMG was similar to RDL and hip extension.",
+   "by_phase": {
+    "drive": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "muyor-2020"
+    },
+    "lower": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "muyor-2020"
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "stevens-2022",
+    "note": "Only the leg curl was lower among six exercises."
+   },
+   "rank": 4
+  },
+  {
+   "muscle": "biceps femoris",
+   "target": "hamstrings",
+   "role": "stabilizer",
+   "action": "hip extension / knee stabilisation",
+   "how": "Low; lower than in kickbacks, Nordics and leg curls.",
+   "by_phase": {
+    "drive": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "muyor-2020"
+    },
+    "lower": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "muyor-2020"
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "stevens-2022"
+   },
+   "rank": 5
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "In the lateral step-up the quads were the most active muscles, followed by glute medius and glute maximus [muyor-2020].",
+  "All muscles were about twice as active stepping up as stepping down [muyor-2020].",
+  "The single-leg squat produced more EMG than the lateral step-up or forward lunge in every muscle except rectus femoris [muyor-2020].",
+  "The step-up produced little biceps femoris activity compared with kickbacks, Nordics and leg curls [stevens-2022]."
+ ],
+ "variations": [
+  {
+   "change": "single-leg (monopodal) squat",
+   "effect": "Higher activity in glutes, hamstrings and vasti",
+   "source": "muyor-2020"
+  },
+  {
+   "change": "forward lunge",
+   "effect": "Similar muscle ranking",
+   "source": "muyor-2020"
+  }
+ ],
+ "studies": [
+  "muyor-2020",
+  "stevens-2022"
+ ],
+ "confidence": "low",
+ "gaps": "No open %MVIC values for the forward step-up; Muyor 2020 table units are ambiguous (labelled mV), so only ranks are used. Box height, trunk lean and load effects were not found in Europe PMC open texts."
+}

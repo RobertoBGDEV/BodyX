@@ -1,0 +1,322 @@
+{
+ "exercise_id": "hip-thrust",
+ "name": "Barbell Hip Thrust",
+ "in_library": true,
+ "variant_notes": "Barbell hip thrust with the upper back on a bench, knees ~90 deg at lockout. %MVIC from Contreras 2015 (13 trained women, 10RM).",
+ "rom": [
+  {
+   "joint": "hip",
+   "motion": "flexion to extension",
+   "from_deg": null,
+   "to_deg": 0,
+   "evidence": "expert",
+   "source": null,
+   "note": "From roughly 80-100 deg hip flexion (hips low) to neutral at lockout; not reported in open text."
+  },
+  {
+   "joint": "knee",
+   "motion": "flexion (held ~90 deg at the top)",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Knee angle stays roughly constant; Otsuka 2021 still measured a 66 Nm knee extension moment."
+  }
+ ],
+ "phases": [
+  {
+   "id": "bottom",
+   "label": "Bottom (hips low)",
+   "range": "hips flexed, bar low; start of the concentric",
+   "description": "Peak hip-extension and lumbo-pelvic moments occur right after the lowering phase, at the bottom."
+  },
+  {
+   "id": "mid",
+   "label": "Drive (mid-range)",
+   "range": "hips rising through ~45 deg flexion",
+   "description": "Glute max and hamstrings extend the hip; the quads hold the knee angle."
+  },
+  {
+   "id": "top",
+   "label": "Lockout (top)",
+   "range": "hips fully extended, torso parallel to the floor",
+   "description": "Glute max stays highly active at short length; the hip thrust beat the hex-bar deadlift for glute EMG most clearly in this upper half."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "gluteus maximus (upper and lower)",
+   "target": "glute_max",
+   "role": "primary",
+   "action": "hip extension (and posterior pelvic tilt at lockout)",
+   "how": "The prime mover throughout; first to activate and highest in mean EMG.",
+   "by_phase": {
+    "bottom": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "otsuka-2021",
+     "note": "Peak hip extension moment (237 Nm) occurs right after the eccentric phase, i.e. at the bottom (moment, not EMG)."
+    },
+    "mid": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "top": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "andersen-2018",
+     "note": "Upper half of the lift: 26% more glute max EMG than the hex-bar deadlift (1RM)."
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 86.8,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "contreras-2015",
+    "note": "Lower glute max mean; upper glute max 69.5%; peaks 216% and 172% MVIC."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "vastus lateralis",
+   "target": "vasti",
+   "role": "secondary",
+   "action": "knee extension (holds the knee angle)",
+   "how": "Surprisingly high: it keeps the shins vertical and the knees from flexing.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 99.5,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "contreras-2015",
+    "note": "Mean; not different from the back squat (110%). Higher than in the glute bridge (Kennedy 2024)."
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "biceps femoris",
+   "target": "hamstrings",
+   "role": "secondary",
+   "action": "hip extension",
+   "how": "Moderate, much lower than in a barbell deadlift off the floor.",
+   "by_phase": {
+    "bottom": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "andersen-2018",
+     "note": "Lower half: barbell deadlift 48% higher than the hip thrust."
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "andersen-2018",
+     "note": "Upper half: hip thrust 34% higher than the hex-bar deadlift."
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": 40.8,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "contreras-2015",
+    "note": "Mean; peak 86.9%. Barbell deadlift gave 20% more biceps femoris EMG overall (Andersen 2018)."
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "erector spinae",
+   "target": "erectors",
+   "role": "stabilizer",
+   "action": "lumbo-pelvic extension",
+   "how": "Second in the excitation sequence; the lumbo-pelvic moment is as large as in the deadlift.",
+   "by_phase": {
+    "bottom": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "otsuka-2021",
+     "note": "Lumbo-pelvic extension moment 385 Nm (deadlift 410, squat 320)."
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "andersen-2018",
+    "note": "No difference vs barbell or hex-bar deadlift."
+   },
+   "rank": 4
+  },
+  {
+   "muscle": "gluteus medius",
+   "target": "glute_med",
+   "role": "stabilizer",
+   "action": "hip abduction / pelvic stability",
+   "how": "Stabilises the pelvis; more active in the glute bridge.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "kennedy-2024"
+   },
+   "rank": null
+  },
+  {
+   "muscle": "adductor magnus",
+   "target": "adductors",
+   "role": "secondary",
+   "action": "hip extension",
+   "how": "Likely assists hip extension; no hip-thrust EMG found, and adductors grew less than with squats.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "plotkin-2023",
+    "note": "Adductor hypertrophy favoured squats over hip thrusts (MRI, not EMG)."
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "The hip thrust gave more than double the mean glute max EMG of a back squat (lower glute 87% vs 45%, upper 70% vs 29% MVIC) at 10RM [contreras-2015].",
+  "Vastus lateralis EMG in the hip thrust (~100% MVIC) is as high as in the squat [contreras-2015].",
+  "Peak hip extension moment occurs at the bottom, just after the lowering phase, and is 42% higher than in the back squat [otsuka-2021].",
+  "The hip thrust beat the hex-bar deadlift for glute EMG, especially in the upper half; the barbell deadlift produced more hamstring EMG [andersen-2018].",
+  "Despite the higher EMG, 9 weeks of hip thrusts grew the glutes no more than squats, while squats grew the quads and adductors more [plotkin-2023].",
+  "Muscle excitation order: glute max, erector spinae, biceps femoris, semitendinosus, vastus lateralis, glute medius [neto-2019]."
+ ],
+ "variations": [
+  {
+   "change": "barbell glute bridge (floor)",
+   "effect": "More upper and lower glute max and glute medius EMG, less vastus lateralis than the hip thrust",
+   "source": "kennedy-2024"
+  },
+  {
+   "change": "back squat",
+   "effect": "Less glute max and biceps femoris EMG, similar vastus lateralis",
+   "source": "contreras-2015"
+  },
+  {
+   "change": "hex-bar / barbell deadlift",
+   "effect": "Hex bar: less glute EMG in the upper half; barbell deadlift: more biceps femoris",
+   "source": "andersen-2018"
+  }
+ ],
+ "studies": [
+  "contreras-2015",
+  "otsuka-2021",
+  "andersen-2018",
+  "plotkin-2023",
+  "kennedy-2024",
+  "neto-2019"
+ ],
+ "confidence": "moderate",
+ "gaps": "No within-rep EMG curve for the hip thrust was found in open text; per-phase EMG is comparative (vs deadlift) or moment-based. Hip ROM values were not available. The app's claim of a hip-thrust-specific glute share has no modelling support. EMG superiority did not translate into more glute growth (Plotkin 2023)."
+}

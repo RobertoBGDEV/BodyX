@@ -1,0 +1,554 @@
+{
+ "exercise_id": "barbell-bench-press",
+ "name": "Barbell Bench Press",
+ "in_library": true,
+ "variant_notes": "Flat barbell bench, medium grip (~1.5x biacromial width) unless noted. %MVIC values come from Saeterbakken 2021 (6RM, 28 men); phase patterns from Elliott 1989 (elite powerlifters, near-maximal), van den Tillaar 2013 and Larsen 2022 (1RM-10RM).",
+ "rom": [
+  {
+   "joint": "elbow",
+   "motion": "flexion-extension",
+   "from_deg": 80,
+   "to_deg": 0,
+   "evidence": "measured",
+   "source": "schutz-2022",
+   "note": "79.5 deg elbow ROM at 15% body-weight load, 76.2 deg at 30% BW."
+  },
+  {
+   "joint": "shoulder",
+   "motion": "horizontal adduction / flexion",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Upper arm moves from behind the torso line (bar on chest) to vertical; ~45-70 deg of abduction relative to the trunk is typical. Powerlifters use shorter joint ROMs than recreational lifters (Mausehund 2023)."
+  }
+ ],
+ "phases": [
+  {
+   "id": "bottom",
+   "label": "Bottom (off the chest)",
+   "range": "bar on chest to first velocity peak, ~0-5 cm above chest",
+   "description": "Pec and front delt drive from a stretched position; bar accelerates briefly."
+  },
+  {
+   "id": "mid",
+   "label": "Sticking region (mid-range)",
+   "range": "~5-20 cm above chest; minimum bar velocity at ~16-19 cm in 1RM-10RM sets",
+   "description": "Bar decelerates while EMG of the prime movers stays high: a mechanically weak position, not a drop in drive."
+  },
+  {
+   "id": "top",
+   "label": "Post-sticking to lockout (top)",
+   "range": "~20 cm to arms straight (second velocity peak ~29 cm)",
+   "description": "Elbow extension finishes the lift; triceps activity rises while biceps activity falls."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "pectoralis major, sternocostal head",
+   "target": "pec_mid",
+   "role": "primary",
+   "action": "shoulder horizontal adduction and flexion",
+   "how": "Main driver off the chest; activity stays near maximal through the whole ascent of heavy lifts.",
+   "by_phase": {
+    "bottom": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "elliott-1989",
+     "note": "Maximal activation at the start of the ascent."
+    },
+    "mid": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "van-den-tillaar-2013",
+     "note": "Did not decrease from pre-sticking to sticking region."
+    },
+    "top": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "elliott-1989",
+     "note": "Maintained essentially unchanged to lockout at near-maximal loads."
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 97.9,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "saeterbakken-2021",
+    "note": "6RM, medium grip; 100.1% MVIC for the whole concentric at 65% 1RM (Lauver 2016)."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "anterior deltoid",
+   "target": "delt_front",
+   "role": "primary",
+   "action": "shoulder flexion and horizontal adduction",
+   "how": "Works with the pec from the first centimetre; EMG similar to the pec in trained lifters at 6RM.",
+   "by_phase": {
+    "bottom": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "elliott-1989"
+    },
+    "mid": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "van-den-tillaar-2013",
+     "note": "No decrease into the sticking region."
+    },
+    "top": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "elliott-1989"
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 95.8,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "saeterbakken-2021",
+    "note": "Only 21.4% MVIC at 60% 1RM in Campos 2020 (exercise-specific MVIC): normalisation changes the number a lot."
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "pectoralis major, clavicular head",
+   "target": "pec_upper",
+   "role": "secondary",
+   "action": "shoulder flexion and horizontal adduction",
+   "how": "Highly active on a flat bench; inclining the bench to ~30-45 deg raises it further.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": "high",
+     "value": 98.2,
+     "unit": "%MVIC",
+     "evidence": "measured",
+     "source": "lauver-2016",
+     "note": "26-50% of concentric duration, flat bench, 65% 1RM."
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 89.0,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "saeterbakken-2021"
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "triceps brachii (lateral and medial heads)",
+   "target": "triceps_short",
+   "role": "primary",
+   "action": "elbow extension",
+   "how": "Rises through the press and peaks after the sticking region as the elbows lock out.",
+   "by_phase": {
+    "bottom": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "larsen-2022",
+     "note": "Lower than later regions (relative)."
+    },
+    "mid": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "van-den-tillaar-2013"
+    },
+    "top": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "larsen-2022",
+     "note": "Medial triceps EMG increased from pre-sticking to post-sticking in 1RM-10RM sets; upper-half partials gave the highest triceps EMG (Fischer 2025)."
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null,
+    "note": "Medial/lateral heads measured only as phase patterns, not %MVIC."
+   },
+   "rank": 4
+  },
+  {
+   "muscle": "triceps brachii, long head",
+   "target": "triceps_long",
+   "role": "secondary",
+   "action": "elbow extension (and shoulder extension)",
+   "how": "Active throughout; reduced with a wide grip.",
+   "by_phase": {
+    "bottom": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "elliott-1989"
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "elliott-1989"
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": 69.2,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "saeterbakken-2021",
+    "note": "62.7% with a wide grip (significantly lower)."
+   },
+   "rank": 5
+  },
+  {
+   "muscle": "lateral deltoid",
+   "target": "delt_side",
+   "role": "stabilizer",
+   "action": "shoulder abduction (stabilises the humerus)",
+   "how": "Moderate, steady activity independent of grip width.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": 30.8,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "saeterbakken-2021"
+   },
+   "rank": 6
+  },
+  {
+   "muscle": "latissimus dorsi",
+   "target": "lats",
+   "role": "stabilizer",
+   "action": "shoulder extension / adduction (controls the descent, stabilises)",
+   "how": "Low-moderate activity, mostly stabilising the shoulder and bar path.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": 23.3,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "saeterbakken-2021"
+   },
+   "rank": 7
+  },
+  {
+   "muscle": "biceps brachii",
+   "target": "biceps",
+   "role": "stabilizer",
+   "action": "elbow flexion (co-contraction)",
+   "how": "Co-contracts to stabilise the elbow; falls from pre- to post-sticking and rises with wider grips.",
+   "by_phase": {
+    "bottom": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "larsen-2022"
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": "minimal",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "larsen-2022",
+     "note": "Decreased from pre- to post-sticking."
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": 19.0,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "saeterbakken-2021"
+   },
+   "rank": 8
+  },
+  {
+   "muscle": "posterior deltoid",
+   "target": "delt_rear",
+   "role": "stabilizer",
+   "action": "shoulder horizontal abduction (stabiliser)",
+   "how": "Barely active.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "minimal",
+    "value": 9.9,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "saeterbakken-2021"
+   },
+   "rank": 9
+  },
+  {
+   "muscle": "rotator cuff (supraspinatus, subscapularis)",
+   "target": "rotator_cuff",
+   "role": "stabilizer",
+   "action": "humeral head centring",
+   "how": "Model-estimated cuff activity was lower with retracted scapulae and narrower grips.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null,
+    "note": "OpenSim model estimate, not EMG (Noteboom 2024)."
+   },
+   "rank": null
+  },
+  {
+   "muscle": "serratus anterior",
+   "target": "serratus",
+   "role": "stabilizer",
+   "action": "scapular protraction / stabilisation",
+   "how": "Not measured in the bench press studies found; with retracted scapulae it is expected to be low until lockout.",
+   "by_phase": {
+    "bottom": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "mid": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "top": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": null,
+    "value": null,
+    "unit": null,
+    "evidence": "none",
+    "source": null
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": {
+  "where": "~5-20 cm above the chest; minimum bar velocity at ~16-19 cm in the last rep of 1RM-10RM sets [larsen-2022]",
+  "why": "The moment arm of the bar about the shoulder shrinks throughout the ascent and the elbow moment arm is smallest in the sticking region, yet prime-mover EMG stays maximal [elliott-1989]. A sticking region also appears in pure concentric lifts, so it reflects a poor mechanical force position rather than loss of stretch potentiation or neural drive [van-den-tillaar-2013].",
+  "source": "van-den-tillaar-2013"
+ },
+ "takeaways": [
+  "In trained men at 6RM the sternal pec (98% MVIC), front delt (96%) and clavicular pec (89%) were all near maximal; triceps long head 69%, side delt 31%, lats 23%, biceps 19%, rear delt 10% [saeterbakken-2021].",
+  "Prime movers reach maximal activation at the start of the ascent and hold it to lockout in heavy lifts [elliott-1989].",
+  "The triceps (medial head) ramps up after the sticking region while biceps co-activation fades [larsen-2022].",
+  "Grip width barely changes pec activity; a wide grip lowers triceps and raises biceps, a narrow grip slightly lowers front-delt EMG [saeterbakken-2021].",
+  "The flat bench works both pec heads well; 30-45 deg inclines raise clavicular-pec EMG mid-press while lowering the sternal pec [lauver-2016].",
+  "A review of 14 studies concluded that pec and triceps EMG exceed front-delt EMG [stastny-2017], which disagrees with the 6RM data above: normalisation and load explain much of the spread.",
+  "Retracting the scapulae lowered model-estimated rotator-cuff demand [noteboom-2024]."
+ ],
+ "variations": [
+  {
+   "change": "grip width (narrow vs medium vs wide)",
+   "effect": "Wide: triceps lower, biceps higher; narrow: lower 6RM and slightly lower front delt; pecs unchanged",
+   "source": "saeterbakken-2021"
+  },
+  {
+   "change": "incline 30-45 deg",
+   "effect": "Clavicular pec higher in the 26-50% bin (~122-124 vs 98% MVIC); sternal pec lower at 45 deg (71.9 vs 100.1%)",
+   "source": "lauver-2016"
+  },
+  {
+   "change": "incline 60 deg",
+   "effect": "Front delt highest; pec activity reduced",
+   "source": "rodriguez-ridao-2020"
+  },
+  {
+   "change": "decline -15 deg",
+   "effect": "Sternal pec similar to flat, front delt lowest",
+   "source": "coratella-2020"
+  },
+  {
+   "change": "chest-press machine",
+   "effect": "Less clavicular pec, triceps and side delt than free-weight bench",
+   "source": "coratella-2020"
+  },
+  {
+   "change": "dumbbells vs barbell vs Smith",
+   "effect": "Pec and front delt similar; triceps lower and biceps higher with dumbbells; dumbbell 1RM ~17% lower than barbell",
+   "source": "saeterbakken-2011"
+  },
+  {
+   "change": "upper-half or lower-half partial reps (10RM loads)",
+   "effect": "Upper-half partials gave the highest triceps EMG; both partials raised pec and front-delt mean EMG vs full ROM (heavier loads)",
+   "source": "fischer-2025"
+  },
+  {
+   "change": "scapular retraction and narrower grip",
+   "effect": "Lower glenohumeral shear and rotator-cuff demand in a musculoskeletal model",
+   "source": "noteboom-2024"
+  }
+ ],
+ "studies": [
+  "saeterbakken-2021",
+  "elliott-1989",
+  "van-den-tillaar-2013",
+  "larsen-2022",
+  "lauver-2016",
+  "fischer-2025",
+  "stastny-2017",
+  "rodriguez-ridao-2020",
+  "trebs-2010",
+  "coratella-2020",
+  "saeterbakken-2011",
+  "schutz-2022",
+  "mausehund-2023",
+  "noteboom-2024",
+  "campos-2020"
+ ],
+ "confidence": "high",
+ "gaps": "No study gives %MVIC at fixed bar heights for every muscle; phase data are patterns (increase/decrease) with numbers in figures only. No musculoskeletal force-sharing study between pec, delt and triceps was found, so no share percentages are given (the app's 35-45% pec share is unsupported). Serratus anterior was not measured. The app's current curve shows pec EMG falling to ~40 at lockout; heavy-lift data (Elliott 1989) show sustained maximal activation instead."
+}

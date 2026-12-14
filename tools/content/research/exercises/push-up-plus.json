@@ -1,0 +1,150 @@
+{
+ "exercise_id": "push-up-plus",
+ "name": "Knee Push-Up Plus",
+ "in_library": true,
+ "variant_notes": "Push-up from the knees with extra scapular protraction (\"plus\") at the top. Castelein 2016: 26 adults, floor and wall versions.",
+ "rom": [
+  {
+   "joint": "scapula",
+   "motion": "protraction",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "push",
+   "label": "Push-up",
+   "range": "elbows bend and straighten",
+   "description": "Pec and triceps press."
+  },
+  {
+   "id": "plus",
+   "label": "Plus",
+   "range": "elbows straight, scapulae pushed apart",
+   "description": "Serratus and pec minor protract the scapulae."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "serratus anterior",
+   "target": "serratus",
+   "role": "primary",
+   "action": "scapular protraction",
+   "how": "Higher on the floor than against a wall; lower than the serratus punch.",
+   "by_phase": {
+    "push": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "plus": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "castelein-2016",
+    "note": "15-43% MVIC range across exercises."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "pectoralis minor",
+   "target": "pec_minor",
+   "role": "secondary",
+   "action": "scapular protraction",
+   "how": "About as active as the serratus in this exercise.",
+   "by_phase": {
+    "push": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "plus": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "castelein-2016"
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "pectoralis major / triceps",
+   "target": "pec_mid",
+   "role": "secondary",
+   "action": "pressing",
+   "how": "Press the body up; not measured.",
+   "by_phase": {
+    "push": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "plus": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 3
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "The knee push-up plus activated serratus and pectoralis minor to a similar degree; the serratus punch was more selective for serratus [castelein-2016].",
+  "The floor version produced more serratus activity than the wall version [castelein-2016]."
+ ],
+ "variations": [
+  {
+   "change": "wall push-up plus",
+   "effect": "Lower serratus and pec minor",
+   "source": "castelein-2016"
+  },
+  {
+   "change": "serratus punch",
+   "effect": "Higher serratus with relatively less pec minor",
+   "source": "castelein-2016"
+  }
+ ],
+ "studies": [
+  "castelein-2016",
+  "mendez-rebolledo-2024"
+ ],
+ "confidence": "moderate",
+ "gaps": "Per-exercise values are in closed full texts."
+}
