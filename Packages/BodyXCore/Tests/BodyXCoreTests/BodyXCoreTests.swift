@@ -187,7 +187,8 @@ final class ContentTests: XCTestCase {
         XCTAssertEqual(lib.cutawayTarget(for: try s("Extensor indicis muscle", "forearms")), "forearm_extensors")
         XCTAssertEqual(lib.cutawayTarget(for: try s("Pronator quadratus muscle", "forearms")), "forearm_flexors")
         XCTAssertEqual(lib.cutawayTarget(for: try s("Multifidus lumborum muscle", "lower_back")), "erectors")
-        XCTAssertNil(lib.cutawayTarget(for: try s("Lumbrical muscles of hand", "hands")))
+        XCTAssertEqual(lib.cutawayTarget(for: try s("Lumbrical muscles of hand", "hands")), "hand_intrinsics")
+        XCTAssertNil(lib.cutawayTarget(for: try s("Masseter muscle", "jaw")))
         XCTAssertNil(lib.cutawayTarget(for: try s("Femur", "bone", "bone")))
     }
 }

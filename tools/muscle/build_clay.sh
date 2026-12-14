@@ -8,9 +8,9 @@
 #   4. copy surface.bxm + surface_labels.{json,bin} to Assets/Clay/
 #   5. with a studio model (GLB/OBJ, e.g. from 3D AI Studio): ai_surface.py carries the muscle labels onto it
 #      (check the model's licence before shipping it); studio_muscles.py then relabels the lower body, then the trunk
-#      and neck, from the atlas's real muscles and writes the deep ones as x-ray meshes (each pass starts from the
-#      last one's output and keeps its deep meshes); clay_pack.py builds the app pack; all of it is installed to
-#      Assets/ClayStudio/ and docs/anatomy/{lower-body,trunk}.md are regenerated
+#      and neck, then the shoulders, arms and hands, from the atlas's real muscles and writes the deep ones as x-ray
+#      meshes (each pass starts from the last one's output and keeps its deep meshes); clay_pack.py builds the app
+#      pack; all of it is installed to Assets/ClayStudio/ and docs/anatomy/{lower-body,trunk,arms}.md are regenerated
 # Usage: tools/muscle/build_clay.sh <python-with-bpy> [workdir] [studio-model.glb]
 #        (about 12 minutes and 10 GB RAM, plus about 8 minutes for a studio model)
 set -euo pipefail
@@ -35,11 +35,14 @@ if [ -n "${3:-}" ]; then
     "$WORK/studio_lower" --region lower --deep
   "$PY" "$HERE/studio_muscles.py" -- "$REPO/Assets/Anatomy" "$WORK/posed" "$WORK/studio/registered" "$WORK/studio_lower" \
     "$WORK/studio_trunk" --region trunk --deep
-  "$PY" "$HERE/clay_pack.py" -- "$WORK/studio_trunk" "$REPO/Assets/Anatomy/catalog.json" "$WORK/studio_trunk"
+  "$PY" "$HERE/studio_muscles.py" -- "$REPO/Assets/Anatomy" "$WORK/posed" "$WORK/studio/registered" "$WORK/studio_trunk" \
+    "$WORK/studio_arms" --region arms --deep
+  "$PY" "$HERE/clay_pack.py" -- "$WORK/studio_arms" "$REPO/Assets/Anatomy/catalog.json" "$WORK/studio_arms"
   mkdir -p "$REPO/Assets/ClayStudio"
-  (cd "$WORK/studio_trunk" && cp surface.bxm surface_labels.json surface_labels.bin deep.bxm deep.json studio_muscles.json \
+  (cd "$WORK/studio_arms" && cp surface.bxm surface_labels.json surface_labels.bin deep.bxm deep.json studio_muscles.json \
     body_clay.bxm catalog_clay.json "$REPO/Assets/ClayStudio/")
   python3 "$HERE/anatomy_doc.py" lower_body "$REPO/docs/anatomy/lower-body.md"
   python3 "$HERE/anatomy_doc.py" trunk "$REPO/docs/anatomy/trunk.md"
+  python3 "$HERE/anatomy_doc.py" arms "$REPO/docs/anatomy/arms.md"
   echo "installed $REPO/Assets/ClayStudio"
 fi

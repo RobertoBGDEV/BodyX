@@ -45,7 +45,12 @@ public struct SearchIndex: Sendable {
         "breath": ["breathing", "diaphragm"], "breathe": ["breathing", "diaphragm"], "lungs": ["breathing", "diaphragm"],
         "respiratory": ["breathing", "diaphragm"], "imt": ["inspiratory"], "ribs": ["intercostal", "serratus"],
         "swallow": ["hyoid", "throat"], "swallowing": ["hyoid", "throat"], "throat": ["hyoid"],
-        "spine": ["erector", "multifidus", "spine"], "posture": ["neck", "spine", "rhomboid"]
+        "spine": ["erector", "multifidus", "spine"], "posture": ["neck", "spine", "rhomboid"],
+        "grip": ["grip", "forearms", "flexors"], "wrist": ["forearms", "flexors", "extensors"],
+        "hand": ["hands", "hand"], "fingers": ["hand", "finger", "interossei"], "finger": ["finger", "hand"],
+        "thumb": ["thumb", "pinch"], "pinch": ["pinch", "thumb"], "pronation": ["pronation", "rotators"],
+        "supination": ["supination", "rotators"], "pronator": ["pronator", "rotators"], "supinator": ["supinator", "rotators"],
+        "cuff": ["rotator", "cuff"]
     ]
 
     public init(catalog: AnatomyCatalog?, library: ContentLibrary?) {

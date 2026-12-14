@@ -2,7 +2,7 @@
 Training-target regions: the gym-level grouping shared by the studio renderer (ID maps), the skin
 cutaway patches and the apps. A training target (Content/content.json) lists anatomical base names;
 muscles not listed fall back to the closest target of their group. Indices are 1-based in target
-order, 0 = not tappable (bone, hands, head, breathing muscles).
+order, 0 = not tappable (bone, head, jaw, eyes).
 """
 import re
 import numpy as np
@@ -14,7 +14,7 @@ GROUP_FALLBACK = {
     'glutes': 'glute_med', 'quads': 'vasti', 'hamstrings': 'hamstrings', 'adductors': 'adductors',
     'calves': 'deep_calf', 'shins': 'tibialis_anterior', 'neck': 'neck_flexors', 'deep_hip': 'deep_rotators',
     'hip_flexors': 'hip_flexors', 'deep_core': 'transversus', 'feet': 'foot_intrinsics', 'pelvic_floor': 'pelvic_floor',
-    'breathing': 'diaphragm',
+    'breathing': 'diaphragm', 'hands': 'hand_intrinsics',
 }
 
 # The atlas's oblique meshes include the aponeurosis over the front of the abdomen; on the surface

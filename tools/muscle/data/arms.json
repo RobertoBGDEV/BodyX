@@ -1,0 +1,528 @@
+{
+ "title": "Arm, shoulder and hand muscle reference",
+ "source": "Standard anatomy (origin, insertion, action, innervation as in the major anatomy texts); base names follow the Z-Anatomy / BodyParts3D atlas in Assets/Anatomy (CC BY-SA 4.0). The shoulder-girdle muscles that move the scapula (trapezius, rhomboids, serratus, pectoralis, latissimus, teres major, levator scapulae) are in the trunk reference.",
+ "regions": [
+  [
+   "shoulder",
+   "Shoulder: deltoid and rotator cuff"
+  ],
+  [
+   "upper_arm",
+   "Upper arm"
+  ],
+  [
+   "forearm_front",
+   "Forearm, front: flexors and pronators"
+  ],
+  [
+   "forearm_back",
+   "Forearm, back: extensors and supinator"
+  ],
+  [
+   "hand",
+   "Hand"
+  ]
+ ],
+ "muscles": [
+  {
+   "base": "Clavicular part of deltoid muscle",
+   "name": "Clavicular part of deltoid muscle",
+   "region": "shoulder",
+   "origin": "Front of the lateral third of the clavicle",
+   "insertion": "Deltoid tuberosity on the side of the humerus shaft",
+   "action": "Flexes and turns in the shoulder; helps raise the arm forward and across the body. The front delt of pressing and front raises",
+   "nerve": "Axillary nerve (C5–C6)",
+   "surface": "The front of the shoulder cap, from the collarbone down toward the biceps"
+  },
+  {
+   "base": "Acromial part of deltoid muscle",
+   "name": "Acromial part of deltoid muscle",
+   "region": "shoulder",
+   "origin": "Lateral border of the acromion",
+   "insertion": "Deltoid tuberosity of the humerus",
+   "action": "Abducts the arm (raises it to the side) once the supraspinatus has started the movement. The side delt of lateral raises",
+   "nerve": "Axillary nerve (C5–C6)",
+   "surface": "The round side of the shoulder cap"
+  },
+  {
+   "base": "Scapular spinal part of deltoid muscle",
+   "name": "Scapular spinal part of deltoid muscle",
+   "region": "shoulder",
+   "origin": "Lower lip of the spine of the scapula",
+   "insertion": "Deltoid tuberosity of the humerus",
+   "action": "Extends and turns out the shoulder; draws the arm back in the horizontal plane. The rear delt of reverse flyes and face pulls",
+   "nerve": "Axillary nerve (C5–C6)",
+   "surface": "The back of the shoulder cap, below the shoulder-blade spine"
+  },
+  {
+   "base": "Supraspinatus muscle",
+   "name": "Supraspinatus muscle",
+   "region": "shoulder",
+   "origin": "Supraspinous fossa of the scapula",
+   "insertion": "Upper facet of the greater tubercle of the humerus",
+   "action": "Starts abduction of the arm and holds the humeral head in its socket (rotator cuff)",
+   "nerve": "Suprascapular nerve (C5–C6)",
+   "surface": "Deep: under the trapezius above the shoulder-blade spine; drawn in the x-ray view"
+  },
+  {
+   "base": "Infraspinatus muscle",
+   "name": "Infraspinatus muscle",
+   "region": "shoulder",
+   "origin": "Infraspinous fossa of the scapula",
+   "insertion": "Middle facet of the greater tubercle of the humerus",
+   "action": "Turns the arm out (external rotation) and steadies the humeral head (rotator cuff)",
+   "nerve": "Suprascapular nerve (C5–C6)",
+   "surface": "The flat of the shoulder blade below its spine, between the trapezius, the rear delt and the teres muscles"
+  },
+  {
+   "base": "Teres minor muscle",
+   "name": "Teres minor muscle",
+   "region": "shoulder",
+   "origin": "Upper two-thirds of the lateral border of the scapula",
+   "insertion": "Lower facet of the greater tubercle of the humerus",
+   "action": "Turns the arm out with the infraspinatus and steadies the humeral head (rotator cuff)",
+   "nerve": "Axillary nerve (C5–C6)",
+   "surface": "A small strip along the outer border of the shoulder blade, under the rear delt"
+  },
+  {
+   "base": "Subscapularis muscle",
+   "name": "Subscapularis muscle",
+   "region": "shoulder",
+   "origin": "Subscapular fossa on the front (rib side) of the scapula",
+   "insertion": "Lesser tubercle of the humerus",
+   "action": "Turns the arm in (internal rotation) and steadies the humeral head from the front (rotator cuff)",
+   "nerve": "Upper and lower subscapular nerves (C5–C7)",
+   "surface": "Deep: between the shoulder blade and the ribs; drawn in the x-ray view"
+  },
+  {
+   "base": "Long head of biceps brachii",
+   "name": "Long head of biceps brachii",
+   "region": "upper_arm",
+   "origin": "Supraglenoid tubercle of the scapula, its tendon running through the shoulder joint",
+   "insertion": "Radial tuberosity and, through the bicipital aponeurosis, the forearm fascia",
+   "action": "Bends the elbow and turns the palm up (supination); helps flex the shoulder",
+   "nerve": "Musculocutaneous nerve (C5–C6)",
+   "surface": "The outer half of the front of the upper arm"
+  },
+  {
+   "base": "Short head of biceps brachii",
+   "name": "Short head of biceps brachii",
+   "region": "upper_arm",
+   "origin": "Tip of the coracoid process of the scapula",
+   "insertion": "Radial tuberosity, with the long head",
+   "action": "Bends the elbow and supinates the forearm; helps draw the arm forward and in",
+   "nerve": "Musculocutaneous nerve (C5–C6)",
+   "surface": "The inner half of the front of the upper arm"
+  },
+  {
+   "base": "Coracobrachialis muscle",
+   "name": "Coracobrachialis muscle",
+   "region": "upper_arm",
+   "origin": "Tip of the coracoid process of the scapula",
+   "insertion": "Middle of the inner side of the humerus shaft",
+   "action": "Flexes and adducts the arm at the shoulder",
+   "nerve": "Musculocutaneous nerve (C5–C7)",
+   "surface": "Deep: high on the inner arm under the short head of the biceps; drawn in the x-ray view"
+  },
+  {
+   "base": "Brachialis muscle",
+   "name": "Brachialis muscle",
+   "region": "upper_arm",
+   "origin": "Lower half of the front of the humerus",
+   "insertion": "Coronoid process and tuberosity of the ulna",
+   "action": "The main elbow flexor in every forearm position; it does not turn the forearm",
+   "nerve": "Musculocutaneous nerve (C5–C6), with a small branch from the radial nerve",
+   "surface": "Either side of the lower biceps, most on the outer side above the elbow"
+  },
+  {
+   "base": "Long head of triceps brachii",
+   "name": "Long head of triceps brachii",
+   "region": "upper_arm",
+   "origin": "Infraglenoid tubercle of the scapula",
+   "insertion": "Olecranon of the ulna, through the common triceps tendon",
+   "action": "Straightens the elbow; also extends and adducts the shoulder, so overhead work stretches it",
+   "nerve": "Radial nerve (C6–C8)",
+   "surface": "The inner back of the upper arm, from the armpit down"
+  },
+  {
+   "base": "Lateral head of triceps brachii",
+   "name": "Lateral head of triceps brachii",
+   "region": "upper_arm",
+   "origin": "Back of the humerus above the radial groove",
+   "insertion": "Olecranon of the ulna, through the common tendon",
+   "action": "Straightens the elbow; the strongest head against heavy loads",
+   "nerve": "Radial nerve (C6–C8)",
+   "surface": "The outer back of the upper arm, the horseshoe's outer arm"
+  },
+  {
+   "base": "Medial head of triceps brachii",
+   "name": "Medial head of triceps brachii",
+   "region": "upper_arm",
+   "origin": "Back of the humerus below the radial groove",
+   "insertion": "Olecranon of the ulna and the elbow joint capsule",
+   "action": "Straightens the elbow; works in every elbow extension, even light ones",
+   "nerve": "Radial nerve (C6–C8)",
+   "surface": "Mostly covered; shows on both sides just above the elbow"
+  },
+  {
+   "base": "Anconeus muscle",
+   "name": "Anconeus muscle",
+   "region": "upper_arm",
+   "origin": "Back of the lateral epicondyle of the humerus",
+   "insertion": "Side of the olecranon and the upper back of the ulna",
+   "action": "Helps straighten the elbow and steadies the ulna as the forearm turns",
+   "nerve": "Radial nerve (C7–C8)",
+   "surface": "A small triangle at the outer back of the elbow"
+  },
+  {
+   "base": "Superficial head of pronator teres",
+   "name": "Superficial head of pronator teres",
+   "region": "forearm_front",
+   "origin": "Medial epicondyle of the humerus (common flexor origin)",
+   "insertion": "Middle of the lateral side of the radius (pronator tuberosity)",
+   "action": "Turns the palm down (pronation), most against resistance or at speed; helps bend the elbow",
+   "nerve": "Median nerve (C6–C7)",
+   "surface": "The oblique ridge below the inner elbow crease"
+  },
+  {
+   "base": "Deep head of pronator teres",
+   "name": "Deep head of pronator teres",
+   "region": "forearm_front",
+   "origin": "Coronoid process of the ulna",
+   "insertion": "Pronator tuberosity of the radius, with the superficial head",
+   "action": "Pronates the forearm with the superficial head",
+   "nerve": "Median nerve (C6–C7)",
+   "surface": "Deep: under the superficial head; drawn in the x-ray view"
+  },
+  {
+   "base": "Flexor carpi radialis",
+   "name": "Flexor carpi radialis",
+   "region": "forearm_front",
+   "origin": "Medial epicondyle of the humerus (common flexor origin)",
+   "insertion": "Bases of the 2nd and 3rd metacarpals",
+   "action": "Flexes the wrist and bends it toward the thumb side",
+   "nerve": "Median nerve (C6–C7)",
+   "surface": "The middle of the front of the forearm; its tendon is the one beside the radial pulse"
+  },
+  {
+   "base": "Palmaris longus muscle",
+   "name": "Palmaris longus muscle",
+   "region": "forearm_front",
+   "origin": "Medial epicondyle of the humerus (common flexor origin)",
+   "insertion": "Flexor retinaculum and the palmar aponeurosis",
+   "action": "Flexes the wrist and tenses the palm; absent in about one person in seven",
+   "nerve": "Median nerve (C7–C8)",
+   "surface": "A narrow belly in the upper front of the forearm; its tendon stands out at the wrist when the thumb meets the little finger"
+  },
+  {
+   "base": "Humeral head of flexor carpi ulnaris",
+   "name": "Humeral head of flexor carpi ulnaris",
+   "region": "forearm_front",
+   "origin": "Medial epicondyle of the humerus (common flexor origin)",
+   "insertion": "Pisiform, hook of the hamate and the base of the 5th metacarpal",
+   "action": "Flexes the wrist and bends it toward the little-finger side",
+   "nerve": "Ulnar nerve (C7–T1)",
+   "surface": "The inner border of the forearm"
+  },
+  {
+   "base": "Ulnar head of flexor carpi ulnaris",
+   "name": "Ulnar head of flexor carpi ulnaris",
+   "region": "forearm_front",
+   "origin": "Medial border of the olecranon and the upper back border of the ulna",
+   "insertion": "Pisiform, with the humeral head",
+   "action": "Flexes and ulnar-deviates the wrist with the humeral head",
+   "nerve": "Ulnar nerve (C7–T1)",
+   "surface": "The inner back border of the forearm along the ulna"
+  },
+  {
+   "base": "Humero-ulnar head of flexor digitorum superficialis",
+   "name": "Humero-ulnar head of flexor digitorum superficialis",
+   "region": "forearm_front",
+   "origin": "Medial epicondyle of the humerus and the coronoid process of the ulna",
+   "insertion": "Sides of the middle phalanges of the four fingers",
+   "action": "Bends the fingers at their middle joints, and the wrist; the grip of carrying and holding",
+   "nerve": "Median nerve (C8–T1)",
+   "surface": "Under the superficial flexors, showing between them toward the inner forearm"
+  },
+  {
+   "base": "Radial head of flexor digitorum superficialis",
+   "name": "Radial head of flexor digitorum superficialis",
+   "region": "forearm_front",
+   "origin": "Upper front border of the radius",
+   "insertion": "Middle phalanges of the fingers, with the humero-ulnar head",
+   "action": "Bends the fingers at their middle joints",
+   "nerve": "Median nerve (C8–T1)",
+   "surface": "The lower front of the forearm between the radial flexor and the brachioradialis tendons"
+  },
+  {
+   "base": "Flexor digitorum profundus",
+   "name": "Flexor digitorum profundus",
+   "region": "forearm_front",
+   "origin": "Upper three-quarters of the front and inner side of the ulna and the interosseous membrane",
+   "insertion": "Bases of the distal phalanges of the four fingers",
+   "action": "Bends the fingertips: the deepest grip muscle, working in every hard grip",
+   "nerve": "Ulnar nerve (ring and little fingers) and anterior interosseous branch of the median nerve (index and middle) (C8–T1)",
+   "surface": "Deep: under the superficial flexors; drawn in the x-ray view"
+  },
+  {
+   "base": "Flexor pollicis longus",
+   "name": "Flexor pollicis longus",
+   "region": "forearm_front",
+   "origin": "Front of the radius and the interosseous membrane",
+   "insertion": "Base of the distal phalanx of the thumb",
+   "action": "Bends the tip of the thumb: the thumb's share of pinch and grip",
+   "nerve": "Anterior interosseous branch of the median nerve (C7–C8)",
+   "surface": "Deep: under the flexors on the thumb side; drawn in the x-ray view"
+  },
+  {
+   "base": "Pronator quadratus",
+   "name": "Pronator quadratus",
+   "region": "forearm_front",
+   "origin": "Lower quarter of the front of the ulna",
+   "insertion": "Lower quarter of the front of the radius",
+   "action": "The prime pronator, active in every pronation; its deep head also binds the radius and ulna together",
+   "nerve": "Anterior interosseous branch of the median nerve (C7–C8)",
+   "surface": "Deep: across the lower forearm under the flexor tendons; drawn in the x-ray view"
+  },
+  {
+   "base": "Brachioradialis muscle",
+   "name": "Brachioradialis muscle",
+   "region": "forearm_back",
+   "origin": "Upper two-thirds of the lateral supracondylar ridge of the humerus",
+   "insertion": "Styloid process of the radius",
+   "action": "Bends the elbow, strongest with the thumb up (hammer grip); turns the forearm back toward neutral from either side",
+   "nerve": "Radial nerve (C5–C6)",
+   "surface": "The thick ridge on the thumb side of the forearm, rising above the elbow"
+  },
+  {
+   "base": "Extensor carpi radialis longus",
+   "name": "Extensor carpi radialis longus",
+   "region": "forearm_back",
+   "origin": "Lower third of the lateral supracondylar ridge of the humerus",
+   "insertion": "Base of the 2nd metacarpal",
+   "action": "Extends the wrist and bends it toward the thumb; steadies the wrist in gripping",
+   "nerve": "Radial nerve (C6–C7)",
+   "surface": "Beside the brachioradialis on the thumb side, below the elbow"
+  },
+  {
+   "base": "Extensor carpi radialis brevis",
+   "name": "Extensor carpi radialis brevis",
+   "region": "forearm_back",
+   "origin": "Lateral epicondyle of the humerus (common extensor origin)",
+   "insertion": "Base of the 3rd metacarpal",
+   "action": "Extends the wrist and holds it up in every strong grip (the tendon of tennis elbow)",
+   "nerve": "Deep branch of the radial nerve (C7–C8)",
+   "surface": "Next to the long radial extensor on the back of the forearm"
+  },
+  {
+   "base": "Extensor digitorum",
+   "name": "Extensor digitorum",
+   "region": "forearm_back",
+   "origin": "Lateral epicondyle of the humerus (common extensor origin)",
+   "insertion": "Extensor expansions of the four fingers",
+   "action": "Straightens the fingers and helps extend the wrist",
+   "nerve": "Posterior interosseous nerve (C7–C8)",
+   "surface": "The middle of the back of the forearm; its tendons fan over the back of the hand"
+  },
+  {
+   "base": "Extensor digiti minimi",
+   "name": "Extensor digiti minimi",
+   "region": "forearm_back",
+   "origin": "Lateral epicondyle of the humerus (common extensor origin)",
+   "insertion": "Extensor expansion of the little finger",
+   "action": "Straightens the little finger",
+   "nerve": "Posterior interosseous nerve (C7–C8)",
+   "surface": "A narrow strip between the finger extensor and the ulnar extensor"
+  },
+  {
+   "base": "Humeral head of extensor carpi ulnaris",
+   "name": "Humeral head of extensor carpi ulnaris",
+   "region": "forearm_back",
+   "origin": "Lateral epicondyle of the humerus (common extensor origin)",
+   "insertion": "Base of the 5th metacarpal",
+   "action": "Extends the wrist and bends it toward the little-finger side",
+   "nerve": "Posterior interosseous nerve (C7–C8)",
+   "surface": "The back of the forearm along the ulna"
+  },
+  {
+   "base": "Ulnar head of extensor carpi ulnaris",
+   "name": "Ulnar head of extensor carpi ulnaris",
+   "region": "forearm_back",
+   "origin": "Posterior border of the ulna",
+   "insertion": "Base of the 5th metacarpal, with the humeral head",
+   "action": "Extends and ulnar-deviates the wrist",
+   "nerve": "Posterior interosseous nerve (C7–C8)",
+   "surface": "Deep: under the humeral head; drawn in the x-ray view"
+  },
+  {
+   "base": "Supinator",
+   "name": "Supinator",
+   "region": "forearm_back",
+   "origin": "Lateral epicondyle of the humerus, the radial collateral and annular ligaments and the supinator crest of the ulna",
+   "insertion": "Lateral, back and front of the upper third of the radius",
+   "action": "Turns the palm up (supination); works alone in slow supination, with the biceps against resistance",
+   "nerve": "Posterior interosseous nerve (C5–C6)",
+   "surface": "Deep: wrapped round the top of the radius under the extensors; drawn in the x-ray view"
+  },
+  {
+   "base": "Abductor pollicis longus",
+   "name": "Abductor pollicis longus",
+   "region": "forearm_back",
+   "origin": "Back of the ulna and radius and the interosseous membrane",
+   "insertion": "Base of the 1st metacarpal",
+   "action": "Moves the thumb out from the palm and helps bend the wrist toward the thumb",
+   "nerve": "Posterior interosseous nerve (C7–C8)",
+   "surface": "Crosses the lower thumb side of the forearm obliquely, over the radial wrist extensors"
+  },
+  {
+   "base": "Extensor pollicis brevis",
+   "name": "Extensor pollicis brevis",
+   "region": "forearm_back",
+   "origin": "Back of the radius and the interosseous membrane",
+   "insertion": "Base of the proximal phalanx of the thumb",
+   "action": "Straightens the thumb at its knuckle",
+   "nerve": "Posterior interosseous nerve (C7–C8)",
+   "surface": "Beside the long abductor where it crosses the lower forearm"
+  },
+  {
+   "base": "Extensor pollicis longus",
+   "name": "Extensor pollicis longus",
+   "region": "forearm_back",
+   "origin": "Back of the middle third of the ulna and the interosseous membrane",
+   "insertion": "Base of the distal phalanx of the thumb",
+   "action": "Straightens the thumb tip and draws the thumb back",
+   "nerve": "Posterior interosseous nerve (C7–C8)",
+   "surface": "The lower back of the forearm by the wrist; its tendon edges the snuffbox"
+  },
+  {
+   "base": "Extensor indicis",
+   "name": "Extensor indicis",
+   "region": "forearm_back",
+   "origin": "Back of the ulna and the interosseous membrane, low in the forearm",
+   "insertion": "Extensor expansion of the index finger",
+   "action": "Straightens the index finger on its own (pointing)",
+   "nerve": "Posterior interosseous nerve (C7–C8)",
+   "surface": "Deep: under the finger extensor above the wrist; drawn in the x-ray view"
+  },
+  {
+   "base": "Abductor pollicis brevis",
+   "name": "Abductor pollicis brevis",
+   "region": "hand",
+   "origin": "Flexor retinaculum, scaphoid and trapezium",
+   "insertion": "Base of the proximal phalanx of the thumb (radial side)",
+   "action": "Moves the thumb away from the palm (palmar abduction), the start of every grasp",
+   "nerve": "Recurrent branch of the median nerve (C8–T1)",
+   "surface": "The outer part of the ball of the thumb"
+  },
+  {
+   "base": "Superficial head of flexor pollicis brevis",
+   "name": "Superficial head of flexor pollicis brevis",
+   "region": "hand",
+   "origin": "Flexor retinaculum and trapezium",
+   "insertion": "Base of the proximal phalanx of the thumb",
+   "action": "Bends the thumb at its knuckle; helps opposition and pinch",
+   "nerve": "Recurrent branch of the median nerve (C8–T1)",
+   "surface": "The inner part of the ball of the thumb"
+  },
+  {
+   "base": "Deep head of flexor pollicis brevis",
+   "name": "Deep head of flexor pollicis brevis",
+   "region": "hand",
+   "origin": "Trapezoid and capitate",
+   "insertion": "Base of the proximal phalanx of the thumb",
+   "action": "Bends the thumb at its knuckle with the superficial head",
+   "nerve": "Deep branch of the ulnar nerve (C8–T1)",
+   "surface": "Deep: under the superficial head; drawn in the x-ray view"
+  },
+  {
+   "base": "Opponens pollicis muscle",
+   "name": "Opponens pollicis muscle",
+   "region": "hand",
+   "origin": "Flexor retinaculum and trapezium",
+   "insertion": "Whole radial border of the 1st metacarpal",
+   "action": "Turns and draws the thumb across the palm to meet the fingertips (opposition)",
+   "nerve": "Recurrent branch of the median nerve (C8–T1)",
+   "surface": "Deep: under the short abductor and flexor; drawn in the x-ray view"
+  },
+  {
+   "base": "Oblique head of adductor pollicis",
+   "name": "Oblique head of adductor pollicis",
+   "region": "hand",
+   "origin": "Capitate and the bases of the 2nd and 3rd metacarpals",
+   "insertion": "Base of the proximal phalanx of the thumb (ulnar side)",
+   "action": "Pulls the thumb toward the palm: the clamp of key pinch and plate pinch",
+   "nerve": "Deep branch of the ulnar nerve (C8–T1)",
+   "surface": "Deep: in the web of the thumb under the flexor tendons; drawn in the x-ray view"
+  },
+  {
+   "base": "Transverse head of adductor pollicis",
+   "name": "Transverse head of adductor pollicis",
+   "region": "hand",
+   "origin": "Front of the shaft of the 3rd metacarpal",
+   "insertion": "Base of the proximal phalanx of the thumb, with the oblique head",
+   "action": "Adducts the thumb with the oblique head",
+   "nerve": "Deep branch of the ulnar nerve (C8–T1)",
+   "surface": "Deep: across the palm in the thumb web; drawn in the x-ray view"
+  },
+  {
+   "base": "Abductor digiti minimi of hand",
+   "name": "Abductor digiti minimi of hand",
+   "region": "hand",
+   "origin": "Pisiform and the tendon of flexor carpi ulnaris",
+   "insertion": "Base of the proximal phalanx of the little finger (ulnar side)",
+   "action": "Spreads the little finger away from the others; helps grip round objects",
+   "nerve": "Deep branch of the ulnar nerve (C8–T1)",
+   "surface": "The outer edge of the heel of the hand on the little-finger side"
+  },
+  {
+   "base": "Flexor digiti minimi of hand",
+   "name": "Flexor digiti minimi of hand",
+   "region": "hand",
+   "origin": "Hook of the hamate and the flexor retinaculum",
+   "insertion": "Base of the proximal phalanx of the little finger",
+   "action": "Bends the little finger at its knuckle",
+   "nerve": "Deep branch of the ulnar nerve (C8–T1)",
+   "surface": "Deep: beside the abductor in the little-finger pad; drawn in the x-ray view"
+  },
+  {
+   "base": "Opponens digiti minimi muscle of hand",
+   "name": "Opponens digiti minimi muscle of hand",
+   "region": "hand",
+   "origin": "Hook of the hamate and the flexor retinaculum",
+   "insertion": "Ulnar border of the 5th metacarpal",
+   "action": "Cups the palm by drawing the 5th metacarpal forward and round",
+   "nerve": "Deep branch of the ulnar nerve (C8–T1)",
+   "surface": "Deep: under the little-finger pad; drawn in the x-ray view"
+  },
+  {
+   "base": "Lumbrical muscles of hand",
+   "name": "Lumbrical muscles of hand",
+   "region": "hand",
+   "origin": "Tendons of flexor digitorum profundus in the palm",
+   "insertion": "Radial sides of the extensor expansions of the four fingers",
+   "action": "Bend the knuckles while straightening the finger joints (the tabletop position); fine control of the fingers",
+   "nerve": "1st and 2nd: median nerve; 3rd and 4th: deep branch of the ulnar nerve (C8–T1)",
+   "surface": "Deep: in the palm between the flexor tendons; drawn in the x-ray view"
+  },
+  {
+   "base": "Dorsal interossei muscles of hand",
+   "name": "Dorsal interossei muscles of hand",
+   "region": "hand",
+   "origin": "Adjacent sides of the metacarpals (two heads each)",
+   "insertion": "Bases of the proximal phalanges and the extensor expansions of the index, middle and ring fingers",
+   "action": "Spread the fingers apart and help bend the knuckles; the first one steadies the index finger in pinch",
+   "nerve": "Deep branch of the ulnar nerve (C8–T1)",
+   "surface": "Between the metacarpals on the back of the hand; the first one fills the thumb web, drawn in the x-ray view"
+  },
+  {
+   "base": "Palmar interossei muscles",
+   "name": "Palmar interossei muscles",
+   "region": "hand",
+   "origin": "Palmar sides of the 2nd, 4th and 5th metacarpals",
+   "insertion": "Extensor expansions and proximal phalanges of the same fingers",
+   "action": "Draw the fingers together and help bend the knuckles",
+   "nerve": "Deep branch of the ulnar nerve (C8–T1)",
+   "surface": "Deep: between the metacarpals in the palm; drawn in the x-ray view"
+  }
+ ]
+}

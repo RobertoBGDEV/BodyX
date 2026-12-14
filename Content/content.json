@@ -192,7 +192,8 @@
     "Ulnar head of flexor carpi ulnaris",
     "Humero-ulnar head of flexor digitorum superficialis",
     "Radial head of flexor digitorum superficialis",
-    "Flexor digitorum profundus"
+    "Flexor digitorum profundus",
+    "Flexor pollicis longus"
    ],
    "note": null
   },
@@ -208,9 +209,9 @@
     "Extensor digiti minimi",
     "Humeral head of extensor carpi ulnaris",
     "Ulnar head of extensor carpi ulnaris",
-    "Supinator"
+    "Extensor indicis"
    ],
-   "note": null
+   "note": "They hold the wrist up in every hard grip, so gripping trains them too."
   },
   {
    "id": "triceps_long",
@@ -632,6 +633,61 @@
     "Serratus posterior inferior muscle"
    ],
    "note": "Breathing out at rest is passive. These muscles, with the abdominal wall, work when you breathe out hard."
+  },
+  {
+   "id": "forearm_rotators",
+   "name": "Forearm rotators",
+   "anatomical": "Pronator teres · pronator quadratus · supinator",
+   "group": "forearms",
+   "bases": [
+    "Superficial head of pronator teres",
+    "Deep head of pronator teres",
+    "Pronator quadratus",
+    "Supinator"
+   ],
+   "note": "The pronators turn the palm down, pronator quadratus in every turn and pronator teres against load; the supinator turns it up, with the biceps against resistance."
+  },
+  {
+   "id": "thumb_extensors",
+   "name": "Thumb extensors",
+   "anatomical": "Abductor pollicis longus · extensor pollicis brevis & longus",
+   "group": "forearms",
+   "bases": [
+    "Abductor pollicis longus",
+    "Extensor pollicis brevis",
+    "Extensor pollicis longus"
+   ],
+   "note": "They cross the lower forearm over the wrist extensors to open the thumb."
+  },
+  {
+   "id": "thenar",
+   "name": "Thumb pad",
+   "anatomical": "Thenar muscles · adductor pollicis",
+   "group": "hands",
+   "bases": [
+    "Abductor pollicis brevis",
+    "Superficial head of flexor pollicis brevis",
+    "Deep head of flexor pollicis brevis",
+    "Opponens pollicis muscle",
+    "Oblique head of adductor pollicis",
+    "Transverse head of adductor pollicis"
+   ],
+   "note": "The ball of the thumb and the thumb web: they oppose, flex and clamp the thumb in every pinch."
+  },
+  {
+   "id": "hand_intrinsics",
+   "name": "Hand muscles",
+   "anatomical": "Interossei · lumbricals · little-finger muscles",
+   "group": "hands",
+   "bases": [
+    "Dorsal interossei muscles of hand",
+    "Palmar interossei muscles",
+    "Lumbrical muscles of hand",
+    "Abductor digiti minimi of hand",
+    "Flexor digiti minimi of hand",
+    "Opponens digiti minimi muscle of hand"
+   ],
+   "note": "Spread and close the fingers, bend the knuckles with the fingers straight and cup the palm."
   }
  ],
  "exercises": [
@@ -2142,6 +2198,219 @@
    "summary": "Grip, traps and trunk stability in one.",
    "lab": null,
    "studies": []
+  },
+  {
+   "id": "dumbbell-pronation-supination",
+   "name": "Dumbbell Pronation & Supination",
+   "aliases": [
+    "pronation",
+    "supination",
+    "forearm rotation",
+    "hammer rotation",
+    "lever rotation"
+   ],
+   "equipment": [
+    "dumbbell",
+    "bench"
+   ],
+   "pattern": "forearm_rotation",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "forearm_rotators",
+     "role": "primary"
+    },
+    {
+     "target": "biceps",
+     "role": "secondary"
+    },
+    {
+     "target": "brachioradialis",
+     "role": "secondary"
+    },
+    {
+     "target": "forearm_flexors",
+     "role": "stabilizer"
+    },
+    {
+     "target": "forearm_extensors",
+     "role": "stabilizer"
+    }
+   ],
+   "cues": [
+    "Forearm on the bench, wrist past the edge",
+    "Hold one end of the dumbbell (or a hammer)",
+    "Turn the palm down, then up, slowly; the further the grip from the weight, the harder"
+   ],
+   "summary": "Loads the pronators one way and the supinator and biceps the other, the forearm muscles curls and presses leave out.",
+   "lab": null,
+   "studies": [
+    "gordon-2004",
+    "basmajian-travill-1961",
+    "travill-basmajian-1961"
+   ]
+  },
+  {
+   "id": "plate-pinch",
+   "name": "Plate Pinch Hold",
+   "aliases": [
+    "pinch grip",
+    "pinch",
+    "thumb",
+    "plate hold"
+   ],
+   "equipment": [
+    "plates"
+   ],
+   "pattern": "grip",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "thenar",
+     "role": "primary"
+    },
+    {
+     "target": "forearm_flexors",
+     "role": "primary"
+    },
+    {
+     "target": "hand_intrinsics",
+     "role": "secondary"
+    },
+    {
+     "target": "forearm_extensors",
+     "role": "stabilizer"
+    }
+   ],
+   "cues": [
+    "Two smooth plates together, smooth sides out",
+    "Fingers flat on one side, thumb on the other",
+    "Hold for time with the arm straight at your side"
+   ],
+   "summary": "Pinch grip: the thumb's adductor and long flexor share the clamp, the first dorsal interosseous holds the index finger.",
+   "lab": null,
+   "studies": [
+    "cooney-1985",
+    "date-2024"
+   ]
+  },
+  {
+   "id": "band-finger-extension",
+   "name": "Band Finger Extension",
+   "aliases": [
+    "finger extension",
+    "rubber band",
+    "hand opening"
+   ],
+   "equipment": [
+    "band"
+   ],
+   "pattern": "finger_extension",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "forearm_extensors",
+     "role": "primary"
+    },
+    {
+     "target": "thumb_extensors",
+     "role": "primary"
+    },
+    {
+     "target": "hand_intrinsics",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Rubber band round the fingertips and thumb",
+    "Open the hand wide, hold a second, close slowly"
+   ],
+   "summary": "Trains the finger and thumb extensors that every hard grip leans on, against the flexors' pull.",
+   "lab": null,
+   "studies": [
+    "cooney-1985",
+    "hagg-1997",
+    "van-elk-2004"
+   ]
+  },
+  {
+   "id": "band-finger-spread",
+   "name": "Finger Spread & Squeeze",
+   "aliases": [
+    "finger abduction",
+    "finger adduction",
+    "interossei",
+    "hand intrinsics"
+   ],
+   "equipment": [
+    "band"
+   ],
+   "pattern": "finger_abduction",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "hand_intrinsics",
+     "role": "primary"
+    },
+    {
+     "target": "thenar",
+     "role": "secondary"
+    }
+   ],
+   "cues": [
+    "Band round the straight fingers: spread them apart and hold",
+    "Then squeeze a folded towel between straight fingers"
+   ],
+   "summary": "Spreading works the dorsal interossei and the little-finger abductor; squeezing works the palmar interossei.",
+   "lab": null,
+   "studies": []
+  },
+  {
+   "id": "hand-gripper",
+   "name": "Hand Gripper Squeeze",
+   "aliases": [
+    "gripper",
+    "grip trainer",
+    "crush grip",
+    "grip"
+   ],
+   "equipment": [
+    "gripper"
+   ],
+   "pattern": "grip",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "muscles": [
+    {
+     "target": "forearm_flexors",
+     "role": "primary"
+    },
+    {
+     "target": "hand_intrinsics",
+     "role": "secondary"
+    },
+    {
+     "target": "thenar",
+     "role": "secondary"
+    },
+    {
+     "target": "forearm_extensors",
+     "role": "stabilizer"
+    }
+   ],
+   "cues": [
+    "Gripper deep in the palm",
+    "Close fully and pause; open slowly"
+   ],
+   "summary": "Crushing grip: the deep and superficial finger flexors close the hand while the wrist extensors hold it steady.",
+   "lab": null,
+   "studies": [
+    "hagg-1997"
+   ]
   },
   {
    "id": "cable-crunch",
@@ -5490,6 +5759,69 @@
   }
  ],
  "studies": [
+  {
+   "id": "gordon-2004",
+   "authors": "Gordon KD, Pardo RD, Johnson JA, King GJ, Miller TA",
+   "year": 2004,
+   "title": "Electromyographic activity and strength during maximum isometric pronation and supination efforts in healthy adults",
+   "journal": "Journal of Orthopaedic Research",
+   "design": "Fine-wire EMG + torque, 14 adults, 5 forearm positions",
+   "finding": "Pronator teres and both heads of pronator quadratus drove pronation; supinator and biceps drove supination. Supination was strongest from a pronated start, pronation from a supinated one."
+  },
+  {
+   "id": "basmajian-travill-1961",
+   "authors": "Basmajian JV, Travill A",
+   "year": 1961,
+   "title": "Electromyography of the pronator muscles in the forearm",
+   "journal": "The Anatomical Record",
+   "design": "Intramuscular EMG, healthy adults",
+   "finding": "Pronator quadratus works in every pronation; pronator teres joins when the turn is fast or resisted."
+  },
+  {
+   "id": "travill-basmajian-1961",
+   "authors": "Travill A, Basmajian JV",
+   "year": 1961,
+   "title": "Electromyography of the supinators of the forearm",
+   "journal": "The Anatomical Record",
+   "design": "Intramuscular EMG, healthy adults",
+   "finding": "The supinator turns the palm up alone in slow, unloaded supination; the biceps joins against resistance."
+  },
+  {
+   "id": "cooney-1985",
+   "authors": "Cooney WP, An KN, Daube JR, Askew LJ",
+   "year": 1985,
+   "title": "Electromyographic analysis of the thumb: a study of isometric forces in pinch and grasp",
+   "journal": "The Journal of Hand Surgery",
+   "design": "Integrated EMG of the thumb muscles, 8 subjects",
+   "finding": "Adductor pollicis and flexor pollicis longus shared pinch and grasp; abductor pollicis brevis and opponens led abduction; EPL and APL led extension; the first dorsal interosseous helped in pinch."
+  },
+  {
+   "id": "date-2024",
+   "authors": "Date S, Kurumadani H, Kurauchi K, Fukushima T, Goto N, Sunagawa T",
+   "year": 2024,
+   "title": "Effect of extension of the ulnar fingers on force control and muscle activity of the hand during a precision pinch",
+   "journal": "The Journal of Hand Surgery, European Volume",
+   "design": "Surface EMG of 9 hand muscles, 27 adults",
+   "finding": "With the ring and little fingers straight, flexor pollicis brevis, the first lumbrical and the finger extensors worked harder and pinch force came about 20% faster."
+  },
+  {
+   "id": "hagg-1997",
+   "authors": "Hägg GM, Milerad E",
+   "year": 1997,
+   "title": "Forearm extensor and flexor muscle exertion during simulated gripping work -- an electromyographic study",
+   "journal": "Clinical Biomechanics",
+   "design": "EMG fatigue during intermittent gripping, 9 women",
+   "finding": "The wrist and finger extensors fatigued during gripping at every work-rest regime, more than the flexors."
+  },
+  {
+   "id": "van-elk-2004",
+   "authors": "van Elk N, Faes M, Degens H, Kooloos JG, de Lint JA, Hopman MT",
+   "year": 2004,
+   "title": "The application of an external wrist extension force reduces electromyographic activity of wrist extensor muscles during gripping",
+   "journal": "Journal of Orthopaedic and Sports Physical Therapy",
+   "design": "Surface EMG, gripping at 10–30% MVC",
+   "finding": "Extensor carpi radialis brevis and extensor digitorum worked in every grip; supporting the wrist cut their activity."
+  },
   {
    "id": "saeterbakken-2013",
    "authors": "Saeterbakken AH, Fimland MS",

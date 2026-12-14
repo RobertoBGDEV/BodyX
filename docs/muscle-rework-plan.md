@@ -385,3 +385,50 @@ Known issues, next:
 - **Search** understands plain words for the new content: breathe, lungs, ribs, swallow, throat, spine and
   posture.
 - **Next**: the arms and shoulders (deltoid heads, rotator cuff, arm and forearm muscles, hands).
+
+### Arms, shoulders and hands: exact muscle regions, deep muscles and exercises (December 14)
+
+- **Every arm muscle researched**: 50 atlas muscles of the shoulder (deltoid parts, rotator cuff), upper arm,
+  forearm and hand (`tools/muscle/data/arms.json`, `docs/anatomy/arms.md`). The shoulder-girdle muscles
+  that move the scapula were already in the trunk pass.
+- **Skin regions** (`studio_muscles.py --region arms`, run after the trunk pass on its output). Rays from the
+  clay skin failed on the arm in two places, both found by probing the atlas round the limb:
+  - the clay's forearm back lies 1.3–1.9 cm from the bones, inside the atlas's extensors, so the whole back
+    of the forearm came out as abductor pollicis longus;
+  - the clay's inner upper arm is fused to its chest, so the studio's inner arm was labelled serratus and
+    latissimus.
+  The upper arm and the forearm are now labelled from cylinder charts. Each skin point takes the atlas
+  muscle first met from outside at the same height along the bone and the same angle round the limb.
+  - Heights are matched by the extent of the skin nearest each segment's bones.
+  - Angles are measured round circles fitted to each cross-section: the studio skin's, and the atlas
+    muscles' outer surface. A first try that carried the bone axis onto the studio arm by a fitted
+    similarity sat 3–6 cm off the much thicker built forearm.
+  - The studio's own inner upper arm (skin facing out from the arm, below the armpit) is charted too.
+  The shoulder cap, the cuff over the scapula, the elbow point and the hand keep the ray projection. In
+  the hand the forearm muscles are tendons, and the fingers are bare.
+  31 muscles reach the skin:
+  - the three deltoid parts, infraspinatus and teres minor;
+  - both biceps heads, brachialis, the three triceps heads and anconeus;
+  - pronator teres, the wrist and finger flexors and brachioradialis;
+  - the radial, finger and ulnar extensors;
+  - the three thumb "outcropping" muscles across the lower forearm (absent from the skin before);
+  - the thenar abductor and flexor, and the little-finger abductor.
+- **Deep muscles**: 19 arm muscles are x-ray meshes: supraspinatus, subscapularis, coracobrachialis, the
+  deep forearm flexors, extensors and rotators, and the small muscles of the palm. That makes 197 deep
+  meshes in all; the pack is 13.6 MB. Left and right agree within 2.6 mm.
+- **Exercises**:
+  - 4 new targets:
+    - forearm rotators (pronator teres, pronator quadratus, supinator);
+    - thumb extensors (APL, EPB, EPL);
+    - thumb pad (thenar muscles and adductor pollicis);
+    - hand muscles (interossei, lumbricals, little-finger muscles).
+  - Flexor pollicis longus joins the forearm flexors, extensor indicis the extensors.
+  - The supinator moves from the extensors to the rotators.
+  - 5 new exercises: dumbbell pronation and supination, plate pinch, band finger extension, finger spread
+    and squeeze, hand gripper.
+  - 7 new studies, each checked on Europe PMC: Gordon 2004, Basmajian and Travill 1961, Travill and
+    Basmajian 1961, Cooney 1985, Date 2024, Hägg 1997, van Elk 2004.
+  - Hands are now a trainable group, with a chip in the web viewer (as is the rotator cuff).
+  - Search understands grip, wrist, hand, fingers, thumb, pinch, pronation and supination.
+- **Next**: group highlighting that follows the sculpt's grooves and insertion lines, and the research
+  dataset (phases, range of motion, per-muscle activation) into the exercise view.

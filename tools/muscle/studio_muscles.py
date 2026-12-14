@@ -7,7 +7,8 @@ extensor digitorum longus and adductor magnus vanished from the surface). This p
 (Z-Anatomy / BodyParts3D, true shapes and layering) inside the studio body and labels each skin point
 by the muscle that lies under it:
 
-  1. pose      atlas points get the clay build's pose (pose.py: feet turned out; arms are not needed)
+  1. pose      atlas points get the clay build's pose (pose.py: feet turned out, arms hanging, forearms turned
+               in, fingers curled)
   2. match     every studio skin vertex finds its place on the clay skin through the registration
                (ai_surface.py registered/: the clay surface drawn onto the studio body, median 1.3 mm), so
                the projection runs in clay space where the posed atlas fits. (--space studio instead warps
@@ -29,7 +30,8 @@ by the muscle that lies under it:
                the skin (deep.bxm), for an x-ray view.
 
 Regions run one after the other, each starting from the last one's output (studio dir) and keeping its deep
-meshes: --region lower (hips to toes), then --region trunk (chest, abdomen, back and neck, above y 1.02).
+meshes: --region lower (hips to toes), then --region trunk (chest, abdomen, back and neck, above y 1.02), then
+--region arms (shoulders, arms and hands).
 The trunk pass differs where the atlas and the living body differ:
   - rays go level, toward the spine and ribs at the point's height (axis rays); skin facing up keeps its normal
   - the external oblique's aponeurosis over the rectus abdominis, and the latissimus dorsi's (the thoracolumbar
@@ -41,9 +43,22 @@ The trunk pass differs where the atlas and the living body differ:
     and hits on throat or head muscles are filled from neighbours; only skull and jaw hits keep 'head'
   - arm, leg and head meshes stay in the scene as blockers; their skin keeps its labels
   - muscles left with under 60 skin vertices a side (scaleni, spinalis) are removed and drawn in x-ray only
+The arms pass:
+  - the upper arm and the forearm are labelled from cylinder charts (limb_charts): each skin point takes the
+    atlas muscle first met from outside at the same height along the bone and the same angle around the limb.
+    Rays from the clay skin cannot do it there: the clay's forearm back lies inside the atlas extensors and
+    its inner upper arm is fused to the chest. Heights are matched by the extent of the skin nearest each
+    segment's bones, angles are measured round circles fitted to each cross-section (the studio skin's, the
+    atlas muscles' outer surface), and the studio's own inner upper arm (skin facing out from the arm, below
+    the armpit) is charted too, since its clay place lies on the chest
+  - the shoulder cap and the scapula (the cuff), the elbow point and the hand keep the projection, with rays
+    toward the humerus and forearm bone axes; in the hand the forearm muscles are tendons (bone), and the skin
+    of the fingers is bone
+  - deep arm muscles (DEEP_ARM: the cuff under the trapezius, coracobrachialis, the deep flexors and extensors,
+    the small muscles of the palm) are x-ray meshes; muscles under 40 skin vertices a side are too
 
   python studio_muscles.py -- <atlas dir> <clay ref dir> <registered dir> <studio dir> <out dir>
-        [--region lower|trunk] [--deep] [--no-snap] [--band 0.025] [--space clay|studio]
+        [--region lower|trunk|arms] [--deep] [--no-snap] [--band 0.025] [--space clay|studio]
 
   atlas dir       Assets/Anatomy (body.bxm, catalog.json)
   clay ref dir    the posed clay surface the studio body was registered from (surface.bxm)
@@ -66,7 +81,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'anatomy-pipeline'))
 sys.path.insert(0, HERE)
 import bxm_py  # noqa: E402
-from pose import Rig, LEG_GROUPS, ARM_BONES as pose_arm_bones  # noqa: E402
+from pose import Rig, LEG_GROUPS, ARM_BONES as pose_arm_bones, HAND_BONES  # noqa: E402
 
 T0 = time.time()
 
@@ -117,6 +132,14 @@ DEEP_TRUNK = ('pectoralis_minor', 'subclavius', 'rhomboid', 'serratus_posterior'
 HEAD_BONES = ('frontal_bone', 'parietal_bone', 'occipital_bone', 'temporal_bone', 'sphenoid_bone', 'ethmoid_bone',
               'zygomatic_bone', 'maxilla', 'mandible', 'nasal', 'vomer', 'lacrimal_bone', 'palatine_bone', 'concha',
               'incus', 'malleus', 'stapes', 'canine', 'molar', 'premola', 'inciso', 'alar_cartilage')
+# arm muscles that lie under others on a living arm: the cuff muscles under the trapezius and deltoid and in front
+# of the scapula, coracobrachialis in the armpit, the deep forearm layer (under the superficial flexors and
+# extensors: the outcropping thumb muscles on the back of the forearm may still name the skin), and the deep
+# layers of the palm
+DEEP_ARM = ('subscapularis', 'supraspinatus', 'coracobrachialis', 'deep_head_of_pronator_teres', 'flexor_digitorum_profundus',
+            'flexor_pollicis_longus', 'supinator', 'ulnar_head_of_extensor_carpi_ulnaris', 'pronator_quadratus',
+            'extensor_indicis', 'deep_head_of_flexor_pollicis_brevis', 'adductor_pollicis', 'opponens',
+            'flexor_digiti_minimi', 'lumbrical', 'palmar_interossei')
 REGIONS = {
     # skin to relabel: below the iliac crest (y in the pack frame) or already labelled with a leg group
     'lower': dict(y_max=1.02, groups=LEG_GROUPS, max_layer=1, deep=DEEP, sheets=SEE_THROUGH),
@@ -135,6 +158,12 @@ REGIONS = {
                   # the parts of pectoralis major keep the atlas's front-view proportions (atlas_split)
                   split=((('clavicular_head_of_pectoralis_major_muscle', 'sternocostal_head_of_pectoralis_major_muscle',
                            'abdominal_part_of_pectoralis_major_muscle'), (0, 0, -1)),)),
+    # skin labelled with an arm group, and bare skin whose nearest bone is an arm bone (elbow, wrist, knuckles).
+    # Rays aim at the humerus and the radius-ulna pair (arm_directions); the fingers carry tendons only; the
+    # trunk keeps its labels (a ray that reaches a trunk muscle leaves the skin as it was)
+    'arms': dict(groups=ARM_GROUPS, max_layer=1, deep=DEEP_ARM,
+                 sheets=SEE_THROUGH + ('fibrous_sheath', 'transverse_metacarpal_ligament'),
+                 arms=True, keep_others=True, min_skin=40),
 }
 
 
@@ -424,6 +453,206 @@ def atlas_split(L, Q, meshes, parts, view, label_of, region, nbin=16, step=0.002
     got = {meshes[i][0]: round(float(np.mean([out[v] == label_of(meshes[i][0]) for v in idx])), 3) for i in pid}
     log('split %s: atlas view shares %s; skin shares now %s' % ('/'.join(parts), share, got))
     return out
+
+
+def arm_directions(O, N, bones, sigma=0.015):
+    """Inward ray directions for the arm, as inward_directions does for the leg: toward the humerus in the
+    upper arm and the radius-ulna pair in the forearm, so each muscle keeps its share of the limb's
+    circumference on the much bigger studio arm; the hand and the shoulder girdle (scapula, clavicle) and the
+    trunk use the skin normal."""
+    segs = {}
+    for sd in ('l', 'r'):
+        hum = bones['humerus_' + sd]
+        fa = np.vstack([bones['radius_' + sd], bones['ulna_' + sd]])
+        segs['upper_arm_' + sd] = (hum, axis_of(hum, 0.10, 0.90))
+        segs['forearm_' + sd] = (fa, axis_of(fa, 0.08, 0.92))
+        segs['hand_' + sd] = (np.vstack([B for k, B in bones.items() if k.endswith('_' + sd) and
+                                         any(h in k for h in HAND_BONES)]), None)
+        segs['girdle_' + sd] = (np.vstack([bones['scapula_' + sd], bones['clavicle_' + sd]]), None)
+    segs['trunk'] = (np.vstack([B for k, B in bones.items() if any(b in k for b in SEGMENTS['trunk'])]), None)
+    names = list(segs)
+    Dist = np.stack([cKDTree(segs[k][0][::2]).query(O)[0] for k in names], 1)
+    W = np.exp(-(Dist - Dist.min(1, keepdims=True)) / sigma)
+    W /= W.sum(1, keepdims=True)
+    D = np.zeros_like(O)
+    for s_, k in enumerate(names):
+        ax = segs[k][1]
+        if ax is None:
+            d = -N
+        else:
+            d = closest_on_segment(O, *ax) - O
+            d /= np.linalg.norm(d, axis=1, keepdims=True) + 1e-12
+        D += W[:, s_:s_ + 1] * d
+    return D / (np.linalg.norm(D, axis=1, keepdims=True) + 1e-12)
+
+
+def umeyama(X, Y):
+    """Similarity s, R, t minimising |s R x + t - y|^2."""
+    cx, cy = X.mean(0), Y.mean(0)
+    A, B = X - cx, Y - cy
+    U, S_, Vt = np.linalg.svd(B.T @ A / len(X))
+    D = np.diag([1, 1, np.sign(np.linalg.det(U @ Vt))])
+    Rm = U @ D @ Vt
+    s = np.trace(np.diag(S_) @ D) / (A ** 2).sum(1).mean()
+    return s, Rm, cy - s * Rm @ cx
+
+
+def ring_centre(X2):
+    """Centre of a cross-section's outline from its 2D points: a least-squares circle, refitted without the points
+    far off it (a fold of skin, the armpit), so uneven sampling round the outline does not pull it aside."""
+    keep = np.ones(len(X2), bool)
+    c = X2.mean(0)
+    for _ in range(3):
+        x, y = X2[keep, 0], X2[keep, 1]
+        A = np.column_stack([2 * x, 2 * y, np.ones(keep.sum())])
+        sol = np.linalg.lstsq(A, x * x + y * y, rcond=None)[0]
+        c = sol[:2]
+        rad = np.sqrt(max(sol[2] + c @ c, 1e-12))
+        d = np.abs(np.linalg.norm(X2 - c, axis=1) - rad)
+        keep = d < max(2.5 * np.median(d[keep]), 0.004)
+        if keep.sum() < 12:
+            break
+    return c, rad
+
+
+def limb_charts(meshes, group, pbones, P, R, clay_arm, Q, NQ, O, sel, nt=160, nth=180, reach=0.2, free=0.72):
+    """Cylinder charts for the upper arm and the forearm. On the clay arm the back of the forearm lies 1-2 cm from
+    the bones (inside the atlas's extensors) and the inner upper arm is fused to the chest wall, so rays from the
+    clay skin cannot name those muscles. Instead each studio skin point gets a height along the segment and an angle
+    around it, and takes the arm structure the atlas shows first from outside at the same height and angle (rays
+    toward the bone axis, with only that arm's muscles, tendons and bones), so every muscle keeps the atlas's share
+    of the limb's circumference.
+      - which points: a studio point belongs to a segment where its place on the clay skin (O) lies nearest that
+        segment's bones; over the scapula, at the shoulder top and in the hand the projection stands. The clay's
+        inner upper arm is fused to its chest, so there the studio's own arm is used too: skin facing out from the
+        arm's centre within its outline, below the armpit (bone height < free).
+      - height: the segment's studio points span the same stretch of the limb as the clay points nearest those
+        bones, so their extent along the studio arm is mapped linearly onto the clay's.
+      - angle: around the centre of each cross-section, the studio skin's for the studio and the atlas muscles'
+        outer surface for the atlas (the built arm is much thicker than the atlas's and its bones sit elsewhere in
+        it), in the bone frame turned onto the studio arm by a rotation fitted to the clay skin and its registered
+        place.
+    Returns {studio vertex: mesh index or -1}, and log lines."""
+    import bpy  # noqa: F401
+    from mathutils.bvhtree import BVHTree
+    from mathutils import Vector
+    out, notes = {}, []
+    ths = np.radians(np.arange(nth) * 360.0 / nth)
+    for sd in ('l', 'r'):
+        part = [i for i, m in enumerate(meshes) if m[0].endswith('_' + sd) and (
+                (m[3] == 'muscle' and group.get(m[0]) in ARM_GROUPS) or
+                (m[3] == 'block' and any(b in m[0] for b in pose_arm_bones)))]
+        Ps, Ts, own, off = [], [], [], 0
+        for i in part:
+            Ps.append(meshes[i][1])
+            Ts.append(meshes[i][2] + off)
+            own.append(np.full(len(meshes[i][2]), i))
+            off += len(meshes[i][1])
+        tree = BVHTree.FromPolygons(np.vstack(Ps).tolist(), np.vstack(Ts).tolist(), epsilon=0.0)
+        own = np.concatenate(own)
+        side_bones = [k for k in pbones if k.endswith('_' + sd) or k[-2:] not in ('_l', '_r')]
+        nb = cKDTree(np.vstack([pbones[k][::2] for k in side_bones]))
+        nb_of = np.concatenate([np.full(len(pbones[k][::2]), i) for i, k in enumerate(side_bones)])
+        names = np.array(side_bones, object)
+        near_c = names[nb_of[nb.query(P)[1]]]                      # clay skin: nearest bone
+        idx = np.nonzero(sel & ((Q[:, 0] > MIRROR_X) == (sd == 'l')))[0]
+        near = names[nb_of[nb.query(O[idx])[1]]]                  # studio skin: nearest bone at its clay place
+        pick = np.full(len(idx), -2)
+        for name, keys in (('upper arm', ('humerus_' + sd,)), ('forearm', ('radius_' + sd, 'ulna_' + sd))):
+            B = np.vstack([pbones[k] for k in keys])
+            a, b = axis_of(B, 0.0, 1.0)
+            prox = pbones['humerus_' + sd].mean(0) if name == 'forearm' else pbones['scapula_' + sd].mean(0)
+            if np.linalg.norm(a - prox) < np.linalg.norm(b - prox):
+                a, b = b, a                                       # t runs from the far end (0) to the near end (1)
+            ln = np.linalg.norm(b - a)
+            u = (b - a) / ln
+            ref = pbones['radius_' + sd].mean(0) - pbones['ulna_' + sd].mean(0) if name == 'forearm' else np.array([0, 0, 1.0])
+            e1 = ref - (ref @ u) * u
+            e1 /= np.linalg.norm(e1)
+            e2 = np.cross(u, e1)
+            # the atlas table: first structure from outside at each height and angle, re-measured around the
+            # centre of the outer surface those first hits draw
+            lab = np.full((nt, nth), -1, np.int64)
+            for ti, t in enumerate(np.linspace(0, 1, nt)):
+                c = a + t * (b - a)
+                hit, who = [], []
+                for th in ths:
+                    r = np.cos(th) * e1 + np.sin(th) * e2
+                    loc, _, f, _ = tree.ray_cast(Vector(c + reach * r), Vector(-r), reach)
+                    if f is not None:
+                        hit.append(np.array(loc) - c)
+                        who.append(own[f])
+                if len(hit) < nth // 2:
+                    continue
+                hit = np.array(hit)
+                h2 = np.column_stack([hit @ e1, hit @ e2])
+                h2 -= ring_centre(h2)[0]
+                ang = np.arctan2(h2[:, 1], h2[:, 0]) % (2 * np.pi)
+                gap = np.abs((ths[:, None] - ang[None, :] + np.pi) % (2 * np.pi) - np.pi)
+                lab[ti] = np.array(who)[gap.argmin(1)]
+            # the segment on the clay and on the studio: the points nearest its bones
+            fit = clay_arm & np.isin(near_c, keys)
+            s_, Rm, t0 = umeyama(P[fit], R[fit])
+            tc = (P[fit] - a) @ u / ln
+            c_lo, c_hi = np.percentile(tc, [1, 99])
+            mine = np.isin(near, keys)
+            if mine.sum() < 50:
+                continue
+            u2, f1, f2 = Rm @ u, Rm @ e1, Rm @ e2
+            X = Q[idx[mine]]
+            q = X @ u2
+            q_lo, q_hi = np.percentile(q, [1, 99])
+            t = c_lo + (q - q_lo) / (q_hi - q_lo) * (c_hi - c_lo)
+            # the studio cross-sections' centres (circles fitted to the outline), smoothed along the segment
+            X2 = np.column_stack([X @ f1, X @ f2])
+            bins = np.clip(((t - c_lo) / (c_hi - c_lo) * 30).astype(int), 0, 29)
+            cen = np.array([np.r_[ring_centre(X2[bins == k_])] if (bins == k_).sum() > 30 else np.full(3, np.nan)
+                            for k_ in range(30)])
+            okc = ~np.isnan(cen[:, 0])
+            mid = c_lo + (np.arange(30) + 0.5) / 30 * (c_hi - c_lo)
+            cen = np.array([np.interp(mid, mid[okc], cen[okc, k_]) for k_ in range(3)]).T
+            for _ in range(3):
+                cen[1:-1] = 0.25 * cen[:-2] + 0.5 * cen[1:-1] + 0.25 * cen[2:]
+            # the studio's own arm where the clay's is fused to the chest: skin of this side at the segment's
+            # heights, facing out from the arm's centre, inside its outline, not taken by another segment
+            extra = np.zeros(0, int)
+            if name == 'upper arm':
+                cand = np.nonzero(((Q[:, 0] > MIRROR_X) == (sd == 'l')) & ~np.isin(np.arange(len(Q)), idx[mine]))[0]
+                tq = c_lo + (Q[cand] @ u2 - q_lo) / (q_hi - q_lo) * (c_hi - c_lo)
+                inb = (tq > c_lo) & (tq < min(c_hi, free))
+                cand, tq = cand[inb], tq[inb]
+                C2 = np.array([np.interp(tq, mid, cen[:, k_]) for k_ in range(3)]).T
+                Y2 = np.column_stack([Q[cand] @ f1, Q[cand] @ f2]) - C2[:, :2]
+                rr = np.linalg.norm(Y2, axis=1)
+                N2 = np.column_stack([NQ[cand] @ f1, NQ[cand] @ f2])
+                outw = (N2 * Y2).sum(1) / (rr + 1e-9)
+                nc = names[nb_of[nb.query(O[cand])[1]]]
+                other = np.array([any(b in k_ for b in ('radius', 'ulna') + HAND_BONES) for k_ in nc], bool)
+                extra = cand[(rr < 1.3 * C2[:, 2]) & (outw > 0.3) & ~other]
+                mine_t = np.r_[t, c_lo + (Q[extra] @ u2 - q_lo) / (q_hi - q_lo) * (c_hi - c_lo)]
+                X2 = np.r_[X2, np.column_stack([Q[extra] @ f1, Q[extra] @ f2])]
+                X = np.r_[X, Q[extra]]
+                t = mine_t
+            D2 = X2 - np.array([np.interp(t, mid, cen[:, k_]) for k_ in range(2)]).T
+            D = D2[:, :1] * f1 + D2[:, 1:] * f2
+            th = np.arctan2(D2[:, 1], D2[:, 0]) % (2 * np.pi)
+            ti = np.clip(np.round(t * (nt - 1)).astype(int), 0, nt - 1)
+            hi = np.round(th / (2 * np.pi / nth)).astype(int) % nth
+            pick[mine] = lab[ti[:mine.sum()], hi[:mine.sum()]]
+            for v, ti_, hi_ in zip(extra, ti[mine.sum():], hi[mine.sum():]):
+                out[v] = lab[ti_, hi_]
+            if sd == 'l':
+                notes.append('%s: %d studio skin points (+%d of the studio\'s own arm) over %.0f mm of the studio arm '
+                             '(clay %.0f mm), radius %.0f mm (fit on %d clay points)'
+                             % (name, mine.sum(), len(extra), (q_hi - q_lo) * 1e3, (c_hi - c_lo) * ln * 1e3,
+                                np.median(np.linalg.norm(D, axis=1)) * 1e3, fit.sum()))
+        for v, m in zip(idx, pick):
+            if m != -2:
+                out[v] = m
+        if sd == 'l':
+            got = np.unique(pick[pick >= 0], return_counts=True)
+            notes.append('raw: ' + ', '.join('%s %d' % (meshes[m][0][:-2], c) for m, c in sorted(zip(*got), key=lambda x: -x[1])))
+    return out, notes
 
 
 AXIS_BONES = ('vertebra', 'atlas_c1', 'axis_c2', 'rib', 'costal_cartilage', 'sternum', 'xiphoid', 'manubrium',
@@ -737,19 +966,28 @@ def main():
             NO = 0.5 * NO + 0.5 * (A @ NO) / deg[:, None]
     NO /= np.linalg.norm(NO, axis=1, keepdims=True)
     neckm = np.zeros(len(Q), bool)
+    bk = list(pbones)
+    bt = cKDTree(np.vstack([pbones[k][::2] for k in bk]))
+    bo = np.concatenate([np.full(len(pbones[k][::2]), i) for i, k in enumerate(bk)])
+    armb = np.array([any(a in k for a in pose_arm_bones) for k in bk])
+
+    def nearest_is_arm(X):
+        return armb[bo[bt.query(X)[1]]]
     if 'y_max' in region:
         sel = ((Q[:, 1] < region['y_max']) & ~arm[L0]) | np.isin(gl, list(region['groups']))[L0]
+    elif region.get('arms'):
+        bare = np.isin(np.array(base, object), ['bone', 'none'])[L0]
+        ib = np.nonzero(bare)[0]
+        bare[ib[~nearest_is_arm(O[ib])]] = False
+        sel = np.isin(gl, list(region['groups']))[L0] | bare
+        log('arms: %d skin points with an arm label, %d bare' % (np.isin(gl, list(region['groups']))[L0].sum(), bare.sum()))
     else:
         bn = np.array(base, object)
         top = O[:, 1] < neck_line(O, *region['neck'])
         bare = np.isin(bn, ['bone', 'none'])[L0] & (O[:, 1] > region['y_min']) & top
         # bare skin nearest an arm bone (the elbow) is the arm's
-        bk = list(pbones)
-        bt = cKDTree(np.vstack([pbones[k][::2] for k in bk]))
-        bo = np.concatenate([np.full(len(pbones[k][::2]), i) for i, k in enumerate(bk)])
-        armb = np.array([any(a in k for a in pose_arm_bones) for k in bk])
         ib = np.nonzero(bare)[0]
-        bare[ib[armb[bo[bt.query(O[ib])[1]]]]] = False
+        bare[ib[nearest_is_arm(O[ib])]] = False
         neck = (bn == 'head')[L0] & top
         sel = np.isin(gl, list(region['groups']))[L0] | bare | neck
         neckm = neck
@@ -757,6 +995,8 @@ def main():
             % (np.isin(gl, list(region['groups']))[L0].sum(), bare.sum(), neck.sum()))
     if space != 'clay':
         D0 = -NO
+    elif region.get('arms'):
+        D0 = arm_directions(O, NO, pbones)
     elif region.get('axis'):
         D0 = axis_directions(O, NO, pbones)
     else:
@@ -791,7 +1031,9 @@ def main():
     bone_pts = np.vstack([pbones[k][::2] for k in bone_keys])
     bone_of = np.concatenate([np.full(len(pbones[k][::2]), i) for i, k in enumerate(bone_keys)])
     d_bone, j_bone = cKDTree(bone_pts).query(O[idx])
-    toe = np.array(['finger_of_foot' in bone_keys[b] for b in bone_of[j_bone]])
+    digit = 'finger_of_hand' if region.get('arms') else 'finger_of_foot'
+    toe = np.array([digit in bone_keys[b] for b in bone_of[j_bone]])
+    hand = np.array([any(h in bone_keys[b] for h in HAND_BONES) for b in bone_of[j_bone]])
     log('projection done')
 
     # names: atlas ids; segmented labels (rectus abdominis #0..3) take the segment of the nearest old vertex
@@ -819,7 +1061,7 @@ def main():
     for a, v in enumerate(idx):
         h = hit[a]
         if toe[a]:
-            L[v] = bone_ix                                # the toes carry tendons only
+            L[v] = bone_ix                                # the toes and fingers carry tendons only
             continue
         if h < 0:
             gap[v] = True
@@ -827,6 +1069,9 @@ def main():
         k, _, _, kind = meshes[h]
         if others and kind == 'block' and any(b in k for b in HEAD_BONES):
             keep[v] = True                                # the skull or the jaw: the head's skin
+            continue
+        if region.get('arms') and kind == 'muscle' and group.get(k) == 'forearms' and hand[a]:
+            L[v] = bone_ix                                # in the hand the forearm muscles are tendons
             continue
         if others and kind == 'muscle' and group.get(k) not in region['groups']:
             # an arm, leg or head muscle: not ours, except under the neck (the throat's muscles behind the
@@ -861,6 +1106,22 @@ def main():
                        for n in new_names])
         keep = sel & ~lg[L] & ~lg[L0]
         return np.where(keep, L0, L)
+    if region.get('arms'):
+        # the upper arm and the forearm from cylinder charts (limb_charts); the shoulder top, the elbow's point and
+        # the hand keep the projection
+        rg = np.array([group.get(n.split('#')[0]) for n in rn], object)
+        chart, notes = limb_charts(meshes, group, pbones, P, R, np.isin(rg, list(ARM_GROUPS))[rl], Q, normals(Q, TQ),
+                                   O, sel)
+        sel[list(chart)] = True
+        for n_ in notes:
+            log('chart ' + n_)
+        for v, h in chart.items():
+            gap[v] = keep[v] = False
+            if h < 0:
+                gap[v] = True
+                continue
+            k, _, _, kind = meshes[h]
+            L[v] = bone_ix if kind == 'block' else label_of(k)
     L[gap] = L0[gap]
     L[keep] = L0[keep]
     if keep.any():

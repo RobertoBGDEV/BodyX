@@ -251,7 +251,7 @@ public final class ContentLibrary: @unchecked Sendable {
         "glutes": "glute_med", "quads": "vasti", "hamstrings": "hamstrings", "adductors": "adductors",
         "calves": "deep_calf", "shins": "tibialis_anterior", "neck": "neck_flexors", "deep_hip": "deep_rotators",
         "hip_flexors": "hip_flexors", "deep_core": "transversus", "feet": "foot_intrinsics", "pelvic_floor": "pelvic_floor",
-        "breathing": "diaphragm",
+        "breathing": "diaphragm", "hands": "hand_intrinsics",
     ]
 
     /// Exercises for a single catalog structure (e.g. a tapped muscle).

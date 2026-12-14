@@ -239,6 +239,17 @@ final class AssetValidationTests: XCTestCase {
         XCTAssertTrue(keys("deep spine").contains("deep_spine"), "deep spine: \(keys("deep spine"))")
     }
 
+    func testSearchFindsTheArmContent() throws {
+        let index = SearchIndex(catalog: nil, library: try library())
+        func keys(_ q: String) -> [String] { index.search(q, limit: 8).map(\.key) }
+        XCTAssertTrue(keys("pinch").contains("plate-pinch"), "pinch: \(keys("pinch"))")
+        XCTAssertTrue(keys("thumb").contains("thenar"), "thumb: \(keys("thumb"))")
+        XCTAssertTrue(keys("pronation").contains("dumbbell-pronation-supination"), "pronation: \(keys("pronation"))")
+        XCTAssertTrue(keys("supinator").contains("forearm_rotators"), "supinator: \(keys("supinator"))")
+        XCTAssertTrue(keys("hand").contains("hands"), "hand: \(keys("hand"))")
+        XCTAssertTrue(keys("gripper").contains("hand-gripper"), "gripper: \(keys("gripper"))")
+    }
+
     // MARK: - cutaways
 
     func planner(_ cat: AnatomyCatalog, _ lib: ContentLibrary) -> CutawayPlanner {

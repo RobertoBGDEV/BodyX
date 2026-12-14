@@ -43,7 +43,8 @@ const ROLE_ORDER = ['stabilizer', 'secondary', 'primary'];   // painted in this 
 const CLAY = new THREE.Color(0xdcdad6);
 const GLOW_OUT = 0.008, RAMP_IN = 0.005;                    // metres: falloff outside a region, ramp inside it
 const GROUPS = [
-  ['chest', 'Chest'], ['shoulders', 'Shoulders'], ['biceps', 'Biceps'], ['triceps', 'Triceps'], ['forearms', 'Forearms'],
+  ['chest', 'Chest'], ['shoulders', 'Shoulders'], ['rotator_cuff', 'Rotator cuff'], ['biceps', 'Biceps'], ['triceps', 'Triceps'],
+  ['forearms', 'Forearms'], ['hands', 'Hands'],
   ['abs', 'Abs'], ['obliques', 'Obliques'], ['serratus', 'Serratus'], ['lats', 'Lats'], ['traps', 'Traps'],
   ['upper_back', 'Upper back'], ['lower_back', 'Lower back'], ['glutes', 'Glutes'], ['quads', 'Quads'],
   ['hamstrings', 'Hamstrings'], ['adductors', 'Adductors'], ['calves', 'Calves'], ['shins', 'Shins'], ['feet', 'Feet'],
