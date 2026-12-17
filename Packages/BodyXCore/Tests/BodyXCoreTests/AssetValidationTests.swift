@@ -261,7 +261,8 @@ final class AssetValidationTests: XCTestCase {
             XCTAssertFalse(r.phases.isEmpty, "\(e.id): no phases")
             XCTAssertFalse(r.muscles.isEmpty, "\(e.id): no muscles")
             let phaseIds = Set(r.phases.map(\.id))
-            var cited = r.studies + r.takeaways.flatMap(\.studies) + r.variations.flatMap(\.studies) + r.rom.flatMap(\.studies)
+            var cited = r.studies + r.findings.flatMap(\.studies) + r.tips.flatMap(\.studies) + r.rom.flatMap(\.studies)
+                + (r.hardest?.studies ?? [])
             for m in r.muscles {
                 XCTAssertNotNil(lib.targetsById[m.target], "\(e.id): unknown target \(m.target)")
                 for p in m.phases { XCTAssertTrue(phaseIds.contains(p.phase ?? ""), "\(e.id): \(m.name) in unknown phase \(p.phase ?? "-")") }
@@ -272,12 +273,12 @@ final class AssetValidationTests: XCTestCase {
         // the overhead press: the studies' own numbers, front and side delt both prime movers, rear delt far behind
         let ohp = try XCTUnwrap(lib.exercisesById["overhead-press"]?.research)
         let bars = try XCTUnwrap(ohp.measured)
-        XCTAssertEqual(bars.unit, "%MVIC")
+        XCTAssertEqual(bars.unit, "% of max effort")
         let v = Dictionary(bars.muscles.map { ($0.muscle.target, $0.level.value ?? 0) }, uniquingKeysWith: max)
         XCTAssertEqual(v["delt_front"] ?? 0, 33.3, accuracy: 0.05)
         XCTAssertEqual(v["delt_side"] ?? 0, 27.9, accuracy: 0.05)
         XCTAssertLessThan(v["delt_rear"] ?? 99, 15)
-        XCTAssertEqual(ohp.stickingPoint?.studies.first, "hernandez-belmonte-2021")
+        XCTAssertTrue(ohp.hardest?.studies.contains("hernandez-belmonte-2021") ?? false)
         // a study with a PMID links to its own PubMed page
         XCTAssertEqual(lib.studiesById["campos-2020"]?.link?.absoluteString, "https://pubmed.ncbi.nlm.nih.gov/33312291/")
         XCTAssertEqual(lib.studiesById["campos-2020"]?.shortCite, "Campos et al. 2020")
@@ -287,6 +288,51 @@ final class AssetValidationTests: XCTestCase {
             XCTAssertTrue(lab.share.isEmpty, "\(lab.id) still has share bars")
             XCTAssertFalse(lab.activation.series.isEmpty, "\(lab.id) has no curves")
         }
+    }
+
+    // MARK: - everyday language
+
+    /// BodyX is for everyone: what the app shows about exercises and muscles stays in everyday words. The technical
+    /// detail lives in tools/content/research and the anatomical names, which the app shows only as small subtitles.
+    func testShownTextIsInEverydayWords() throws {
+        let lib = try library()
+        let jargon = try NSRegularExpression(pattern: #"\b(EMG|MVIC|MVC|concentric|eccentric|isometric|moment arm|torque|biomechanics?|activation|kinematics?|1RM|sagittal|flexion|extension|abduction|adduction|proximal|distal|anterior|posterior|deltoid|pectoralis|vastus|gluteus|latissimus|sternocostal|lockout|et al)\b"#, options: [.caseInsensitive])
+        func check(_ text: String, _ where_: String, _ problems: inout [String]) {
+            let r = NSRange(text.startIndex..., in: text)
+            if let m = jargon.firstMatch(in: text, range: r), let rr = Range(m.range, in: text) {
+                problems.append("\(where_): \"\(text[rr])\" in \"\(text.prefix(90))\"")
+            }
+        }
+        var problems: [String] = []
+        for e in lib.exercises {
+            check(e.summary, "\(e.id) summary", &problems)
+            for c in e.cues { check(c, "\(e.id) cue", &problems) }
+            guard let r = e.research else { continue }
+            for x in r.rom { check(x.joint + " " + x.text, "\(e.id) movement", &problems) }
+            for p in r.phases { check(p.name, "\(e.id) phase", &problems) }
+            for m in r.muscles { check(m.name, "\(e.id) muscle", &problems) }
+            if let h = r.hardest { check(h.text, "\(e.id) hardest part", &problems) }
+            for f in r.findings { check(f.text, "\(e.id) finding", &problems) }
+            for t in r.tips { check(t.change + ": " + t.effect, "\(e.id) tip", &problems) }
+            if let ev = r.evidence { check(ev, "\(e.id) evidence", &problems) }
+        }
+        for t in lib.targets {
+            check(t.name, "target \(t.id)", &problems)
+            if let n = t.note { check(n, "target \(t.id) note", &problems) }
+        }
+        for lab in lib.bundle.labs {
+            check(lab.axisLabel + " " + lab.evidence.summary + " " + lab.activation.method, "lab \(lab.id)", &problems)
+            for p in lab.phases { for n in p.notes { check(p.name + " " + p.caption + " " + n.text, "lab \(lab.id)", &problems) } }
+        }
+        // every muscle of the sculpture has an everyday name and action
+        let muscles = lib.bundle.muscles ?? []
+        XCTAssertGreaterThanOrEqual(muscles.count, 180)
+        for m in muscles { check(m.name + " " + m.does, "muscle \(m.base)", &problems) }
+        XCTAssertEqual(lib.muscle(forBase: "Acromial part of deltoid muscle")?.name, "Side shoulder")
+        XCTAssertEqual(lib.targetsById["delt_front"]?.name, "Front shoulder")
+        XCTAssertEqual(lib.targetsById["delt_front"]?.aka, "Front delt")
+        XCTAssertEqual(lib.exercisesById["overhead-press"]?.movement, "Push overhead")
+        XCTAssertTrue(problems.isEmpty, problems.prefix(30).joined(separator: "\n"))
     }
 
     // MARK: - cutaways

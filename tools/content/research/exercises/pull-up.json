@@ -507,5 +507,74 @@
   "di-fonza-2026"
  ],
  "confidence": "moderate",
- "gaps": "Per-variant %MVIC values and timing curves are in closed full texts; only ranges and the activation sequence are available. Teres major, rhomboids and brachialis were not measured. No force-share or joint-moment study was found, so the app's share bars are unsupported. Lat %MVIC above 100% shows the limits of MVIC normalisation for this muscle."
+ "gaps": "Per-variant %MVIC values and timing curves are in closed full texts; only ranges and the activation sequence are available. Teres major, rhomboids and brachialis were not measured. No force-share or joint-moment study was found, so the app's share bars are unsupported. Lat %MVIC above 100% shows the limits of MVIC normalisation for this muscle.",
+ "plain": {
+  "summary": "Hanging from a bar with palms facing away and pulling your chin over it. It works your lats (the sides of your back) and biceps hardest.",
+  "phases": {
+   "bottom": "Hanging start",
+   "mid": "Pull",
+   "top": "Chin over bar"
+  },
+  "rom": [
+   {
+    "joint": "Elbows",
+    "text": "From straight to well bent"
+   },
+   {
+    "joint": "Shoulders",
+    "text": "Arms come down from overhead to your sides"
+   }
+  ],
+  "findings": [
+   {
+    "text": "Your lats work very hard, even harder than in an all-out holding test, followed by the biceps.",
+    "studies": [
+     "youdas-2010"
+    ]
+   },
+   {
+    "text": "The pull starts with the lower traps and chest; the biceps and lats finish it.",
+    "studies": [
+     "youdas-2010"
+    ]
+   },
+   {
+    "text": "Changing grip direction changes the work for your arms more than for your back.",
+    "studies": [
+     "youdas-2010",
+     "dickie-2017"
+    ]
+   },
+   {
+    "text": "Your arms and chest work harder pulling up than lowering down.",
+    "studies": [
+     "dickie-2017"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Palms facing you (chin-up)",
+    "effect": "Biceps and chest work more; lower traps a bit less.",
+    "studies": [
+     "youdas-2010"
+    ]
+   },
+   {
+    "change": "Palms facing each other",
+    "effect": "The middle of the upper back works less.",
+    "studies": [
+     "dickie-2017"
+    ]
+   },
+   {
+    "change": "Rotating handles",
+    "effect": "No extra muscle work.",
+    "studies": [
+     "youdas-2010"
+    ]
+   }
+  ],
+  "evidence": "Two small studies give ranges but not values for each grip; no study tracked effort through each part of the pull."
+ }
 }

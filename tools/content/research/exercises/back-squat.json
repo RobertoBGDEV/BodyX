@@ -512,5 +512,90 @@
   "marchetti-2016"
  ],
  "confidence": "high",
- "gaps": "Muscle-force shares from musculoskeletal models (Purzel 2025) are only available in closed full text, so no share percentages are given; the app's 35-45% vasti / 20-30% glute share is unverified. Adductor magnus (a major hip extensor in deep squats) has no surface-EMG data. Phase EMG values sit in figures; only directions of change are reported here. Glute max surface EMG is low relative to its MVIC, but it still hypertrophies with deep squats: EMG amplitude is not a proxy for force or growth."
+ "gaps": "Muscle-force shares from musculoskeletal models (Purzel 2025) are only available in closed full text, so no share percentages are given; the app's 35-45% vasti / 20-30% glute share is unverified. Adductor magnus (a major hip extensor in deep squats) has no surface-EMG data. Phase EMG values sit in figures; only directions of change are reported here. Glute max surface EMG is low relative to its MVIC, but it still hypertrophies with deep squats: EMG amplitude is not a proxy for force or growth.",
+ "plain": {
+  "summary": "Bending your knees and hips with a bar on your upper back, then standing up. It mostly works your quads and glutes, while your lower back holds you steady.",
+  "phases": {
+   "bottom": "Bottom",
+   "mid": "Hardest part",
+   "top": "Standing up"
+  },
+  "rom": [
+   {
+    "joint": "Knees",
+    "text": "From straight to deeply bent and back"
+   },
+   {
+    "joint": "Hips",
+    "text": "From standing tall to folded at the bottom"
+   },
+   {
+    "joint": "Ankles",
+    "text": "Shins tip forward as you go down, then return upright"
+   }
+  ],
+  "hardest": {
+   "text": "It gets hardest a little way up from the bottom, as you lean forward and your hips start taking over from your knees.",
+   "studies": [
+    "larsen-2021"
+   ]
+  },
+  "findings": [
+   {
+    "text": "In deep squats your quads work close to their maximum, much harder than your glutes.",
+    "studies": [
+     "park-2026"
+    ]
+   },
+   {
+    "text": "Going deeper makes your quads and lower back work harder; your glutes work about the same.",
+    "studies": [
+     "park-2026"
+    ]
+   },
+   {
+    "text": "Near the top your glutes and hamstrings take over as the quads ease off.",
+    "studies": [
+     "larsen-2021"
+    ]
+   },
+   {
+    "text": "Full-depth squats grew the glutes and inner thighs more than half squats.",
+    "studies": [
+     "kubo-2019"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Squat deeper",
+    "effect": "More glute and inner-thigh growth than half squats.",
+    "studies": [
+     "kubo-2019"
+    ]
+   },
+   {
+    "change": "Bar lower on your back",
+    "effect": "Your lower back and hamstrings work more; the quads a bit less.",
+    "studies": [
+     "park-2026"
+    ]
+   },
+   {
+    "change": "Wider stance",
+    "effect": "Your glutes work a little more.",
+    "studies": [
+     "paoli-2009"
+    ]
+   },
+   {
+    "change": "Front squat instead",
+    "effect": "Muscles work about the same with less pressure on the knees.",
+    "studies": [
+     "gullett-2009"
+    ]
+   }
+  ],
+  "evidence": "Well studied; it is still unclear exactly how the work is split between muscles at each depth."
+ }
 }

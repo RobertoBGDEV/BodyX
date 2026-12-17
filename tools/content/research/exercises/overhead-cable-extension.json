@@ -162,5 +162,58 @@
   "kholinne-2018"
  ],
  "confidence": "moderate",
- "gaps": "No EMG study of the loaded overhead cable extension; ROM is the trained range, not a measured movement. Kholinne 2018 was unloaded and its per-head forces are not open."
+ "gaps": "No EMG study of the loaded overhead cable extension; ROM is the trained range, not a measured movement. Kholinne 2018 was unloaded and its per-head forces are not open.",
+ "plain": {
+  "summary": "Straightening your elbows against a cable while your arms point overhead. It works your triceps from a stretched position; you should feel the back of your upper arm.",
+  "phases": {
+   "bottom": "Stretched",
+   "top": "Arms straight"
+  },
+  "rom": [
+   {
+    "joint": "Elbows",
+    "text": "From bent at a right angle to fully straight"
+   },
+   {
+    "joint": "Shoulders",
+    "text": "Arms stay pointing up overhead"
+   }
+  ],
+  "findings": [
+   {
+    "text": "Over twelve weeks, training with arms overhead grew the triceps nearly one and a half times as much as with arms at your sides.",
+    "studies": [
+     "maeo-2023"
+    ]
+   },
+   {
+    "text": "People used lighter weights overhead, yet their triceps still grew more.",
+    "studies": [
+     "maeo-2023"
+    ]
+   },
+   {
+    "text": "The long part of the triceps gained most, but the other parts also grew more overhead.",
+    "studies": [
+     "maeo-2023"
+    ]
+   },
+   {
+    "text": "A computer model suggests the deep inner part of the triceps does the most once your arm is above shoulder height.",
+    "studies": [
+     "kholinne-2018"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Arms at your sides (pushdown)",
+    "effect": "Heavier weights, but less triceps growth.",
+    "studies": [
+     "maeo-2023"
+    ]
+   }
+  ],
+  "evidence": "One well-run training study supports the overhead position; no study has measured how hard each part of the triceps works during the loaded exercise."
+ }
 }

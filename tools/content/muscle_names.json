@@ -1,0 +1,889 @@
+{
+ "_about": "Everyday names and actions for every muscle in tools/muscle/data, keyed by the atlas base name. The app shows these first; the anatomical name stays as a subtitle. Write for someone who has never studied anatomy. \"research\" maps the muscle names in tools/content/research to the names the exercise cards show; \"units\" gives each study unit a plain label.",
+ "muscles": {
+  "Gluteus maximus muscle": [
+   "Big glute",
+   "Pushes your hips forward as you stand up, climb stairs or sprint, and turns the leg outward."
+  ],
+  "Gluteus medius muscle": [
+   "Side glute",
+   "Lifts the leg out to the side and keeps your hips level when you stand on one leg."
+  ],
+  "Gluteus minimus muscle": [
+   "Small side glute",
+   "Lifts the leg out to the side and keeps the hip joint snug."
+  ],
+  "Tensor fasciae latae": [
+   "Front of the hip (TFL)",
+   "Lifts the leg forward and out, and tightens the band down the outside of the thigh."
+  ],
+  "Iliotibial tract": [
+   "Outer thigh band (IT band)",
+   "Not a muscle: a tough band down the outside of the thigh that steadies the hip and knee."
+  ],
+  "Piriformis muscle": [
+   "Piriformis",
+   "Turns the leg outward and steadies the hip from deep under the glutes."
+  ],
+  "Superior gemellus muscle": [
+   "Deep hip turner (upper twin)",
+   "Turns the leg outward and holds the hip joint steady."
+  ],
+  "Obturator internus": [
+   "Deep hip turner (inner)",
+   "Turns the leg outward and holds the hip joint steady."
+  ],
+  "Inferior gemellus muscle": [
+   "Deep hip turner (lower twin)",
+   "Turns the leg outward and holds the hip joint steady."
+  ],
+  "Quadratus femoris muscle": [
+   "Deep hip turner (square)",
+   "Turns the leg outward."
+  ],
+  "Obturator externus": [
+   "Deep hip turner (outer)",
+   "Turns the leg outward and keeps the hip joint centred."
+  ],
+  "Iliacus muscle": [
+   "Hip flexor (iliacus)",
+   "Lifts your knee toward your chest and tips the pelvis forward."
+  ],
+  "Psoas major": [
+   "Psoas (deep hip flexor)",
+   "Lifts your knee toward your chest and steadies the lower spine."
+  ],
+  "Rectus femoris muscle": [
+   "Middle quad",
+   "Straightens the knee and helps lift the leg forward; the only quad that crosses the hip."
+  ],
+  "Vastus lateralis muscle": [
+   "Outer quad",
+   "Straightens the knee: the biggest of the four muscles on the front of the thigh."
+  ],
+  "Vastus medialis muscle": [
+   "Inner quad (teardrop)",
+   "Straightens the knee and helps keep the kneecap on track."
+  ],
+  "Vastus intermedius muscle": [
+   "Deep quad",
+   "Straightens the knee from underneath the middle quad."
+  ],
+  "Sartorius muscle": [
+   "Sartorius (tailor's muscle)",
+   "The longest muscle in the body: lifts and turns the leg out, as when you sit cross-legged."
+  ],
+  "Adductor longus": [
+   "Inner thigh (long)",
+   "Pulls the leg in toward the other one and helps lift it forward."
+  ],
+  "Adductor brevis": [
+   "Inner thigh (short)",
+   "Pulls the leg in toward the other one and helps lift it forward."
+  ],
+  "Adductor magnus": [
+   "Inner thigh (big)",
+   "Pulls the leg in, and its back part helps the glutes straighten the hip as you stand up."
+  ],
+  "(Adductor minimus)": [
+   "Inner thigh (top slip)",
+   "Pulls the leg in and turns it outward."
+  ],
+  "Gracilis muscle": [
+   "Inner thigh (thin)",
+   "Pulls the leg in and helps bend the knee."
+  ],
+  "Pectineus muscle": [
+   "Inner thigh (upper)",
+   "Pulls the leg in and lifts it forward."
+  ],
+  "Long head of biceps femoris": [
+   "Outer hamstring (long part)",
+   "Bends the knee and swings the leg back; works hard when you sprint or bend forward at the hips."
+  ],
+  "Short head of biceps femoris": [
+   "Outer hamstring (short part)",
+   "Bends the knee; the only hamstring that doesn't reach the hip."
+  ],
+  "Semitendinosus muscle": [
+   "Inner hamstring",
+   "Bends the knee and swings the leg back; turns the bent knee inward."
+  ],
+  "Semimembranosus muscle": [
+   "Deep inner hamstring",
+   "Bends the knee and swings the leg back; turns the bent knee inward."
+  ],
+  "Medial head of gastrocnemius": [
+   "Inner calf",
+   "Points the foot down to push you up on your toes, and helps bend the knee."
+  ],
+  "Lateral head of gastrocnemius": [
+   "Outer calf",
+   "Points the foot down to push you up on your toes, and helps bend the knee."
+  ],
+  "Soleus muscle": [
+   "Deep calf (soleus)",
+   "Points the foot down, most of all with the knee bent; keeps you balanced when you stand and walk."
+  ],
+  "Plantaris muscle": [
+   "Thin calf muscle (plantaris)",
+   "A small, thin muscle that helps the calf a little; some people don't have one."
+  ],
+  "Popliteus muscle": [
+   "Back of the knee",
+   "Unlocks the straight knee so it can start to bend."
+  ],
+  "Tibialis posterior muscle": [
+   "Arch support muscle",
+   "Holds up the inner arch of the foot and points the foot down."
+  ],
+  "Flexor digitorum longus": [
+   "Toe curler (long)",
+   "Curls the four smaller toes and helps support the arch."
+  ],
+  "Flexor hallucis longus": [
+   "Big-toe curler (long)",
+   "Curls the big toe and helps you push off when you walk."
+  ],
+  "Tibialis anterior muscle": [
+   "Shin muscle",
+   "Lifts the front of the foot, so your toes clear the ground as you walk."
+  ],
+  "Extensor digitorum longus": [
+   "Toe lifter (long)",
+   "Lifts the four smaller toes and the front of the foot."
+  ],
+  "Extensor hallucis longus": [
+   "Big-toe lifter (long)",
+   "Lifts the big toe and the front of the foot."
+  ],
+  "Fibularis longus muscle": [
+   "Outer shin (long)",
+   "Turns the sole outward and points the foot; helps support the arch."
+  ],
+  "Fibularis brevis muscle": [
+   "Outer shin (short)",
+   "Turns the sole outward and steadies the ankle."
+  ],
+  "Fibularis tertius muscle": [
+   "Outer shin (front)",
+   "Lifts the front of the foot and turns the sole outward."
+  ],
+  "Abductor hallucis": [
+   "Big-toe spreader",
+   "Moves the big toe away from the others and supports the inner arch."
+  ],
+  "Flexor digitorum brevis": [
+   "Toe curler (short)",
+   "Curls the four smaller toes."
+  ],
+  "Abductor digiti minimi of foot": [
+   "Little-toe spreader",
+   "Moves the little toe outward and curls it."
+  ],
+  "Quadratus plantae muscle": [
+   "Sole helper",
+   "Helps the long toe curler pull straight."
+  ],
+  "Lumbrical muscles of foot": [
+   "Small toe muscles",
+   "Bend the toes at the ball of the foot while keeping them straight."
+  ],
+  "Medial head of flexor hallucis brevis": [
+   "Big-toe bender (inner)",
+   "Bends the big toe at the ball of the foot."
+  ],
+  "Lateral head of flexor hallucis brevis": [
+   "Big-toe bender (outer)",
+   "Bends the big toe at the ball of the foot."
+  ],
+  "Oblique head of adductor hallucis": [
+   "Big-toe puller (angled part)",
+   "Pulls the big toe toward the others and supports the arch."
+  ],
+  "Transverse head of adductor hallucis": [
+   "Big-toe puller (cross part)",
+   "Pulls the big toe in and holds the front of the foot together."
+  ],
+  "Flexor digiti minimi of foot": [
+   "Little-toe bender",
+   "Bends the little toe at the ball of the foot."
+  ],
+  "(Opponens digiti minimi muscle of foot)": [
+   "Little-toe positioner",
+   "Draws the outer edge of the foot down and in."
+  ],
+  "Plantar interossei muscles": [
+   "Toe squeezers",
+   "Pull the smaller toes together."
+  ],
+  "Dorsal interossei muscles of foot": [
+   "Toe spreaders",
+   "Spread the toes apart."
+  ],
+  "Extensor digitorum brevis": [
+   "Toe lifter (short)",
+   "Lifts the middle toes."
+  ],
+  "Extensor hallucis brevis": [
+   "Big-toe lifter (short)",
+   "Lifts the big toe."
+  ],
+  "Pubococcygeus muscle": [
+   "Pelvic floor (front sling)",
+   "Holds up the bladder and other pelvic organs and helps you stay continent."
+  ],
+  "Pubo-analis muscle": [
+   "Pelvic floor (back sling)",
+   "Lifts and supports the back passage; helps with bowel control."
+  ],
+  "Iliococcygeus muscle": [
+   "Pelvic floor (back sheet)",
+   "The flat back part of the pelvic floor that holds the organs up."
+  ],
+  "Coccygeus muscle": [
+   "Tailbone muscle",
+   "Completes the back of the pelvic floor and pulls the tailbone forward."
+  ],
+  "External anal sphincter": [
+   "Anal sphincter",
+   "Closes the back passage: the muscle of bowel control."
+  ],
+  "Clavicular head of pectoralis major muscle": [
+   "Upper chest",
+   "Lifts the arm forward and across the body: the part that works most in incline presses."
+  ],
+  "Sternocostal head of pectoralis major muscle": [
+   "Middle chest",
+   "Brings the arm across the body and down: the main muscle of push-ups, bench presses and flyes."
+  ],
+  "(Abdominal part of pectoralis major muscle)": [
+   "Lower chest",
+   "Pulls the arm down and forward, as in dips."
+  ],
+  "Pectoralis minor muscle": [
+   "Small chest muscle",
+   "Lies under the chest: pulls the shoulder blade forward and down, and lifts the ribs when you breathe hard."
+  ],
+  "Subclavius muscle": [
+   "Collarbone muscle",
+   "Holds the collarbone steady against the breastbone."
+  ],
+  "Serratus anterior muscle": [
+   "Serratus (side of the ribs)",
+   "Wraps the shoulder blade around the ribs, helps you reach overhead and keeps the shoulder blade flat."
+  ],
+  "Rectus abdominis muscle": [
+   "Abs (six-pack)",
+   "Curls the ribs toward the hips and braces the belly."
+  ],
+  "Pyramidalis muscle": [
+   "Small lower-ab muscle",
+   "Tightens the middle line of the lower belly; many people don't have one."
+  ],
+  "External abdominal oblique muscle": [
+   "Obliques (outer)",
+   "Twists and bends the trunk and squeezes the belly."
+  ],
+  "Internal abdominal oblique muscle": [
+   "Obliques (inner)",
+   "Twists and bends the trunk from under the outer obliques, and squeezes the belly."
+  ],
+  "Transversus abdominis muscle": [
+   "Deep core (corset muscle)",
+   "Wraps around the belly like a corset and tightens when you brace or breathe out hard."
+  ],
+  "Quadratus lumborum muscle": [
+   "Deep lower back (QL)",
+   "Bends the trunk to the side, hitches the hip up and steadies the lower back."
+  ],
+  "Descending part of trapezius muscle": [
+   "Upper traps",
+   "Shrugs the shoulders, helps tip the shoulder blade up when you reach overhead, and helps hold up the head."
+  ],
+  "Transverse part of trapezius muscle": [
+   "Middle traps",
+   "Squeezes the shoulder blades together."
+  ],
+  "Ascending part of trapezius muscle": [
+   "Lower traps",
+   "Pulls the shoulder blades down and helps you reach overhead."
+  ],
+  "Levator scapulae": [
+   "Shoulder-blade lifter",
+   "Lifts the shoulder blade and tilts the neck to the side."
+  ],
+  "Rhomboid major muscle": [
+   "Rhomboids (large)",
+   "Pull the shoulder blade toward the spine and hold it against the ribs."
+  ],
+  "Rhomboid minor muscle": [
+   "Rhomboids (small)",
+   "Pull the shoulder blade toward the spine."
+  ],
+  "Latissimus dorsi muscle": [
+   "Lats",
+   "Pull the arms down and back: the main muscle of pull-ups, rows and pulldowns."
+  ],
+  "Teres major muscle": [
+   "Lat helper (teres major)",
+   "Helps the lats pull the arm down and back."
+  ],
+  "Serratus posterior superior muscle": [
+   "Upper back rib muscle",
+   "A thin muscle over the upper ribs; it may help you breathe in and sense your posture."
+  ],
+  "Serratus posterior inferior muscle": [
+   "Lower back rib muscle",
+   "Holds the lower ribs steady when you breathe in."
+  ],
+  "Iliocostalis lumborum muscle": [
+   "Lower back (outer column)",
+   "Straightens and side-bends the lower back; holds the trunk upright when you bend forward."
+  ],
+  "Iliocostalis thoracis muscle": [
+   "Middle back (outer column)",
+   "Straightens and side-bends the middle of the back."
+  ],
+  "Iliocostalis colli muscle": [
+   "Neck (outer column)",
+   "Straightens and side-bends the neck."
+  ],
+  "Longissimus thoracis muscle": [
+   "Lower back (middle column)",
+   "Straightens the back: the main lower-back muscle when you deadlift or bend forward."
+  ],
+  "Longissimus colli muscle": [
+   "Neck (middle column)",
+   "Straightens and side-bends the neck."
+  ],
+  "Longissimus capitis muscle": [
+   "Back of the head (middle column)",
+   "Tips the head back and turns it to the same side."
+  ],
+  "Spinalis thoracis muscle": [
+   "Middle back (inner column)",
+   "Straightens the middle of the back."
+  ],
+  "Spinalis colli muscle": [
+   "Neck (inner column)",
+   "Straightens the neck."
+  ],
+  "Spinalis capitis muscle": [
+   "Back of the head (inner column)",
+   "Tips the head back."
+  ],
+  "Semispinalis thoracis muscle": [
+   "Deep upper back",
+   "Straightens and twists the upper back."
+  ],
+  "Semispinalis colli muscle": [
+   "Deep neck",
+   "Straightens and twists the neck, and holds its natural curve."
+  ],
+  "Multifidus lumborum muscle": [
+   "Deep spine steadier (lower back)",
+   "Holds each bone of the lower back steady."
+  ],
+  "Multifidus thoracis muscle": [
+   "Deep spine steadier (middle back)",
+   "Holds each bone of the middle back steady."
+  ],
+  "Multifidus colli muscle": [
+   "Deep spine steadier (neck)",
+   "Holds each bone of the neck steady."
+  ],
+  "Rotatores": [
+   "Tiny spine twisters",
+   "Hold each bone of the spine in place and sense its position."
+  ],
+  "Interspinales colli muscles": [
+   "Tiny neck muscles",
+   "Straighten the neck one bone at a time and sense its position."
+  ],
+  "Interspinales thoracis muscles": [
+   "Tiny middle-back muscles",
+   "Straighten the spine one bone at a time."
+  ],
+  "Interspinales lumborum muscles": [
+   "Tiny lower-back muscles",
+   "Straighten the lower back one bone at a time."
+  ],
+  "Dorsal parts of lateral intertransversarii lumborum muscles": [
+   "Tiny side-bend muscles (back)",
+   "Bend the lower back to the side one bone at a time."
+  ],
+  "Ventral parts of lateral intertransversarii lumborum muscles": [
+   "Tiny side-bend muscles (front)",
+   "Bend the lower back to the side one bone at a time."
+  ],
+  "Sternocleidomastoid muscle": [
+   "Front of the neck (SCM)",
+   "Turns and tilts the head and pulls it forward; helps you breathe in hard."
+  ],
+  "Platysma": [
+   "Neck skin muscle",
+   "Tightens the skin of the neck and pulls the corners of the mouth down."
+  ],
+  "Splenius capitis muscle": [
+   "Back of the neck (upper strap)",
+   "Tips the head back and turns it to the same side."
+  ],
+  "Splenius colli muscle": [
+   "Back of the neck (lower strap)",
+   "Tips the neck back and turns it to the same side."
+  ],
+  "Scalenus anterior muscle": [
+   "Side of the neck (front)",
+   "Lifts the top rib when you breathe in hard, and bends the neck forward and sideways."
+  ],
+  "Scalenus medius muscle": [
+   "Side of the neck (middle)",
+   "Lifts the top rib when you breathe in, and bends the neck to the side."
+  ],
+  "Scalenus posterior muscle": [
+   "Side of the neck (back)",
+   "Lifts the second rib when you breathe in, and bends the neck to the side."
+  ],
+  "Longus colli muscle": [
+   "Deep front of the neck",
+   "Holds the neck's natural curve and bends it forward: the main deep muscle for neck posture."
+  ],
+  "Longus capitis muscle": [
+   "Deep nodding muscle",
+   "Nods the head forward."
+  ],
+  "Rectus anterior capitis muscle": [
+   "Small nodding muscle",
+   "Nods the head forward a little."
+  ],
+  "Rectus lateralis capitis muscle": [
+   "Small head-tilt muscle",
+   "Tilts the head to the side."
+  ],
+  "Rectus posterior major capitis muscle": [
+   "Small head-raise muscle (larger)",
+   "Tips the head back and turns it."
+  ],
+  "Rectus posterior minor capitis muscle": [
+   "Small head-raise muscle (smaller)",
+   "Tips the head back and senses its position."
+  ],
+  "Obliquus inferior capitis muscle": [
+   "Small head-turning muscle",
+   "Turns the head to the same side."
+  ],
+  "Obliquus superior capitis muscle": [
+   "Small head-tilt muscle (upper)",
+   "Tips the head back and tilts it to the side."
+  ],
+  "Anterior belly of digastric muscle": [
+   "Jaw opener (front)",
+   "Opens the jaw and lifts the throat when you swallow."
+  ],
+  "Posterior belly of digastric muscle": [
+   "Jaw opener (back)",
+   "Lifts the throat and helps open the jaw."
+  ],
+  "Mylohyoid muscle": [
+   "Floor of the mouth",
+   "Forms the floor of the mouth and lifts the tongue when you swallow."
+  ],
+  "Stylohyoid muscle": [
+   "Swallowing muscle",
+   "Lifts the throat when you swallow."
+  ],
+  "Geniohyoid muscle": [
+   "Chin-to-throat muscle",
+   "Pulls the throat forward and up, and helps open the jaw."
+  ],
+  "Omohyoid muscle": [
+   "Throat steadier",
+   "Lowers and steadies the throat after you swallow and when you speak."
+  ],
+  "Sternohyoid muscle": [
+   "Throat lowerer",
+   "Pulls the throat down after you swallow."
+  ],
+  "Sternothyroid muscle": [
+   "Voice-box lowerer",
+   "Pulls the voice box down."
+  ],
+  "Thyrohyoid muscle": [
+   "Voice-box lifter",
+   "Lowers the throat bone, or lifts the voice box."
+  ],
+  "Diaphragm": [
+   "Diaphragm",
+   "Your main breathing muscle: it flattens to pull air into the lungs, and helps you brace."
+  ],
+  "External intercostal muscles": [
+   "Rib muscles (outer)",
+   "Lift the ribs when you breathe in."
+  ],
+  "Internal intercostal muscles": [
+   "Rib muscles (inner)",
+   "Pull the ribs down when you breathe out hard."
+  ],
+  "Innermost intercostal muscles": [
+   "Rib muscles (innermost)",
+   "Pull the ribs down when you breathe out hard."
+  ],
+  "Transversus thoracis muscle": [
+   "Inner chest breathing muscle",
+   "Pulls the front of the ribs down when you breathe out hard."
+  ],
+  "Levatores longi costarum": [
+   "Rib lifters (long)",
+   "Lift the ribs and help steady the spine."
+  ],
+  "Levatores breves costarum": [
+   "Rib lifters (short)",
+   "Lift the ribs and help steady the spine."
+  ],
+  "Clavicular part of deltoid muscle": [
+   "Front shoulder",
+   "Lifts the arm forward and up: the main shoulder muscle in presses and front raises."
+  ],
+  "Acromial part of deltoid muscle": [
+   "Side shoulder",
+   "Lifts the arm out to the side: the muscle of lateral raises that gives the shoulders their width."
+  ],
+  "Scapular spinal part of deltoid muscle": [
+   "Rear shoulder",
+   "Pulls the arm back: works in rows, reverse flyes and face pulls."
+  ],
+  "Supraspinatus muscle": [
+   "Rotator cuff (top)",
+   "Helps lift the arm to the side and keeps the shoulder joint centred."
+  ],
+  "Infraspinatus muscle": [
+   "Rotator cuff (back)",
+   "Turns the arm outward and keeps the shoulder joint steady."
+  ],
+  "Teres minor muscle": [
+   "Rotator cuff (small, back)",
+   "Turns the arm outward and keeps the shoulder joint steady."
+  ],
+  "Subscapularis muscle": [
+   "Rotator cuff (front)",
+   "Turns the arm inward and steadies the shoulder from the front."
+  ],
+  "Long head of biceps brachii": [
+   "Biceps (outer part)",
+   "Bends the elbow and turns the palm up; helps lift the arm forward."
+  ],
+  "Short head of biceps brachii": [
+   "Biceps (inner part)",
+   "Bends the elbow and turns the palm up."
+  ],
+  "Coracobrachialis muscle": [
+   "Upper inner arm",
+   "Helps lift the arm forward and pull it in."
+  ],
+  "Brachialis muscle": [
+   "Brachialis (under the biceps)",
+   "The elbow's main bender, whichever way your palm faces."
+  ],
+  "Long head of triceps brachii": [
+   "Triceps (long part)",
+   "Straightens the elbow and pulls the arm down; overhead exercises stretch it."
+  ],
+  "Lateral head of triceps brachii": [
+   "Triceps (outer part)",
+   "Straightens the elbow; strongest against heavy weights."
+  ],
+  "Medial head of triceps brachii": [
+   "Triceps (deep part)",
+   "Straightens the elbow in every push, even light ones."
+  ],
+  "Anconeus muscle": [
+   "Small elbow muscle",
+   "Helps straighten the elbow and steadies it as the forearm turns."
+  ],
+  "Superficial head of pronator teres": [
+   "Palm-down turner (outer)",
+   "Turns the palm down and helps bend the elbow."
+  ],
+  "Deep head of pronator teres": [
+   "Palm-down turner (deep)",
+   "Turns the palm down."
+  ],
+  "Flexor carpi radialis": [
+   "Wrist bender (thumb side)",
+   "Bends the wrist forward and toward the thumb."
+  ],
+  "Palmaris longus muscle": [
+   "Palm tightener",
+   "Bends the wrist and tightens the palm; about one person in seven doesn't have one."
+  ],
+  "Humeral head of flexor carpi ulnaris": [
+   "Wrist bender (little-finger side)",
+   "Bends the wrist forward and toward the little finger."
+  ],
+  "Ulnar head of flexor carpi ulnaris": [
+   "Wrist bender (little-finger side, lower)",
+   "Bends the wrist forward and toward the little finger."
+  ],
+  "Humero-ulnar head of flexor digitorum superficialis": [
+   "Finger bender",
+   "Bends the fingers and the wrist: the grip for carrying and holding."
+  ],
+  "Radial head of flexor digitorum superficialis": [
+   "Finger bender (thumb-side part)",
+   "Bends the fingers at their middle joints."
+  ],
+  "Flexor digitorum profundus": [
+   "Fingertip bender (deep grip)",
+   "Bends the fingertips: it works in every hard grip."
+  ],
+  "Flexor pollicis longus": [
+   "Thumb-tip bender",
+   "Bends the tip of the thumb for pinching and gripping."
+  ],
+  "Pronator quadratus": [
+   "Palm-down turner (wrist)",
+   "The main muscle that turns the palm down; it also holds the forearm bones together."
+  ],
+  "Brachioradialis muscle": [
+   "Top of the forearm (brachioradialis)",
+   "Bends the elbow, strongest with the thumb up, as in hammer curls."
+  ],
+  "Extensor carpi radialis longus": [
+   "Wrist lifter (thumb side, long)",
+   "Lifts the back of the hand and holds the wrist steady when you grip."
+  ],
+  "Extensor carpi radialis brevis": [
+   "Wrist lifter (thumb side, short)",
+   "Holds the wrist up in every strong grip; its tendon is the one behind tennis elbow."
+  ],
+  "Extensor digitorum": [
+   "Finger straightener",
+   "Straightens the fingers and helps lift the wrist."
+  ],
+  "Extensor digiti minimi": [
+   "Little-finger straightener",
+   "Straightens the little finger."
+  ],
+  "Humeral head of extensor carpi ulnaris": [
+   "Wrist lifter (little-finger side)",
+   "Lifts the back of the hand and bends the wrist toward the little finger."
+  ],
+  "Ulnar head of extensor carpi ulnaris": [
+   "Wrist lifter (little-finger side, lower)",
+   "Lifts the back of the hand and bends the wrist toward the little finger."
+  ],
+  "Supinator": [
+   "Palm-up turner",
+   "Turns the palm up, with the biceps helping when there is resistance."
+  ],
+  "Abductor pollicis longus": [
+   "Thumb mover",
+   "Moves the thumb out from the palm."
+  ],
+  "Extensor pollicis brevis": [
+   "Thumb straightener (short)",
+   "Straightens the thumb at its knuckle."
+  ],
+  "Extensor pollicis longus": [
+   "Thumb straightener (long)",
+   "Straightens the thumb tip and draws the thumb back."
+  ],
+  "Extensor indicis": [
+   "Pointing muscle",
+   "Straightens the index finger on its own, for pointing."
+  ],
+  "Abductor pollicis brevis": [
+   "Thumb pad (outer)",
+   "Moves the thumb away from the palm: the start of every grasp."
+  ],
+  "Superficial head of flexor pollicis brevis": [
+   "Thumb pad (bender)",
+   "Bends the thumb at its knuckle and helps it pinch."
+  ],
+  "Deep head of flexor pollicis brevis": [
+   "Thumb pad (deep bender)",
+   "Bends the thumb at its knuckle."
+  ],
+  "Opponens pollicis muscle": [
+   "Thumb pad (swing)",
+   "Swings the thumb across the palm to meet the fingertips."
+  ],
+  "Oblique head of adductor pollicis": [
+   "Thumb clamp (angled part)",
+   "Pulls the thumb against the palm, as when you hold a key."
+  ],
+  "Transverse head of adductor pollicis": [
+   "Thumb clamp (cross part)",
+   "Pulls the thumb against the palm."
+  ],
+  "Abductor digiti minimi of hand": [
+   "Little-finger spreader",
+   "Spreads the little finger and helps you grip round objects."
+  ],
+  "Flexor digiti minimi of hand": [
+   "Little-finger bender",
+   "Bends the little finger at its knuckle."
+  ],
+  "Opponens digiti minimi muscle of hand": [
+   "Palm cupper",
+   "Cups the palm by drawing the little-finger side forward."
+  ],
+  "Lumbrical muscles of hand": [
+   "Small finger muscles",
+   "Bend the knuckles while keeping the fingers straight, for fine finger control."
+  ],
+  "Dorsal interossei muscles of hand": [
+   "Finger spreaders",
+   "Spread the fingers apart and steady the index finger when you pinch."
+  ],
+  "Palmar interossei muscles": [
+   "Finger squeezers",
+   "Pull the fingers together."
+  ]
+ },
+ "research": {
+  "adductor longus / adductor magnus": "Inner thighs",
+  "adductor longus / magnus": "Inner thighs",
+  "adductor magnus": "Inner thigh (big)",
+  "adductors (adductor magnus/longus)": "Inner thighs",
+  "anconeus": "Small elbow muscle",
+  "anterior deltoid": "Front shoulder",
+  "biceps brachii": "Biceps",
+  "biceps brachii (long head)": "Biceps (outer part)",
+  "biceps femoris": "Outer hamstring",
+  "biceps femoris (long and short heads)": "Outer hamstring",
+  "biceps femoris / semitendinosus": "Hamstrings",
+  "biceps femoris long head": "Outer hamstring (long part)",
+  "biceps femoris short head": "Outer hamstring (short part)",
+  "biceps femoris short head / gracilis / sartorius": "Other knee benders",
+  "brachialis": "Under the biceps",
+  "brachioradialis": "Top of the forearm",
+  "brachioradialis / brachialis": "Under the biceps & top of the forearm",
+  "clavicular pectoralis major (upper chest)": "Upper chest",
+  "core (rectus abdominis, obliques)": "Abs & obliques",
+  "deep calf muscles": "Arch muscles",
+  "erector spinae": "Lower back",
+  "erector spinae (lumbar and thoracic)": "Lower & middle back",
+  "extensor carpi radialis longus / brevis, extensor carpi ulnaris": "Wrist lifters",
+  "extensor digitorum": "Finger straightener",
+  "external / internal oblique, transversus abdominis": "Obliques & deep core",
+  "external oblique": "Obliques",
+  "external oblique / rectus abdominis": "Obliques & abs",
+  "flexor carpi radialis / ulnaris, palmaris longus": "Wrist benders",
+  "flexor digitorum superficialis / profundus": "Finger benders",
+  "forearm flexors": "Grip muscles",
+  "forearm flexors (grip)": "Grip muscles",
+  "forearm flexors and extensors": "Forearms",
+  "forearm flexors, upper traps, lats": "Grip, upper traps & lats",
+  "gastrocnemius": "Upper calf",
+  "gastrocnemius (medial and lateral heads)": "Upper calf",
+  "gastrocnemius / soleus": "Calves",
+  "gluteus maximus": "Big glute",
+  "gluteus maximus (upper and lower)": "Big glute",
+  "gluteus maximus / erector spinae": "Glutes & lower back",
+  "gluteus medius": "Side glute",
+  "hamstrings": "Hamstrings",
+  "hamstrings (biceps femoris, semitendinosus)": "Hamstrings",
+  "hamstrings and glute max": "Hamstrings & glutes",
+  "iliopsoas": "Hip flexors",
+  "infraspinatus": "Rotator cuff (back)",
+  "infraspinatus / teres minor": "Rotator cuff (back)",
+  "lateral (medial) deltoid": "Side shoulder",
+  "lateral deltoid": "Side shoulder",
+  "latissimus dorsi": "Lats",
+  "lats / core": "Lats & core",
+  "lower trapezius": "Lower traps",
+  "lower trapezius / rhomboids": "Lower traps & between the shoulder blades",
+  "lumbar erector spinae": "Lower back",
+  "middle / lower trapezius": "Middle & lower traps",
+  "middle trapezius": "Middle traps",
+  "middle trapezius / rhomboids": "Middle traps & between the shoulder blades",
+  "pectoralis major": "Chest",
+  "pectoralis major (sternocostal)": "Middle chest",
+  "pectoralis major / triceps": "Chest & triceps",
+  "pectoralis major, clavicular head": "Upper chest",
+  "pectoralis major, sternal head": "Middle chest",
+  "pectoralis major, sternocostal head": "Middle chest",
+  "pectoralis minor": "Small chest muscle",
+  "posterior and lateral deltoid": "Rear & side shoulder",
+  "posterior deltoid": "Rear shoulder",
+  "rectus abdominis": "Abs",
+  "rectus abdominis / erector spinae": "Abs & lower back",
+  "rectus abdominis / obliques": "Abs & obliques",
+  "rectus femoris": "Middle quad",
+  "rhomboids": "Between the shoulder blades",
+  "rotator cuff (supraspinatus, subscapularis)": "Rotator cuff",
+  "semimembranosus": "Deep inner hamstring",
+  "semitendinosus": "Inner hamstring",
+  "semitendinosus / biceps femoris long head": "Hamstrings (long parts)",
+  "semitendinosus / semimembranosus": "Inner hamstrings",
+  "serratus anterior": "Side of the ribs",
+  "soleus": "Lower calf",
+  "supraspinatus": "Rotator cuff (top)",
+  "teres major": "Lat helper",
+  "teres minor": "Rotator cuff (small, back)",
+  "tibialis posterior, fibularis, flexors of the toes": "Ankle & arch muscles",
+  "triceps brachii": "Triceps",
+  "triceps brachii (lateral and medial heads)": "Triceps (outer & deep parts)",
+  "triceps brachii, lateral and medial heads": "Triceps (outer & deep parts)",
+  "triceps brachii, long head": "Triceps (long part)",
+  "triceps long head": "Triceps (long part)",
+  "upper and lower trapezius": "Upper & lower traps",
+  "upper and middle trapezius": "Upper & middle traps",
+  "upper back (traps, rhomboids)": "Upper back",
+  "upper trapezius": "Upper traps",
+  "upper trapezius / serratus anterior": "Upper traps & side of the ribs",
+  "vastus lateralis": "Outer quad",
+  "vastus lateralis / medialis": "Quads",
+  "vastus lateralis / medialis / intermedius": "Quads",
+  "vastus medialis": "Inner quad",
+  "vastus medialis / lateralis": "Quads",
+  "abdominals": "Abs",
+  "abductor hallucis": "Big-toe muscle (inner arch)",
+  "abductor hallucis and other plantar intrinsic muscles": "Arch muscles of the foot",
+  "adductor hallucis": "Big-toe muscle (ball of the foot)",
+  "other plantar intrinsic muscles": "Other small foot muscles",
+  "short toe flexors and other plantar intrinsics": "Small toe-curling muscles",
+  "anterior hip flexors": "Hip flexors",
+  "deep hip rotators (obturator internus, piriformis, gemelli)": "Deep hip turners",
+  "deep hip rotators (obturator internus, piriformis, quadratus femoris)": "Deep hip turners",
+  "deep hip rotators (piriformis, obturator internus, gemelli)": "Deep hip turners",
+  "erector spinae (iliocostalis)": "Back muscles along the spine",
+  "erector spinae / multifidus": "Back muscles along the spine",
+  "lower back (erector spinae, multifidus)": "Lower back",
+  "lumbar paraspinals": "Lower back",
+  "lumbar multifidus": "Deep lower-back muscles",
+  "external and internal oblique": "Obliques",
+  "internal and external oblique": "Obliques",
+  "obliques / quadratus lumborum": "Obliques and deep lower back",
+  "gluteus maximus (upper fibres)": "Big glute (upper part)",
+  "gluteus medius (and minimus)": "Side glutes",
+  "gluteus medius (standing leg)": "Side glutes (standing leg)",
+  "gluteus medius and minimus (moving leg)": "Side glutes (moving leg)",
+  "gluteus medius and minimus (stance leg)": "Side glutes (standing leg)",
+  "iliacus and psoas major": "Hip flexors",
+  "psoas": "Deep hip flexor",
+  "long toe flexors": "Long toe-curling muscles",
+  "tibialis posterior and long toe flexors": "Deep calf and arch muscles",
+  "pectineus": "Upper inner-thigh muscle",
+  "quadratus lumborum": "Deep lower back",
+  "quadratus lumborum (free side)": "Deep lower back (top side)",
+  "quadriceps": "Quads",
+  "rectus abdominis (upper and lower)": "Abs",
+  "rectus femoris / hip flexors": "Front-of-hip quad and hip flexors",
+  "rhomboids / middle trapezius": "Between the shoulder blades",
+  "sartorius": "Tailor's muscle",
+  "tensor fasciae latae": "Front of the hip",
+  "triceps brachii (long head)": "Triceps (long part)"
+ },
+ "units": {
+  "%MVIC": "% of max effort",
+  "% of MVIC (average peak)": "% of max effort",
+  "% volume increase (12 wk)": "% growth in 12 weeks",
+  "% of flat dumbbell bench mean": "% of a flat dumbbell press",
+  "% of task peak": "% of its peak in the lift",
+  "mV peak": "signal (mV)",
+  "N (OpenSim RMS force)": "force (newtons)"
+ }
+}

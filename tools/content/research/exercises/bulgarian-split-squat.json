@@ -365,5 +365,73 @@
   "song-2023"
  ],
  "confidence": "moderate",
- "gaps": "No phase-specific EMG; joint ROM was not reported in open text. Aygun-Polat 2025 shows vastus medialis at 176-208% MVIC, a sign of MVIC normalisation problems, so its quad numbers are approximate. Glute max and vastus %MVIC under heavy load are only in closed full text (Mausehund 2019)."
+ "gaps": "No phase-specific EMG; joint ROM was not reported in open text. Aygun-Polat 2025 shows vastus medialis at 176-208% MVIC, a sign of MVIC normalisation problems, so its quad numbers are approximate. Glute max and vastus %MVIC under heavy load are only in closed full text (Mausehund 2019).",
+ "plain": {
+  "summary": "A one-leg squat with your back foot raised on a bench. It works the front leg, mainly quads and glutes, and your hips work to keep you balanced.",
+  "phases": {
+   "bottom": "Bottom",
+   "mid": "Drive up",
+   "top": "Standing"
+  },
+  "rom": [
+   {
+    "joint": "Front knee",
+    "text": "From straight to deeply bent"
+   },
+   {
+    "joint": "Front hip",
+    "text": "From standing to bent forward"
+   }
+  ],
+  "findings": [
+   {
+    "text": "Glutes and quads worked as hard as in other one-leg squats.",
+    "studies": [
+     "mausehund-2019"
+    ]
+   },
+   {
+    "text": "Your hamstrings work more than in a regular split squat.",
+    "studies": [
+     "mausehund-2019"
+    ]
+   },
+   {
+    "text": "Leaning your upper body forward makes your glutes and hamstrings work harder.",
+    "studies": [
+     "aygun-polat-2025"
+    ]
+   },
+   {
+    "text": "A longer stance puts more of the work on your hip and less on your knee.",
+    "studies": [
+     "song-2023"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Lean forward",
+    "effect": "Glutes and hamstrings work more.",
+    "studies": [
+     "aygun-polat-2025"
+    ]
+   },
+   {
+    "change": "Longer stance",
+    "effect": "More hip and glute work, less knee work.",
+    "studies": [
+     "song-2023"
+    ]
+   },
+   {
+    "change": "Back foot in a strap",
+    "effect": "Your lower back works more.",
+    "studies": [
+     "aygun-polat-2025"
+    ]
+   }
+  ],
+  "evidence": "A few small studies; none tracked how effort changes through each part of the rep."
+ }
 }

@@ -441,5 +441,80 @@
   "di-fonza-2026"
  ],
  "confidence": "moderate",
- "gaps": "No angle-resolved EMG for the pulldown was found; phase levels are expert. Absolute %MVIC values for lats are in closed full texts. Teres major and rhomboid data are minimal; no force-share data."
+ "gaps": "No angle-resolved EMG for the pulldown was found; phase levels are expert. Absolute %MVIC values for lats are in closed full texts. Teres major and rhomboid data are minimal; no force-share data.",
+ "plain": {
+  "summary": "Sitting and pulling a cable bar from overhead down to your upper chest. It mainly works your lats (the sides of your back) and biceps.",
+  "phases": {
+   "bottom": "Arms overhead",
+   "mid": "Pull",
+   "top": "Bar to chest"
+  },
+  "rom": [
+   {
+    "joint": "Shoulders",
+    "text": "Arms come down from overhead to your sides"
+   },
+   {
+    "joint": "Elbows",
+    "text": "From straight to bent"
+   }
+  ],
+  "findings": [
+   {
+    "text": "Lats and biceps work hardest; the chest and triceps help much less.",
+    "studies": [
+     "doma-2013"
+    ]
+   },
+   {
+    "text": "Grips from shoulder width to twice that work the lats about the same.",
+    "studies": [
+     "andersen-2014"
+    ]
+   },
+   {
+    "text": "Pulling to the front works the main muscles more than pulling behind the neck.",
+    "studies": [
+     "padovan-2024"
+    ]
+   },
+   {
+    "text": "Simple coaching on technique helped beginners use their lats more.",
+    "studies": [
+     "snyder-2009"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Grip width",
+    "effect": "Shoulder width to twice that works similarly; a narrower grip lets you lift a bit more.",
+    "studies": [
+     "andersen-2014"
+    ]
+   },
+   {
+    "change": "Pull to the front",
+    "effect": "The main muscles work more than behind the neck.",
+    "studies": [
+     "padovan-2024"
+    ]
+   },
+   {
+    "change": "V-handle",
+    "effect": "Your biceps work more.",
+    "studies": [
+     "lu-2026"
+    ]
+   },
+   {
+    "change": "Rope handle",
+    "effect": "The rear of the shoulder works more.",
+    "studies": [
+     "lu-2026"
+    ]
+   }
+  ],
+  "evidence": "Several small studies agree; none tracked how effort changes through each part of the pull."
+ }
 }

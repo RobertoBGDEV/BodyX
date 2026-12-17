@@ -1,0 +1,247 @@
+{
+ "exercise_id": "lateral-band-walk",
+ "name": "Lateral Band Walk",
+ "in_library": true,
+ "variant_notes": "Side-stepping in a half squat against a band around the knees, ankles or feet. Healthy adults.",
+ "rom": [
+  {
+   "joint": "hip",
+   "motion": "abduction",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Small side steps; not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "step",
+   "label": "Step out",
+   "range": "lead leg steps sideways",
+   "description": "Both hips push against the band; the standing hip holds the pelvis level."
+  },
+  {
+   "id": "follow",
+   "label": "Follow",
+   "range": "trail leg follows",
+   "description": "Band tension is controlled as the feet come back to hip width."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "gluteus medius",
+   "target": "glute_med",
+   "role": "primary",
+   "action": "hip abduction and pelvic stability",
+   "how": "Main mover; activity rises as the band moves from the knees to the ankles and feet.",
+   "by_phase": {
+    "step": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "follow": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null,
+    "note": "Value for this exercise not in the open abstract."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "gluteus maximus",
+   "target": "glute_max",
+   "role": "secondary",
+   "action": "hip abduction and external rotation",
+   "how": "Lower than in single-leg squats; rises with the band around the feet.",
+   "by_phase": {
+    "step": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "follow": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": 27,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "distefano-2009"
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "tensor fasciae latae",
+   "target": "tfl",
+   "role": "secondary",
+   "action": "hip abduction",
+   "how": "Less active than the glutes in the sidestep.",
+   "by_phase": {
+    "step": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "follow": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "quadriceps",
+   "target": "vasti",
+   "role": "stabilizer",
+   "action": "hold the half squat",
+   "how": "Not measured.",
+   "by_phase": {
+    "step": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "follow": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "Both gluteal muscles were more active than TFL in the sidestep; its gluteal-to-TFL index (64) was second only to the clam [selkowitz-2013].",
+  "Gluteus maximus activity in the lateral band walk was low (27% MVIC), well below single-leg squats and deadlifts (59%) [distefano-2009].",
+  "In a meta-analysis, the resisted side-step was among the best exercises for high (>40% MVIC) middle gluteus medius activity [moore-2020].",
+  "Moving the band from the knees to the ankles to the feet progressively raised gluteus medius activity; the foot position also raised gluteus maximus while TFL did not rise further [cambridge-2012]."
+ ],
+ "variations": [
+  {
+   "change": "band around the feet",
+   "effect": "Highest gluteus medius and maximus; better glute-to-TFL balance",
+   "source": "cambridge-2012"
+  },
+  {
+   "change": "band around the knees",
+   "effect": "Lowest activity of the three band positions",
+   "source": "cambridge-2012"
+  },
+  {
+   "change": "single-leg squat",
+   "effect": "More gluteus maximus",
+   "source": "distefano-2009"
+  }
+ ],
+ "studies": [
+  "selkowitz-2013",
+  "distefano-2009",
+  "cambridge-2012",
+  "moore-2020"
+ ],
+ "confidence": "moderate",
+ "gaps": "Exact gluteus medius values are in closed full texts. Squat depth, step width and band strength were not compared. Cambridge 2012 studied nine men only.",
+ "plain": {
+  "summary": "Stepping sideways in a half squat with a band around your legs. It works the side of your hips and your glutes; you should feel the outside of your hips.",
+  "phases": {
+   "step": "Step out",
+   "follow": "Feet together"
+  },
+  "rom": [
+   {
+    "joint": "Hips",
+    "text": "Small steps out to the side and back"
+   }
+  ],
+  "findings": [
+   {
+    "text": "Side-stepping works the glutes much more than the muscle at the front of the hip.",
+    "studies": [
+     "selkowitz-2013"
+    ]
+   },
+   {
+    "text": "The main glute works only lightly, much less than in single-leg squats.",
+    "studies": [
+     "distefano-2009"
+    ]
+   },
+   {
+    "text": "Moving the band lower, from knees to ankles to feet, makes the side of the hip work harder each time.",
+    "studies": [
+     "cambridge-2012"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Band around your feet",
+    "effect": "Hardest version; your glutes work most.",
+    "studies": [
+     "cambridge-2012"
+    ]
+   },
+   {
+    "change": "Band around your knees",
+    "effect": "Easiest version.",
+    "studies": [
+     "cambridge-2012"
+    ]
+   },
+   {
+    "change": "Single-leg squat instead",
+    "effect": "Your main glute works much harder.",
+    "studies": [
+     "distefano-2009"
+    ]
+   }
+  ],
+  "evidence": "Moderate: three studies, with exact numbers behind paywalls; squat depth, step width and band strength have not been compared."
+ }
+}

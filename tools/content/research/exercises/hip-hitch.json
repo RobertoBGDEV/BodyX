@@ -1,0 +1,202 @@
+{
+ "exercise_id": "hip-hitch",
+ "name": "Hip Hitch",
+ "in_library": true,
+ "variant_notes": "Standing on one leg on a step, knee straight; the free side of the pelvis drops and is lifted above level. Also called pelvic drop. Studies: healthy adults (Bolgla 2005) and healthy postmenopausal women (Ganderton 2017).",
+ "rom": [
+  {
+   "joint": "pelvis",
+   "motion": "lateral tilt (hip abduction of the stance leg)",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Pelvis drops on the free side, then lifts above level; not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "drop",
+   "label": "Drop",
+   "range": "free hip lowers",
+   "description": "Stance-side hip abductors lengthen."
+  },
+  {
+   "id": "hitch",
+   "label": "Hitch",
+   "range": "free hip lifts above level",
+   "description": "Stance-side gluteus medius and minimus shorten to raise the pelvis."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "gluteus medius and minimus (stance leg)",
+   "target": "glute_med",
+   "role": "primary",
+   "action": "hip abduction in standing (pelvic lift)",
+   "how": "Highest-ranked exercise for nearly every gluteus medius and minimus segment.",
+   "by_phase": {
+    "drop": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "hitch": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "ganderton-2017",
+    "note": "Ranked first of seven exercises (isometric hitch with opposite-leg swing)."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "quadratus lumborum (free side)",
+   "target": "quadratus_lumborum",
+   "role": "secondary",
+   "action": "hikes the free side of the pelvis",
+   "how": "Not measured.",
+   "by_phase": {
+    "drop": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "hitch": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "tensor fasciae latae",
+   "target": "tfl",
+   "role": "stabilizer",
+   "action": "hip abduction",
+   "how": "Not measured.",
+   "by_phase": {
+    "drop": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "hitch": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "An isometric standing hip hitch with a swing of the other leg ranked highest of seven exercises for all gluteus medius and minimus segments except the anterior minimus, where it ranked second [ganderton-2017].",
+  "In a meta-analysis of 56 studies, hip hitch and pelvic drop variations were the only exercises giving at least high activity (>40% MVIC) in every gluteus medius and minimus segment [moore-2020].",
+  "Weight-bearing hip abduction exercises, including the pelvic drop, produced more gluteus medius activity than standing hip abduction with the free leg [bolgla-2005]."
+ ],
+ "variations": [
+  {
+   "change": "add a swing of the free leg (isometric)",
+   "effect": "Highest activity of all seven exercises tested",
+   "source": "ganderton-2017"
+  },
+  {
+   "change": "standing hip abduction (free leg)",
+   "effect": "Lower gluteus medius activity",
+   "source": "bolgla-2005"
+  }
+ ],
+ "studies": [
+  "ganderton-2017",
+  "moore-2020",
+  "bolgla-2005"
+ ],
+ "confidence": "moderate",
+ "gaps": "Values are in closed full texts; the single direct study had ten postmenopausal women, but a meta-analysis agrees. Pelvic range and quadratus lumborum activity were not measured.",
+ "plain": {
+  "summary": "Standing on one leg on a step and lifting the hip of your hanging leg up and down. It works the side of the hip on your standing leg.",
+  "phases": {
+   "drop": "Hip drops",
+   "hitch": "Hip lifts"
+  },
+  "rom": [
+   {
+    "joint": "Pelvis",
+    "text": "Free side drops below level, then lifts above level"
+   }
+  ],
+  "findings": [
+   {
+    "text": "A held hip hitch, swinging the free leg, ranked top of seven exercises for every part of the side-hip muscles.",
+    "studies": [
+     "ganderton-2017"
+    ]
+   },
+   {
+    "text": "A review of many studies found hip hitches were the only exercises that work every part of the side-hip muscles hard.",
+    "studies": [
+     "moore-2020"
+    ]
+   },
+   {
+    "text": "Exercises standing on the working leg work the side of the hip harder than lifting the leg out while standing.",
+    "studies": [
+     "bolgla-2005"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Swing the free leg",
+    "effect": "Makes the side of your standing hip work hardest.",
+    "studies": [
+     "ganderton-2017"
+    ]
+   },
+   {
+    "change": "Standing leg lift instead",
+    "effect": "Easier: the side of the hip works less.",
+    "studies": [
+     "bolgla-2005"
+    ]
+   }
+  ],
+  "evidence": "Moderate: one small direct study in older women, backed by a review of many studies; exact numbers are behind paywalls."
+ }
+}

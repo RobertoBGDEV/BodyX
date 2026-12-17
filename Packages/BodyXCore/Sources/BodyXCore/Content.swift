@@ -16,9 +16,9 @@ public enum MuscleRole: String, Codable, Sendable, CaseIterable, Comparable {
 
     public var label: String {
         switch self {
-        case .primary: return "Primary"
-        case .secondary: return "Secondary"
-        case .stabilizer: return "Stabiliser"
+        case .primary: return "Main"
+        case .secondary: return "Helps"
+        case .stabilizer: return "Steadies"
         }
     }
 
@@ -33,6 +33,8 @@ public struct TrainingTarget: Codable, Identifiable, Hashable, Sendable {
     /// Catalog base names (structure.base) that make up this target, both sides.
     public var bases: [String]
     public var note: String?
+    /// the gym name, when the everyday name differs ("Front delt"); search finds it
+    public var aka: String? = nil
 }
 
 public struct ExerciseMuscle: Codable, Hashable, Sendable {
@@ -46,6 +48,8 @@ public struct Exercise: Codable, Identifiable, Hashable, Sendable {
     public var aliases: [String]
     public var equipment: [String]
     public var pattern: String
+    /// the pattern in everyday words ("Push overhead")
+    public var movement: String? = nil
     public var mechanic: String
     public var level: String
     public var muscles: [ExerciseMuscle]
@@ -117,6 +121,15 @@ public struct Evidence: Codable, Hashable, Sendable {
     public var grade: String
     public var studies: [String]
     public var summary: String
+
+    /// "Strong evidence" (A), "Some evidence" (B), "Early evidence" (C)
+    public var gradeLabel: String {
+        switch grade {
+        case "A": return "Strong evidence"
+        case "B": return "Some evidence"
+        default: return "Early evidence"
+        }
+    }
 }
 
 public struct ExerciseLab: Codable, Identifiable, Hashable, Sendable {
@@ -169,10 +182,11 @@ public struct Study: Codable, Identifiable, Hashable, Sendable {
     }
 }
 
-// ---- research: what the studies measured for one exercise ----------------------------------------------------
+// ---- research: what the studies show for one exercise, in everyday words ----------------------------------------
 
 /// How hard a muscle works, in one phase of the rep or over the whole rep. `evidence` is "measured" (a study's number
-/// or ranking), "expert" (biomechanics, no study) or "none"; `value` and `unit` are the study's own (often %MVIC).
+/// or ranking), "expert" (estimated from how the exercise moves, no study) or "none"; `value` comes with `unit` in
+/// plain words ("% of max effort").
 public struct ActivationLevel: Codable, Hashable, Sendable {
     public var phase: String? = nil
     public var level: String?
@@ -180,7 +194,6 @@ public struct ActivationLevel: Codable, Hashable, Sendable {
     public var unit: String?
     public var evidence: String
     public var studies: [String]
-    public var note: String?
 
     public var isMeasured: Bool { evidence == "measured" }
     /// 0…1 for drawing: minimal, low, moderate, high.
@@ -193,92 +206,85 @@ public struct ActivationLevel: Codable, Hashable, Sendable {
         default: return nil
         }
     }
-    /// "33 %MVIC" (whole numbers above 10).
+    /// "works hard", "works a little" …
+    public var words: String? {
+        switch level {
+        case "minimal": return "barely works"
+        case "low": return "works a little"
+        case "moderate": return "works moderately"
+        case "high": return "works hard"
+        default: return nil
+        }
+    }
+    /// "33" (whole numbers above 10).
     public var valueLabel: String? {
         guard let value else { return nil }
-        let v = value >= 10 ? String(Int(value.rounded())) : String(format: "%.1f", value)
-        return unit.map { "\(v) \($0)" } ?? v
+        return value >= 10 ? String(Int(value.rounded())) : String(format: "%.1f", value)
     }
 }
 
 public struct ResearchMuscle: Codable, Hashable, Sendable {
+    /// everyday name ("Front shoulder"); `anatomical` is the name the studies use
     public var name: String
+    public var anatomical: String?
     public var target: String
     public var role: MuscleRole
-    public var action: String?
-    public var how: String?
     public var phases: [ActivationLevel]
     public var overall: ActivationLevel?
 
     public func level(in phase: String) -> ActivationLevel? { phases.first { $0.phase == phase } }
 }
 
+/// How far a joint moves, in words ("From the collarbone to arms straight overhead").
 public struct RangeOfMotion: Codable, Hashable, Sendable {
     public var joint: String
-    public var motion: String
-    public var fromDeg: Double?
-    public var toDeg: Double?
-    public var evidence: String
+    public var text: String
     public var studies: [String]
-    public var note: String?
-
-    /// "30° → 170°", or nil when the studies give no angles.
-    public var degrees: String? {
-        guard let a = fromDeg, let b = toDeg else { return nil }
-        return "\(Int(a.rounded()))° → \(Int(b.rounded()))°"
-    }
 }
 
 public struct ResearchPhase: Codable, Identifiable, Hashable, Sendable {
     public var id: String
     public var name: String
-    public var range: String?
-    public var description: String?
 }
 
-public struct StickingPoint: Codable, Hashable, Sendable {
-    public var location: String
-    public var why: String
-    public var studies: [String]
-    enum CodingKeys: String, CodingKey { case location = "where", why, studies }
-}
-
-public struct Takeaway: Codable, Hashable, Sendable {
+/// A sentence with the studies behind it: the hardest part of the rep, a finding.
+public struct ResearchNote: Codable, Hashable, Sendable {
     public var text: String
     public var studies: [String]
 }
 
-public struct ResearchVariation: Codable, Hashable, Sendable {
+/// Something you can change and what it does ("Wider grip": "Your triceps do a little less.").
+public struct ResearchTip: Codable, Hashable, Sendable {
     public var change: String
     public var effect: String
     public var studies: [String]
 }
 
-public struct ResearchCurve: Codable, Hashable, Sendable {
-    public struct Point: Codable, Hashable, Sendable { public var label: String; public var value: Double }
-    public var muscle: String
-    public var unit: String?
-    public var studies: [String]
-    public var note: String?
-    public var points: [Point]
-}
-
 public struct ExerciseResearch: Codable, Hashable, Sendable {
     /// high, moderate or low: how well the studies cover this exercise
     public var confidence: String
-    public var notes: String?
+    public var summary: String?
     public var rom: [RangeOfMotion]
     public var phases: [ResearchPhase]
     public var muscles: [ResearchMuscle]
-    public var stickingPoint: StickingPoint?
-    public var takeaways: [Takeaway]
-    public var variations: [ResearchVariation]
-    public var curves: [ResearchCurve]
-    public var gaps: String?
+    public var hardest: ResearchNote?
+    public var findings: [ResearchNote]
+    public var tips: [ResearchTip]
+    /// how solid the evidence is and what is still unknown
+    public var evidence: String?
     public var studies: [String]
 
-    /// Whole-rep values a study measured, in the unit most of them share (usually %MVIC), strongest first:
-    /// the bar chart. Values from different studies used different set-ups, so the chart names each source.
+    /// "Strong evidence", "Some evidence", "Early evidence"
+    public var confidenceLabel: String {
+        switch confidence {
+        case "high": return "Strong evidence"
+        case "moderate": return "Some evidence"
+        default: return "Early evidence"
+        }
+    }
+
+    /// Whole-rep values a study measured, in the unit most of them share (usually "% of max effort"), strongest
+    /// first: the bar chart. Values from different studies used different set-ups, so the chart names each source.
     public var measured: (unit: String, muscles: [(muscle: ResearchMuscle, level: ActivationLevel)])? {
         let rows = muscles.compactMap { m -> (ResearchMuscle, ActivationLevel)? in
             guard let o = m.overall, o.isMeasured, o.value != nil, let u = o.unit, !u.isEmpty else { return nil }
@@ -286,8 +292,9 @@ public struct ExerciseResearch: Codable, Hashable, Sendable {
         }
         var count: [String: Int] = [:]
         for (_, o) in rows { count[o.unit!, default: 0] += 1 }
-        let unit = count.keys.max { a, b in            // most rows; on a tie %MVIC, then by name
-            let ka = (count[a]!, a == "%MVIC" ? 1 : 0), kb = (count[b]!, b == "%MVIC" ? 1 : 0)
+        let preferred = "% of max effort"
+        let unit = count.keys.max { a, b in            // most rows; on a tie "% of max effort", then by name
+            let ka = (count[a]!, a == preferred ? 1 : 0), kb = (count[b]!, b == preferred ? 1 : 0)
             return ka != kb ? ka < kb : a > b
         }
         guard let unit else { return nil }
@@ -299,9 +306,18 @@ public struct ExerciseResearch: Codable, Hashable, Sendable {
     public var phaseMuscles: [ResearchMuscle] { muscles.filter { m in m.phases.contains { $0.strength != nil } } }
 }
 
+/// The everyday name and action of one muscle of the sculpture, by its catalog base name.
+public struct MuscleInfo: Codable, Hashable, Sendable {
+    public var base: String
+    public var name: String
+    public var does: String
+}
+
 public struct ContentBundle: Codable, Sendable {
     public var version: Int
     public var targets: [TrainingTarget]
+    /// everyday names for every muscle of the sculpture (absent in old bundles)
+    public var muscles: [MuscleInfo]? = nil
     public var exercises: [Exercise]
     public var labs: [ExerciseLab]
     public var studies: [Study]
@@ -315,6 +331,7 @@ public final class ContentLibrary: @unchecked Sendable {
     public let labsById: [String: ExerciseLab]
     public let studiesById: [String: Study]
     private let targetsByBase: [String: [TrainingTarget]]
+    private let musclesByBase: [String: MuscleInfo]
     /// base (parentheses dropped) -> the last target listing it, as the web app builds it
     private let cutawayTargetByBase: [String: String]
 
@@ -332,7 +349,11 @@ public final class ContentLibrary: @unchecked Sendable {
             for b in t.bases { cut[b.replacingOccurrences(of: "(", with: "").replacingOccurrences(of: ")", with: "")] = t.id }
         }
         cutawayTargetByBase = cut
+        musclesByBase = Dictionary((bundle.muscles ?? []).map { ($0.base, $0) }, uniquingKeysWith: { a, _ in a })
     }
+
+    /// The everyday name and action of a sculpture muscle ("Front shoulder"), by its catalog base name.
+    public func muscle(forBase base: String) -> MuscleInfo? { musclesByBase[base] }
 
     public static func load(_ data: Data) throws -> ContentLibrary {
         ContentLibrary(bundle: try JSONDecoder().decode(ContentBundle.self, from: data))

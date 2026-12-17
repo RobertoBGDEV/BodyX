@@ -1,0 +1,200 @@
+{
+ "exercise_id": "toe-spread",
+ "name": "Toe Spread-Out",
+ "in_library": true,
+ "variant_notes": "Seated or standing; the toes are lifted and spread, the little toe set down, then the big toe pressed out and down. Healthy runners and adults with hallux valgus.",
+ "rom": [
+  {
+   "joint": "big toe",
+   "motion": "abduction",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Big toe moves away from the second toe; the first-toe angle was larger than in the short-foot exercise (Kim 2013) but the absolute range is not in the abstract."
+  }
+ ],
+ "phases": [
+  {
+   "id": "spread",
+   "label": "Spread",
+   "range": "toes lifted and spread",
+   "description": "Toe abductors and other plantar intrinsics contract."
+  },
+  {
+   "id": "press",
+   "label": "Press down",
+   "range": "toes set down spread",
+   "description": "Hold the spread with the toes on the floor."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "abductor hallucis",
+   "target": "foot_intrinsics",
+   "role": "primary",
+   "action": "moves the big toe away from the others and supports the arch",
+   "how": "Much more active than in the short-foot exercise.",
+   "by_phase": {
+    "spread": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "press": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "kim-2013",
+    "note": "About 45% MVIC higher than the short-foot exercise."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "other plantar intrinsic muscles",
+   "target": "foot_intrinsics",
+   "role": "secondary",
+   "action": "support the arch and toes",
+   "how": "All activated on MRI.",
+   "by_phase": {
+    "spread": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "press": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "gooding-2016",
+    "note": "T2 increase 17.3-35.2% across muscles."
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "adductor hallucis",
+   "target": "foot_intrinsics",
+   "role": "stabilizer",
+   "action": "pulls the big toe inward",
+   "how": "About the same as in the short-foot exercise.",
+   "by_phase": {
+    "spread": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "press": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "After 40 repetitions, toes-spread-out activated every plantar intrinsic muscle measured on MRI (T2 increase 17.3-35.2%), similar to the short-foot exercise [gooding-2016].",
+  "In mild hallux valgus, toes-spread-out activated abductor hallucis about 45% MVIC more than the short-foot exercise, with similar adductor hallucis activity [kim-2013].",
+  "Eight weeks of toes-spread-out plus an orthosis reduced the hallux valgus angle and enlarged abductor hallucis; the orthosis alone did not [kim-2015].",
+  "After four weeks of home practice, healthy adults performed the toes-spread-out exercise better and found it easier [fraser-2019]."
+ ],
+ "variations": [
+  {
+   "change": "short-foot exercise",
+   "effect": "Less abductor hallucis activity; similar overall intrinsic activation on MRI",
+   "source": "kim-2013; gooding-2016"
+  }
+ ],
+ "studies": [
+  "gooding-2016",
+  "kim-2013",
+  "kim-2015",
+  "fraser-2019"
+ ],
+ "confidence": "moderate",
+ "gaps": "Small samples; values are mostly in closed full texts. Hallux valgus results may not apply to people with normal feet.",
+ "plain": {
+  "summary": "Lifting and spreading your toes, then pressing them down wide apart. It works the small muscles in your foot, especially the one that moves your big toe out.",
+  "phases": {
+   "spread": "Toes spread",
+   "press": "Toes pressed down"
+  },
+  "rom": [
+   {
+    "joint": "Big toe",
+    "text": "Moves out, away from the other toes"
+   }
+  ],
+  "findings": [
+   {
+    "text": "A scan study found it works every small muscle in the sole about as much as the short-foot exercise.",
+    "studies": [
+     "gooding-2016"
+    ]
+   },
+   {
+    "text": "It works the muscle that pulls the big toe outward much harder than the short-foot exercise.",
+    "studies": [
+     "kim-2013"
+    ]
+   },
+   {
+    "text": "In people with bunions, eight weeks of this exercise with a toe insert straightened the big toe slightly and grew that muscle.",
+    "studies": [
+     "kim-2015"
+    ]
+   },
+   {
+    "text": "With four weeks of daily practice, people got better at it and found it easier.",
+    "studies": [
+     "fraser-2019"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Short-foot exercise instead",
+    "effect": "Works the sole muscles similarly, but the big-toe muscle less.",
+    "studies": [
+     "kim-2013",
+     "gooding-2016"
+    ]
+   }
+  ],
+  "evidence": "Moderate: several small studies, some in people with bunions; results for normal feet may differ."
+ }
+}

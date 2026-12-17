@@ -1,0 +1,283 @@
+{
+ "exercise_id": "hanging-knee-raise",
+ "name": "Hanging Knee Raise",
+ "in_library": true,
+ "variant_notes": "Hanging from a bar (or in arm straps) and lifting bent knees toward the chest. Main study used the hanging knee-up with arm straps (Escamilla 2006b).",
+ "rom": [
+  {
+   "joint": "hip",
+   "motion": "flexion",
+   "from_deg": 0,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Thighs lift from hanging to at least level with the hips; not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "raise",
+   "label": "Raise",
+   "range": "knees lift",
+   "description": "Hip flexors lift the legs; abdominals curl the pelvis up."
+  },
+  {
+   "id": "lower",
+   "label": "Lower",
+   "range": "knees return",
+   "description": "The same muscles lengthen; the body must not swing."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "rectus abdominis (upper and lower)",
+   "target": "rectus_abdominis",
+   "role": "primary",
+   "action": "curl the pelvis up and stop the back arching",
+   "how": "Among the highest of all abdominal exercises tested.",
+   "by_phase": {
+    "raise": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "lower": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "escamilla-2006b",
+    "note": "Values not in the abstract."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "external and internal oblique",
+   "target": "obliques",
+   "role": "primary",
+   "action": "trunk flexion and stability",
+   "how": "Among the highest.",
+   "by_phase": {
+    "raise": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "lower": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "escamilla-2006b"
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "iliopsoas",
+   "target": "hip_flexors",
+   "role": "primary",
+   "action": "hip flexion",
+   "how": "Hip flexors work hard whenever the legs are lifted (not measured in the hanging version).",
+   "by_phase": {
+    "raise": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "lower": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "rectus femoris",
+   "target": "rectus_femoris",
+   "role": "secondary",
+   "action": "hip flexion",
+   "how": "Not among the highest for this exercise, unlike the wheel pike and knee-up.",
+   "by_phase": {
+    "raise": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "lower": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "escamilla-2006b"
+   },
+   "rank": 4
+  },
+  {
+   "muscle": "latissimus dorsi",
+   "target": "lats",
+   "role": "stabilizer",
+   "action": "hold the body up and still",
+   "how": "Among the highest latissimus activity of the abdominal exercises.",
+   "by_phase": {
+    "raise": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "lower": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "escamilla-2006b"
+   },
+   "rank": null
+  },
+  {
+   "muscle": "forearm flexors",
+   "target": "forearm_flexors",
+   "role": "stabilizer",
+   "action": "grip the bar",
+   "how": "Not measured (straps used in the study).",
+   "by_phase": {
+    "raise": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "lower": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "The hanging knee-up with straps was among the most effective of many abdominal exercises for upper and lower rectus abdominis, both obliques and latissimus dorsi [escamilla-2006b].",
+  "Unlike the wheel pike and knee-up, the hanging knee-up was not among the exercises with the highest rectus femoris activity [escamilla-2006b].",
+  "Hip flexors are strongly activated only in exercises that lift the legs or the upper body by bending at the hip [andersson-1997].",
+  "In a review of EMG studies, iliopsoas activity in leg raises was highest between about 30 and 60 deg of hip flexion [juan-2024]."
+ ],
+ "variations": [
+  {
+   "change": "straight legs (hanging leg raise)",
+   "effect": "Longer lever; probably harder for the hip flexors and abdominals (not directly compared)",
+   "source": null
+  }
+ ],
+ "studies": [
+  "escamilla-2006b",
+  "andersson-1997",
+  "juan-2024"
+ ],
+ "confidence": "moderate",
+ "gaps": "Values are in a closed full text; the study used arm straps, so grip demand is unknown. Hip flexor activity was not measured in the hanging version.",
+ "plain": {
+  "summary": "Hanging from a bar and lifting your bent knees towards your chest. It works your abs and the muscles at the front of your hips; you should feel your lower stomach.",
+  "phases": {
+   "raise": "Knees up",
+   "lower": "Knees down"
+  },
+  "rom": [
+   {
+    "joint": "Hips",
+    "text": "Thighs lift from hanging down to at least level with your hips"
+   }
+  ],
+  "findings": [
+   {
+    "text": "The hanging knee raise was among the best of many stomach exercises for the abs and the sides of the waist.",
+    "studies": [
+     "escamilla-2006b"
+    ]
+   },
+   {
+    "text": "Your lats also work hard to hold you steady.",
+    "studies": [
+     "escamilla-2006b"
+    ]
+   },
+   {
+    "text": "The front-thigh muscle that bends the hip worked less than in wheel tucks or sit-ups.",
+    "studies": [
+     "escamilla-2006b"
+    ]
+   },
+   {
+    "text": "The deep hip muscles at the front work hard whenever you lift your legs.",
+    "studies": [
+     "andersson-1997",
+     "juan-2024"
+    ]
+   }
+  ],
+  "tips": [],
+  "evidence": "Moderate: one good study used arm straps instead of hanging by the hands; exact numbers are behind a paywall."
+ }
+}

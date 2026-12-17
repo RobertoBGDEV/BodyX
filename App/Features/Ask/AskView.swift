@@ -17,7 +17,7 @@ struct AskView: View {
 
     private let suggestions = [
         "Shoulder-friendly way to grow my upper chest?",
-        "What trains the side delts best?",
+        "What works the side of my shoulders?",
         "Squat or hip thrust for glutes?",
         "Why do seated leg curls work so well?"
     ]

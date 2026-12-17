@@ -1,9 +1,10 @@
 import SwiftUI
 import BodyXCore
 
-/// What the studies show for one exercise (tools/content/research): the joints' range, how hard each muscle works
-/// in each phase of the rep, the activation the studies measured, the sticking point, what changes the exercise,
-/// and where the evidence runs out. Measured values are solid; levels from biomechanics alone are outlined.
+/// What the studies say about one exercise (tools/content/research), in everyday words: how far each joint moves,
+/// how hard each muscle works through the rep, which muscles the studies measured working hardest, the hardest
+/// part of the rep, what is good to know, what you can change, and how sure the evidence is. Levels a study measured
+/// are solid; levels estimated from how the exercise moves are outlined.
 struct ResearchSection: View {
     @EnvironmentObject private var app: AppModel
     let research: ExerciseResearch
@@ -14,10 +15,10 @@ struct ResearchSection: View {
             if !research.rom.isEmpty { romSection }
             if !research.phaseMuscles.isEmpty { PhaseGrid(research: research) }
             if let m = research.measured { MeasuredBars(unit: m.unit, rows: m.muscles) }
-            if let sp = research.stickingPoint { stickingCard(sp) }
-            if !research.takeaways.isEmpty { takeawaysSection }
-            if !research.variations.isEmpty { variationsSection }
-            if let gaps = research.gaps, !gaps.isEmpty { gapsSection(gaps) }
+            if let h = research.hardest { hardestCard(h) }
+            if !research.findings.isEmpty { findingsSection }
+            if !research.tips.isEmpty { tipsSection }
+            if let e = research.evidence, !e.isEmpty { evidenceSection(e) }
             studiesSection
         }
         .card()
@@ -25,9 +26,9 @@ struct ResearchSection: View {
 
     private var header: some View {
         HStack(alignment: .firstTextBaseline) {
-            Text("What the studies show").font(Theme.display(24))
+            Text("What the studies say").font(Theme.display(24))
             Spacer()
-            Text("\(research.confidence) confidence")
+            Text(research.confidenceLabel)
                 .font(.system(size: 10.5, weight: .semibold))
                 .padding(.horizontal, 8).padding(.vertical, 3)
                 .background(Theme.ink.opacity(0.07), in: Capsule())
@@ -37,39 +38,31 @@ struct ResearchSection: View {
 
     private var romSection: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Eyebrow(text: "Range of motion")
+            Eyebrow(text: "How you move")
             ForEach(Array(research.rom.enumerated()), id: \.offset) { _, r in
-                VStack(alignment: .leading, spacing: 2) {
-                    HStack(alignment: .firstTextBaseline) {
-                        Text(r.joint.capitalizedFirst).font(.system(size: 14, weight: .semibold))
-                        Text(r.motion).font(.system(size: 13)).foregroundStyle(Theme.secondaryText)
-                        Spacer()
-                        Text(r.degrees ?? "–").font(Theme.mono(12, weight: .medium))
-                        EvidenceDot(measured: r.evidence == "measured")
-                    }
-                    if let note = r.note, !note.isEmpty {
-                        Text(note).font(.system(size: 12)).foregroundStyle(Theme.secondaryText)
-                    }
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(r.joint.capitalizedFirst).font(.system(size: 14, weight: .semibold))
+                    Text(r.text).font(.system(size: 13)).foregroundStyle(Theme.graphite)
                 }
             }
         }
     }
 
-    private func stickingCard(_ sp: StickingPoint) -> some View {
+    private func hardestCard(_ h: ResearchNote) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            Eyebrow(text: "Sticking point")
-            Text(sp.location).font(.system(size: 14, weight: .semibold))
-            Text(sp.why).font(.system(size: 13)).foregroundStyle(Theme.graphite)
-            cites(sp.studies)
+            Eyebrow(text: "Hardest part")
+            Text(h.text).font(.system(size: 14)).foregroundStyle(Theme.ink)
+            cites(h.studies)
         }
         .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
         .background(Theme.ember.opacity(0.08), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
     }
 
-    private var takeawaysSection: some View {
+    private var findingsSection: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Eyebrow(text: "Key findings")
-            ForEach(Array(research.takeaways.enumerated()), id: \.offset) { _, t in
+            Eyebrow(text: "Good to know")
+            ForEach(Array(research.findings.enumerated()), id: \.offset) { _, t in
                 HStack(alignment: .top, spacing: 8) {
                     Circle().fill(Theme.ember).frame(width: 5, height: 5).padding(.top, 7)
                     VStack(alignment: .leading, spacing: 2) {
@@ -81,10 +74,10 @@ struct ResearchSection: View {
         }
     }
 
-    private var variationsSection: some View {
+    private var tipsSection: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Eyebrow(text: "What changes it")
-            ForEach(Array(research.variations.enumerated()), id: \.offset) { _, v in
+            Eyebrow(text: "Try this")
+            ForEach(Array(research.tips.enumerated()), id: \.offset) { _, v in
                 VStack(alignment: .leading, spacing: 2) {
                     Text(v.change.capitalizedFirst).font(.system(size: 13.5, weight: .semibold))
                     Text(v.effect).font(.system(size: 13)).foregroundStyle(Theme.graphite)
@@ -94,10 +87,10 @@ struct ResearchSection: View {
         }
     }
 
-    private func gapsSection(_ gaps: String) -> some View {
+    private func evidenceSection(_ text: String) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            Eyebrow(text: "Where the evidence runs out")
-            Text(gaps).font(.system(size: 12.5)).foregroundStyle(Theme.secondaryText)
+            Eyebrow(text: "How sure we are")
+            Text(text).font(.system(size: 12.5)).foregroundStyle(Theme.secondaryText)
         }
     }
 
@@ -109,7 +102,8 @@ struct ResearchSection: View {
             }
             .padding(.top, 6)
         } label: {
-            Text("\(studies.count) studies").font(.system(size: 14, weight: .semibold)).foregroundStyle(Theme.ink)
+            Text("Sources · \(studies.count) \(studies.count == 1 ? "study" : "studies")")
+                .font(.system(size: 14, weight: .semibold)).foregroundStyle(Theme.ink)
         }
         .tint(Theme.emberText)
     }
@@ -147,8 +141,8 @@ struct PhaseGrid: View {
                 }
             }
             HStack(spacing: 14) {
-                HStack(spacing: 5) { EvidenceDot(measured: true); Text("measured") }
-                HStack(spacing: 5) { EvidenceDot(measured: false); Text("biomechanics") }
+                HStack(spacing: 5) { EvidenceDot(measured: true); Text("measured in studies") }
+                HStack(spacing: 5) { EvidenceDot(measured: false); Text("estimated") }
             }
             .font(.system(size: 11)).foregroundStyle(Theme.secondaryText)
         }
@@ -171,14 +165,14 @@ struct LevelCell: View {
                 }
             }
             .frame(height: 10)
-            .accessibilityLabel("\(level.level ?? "") \(level.isMeasured ? "measured" : "from biomechanics")")
+            .accessibilityLabel("\(level.words ?? ""), \(level.isMeasured ? "measured in studies" : "estimated")")
         } else {
             Text("–").font(.system(size: 11)).foregroundStyle(Theme.stone)
         }
     }
 }
 
-/// The whole-rep activation the studies measured, strongest first, with each value's source.
+/// How hard each muscle worked over the whole rep, as the studies measured it, strongest first, with the source.
 struct MeasuredBars: View {
     @EnvironmentObject private var app: AppModel
     let unit: String
@@ -190,7 +184,7 @@ struct MeasuredBars: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Eyebrow(text: "Measured activation")
+                Eyebrow(text: "Which muscles work hardest")
                 Spacer()
                 Text(unit).font(Theme.mono(10.5)).foregroundStyle(Theme.secondaryText)
             }
@@ -211,8 +205,8 @@ struct MeasuredBars: View {
                 }
             }
             Text(sources.count > 1
-                 ? "From \(sources.count) studies with different loads and set-ups: compare within a study, not across."
-                 : "From one study: \(sources.first.flatMap { app.library?.studiesById[$0]?.shortCite } ?? "").")
+                 ? "Measured in \(sources.count) studies with different weights and set-ups, so compare bars from the same study."
+                 : "Measured in one study: \(sources.first.flatMap { app.library?.studiesById[$0]?.shortCite } ?? "").")
                 .font(.system(size: 11)).foregroundStyle(Theme.secondaryText)
         }
     }
@@ -229,6 +223,6 @@ struct EvidenceDot: View {
 }
 
 extension String {
-    /// "anterior deltoid" -> "Anterior deltoid"
+    /// "front shoulder" -> "Front shoulder"
     var capitalizedFirst: String { prefix(1).uppercased() + dropFirst() }
 }

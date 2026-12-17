@@ -1,0 +1,277 @@
+{
+ "exercise_id": "clamshell",
+ "name": "Clamshell",
+ "in_library": true,
+ "variant_notes": "Side-lying, hips and knees bent, heels together; the top knee opens. With or without a band (McBeth 2012 used a load equal to 5% body mass). Healthy adults.",
+ "rom": [
+  {
+   "joint": "hip",
+   "motion": "external rotation (with abduction)",
+   "from_deg": 0,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "From knees together to the knee opened as far as the pelvis stays still; not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "open",
+   "label": "Open",
+   "range": "knee rising",
+   "description": "Hip external rotators and abductors shorten."
+  },
+  {
+   "id": "close",
+   "label": "Close",
+   "range": "knee lowering",
+   "description": "The same muscles lengthen under control."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "deep hip rotators (obturator internus, piriformis, gemelli)",
+   "target": "deep_rotators",
+   "role": "primary",
+   "action": "hip external rotation",
+   "how": "Most clearly activated muscles on MRI.",
+   "by_phase": {
+    "open": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "close": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "kim-2026",
+    "note": "Obturator internus +24.2%, piriformis +14.5%, gemellus superior +18.7% T2 change."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "gluteus medius",
+   "target": "glute_med",
+   "role": "primary",
+   "action": "hip abduction and external rotation",
+   "how": "Moderate; well below side-lying abduction.",
+   "by_phase": {
+    "open": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "close": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": 40,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "distefano-2009",
+    "note": "Two clam versions: 40% and 38% MVIC. McBeth 2012: 33%."
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "gluteus maximus",
+   "target": "glute_max",
+   "role": "secondary",
+   "action": "hip external rotation",
+   "how": "Moderate; much more active than TFL in a fine-wire study.",
+   "by_phase": {
+    "open": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "close": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": 34,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "distefano-2009",
+    "note": "McBeth 2012: 34%."
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "anterior hip flexors",
+   "target": "hip_flexors",
+   "role": "secondary",
+   "action": "hold the hip bent",
+   "how": "Most active muscle in one study when loaded.",
+   "by_phase": {
+    "open": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "close": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": 54.2,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "mcbeth-2012"
+   },
+   "rank": null
+  },
+  {
+   "muscle": "tensor fasciae latae",
+   "target": "tfl",
+   "role": "stabilizer",
+   "action": "hip abduction",
+   "how": "Low relative to the glutes; the clam had the best glute-to-TFL ratio of 11 exercises.",
+   "by_phase": {
+    "open": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "close": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": 34.4,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "mcbeth-2012"
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "The clam had the highest gluteal-to-TFL activation index (115) of 11 exercises in a fine-wire EMG study [selkowitz-2013].",
+  "Gluteus medius activity in clams (38-40% MVIC) was about half that of side-lying hip abduction (81%) [distefano-2009].",
+  "With a load, the anterior hip flexors (54% MVIC) were more active than TFL (34%) and gluteus medius (33%) [mcbeth-2012].",
+  "On muscle MRI, the clam strongly activated the obturator internus (+24.2%) and gemelli, but gluteus medius only slightly (+4.5%) [kim-2026].",
+  "Based on iliopsoas activity, a fine-wire study advised using clams with neutral hips with caution in people with hip flexor tendinitis [philippon-2011]."
+ ],
+ "variations": [
+  {
+   "change": "side-lying hip abduction",
+   "effect": "About twice the gluteus medius activity",
+   "source": "distefano-2009; kim-2026"
+  },
+  {
+   "change": "reverse clam (foot lifts, knees together)",
+   "effect": "Less deep rotator activity on MRI",
+   "source": "kim-2026"
+  }
+ ],
+ "studies": [
+  "selkowitz-2013",
+  "distefano-2009",
+  "mcbeth-2012",
+  "kim-2026",
+  "philippon-2011"
+ ],
+ "confidence": "high",
+ "gaps": "Band tension and hip angle were not compared. The surface hip flexor reading in McBeth 2012 may include crosstalk from nearby muscles.",
+ "plain": {
+  "summary": "Lying on your side with knees bent and opening your top knee like a clamshell. It works the deep hip muscles and glutes; you should feel it deep in your buttock.",
+  "phases": {
+   "open": "Opening",
+   "close": "Closing"
+  },
+  "rom": [
+   {
+    "joint": "Hip",
+    "text": "Top knee opens as far as you can without rolling your hips back"
+   }
+  ],
+  "findings": [
+   {
+    "text": "Clamshells work the glutes while keeping the muscle at the front of the hip quiet, better than ten other hip exercises.",
+    "studies": [
+     "selkowitz-2013"
+    ]
+   },
+   {
+    "text": "The side of the hip works only about half as hard as in a side-lying leg lift.",
+    "studies": [
+     "distefano-2009"
+    ]
+   },
+   {
+    "text": "A scan study found clamshells mainly work the small deep hip muscles that turn the leg out.",
+    "studies": [
+     "kim-2026"
+    ]
+   },
+   {
+    "text": "With a weight, the deep hip-bending muscle at the front also worked hard.",
+    "studies": [
+     "mcbeth-2012"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Side-lying leg lift instead",
+    "effect": "The side of your hip works about twice as hard.",
+    "studies": [
+     "distefano-2009",
+     "kim-2026"
+    ]
+   },
+   {
+    "change": "Reverse clam (lift foot)",
+    "effect": "The deep hip muscles work less.",
+    "studies": [
+     "kim-2026"
+    ]
+   }
+  ],
+  "evidence": "Strong: several studies agree on what clamshells work; band strength and hip angle have not been compared."
+ }
+}

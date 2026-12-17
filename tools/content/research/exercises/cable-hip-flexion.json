@@ -1,0 +1,243 @@
+{
+ "exercise_id": "cable-hip-flexion",
+ "name": "Standing Cable Hip Flexion",
+ "in_library": true,
+ "variant_notes": "Standing, cable cuff at the ankle, knee lifted forward and up. No study of the cable exercise itself; evidence is from a review of iliopsoas EMG that includes standing hip flexion holds.",
+ "rom": [
+  {
+   "joint": "hip",
+   "motion": "flexion",
+   "from_deg": 0,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "From standing to the thigh raised, up to about level with the hip; not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "lift",
+   "label": "Lift",
+   "range": "thigh rises",
+   "description": "Hip flexors shorten."
+  },
+  {
+   "id": "lower",
+   "label": "Lower",
+   "range": "thigh returns",
+   "description": "Hip flexors lengthen under cable tension."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "iliacus and psoas major",
+   "target": "hip_flexors",
+   "role": "primary",
+   "action": "hip flexion",
+   "how": "Highest with the hip lifted to 90 deg in standing.",
+   "by_phase": {
+    "lift": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "lower": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 99,
+    "unit": "µV",
+    "evidence": "measured",
+    "source": "juan-2024",
+    "note": "Iliacus, hip held at 90 deg in standing (psoas 85 µV); raw amplitudes from one study in the review, not comparable across studies."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "rectus femoris",
+   "target": "rectus_femoris",
+   "role": "secondary",
+   "action": "hip flexion",
+   "how": "Not measured here.",
+   "by_phase": {
+    "lift": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "lower": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "sartorius",
+   "target": "sartorius",
+   "role": "secondary",
+   "action": "hip flexion",
+   "how": "Not measured here.",
+   "by_phase": {
+    "lift": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "lower": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "tensor fasciae latae",
+   "target": "tfl",
+   "role": "secondary",
+   "action": "hip flexion",
+   "how": "Not measured here.",
+   "by_phase": {
+    "lift": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "lower": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 4
+  },
+  {
+   "muscle": "gluteus medius (standing leg)",
+   "target": "glute_med",
+   "role": "stabilizer",
+   "action": "hold the pelvis level",
+   "how": "Not measured.",
+   "by_phase": {
+    "lift": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "lower": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "In one study pooled by a review, iliacus and psoas amplitudes with the hip held at 90 deg in standing (99 and 85 µV) were higher than in a lying straight-leg lift at 60 deg (about 55-59 µV) [juan-2024].",
+  "The review places standing hip flexion holds at 30, 60 and 90 deg early in a progression for strengthening the iliopsoas [juan-2024]."
+ ],
+ "variations": [
+  {
+   "change": "lying straight-leg raise",
+   "effect": "Lower iliacus amplitude than a standing hold at 90 deg (same study)",
+   "source": "juan-2024"
+  }
+ ],
+ "studies": [
+  "juan-2024"
+ ],
+ "confidence": "low",
+ "gaps": "No study of the cable exercise; data are isometric holds from a review with raw amplitudes (µV). Rectus femoris, sartorius and TFL shares are unknown.",
+ "plain": {
+  "summary": "Standing with a cable on your ankle and lifting your knee forward and up. It works the deep hip muscles at the front; you should feel the front of your hip.",
+  "phases": {
+   "lift": "Knee up",
+   "lower": "Knee down"
+  },
+  "rom": [
+   {
+    "joint": "Hip",
+    "text": "From standing straight to your thigh raised, about level with your hip"
+   }
+  ],
+  "findings": [
+   {
+    "text": "In one study, the deep front-hip muscles worked harder holding the knee up at hip height while standing than in a lying leg lift.",
+    "studies": [
+     "juan-2024"
+    ]
+   },
+   {
+    "text": "A review suggests standing knee-lift holds as an early step to strengthen these muscles.",
+    "studies": [
+     "juan-2024"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Lying leg raise instead",
+    "effect": "The deep front-hip muscle worked less than in a standing hold at hip height.",
+    "studies": [
+     "juan-2024"
+    ]
+   }
+  ],
+  "evidence": "Thin: no study has tested the cable exercise; the evidence comes from standing holds in a review."
+ }
+}

@@ -233,5 +233,42 @@
   "mcallister-2013"
  ],
  "confidence": "low",
- "gaps": "One study; %MVIC values are in a closed full text. No ROM, impingement-risk or hypertrophy data found in Europe PMC open texts."
+ "gaps": "One study; %MVIC values are in a closed full text. No ROM, impingement-risk or hypertrophy data found in Europe PMC open texts.",
+ "plain": {
+  "summary": "Pulling a bar straight up along your body until your elbows reach shoulder height. It works the side of your shoulders and your traps; you should feel the top and outside of your shoulders.",
+  "phases": {
+   "lowering": "Lowering",
+   "lifting": "Lifting"
+  },
+  "rom": [
+   {
+    "joint": "Shoulders",
+    "text": "Elbows lift out to the side, up to about shoulder height"
+   }
+  ],
+  "findings": [
+   {
+    "text": "A wide grip, about twice shoulder width, made the side and rear of the shoulders and the traps work harder.",
+    "studies": [
+     "mcallister-2013"
+    ]
+   },
+   {
+    "text": "A wide grip made the biceps work less than a narrow grip.",
+    "studies": [
+     "mcallister-2013"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Narrow grip",
+    "effect": "Less work for the side and rear of the shoulders and the traps, more for the biceps.",
+    "studies": [
+     "mcallister-2013"
+    ]
+   }
+  ],
+  "evidence": "Thin: one small study with its numbers behind a paywall; whether the exercise strains the shoulder joint has not been tested."
+ }
 }

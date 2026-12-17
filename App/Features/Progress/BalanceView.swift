@@ -8,7 +8,7 @@ struct BalanceView: View {
     @Query(sort: \WorkoutSession.startedAt, order: .reverse) private var sessions: [WorkoutSession]
     @State private var mode: Mode = .volume
 
-    enum Mode: String, CaseIterable { case volume = "Volume", recovery = "Recovery" }
+    enum Mode: String, CaseIterable { case volume = "Workload", recovery = "Recovery" }
 
     private var logged: [LoggedSession] { sessions.map { $0.logged() } }
     private var groupSets: [String: Double] {
@@ -81,7 +81,7 @@ struct BalanceView: View {
             } else {
                 LinearGradient(colors: [Color(hex: 0x3A3F47), Color(hex: 0xE9F2EE)], startPoint: .leading, endPoint: .trailing)
                     .frame(height: 10).clipShape(Capsule())
-                HStack { Text("Fatigued"); Spacer(); Text("Recovering"); Spacer(); Text("Fresh") }
+                HStack { Text("Tired"); Spacer(); Text("Recovering"); Spacer(); Text("Fresh") }
             }
         }
         .font(Theme.mono(10.5))

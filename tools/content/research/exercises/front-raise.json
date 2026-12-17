@@ -175,5 +175,46 @@
   "coratella-2020b"
  ],
  "confidence": "low",
- "gaps": "One EMG study (bodybuilders, abstract only, no %MVIC values). No ROM or grip comparisons."
+ "gaps": "One EMG study (bodybuilders, abstract only, no %MVIC values). No ROM or grip comparisons.",
+ "plain": {
+  "summary": "Lifting a weight straight in front of you up to shoulder height. It works the front of your shoulder and your upper chest; you should feel the front of your shoulder.",
+  "phases": {
+   "bottom": "Arm down",
+   "top": "Shoulder height"
+  },
+  "rom": [
+   {
+    "joint": "Shoulder",
+    "text": "From your arm by your side to straight out in front at shoulder height"
+   }
+  ],
+  "hardest": {
+   "text": "Probably hardest near shoulder height, where your straight arm puts the weight furthest from your shoulder. No study has measured this.",
+   "studies": []
+  },
+  "findings": [
+   {
+    "text": "The front raise worked the front of the shoulder and the upper chest harder than any side-raise version.",
+    "studies": [
+     "coratella-2020b"
+    ]
+   },
+   {
+    "text": "The side of the shoulder worked less than in a normal side raise.",
+    "studies": [
+     "coratella-2020b"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Side raise",
+    "effect": "More work for the side of the shoulder, less for the front and chest.",
+    "studies": [
+     "coratella-2020b"
+    ]
+   }
+  ],
+  "evidence": "Thin: one small study of bodybuilders without exact numbers; grips and arm heights have not been compared."
+ }
 }

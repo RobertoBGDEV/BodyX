@@ -1,0 +1,149 @@
+{
+ "exercise_id": "towel-toe-curl",
+ "name": "Towel Toe Curl",
+ "in_library": true,
+ "variant_notes": "Seated, scrunching a towel toward you with the toes. Only one study compared a toe curl with the short-foot exercise; no study of the towel version itself was found.",
+ "rom": [
+  {
+   "joint": "toes",
+   "motion": "flexion",
+   "from_deg": 0,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Toes curl from straight to fully bent; not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "curl",
+   "label": "Curl",
+   "range": "toes scrunch the towel",
+   "description": "Toe flexors shorten."
+  },
+  {
+   "id": "release",
+   "label": "Release",
+   "range": "toes straighten",
+   "description": "Toe flexors relax and the toes reach forward."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "long toe flexors",
+   "target": "deep_calf",
+   "role": "primary",
+   "action": "curl the toes",
+   "how": "Main movers (anatomy).",
+   "by_phase": {
+    "curl": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "release": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "short toe flexors and other plantar intrinsics",
+   "target": "foot_intrinsics",
+   "role": "primary",
+   "action": "curl the toes and support the arch",
+   "how": "Abductor hallucis is less active than in the short-foot exercise.",
+   "by_phase": {
+    "curl": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "release": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "jung-2011",
+    "note": "Lower abductor hallucis activity than the short-foot exercise."
+   },
+   "rank": 2
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "A toe curl activated abductor hallucis less than the short-foot exercise and let the arch drop more, both sitting and standing [jung-2011]."
+ ],
+ "variations": [
+  {
+   "change": "short-foot exercise",
+   "effect": "More abductor hallucis activity and a higher arch",
+   "source": "jung-2011"
+  }
+ ],
+ "studies": [
+  "jung-2011"
+ ],
+ "confidence": "low",
+ "gaps": "No study of the towel toe curl itself; the long toe flexors were not measured. One small comparison study only.",
+ "plain": {
+  "summary": "Sitting and scrunching a towel towards you with your toes. It works the muscles that curl your toes, in your foot and lower leg.",
+  "phases": {
+   "curl": "Curling",
+   "release": "Releasing"
+  },
+  "rom": [
+   {
+    "joint": "Toes",
+    "text": "From straight to fully curled"
+   }
+  ],
+  "findings": [
+   {
+    "text": "Curling your toes works the muscle along the inside of the arch less than the short-foot exercise.",
+    "studies": [
+     "jung-2011"
+    ]
+   },
+   {
+    "text": "The arch also sags more while curling your toes than during the short-foot exercise.",
+    "studies": [
+     "jung-2011"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Short-foot exercise instead",
+    "effect": "The arch muscle works harder and the arch stays higher.",
+    "studies": [
+     "jung-2011"
+    ]
+   }
+  ],
+  "evidence": "Thin: one small study compared toe curls with another exercise; the towel version itself has not been tested."
+ }
+}

@@ -1,0 +1,225 @@
+{
+ "exercise_id": "cable-hip-abduction",
+ "name": "Cable Hip Abduction",
+ "in_library": true,
+ "variant_notes": "Standing, cable cuff at the ankle, leg lifted out to the side. No study of the cable version itself; evidence is from standing hip abduction with and without added resistance.",
+ "rom": [
+  {
+   "joint": "hip",
+   "motion": "abduction",
+   "from_deg": 0,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "From standing to the top of the side lift; not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "lift",
+   "label": "Lift",
+   "range": "leg moves out",
+   "description": "Moving-leg abductors shorten; standing-leg abductors hold the pelvis level."
+  },
+  {
+   "id": "return",
+   "label": "Return",
+   "range": "leg comes back",
+   "description": "Abductors lengthen under cable tension."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "gluteus medius and minimus (moving leg)",
+   "target": "glute_med",
+   "role": "primary",
+   "action": "hip abduction",
+   "how": "At least high activity when resistance is added; low without it.",
+   "by_phase": {
+    "lift": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "return": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "moore-2020",
+    "note": "Pooled >40% MVIC in the middle gluteus medius with added resistance."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "gluteus medius (standing leg)",
+   "target": "glute_med",
+   "role": "stabilizer",
+   "action": "hold the pelvis level",
+   "how": "Also reaches high activity on the stance leg.",
+   "by_phase": {
+    "lift": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "return": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "moore-2020"
+   },
+   "rank": null
+  },
+  {
+   "muscle": "tensor fasciae latae",
+   "target": "tfl",
+   "role": "secondary",
+   "action": "hip abduction",
+   "how": "Not measured.",
+   "by_phase": {
+    "lift": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "return": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "gluteus maximus (upper fibres)",
+   "target": "glute_max",
+   "role": "secondary",
+   "action": "hip abduction",
+   "how": "Not measured.",
+   "by_phase": {
+    "lift": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "return": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 3
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "Standing hip abduction with added resistance produced at least high (>40% MVIC) middle gluteus medius activity, on both the moving and the standing leg [moore-2020].",
+  "Without added resistance, standing hip abduction needed the least gluteus medius activity of six exercises [bolgla-2005]."
+ ],
+ "variations": [
+  {
+   "change": "no added load",
+   "effect": "Lowest gluteus medius activity of six exercises",
+   "source": "bolgla-2005"
+  },
+  {
+   "change": "side-lying hip abduction",
+   "effect": "More gluteus medius than unloaded standing abduction",
+   "source": "bolgla-2005"
+  }
+ ],
+ "studies": [
+  "moore-2020",
+  "bolgla-2005"
+ ],
+ "confidence": "low",
+ "gaps": "No study of cable hip abduction itself; values are pooled or in closed full texts. Cable height and lift range were not studied.",
+ "plain": {
+  "summary": "Standing with a cable strapped to your ankle and lifting that leg out to the side. It works the side of your hips; you should feel the outside of your hip.",
+  "phases": {
+   "lift": "Leg out",
+   "return": "Leg back"
+  },
+  "rom": [
+   {
+    "joint": "Hip",
+    "text": "From standing straight to your leg lifted out to the side"
+   }
+  ],
+  "findings": [
+   {
+    "text": "With added weight, lifting the leg out to the side works the side of the hip hard, on both the moving and the standing leg.",
+    "studies": [
+     "moore-2020"
+    ]
+   },
+   {
+    "text": "Without added weight, it was the easiest of six side-hip exercises.",
+    "studies": [
+     "bolgla-2005"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "No added weight",
+    "effect": "Much easier: the side of the hip works least.",
+    "studies": [
+     "bolgla-2005"
+    ]
+   },
+   {
+    "change": "Lying on your side instead",
+    "effect": "Harder than an unweighted standing lift.",
+    "studies": [
+     "bolgla-2005"
+    ]
+   }
+  ],
+  "evidence": "Thin: no study has tested the cable version itself; the evidence comes from similar standing exercises."
+ }
+}

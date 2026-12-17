@@ -384,5 +384,67 @@
   "di-fonza-2026"
  ],
  "confidence": "moderate",
- "gaps": "Only isometric %MVC values are open; dynamic HD-sEMG values are in figures. No phase-by-range EMG, ROM or force-share data were found."
+ "gaps": "Only isometric %MVC values are open; dynamic HD-sEMG values are in figures. No phase-by-range EMG, ROM or force-share data were found.",
+ "plain": {
+  "summary": "Sitting and pulling a cable handle to your belly. It works your lats, the middle of your upper back and your biceps; you should feel your shoulder blades squeeze.",
+  "phases": {
+   "bottom": "Arms forward",
+   "mid": "Pull",
+   "top": "Squeeze"
+  },
+  "rom": [
+   {
+    "joint": "Shoulders",
+    "text": "Arms move from reaching forward to beside your body"
+   },
+   {
+    "joint": "Elbows",
+    "text": "From straight to bent"
+   }
+  ],
+  "findings": [
+   {
+    "text": "In a holding test it worked the lats and middle back harder than three lat-pulldown styles; the biceps helped moderately.",
+    "studies": [
+     "lehman-2004"
+    ]
+   },
+   {
+    "text": "Squeezing your shoulder blades together on purpose did not make the middle back work harder.",
+    "studies": [
+     "lehman-2004"
+    ]
+   },
+   {
+    "text": "A close grip favours the lats; a wide grip favours the traps and the side of the shoulder.",
+    "studies": [
+     "padovan-2026b"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Close grip",
+    "effect": "Your lats work more.",
+    "studies": [
+     "padovan-2026b"
+    ]
+   },
+   {
+    "change": "Wide grip",
+    "effect": "Traps and the side of the shoulder work more.",
+    "studies": [
+     "padovan-2026b"
+    ]
+   },
+   {
+    "change": "Keep shoulder blades still",
+    "effect": "The rear of the shoulder works more pulling; lats and middle back more while lowering.",
+    "studies": [
+     "padovan-2025"
+    ]
+   }
+  ],
+  "evidence": "Moderate: only holding-test numbers are public, and no study tracked effort through each part of the pull."
+ }
 }

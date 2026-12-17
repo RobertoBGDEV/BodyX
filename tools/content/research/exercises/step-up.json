@@ -212,5 +212,54 @@
   "stevens-2022"
  ],
  "confidence": "low",
- "gaps": "No open %MVIC values for the forward step-up; Muyor 2020 table units are ambiguous (labelled mV), so only ranks are used. Box height, trunk lean and load effects were not found in Europe PMC open texts."
+ "gaps": "No open %MVIC values for the forward step-up; Muyor 2020 table units are ambiguous (labelled mV), so only ranks are used. Box height, trunk lean and load effects were not found in Europe PMC open texts.",
+ "plain": {
+  "summary": "Stepping up onto a box with one leg, then stepping back down. It mainly works your quads and glutes; you should feel the front of your thigh and your buttock.",
+  "phases": {
+   "drive": "Step up",
+   "lower": "Step down"
+  },
+  "rom": [
+   {
+    "joint": "Knee",
+    "text": "From bent, depending on box height, to straight at the top"
+   }
+  ],
+  "findings": [
+   {
+    "text": "Your quads work hardest, followed by the muscles on the side of your hip, then your glutes.",
+    "studies": [
+     "muyor-2020"
+    ]
+   },
+   {
+    "text": "Your muscles work about twice as hard stepping up as stepping down.",
+    "studies": [
+     "muyor-2020"
+    ]
+   },
+   {
+    "text": "A single-leg squat works almost every leg muscle harder than a step-up.",
+    "studies": [
+     "muyor-2020"
+    ]
+   },
+   {
+    "text": "Your hamstrings do little in a step-up compared with leg curls or Nordic curls.",
+    "studies": [
+     "stevens-2022"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Single-leg squat",
+    "effect": "Your glutes, hamstrings and quads work harder.",
+    "studies": [
+     "muyor-2020"
+    ]
+   }
+  ],
+  "evidence": "Thin: two studies ranked the muscles, but none gave clear numbers or tested box height, leaning forward or added weight."
+ }
 }

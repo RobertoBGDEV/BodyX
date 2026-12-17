@@ -157,5 +157,69 @@
   "larsen-2026"
  ],
  "confidence": "moderate",
- "gaps": "No EMG study of the preacher curl was found; evidence is from hypertrophy trials. Torque profile is described, not measured."
+ "gaps": "No EMG study of the preacher curl was found; evidence is from hypertrophy trials. Torque profile is described, not measured.",
+ "plain": {
+  "summary": "Curling a weight with your upper arms resting on a slanted pad. It works your biceps hard with your arms nearly straight; you should feel the front of your upper arm.",
+  "phases": {
+   "bottom": "Arms long",
+   "top": "Top"
+  },
+  "rom": [
+   {
+    "joint": "Elbows",
+    "text": "From almost straight to fully bent"
+   }
+  ],
+  "hardest": {
+   "text": "It is hardest near the bottom, when your arms are almost straight, because the pad puts the weight furthest from your elbows there.",
+   "studies": [
+    "zabaleta-korta-2023"
+   ]
+  },
+  "findings": [
+   {
+    "text": "Training only the bottom half of the curl built more muscle near the elbow, and more strength, than the top half.",
+    "studies": [
+     "pedrosa-2023"
+    ]
+   },
+   {
+    "text": "In experienced lifters, half-range preacher curls at the bottom grew the biceps about as well as full range.",
+    "studies": [
+     "havers-2025"
+    ]
+   },
+   {
+    "text": "Preacher curls grew the lower part of the biceps in trained women, while incline curls did not.",
+    "studies": [
+     "zabaleta-korta-2023"
+    ]
+   },
+   {
+    "text": "Preacher curls and cable curls with the arm behind the body grew the biceps about equally.",
+    "studies": [
+     "attarieh-2025"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Bottom half only",
+    "effect": "Grows the biceps about as well as full range, and the part near the elbow slightly more.",
+    "studies": [
+     "havers-2025",
+     "pedrosa-2023"
+    ]
+   },
+   {
+    "change": "Cable curl, arm behind body",
+    "effect": "About the same muscle growth.",
+    "studies": [
+     "attarieh-2025",
+     "larsen-2026"
+    ]
+   }
+  ],
+  "evidence": "Several training studies agree; no study has measured how hard each muscle works during the preacher curl itself."
+ }
 }

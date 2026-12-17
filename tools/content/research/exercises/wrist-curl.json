@@ -98,5 +98,30 @@
  "variations": [],
  "studies": [],
  "confidence": "low",
- "gaps": "No study of the wrist curl found in Europe PMC (EMG, ROM or hypertrophy). Everything here is expert anatomy with no numbers."
+ "gaps": "No study of the wrist curl found in Europe PMC (EMG, ROM or hypertrophy). Everything here is expert anatomy with no numbers.",
+ "plain": {
+  "summary": "Resting your forearms on your thighs, palms up, and curling a weight using only your wrists. It works the muscles on the inside of your forearm.",
+  "phases": {
+   "bottom": "Wrist back",
+   "top": "Wrist curled"
+  },
+  "rom": [
+   {
+    "joint": "Wrist",
+    "text": "From your hand hanging back to curled up towards you"
+   }
+  ],
+  "findings": [
+   {
+    "text": "No study has measured this exercise yet. By anatomy, the muscles on the palm side of your forearm do the lifting.",
+    "studies": []
+   },
+   {
+    "text": "Your finger muscles probably help, especially if you let the weight roll into your fingers.",
+    "studies": []
+   }
+  ],
+  "tips": [],
+  "evidence": "None: no published study has measured the wrist curl, so everything here is based on anatomy."
+ }
 }

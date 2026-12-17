@@ -360,5 +360,89 @@
   "borreani-2015"
  ],
  "confidence": "moderate",
- "gaps": "No open study gives joint ROM or angle-by-angle EMG through the push-up; phase levels are expert. Lin 2026 is the only open %MVIC table. Hand-position values (Cogley 2005) are in a closed full text."
+ "gaps": "No open study gives joint ROM or angle-by-angle EMG through the push-up; phase levels are expert. Lin 2026 is the only open %MVIC table. Hand-position values (Cogley 2005) are in a closed full text.",
+ "plain": {
+  "summary": "Lowering your chest to the floor and pushing back up. It works your chest, the front of your shoulders and your triceps; you should feel your chest and arms.",
+  "phases": {
+   "top": "Arms straight",
+   "mid": "Halfway",
+   "bottom": "Chest near floor"
+  },
+  "rom": [
+   {
+    "joint": "Elbows",
+    "text": "From straight to bent, with your chest close to the floor"
+   },
+   {
+    "joint": "Shoulders",
+    "text": "Upper arms move back past your body as your chest drops"
+   }
+  ],
+  "findings": [
+   {
+    "text": "The front of the shoulder works hardest, then the chest and triceps, each at roughly a third to a half of its maximum effort.",
+    "studies": [
+     "lin-2026"
+    ]
+   },
+   {
+    "text": "At a similar weight, eight weeks of push-ups grew the chest and triceps about as much as the bench press.",
+    "studies": [
+     "kikuchi-2017"
+    ]
+   },
+   {
+    "text": "With an elastic band across your back, push-ups can work your muscles about as hard as a heavy bench press.",
+    "studies": [
+     "calatayud-2014"
+    ]
+   },
+   {
+    "text": "Compared with a bench press at a similar weight, push-ups ask a bit less of your triceps and biceps.",
+    "studies": [
+     "alizadeh-2020"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Feet up on a bench",
+    "effect": "Your chest works less; your shoulders, triceps and the muscles around your shoulder blades work more.",
+    "studies": [
+     "lin-2026"
+    ]
+   },
+   {
+    "change": "Hands close together",
+    "effect": "Your chest and triceps work harder than with hands wide.",
+    "studies": [
+     "cogley-2005",
+     "intziegianni-2026"
+    ]
+   },
+   {
+    "change": "Wobbly surface under hands",
+    "effect": "The muscle that holds your shoulder blades against your ribs works harder.",
+    "studies": [
+     "borreani-2015"
+    ]
+   },
+   {
+    "change": "Suspension straps",
+    "effect": "Your chest and abs work harder than on the floor.",
+    "studies": [
+     "lin-2026",
+     "calatayud-2014"
+    ]
+   },
+   {
+    "change": "Elastic band across back",
+    "effect": "Makes push-ups about as hard as a heavy bench press.",
+    "studies": [
+     "calatayud-2014"
+    ]
+   }
+  ],
+  "evidence": "Several studies agree on which muscles work; none has measured how far the joints move or how effort changes through each rep."
+ }
 }

@@ -184,5 +184,55 @@
   "stevens-2022"
  ],
  "confidence": "high",
- "gaps": "No open %MVIC values or knee-angle-resolved EMG."
+ "gaps": "No open %MVIC values or knee-angle-resolved EMG.",
+ "plain": {
+  "summary": "Kneeling with your ankles held and slowly lowering your body towards the floor. It works your hamstrings very hard; you should feel the back of your thighs.",
+  "phases": {
+   "top": "Upright",
+   "lowering": "Lowering"
+  },
+  "rom": [
+   {
+    "joint": "Knees",
+    "text": "From bent at a right angle while kneeling towards straight as you lower"
+   }
+  ],
+  "findings": [
+   {
+    "text": "The inner hamstring does most of the work; the outer one works less.",
+    "studies": [
+     "hegyi-2018",
+     "bourne-2017"
+    ]
+   },
+   {
+    "text": "Among six hamstring exercises, it made the outer hamstring work hardest in trained women.",
+    "studies": [
+     "stevens-2022"
+    ]
+   },
+   {
+    "text": "Slow seated leg curls grew the hamstrings more overall than Nordic curls.",
+    "studies": [
+     "maeo-2024"
+    ]
+   },
+   {
+    "text": "Nordics grew the small hamstring muscles that only bend the knee about twice as much.",
+    "studies": [
+     "maeo-2024"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Slow seated leg curl",
+    "effect": "More growth of the whole hamstrings, especially the main outer one.",
+    "studies": [
+     "maeo-2024"
+    ]
+   }
+  ],
+  "evidence": "Strong: several studies agree on which hamstrings work; exact effort levels at each knee angle are not known."
+ }
 }

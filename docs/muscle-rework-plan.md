@@ -529,3 +529,27 @@ These borders fall between two region passes, and a pass can move only its own s
   - Phase-by-angle EMG is rare: most phase levels are biomechanics, and many numbers sit in closed full
     text.
   - The iOS view is not compiled here, because there is no Xcode.
+
+### Everyday language across the app (December 17)
+
+BodyX is for everyone, not only gym regulars, so everything the app shows is now in everyday words. The
+anatomical and gym names stay underneath, for search and as small subtitles.
+
+- **Muscles**: `tools/content/muscle_names.json` gives each of the 185 atlas muscles an everyday name and one
+  sentence on what it does, such as "Side shoulder: lifts the arm out to the side". The muscle card shows this
+  first, with the anatomical name as a subtitle; the dictionary definition moves into "Anatomy detail".
+- **Training targets and groups**: all 56 targets and 29 body groups have everyday names, such as "Front
+  shoulder", "Inner thighs" and "Side of the ribs". The old gym name is kept as `aka`, so a search for
+  "front delt" still works.
+- **Exercises**: the 63 summaries and 16 cues are rewritten. Each exercise has a plain movement label, such
+  as "Push overhead" or "Bend at the hips". Muscle roles read "Main", "Helps" and "Steadies".
+- **Studies on the exercise card** ("What the studies say"): each research file has a `plain` block. The card
+  shows "How you move", "Through the rep", "Which muscles work hardest" (in % of max effort), "Hardest part",
+  "Good to know", "Try this" and "How sure we are", with the sources. Research without a plain block is left
+  out of the app until it has one.
+- **Labs and other screens**: chart axes, captions and evidence grades are plain ("Strong evidence"), and so are
+  the progress, train, ask and library screens.
+- **Checks**: `testShownTextIsInEverydayWords` fails the build if shown text uses words such as MVIC, EMG,
+  eccentric, hypertrophy or prime mover. Both app audits are unchanged against the baseline.
+- **Research coverage**: 71 of the 100 exercises now have studies (up from 52); the research agent is adding
+  the rest.

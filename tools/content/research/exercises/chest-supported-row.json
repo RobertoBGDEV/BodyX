@@ -1,0 +1,308 @@
+{
+ "exercise_id": "chest-supported-row",
+ "name": "Chest-Supported Row",
+ "in_library": true,
+ "variant_notes": "Lying face down on an incline or flat bench and rowing dumbbells or a bar up. Main study: prone barbell row on a flat bench (Fischer 2025). No study compared the chest-supported row directly with the bent-over row for the back muscles.",
+ "rom": [
+  {
+   "joint": "shoulder",
+   "motion": "extension (with scapular retraction)",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "From arms hanging to elbows past the torso; not reported in the abstract."
+  },
+  {
+   "joint": "elbow",
+   "motion": "flexion",
+   "from_deg": 0,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "From straight to bent; not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "pull",
+   "label": "Pull",
+   "range": "weights rise toward the bench",
+   "description": "Back and arm muscles shorten; shoulder blades squeeze together."
+  },
+  {
+   "id": "lower",
+   "label": "Lower",
+   "range": "weights return to hanging",
+   "description": "The same muscles lengthen under control."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "middle trapezius",
+   "target": "traps_mid",
+   "role": "primary",
+   "action": "squeeze the shoulder blades together",
+   "how": "Peak activity was lower when only the top half of the row was used.",
+   "by_phase": {
+    "pull": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "lower": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "fischer-2025b",
+    "note": "Measured as \"trapezius transversus\"; values not in the abstract."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "latissimus dorsi",
+   "target": "lats",
+   "role": "primary",
+   "action": "shoulder extension",
+   "how": "Mean activity was highest when training only the top half of the row.",
+   "by_phase": {
+    "pull": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "lower": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "fischer-2025b"
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "rhomboids",
+   "target": "rhomboids",
+   "role": "primary",
+   "action": "scapular retraction",
+   "how": "Not measured.",
+   "by_phase": {
+    "pull": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "lower": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "posterior deltoid",
+   "target": "delt_rear",
+   "role": "secondary",
+   "action": "shoulder extension",
+   "how": "Similar across ranges of motion.",
+   "by_phase": {
+    "pull": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "lower": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "fischer-2025b"
+   },
+   "rank": 4
+  },
+  {
+   "muscle": "biceps brachii",
+   "target": "biceps",
+   "role": "secondary",
+   "action": "elbow flexion",
+   "how": "Similar across ranges of motion.",
+   "by_phase": {
+    "pull": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "lower": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "fischer-2025b"
+   },
+   "rank": 5
+  },
+  {
+   "muscle": "lower back (erector spinae, multifidus)",
+   "target": "erectors",
+   "role": "stabilizer",
+   "action": "hold the trunk",
+   "how": "Less needed when the chest is supported: machine rows produced less erector spinae activity than free-weight rows.",
+   "by_phase": {
+    "pull": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "lower": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "saeterbakken-2015",
+    "note": "Machine row vs free-weight bent-over row."
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "In a prone barbell row, training only the top half of the range raised mean latissimus dorsi activity compared with full or bottom-half range [fischer-2025b].",
+  "Peak middle-trapezius activity was lower with top-half-only rows than with full or bottom-half rows; rear delt and biceps did not change [fischer-2025b].",
+  "A free-weight bent-over row produced about a third more erector spinae activity than a supported machine row [saeterbakken-2015]."
+ ],
+ "variations": [
+  {
+   "change": "top half of the range only",
+   "effect": "Higher mean lat activity, lower peak middle-trapezius activity",
+   "source": "fischer-2025b"
+  },
+  {
+   "change": "free-weight bent-over row",
+   "effect": "More lower-back muscle activity",
+   "source": "saeterbakken-2015"
+  }
+ ],
+ "studies": [
+  "fischer-2025b",
+  "saeterbakken-2015"
+ ],
+ "confidence": "low",
+ "gaps": "Abstract-only values; one prone-row study of 16 trained men. Bench angle, grip and dumbbell vs bar were not compared, and the machine-row comparison is for a seated machine, not a bench.",
+ "plain": {
+  "summary": "Lying face down on a bench and rowing weights up towards it. It works your upper back and lats without loading your lower back; you should feel between your shoulder blades.",
+  "phases": {
+   "pull": "Pulling up",
+   "lower": "Lowering"
+  },
+  "rom": [
+   {
+    "joint": "Shoulders",
+    "text": "Arms move from hanging down to elbows past your body"
+   },
+   {
+    "joint": "Elbows",
+    "text": "From straight to bent"
+   }
+  ],
+  "findings": [
+   {
+    "text": "Rowing only the top half of the movement made the lats work a bit harder on average.",
+    "studies": [
+     "fischer-2025b"
+    ]
+   },
+   {
+    "text": "The top-half-only version made the middle traps peak a little lower; the rear shoulder and biceps did not change.",
+    "studies": [
+     "fischer-2025b"
+    ]
+   },
+   {
+    "text": "A free-weight bent-over row worked the lower back about a third harder than a supported machine row.",
+    "studies": [
+     "saeterbakken-2015"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Top half only",
+    "effect": "The lats work a bit harder; the middle traps a bit less.",
+    "studies": [
+     "fischer-2025b"
+    ]
+   },
+   {
+    "change": "Bent-over row instead",
+    "effect": "Your lower back has to work more.",
+    "studies": [
+     "saeterbakken-2015"
+    ]
+   }
+  ],
+  "evidence": "Thin: one small study of a lying barbell row; bench angle, grip and dumbbells versus a bar have not been compared."
+ }
+}

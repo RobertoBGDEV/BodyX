@@ -280,5 +280,68 @@
   "saeki-2025"
  ],
  "confidence": "moderate",
- "gaps": "Elastic bands, not cables; bands get harder toward the end range, unlike most cable set-ups. No ROM or angle-resolved EMG."
+ "gaps": "Elastic bands, not cables; bands get harder toward the end range, unlike most cable set-ups. No ROM or angle-resolved EMG.",
+ "plain": {
+  "summary": "Turning your forearm outward against a cable or band, elbow tucked at your side. It works the small rotator cuff muscles at the back of your shoulder.",
+  "phases": {
+   "start": "Hand across body",
+   "end": "Hand turned out"
+  },
+  "rom": [
+   {
+    "joint": "Shoulder",
+    "text": "Forearm swings from across your belly to pointing out to the side"
+   }
+  ],
+  "findings": [
+   {
+    "text": "With the arm at your side, the main rotator cuff muscle at the back of the shoulder works hardest, at about a quarter of its maximum.",
+    "studies": [
+     "sung-2026"
+    ]
+   },
+   {
+    "text": "Lifting the elbow partway out to the side roughly doubles how hard that rotator cuff muscle works.",
+    "studies": [
+     "sung-2026"
+    ]
+   },
+   {
+    "text": "With the elbow at shoulder height, the traps and the muscle holding your shoulder blade to your ribs work much harder.",
+    "studies": [
+     "sung-2026"
+    ]
+   },
+   {
+    "text": "After a set of light reps, the rear of the shoulder worked harder while the small cuff muscles did not.",
+    "studies": [
+     "saeki-2025"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Elbow partway out to side",
+    "effect": "The rotator cuff muscles work about twice as hard.",
+    "studies": [
+     "sung-2026"
+    ]
+   },
+   {
+    "change": "Elbow at shoulder height",
+    "effect": "Your traps and shoulder-blade muscles join in much more.",
+    "studies": [
+     "sung-2026"
+    ]
+   },
+   {
+    "change": "Stronger band",
+    "effect": "All the cuff and upper back muscles work harder.",
+    "studies": [
+     "sung-2026"
+    ]
+   }
+  ],
+  "evidence": "Moderate: one detailed band study; cables feel different from bands, and nobody has measured how far the arm turns."
+ }
 }

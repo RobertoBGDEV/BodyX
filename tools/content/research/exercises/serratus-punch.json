@@ -89,5 +89,41 @@
   "castelein-2016"
  ],
  "confidence": "moderate",
- "gaps": "Exact per-exercise values are in a closed full text. One study."
+ "gaps": "Exact per-exercise values are in a closed full text. One study.",
+ "plain": {
+  "summary": "Lying on your back and punching a weight up towards the ceiling, reaching your shoulder blade forward. It works the muscle along your ribs that steadies your shoulder blade.",
+  "phases": {
+   "punch": "Reach up"
+  },
+  "rom": [
+   {
+    "joint": "Shoulder blade",
+    "text": "Slides forward around your ribs as you reach up"
+   }
+  ],
+  "findings": [
+   {
+    "text": "Of three reaching exercises, the punch made the muscle along your ribs work hardest.",
+    "studies": [
+     "castelein-2016"
+    ]
+   },
+   {
+    "text": "It worked that rib muscle much more than the small deep chest muscle that also pulls the shoulder blade forward.",
+    "studies": [
+     "castelein-2016"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Push-up plus on knees",
+    "effect": "The rib muscle works less, and the small chest muscle about as much.",
+    "studies": [
+     "castelein-2016"
+    ]
+   }
+  ],
+  "evidence": "Moderate: one study, with its exact numbers behind a paywall."
+ }
 }

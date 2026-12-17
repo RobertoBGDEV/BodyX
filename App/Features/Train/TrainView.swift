@@ -207,7 +207,7 @@ struct SessionView: View {
             .frame(width: 62, height: 62)
             VStack(alignment: .leading, spacing: 3) {
                 Text("Resting").font(.system(size: 15, weight: .semibold))
-                Text("Haptic tap at 0:10. Also on your Lock Screen.").font(.system(size: 12)).foregroundStyle(Theme.secondaryText)
+                Text("Your phone taps you at 0:10. Also on your Lock Screen.").font(.system(size: 12)).foregroundStyle(Theme.secondaryText)
             }
             Spacer()
             VStack(spacing: 6) {

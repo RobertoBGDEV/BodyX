@@ -247,5 +247,63 @@
   "bozkurt-2025"
  ],
  "confidence": "moderate",
- "gaps": "No open %MVIC values or joint ROM for the front squat. No angle-resolved EMG or sticking-region data."
+ "gaps": "No open %MVIC values or joint ROM for the front squat. No angle-resolved EMG or sticking-region data.",
+ "plain": {
+  "summary": "A squat with the bar resting on the front of your shoulders. It works your quads and glutes while keeping your back upright; you should feel the front of your thighs.",
+  "phases": {
+   "descent": "Lowering",
+   "ascent": "Standing up"
+  },
+  "rom": [
+   {
+    "joint": "Knees",
+    "text": "From straight to deeply bent, usually thighs level with the floor or lower"
+   }
+  ],
+  "findings": [
+   {
+    "text": "Front and back squats work the leg and back muscles about equally, even though you use less weight in the front squat.",
+    "studies": [
+     "gullett-2009",
+     "contreras-2016"
+    ]
+   },
+   {
+    "text": "The front squat squeezes your knees less than the back squat.",
+    "studies": [
+     "gullett-2009"
+    ]
+   },
+   {
+    "text": "Standing with the balls of your feet raised made the quads work less.",
+    "studies": [
+     "bozkurt-2025"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Back squat",
+    "effect": "Similar muscle work; more weight and more strain on the knees.",
+    "studies": [
+     "gullett-2009"
+    ]
+   },
+   {
+    "change": "Heels raised",
+    "effect": "Lets you squat deeper while your quads stay busy.",
+    "studies": [
+     "bozkurt-2025"
+    ]
+   },
+   {
+    "change": "Toes raised",
+    "effect": "Your quads work less.",
+    "studies": [
+     "bozkurt-2025"
+    ]
+   }
+  ],
+  "evidence": "Fairly solid that front and back squats work the muscles alike; nobody has measured exact effort levels or where the lift gets hardest."
+ }
 }

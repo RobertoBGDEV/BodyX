@@ -397,5 +397,76 @@
   "larsen-2025"
  ],
  "confidence": "moderate",
- "gaps": "No study gives %MVIC per angle band for a loaded gym lateral raise (Alpert 2000 and Wickham 2010 use light loads or scaption; their arc values are in closed full text). Serratus and trapezius levels are timing-only. No force-share model was found."
+ "gaps": "No study gives %MVIC per angle band for a loaded gym lateral raise (Alpert 2000 and Wickham 2010 use light loads or scaption; their arc values are in closed full text). Serratus and trapezius levels are timing-only. No force-share model was found.",
+ "plain": {
+  "summary": "Lifting dumbbells out to the sides up to shoulder height. It mainly works the side of your shoulders.",
+  "phases": {
+   "bottom": "Start",
+   "mid": "Raise",
+   "top": "Shoulder height"
+  },
+  "rom": [
+   {
+    "joint": "Shoulders",
+    "text": "Arms lift out to the side from your hips to shoulder height"
+   }
+  ],
+  "hardest": {
+   "text": "It gets hardest near shoulder height, where the dumbbell is furthest out from your shoulder.",
+   "studies": [
+    "alpert-2000"
+   ]
+  },
+  "findings": [
+   {
+    "text": "The side of the shoulder works about as hard as in an overhead press, and the rear of the shoulder works more.",
+    "studies": [
+     "campos-2020"
+    ]
+   },
+   {
+    "text": "Keeping your hands level works the side of the shoulder most; tipping the thumbs down shifts work to the rear and the traps.",
+    "studies": [
+     "coratella-2020b"
+    ]
+   },
+   {
+    "text": "Dumbbell and cable versions grew the side of the shoulder the same.",
+    "studies": [
+     "larsen-2025"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Thumbs slightly up",
+    "effect": "The front of the shoulder works more.",
+    "studies": [
+     "coratella-2020b"
+    ]
+   },
+   {
+    "change": "Thumbs down (\"pouring\")",
+    "effect": "The rear of the shoulder and traps work more, the side less.",
+    "studies": [
+     "coratella-2020b"
+    ]
+   },
+   {
+    "change": "Bent elbows",
+    "effect": "The side of the shoulder works less.",
+    "studies": [
+     "coratella-2020b"
+    ]
+   },
+   {
+    "change": "Cable instead",
+    "effect": "Same growth.",
+    "studies": [
+     "larsen-2025"
+    ]
+   }
+  ],
+  "evidence": "Fairly good evidence on hand position; how hard the shoulder works at each height is not well measured."
+ }
 }

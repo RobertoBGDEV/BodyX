@@ -206,5 +206,49 @@
   "mandroukas-2022"
  ],
  "confidence": "moderate",
- "gaps": "Iliopsoas data come from fine-wire studies pooled in a review; exact exercise matches vary. No ROM measured."
+ "gaps": "Iliopsoas data come from fine-wire studies pooled in a review; exact exercise matches vary. No ROM measured.",
+ "plain": {
+  "summary": "Lying on your back and lifting straight legs up towards the ceiling. It works the deep hip muscles at the front and your abs; you should feel your lower stomach and hips.",
+  "phases": {
+   "low": "Legs low",
+   "mid": "Halfway",
+   "high": "Legs up"
+  },
+  "rom": [
+   {
+    "joint": "Hips",
+    "text": "From legs flat on the floor to pointing straight up"
+   }
+  ],
+  "findings": [
+   {
+    "text": "The deep hip muscle that lifts your legs does most of the work, hardest when your legs are partway up.",
+    "studies": [
+     "juan-2024"
+    ]
+   },
+   {
+    "text": "Leg raises work the abs at the front of your stomach more than the sides of your waist.",
+    "studies": [
+     "mandroukas-2022"
+    ]
+   },
+   {
+    "text": "Sit-ups, by contrast, work the sides of your waist more.",
+    "studies": [
+     "mandroukas-2022"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Sit-up instead",
+    "effect": "More work for the sides of your waist.",
+    "studies": [
+     "mandroukas-2022"
+    ]
+   }
+  ],
+  "evidence": "Moderate: the hip muscle data come from a review of needle-sensor studies of similar exercises; joint movement was not measured."
+ }
 }

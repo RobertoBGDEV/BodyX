@@ -192,5 +192,67 @@
   "chen-2026"
  ],
  "confidence": "low",
- "gaps": "No EMG or kinematic study of the dumbbell incline curl itself. The popular claim that it preferentially grows the long head is not supported by the trials found."
+ "gaps": "No EMG or kinematic study of the dumbbell incline curl itself. The popular claim that it preferentially grows the long head is not supported by the trials found.",
+ "plain": {
+  "summary": "Curling dumbbells while lying back on an inclined bench, arms hanging behind your body. It works your biceps from a stretched start; you should feel the front of your upper arm.",
+  "phases": {
+   "bottom": "Arms long",
+   "mid": "Halfway",
+   "top": "Top"
+  },
+  "rom": [
+   {
+    "joint": "Elbows",
+    "text": "From straight to fully bent"
+   },
+   {
+    "joint": "Shoulders",
+    "text": "Arms stay hanging behind your body, set by the bench"
+   }
+  ],
+  "hardest": {
+   "text": "Probably hardest around halfway, when your forearm is level with the floor and the weight is furthest from your elbow.",
+   "studies": [
+    "chen-2026"
+   ]
+  },
+  "findings": [
+   {
+    "text": "Curling with your arm behind your body did not build more biceps than curling with your arm at your side.",
+    "studies": [
+     "larsen-2026",
+     "attarieh-2025"
+    ]
+   },
+   {
+    "text": "In trained women, nine weeks of incline curls did not noticeably grow any part of the biceps.",
+    "studies": [
+     "zabaleta-korta-2023"
+    ]
+   },
+   {
+    "text": "A normal standing dumbbell curl made the biceps work harder than a cable curl with the arm behind the body.",
+    "studies": [
+     "parpa-2025"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Standing dumbbell curl",
+    "effect": "Your biceps works harder than in a curl with the arm behind you.",
+    "studies": [
+     "parpa-2025"
+    ]
+   },
+   {
+    "change": "Mix arm angles between sets",
+    "effect": "Your biceps does more total work across the session.",
+    "studies": [
+     "barakat-2019"
+    ]
+   }
+  ],
+  "evidence": "Thin: no study has tested the incline dumbbell curl itself, and the popular idea that it grows the biceps better is not supported so far."
+ }
 }

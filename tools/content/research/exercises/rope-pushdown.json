@@ -173,5 +173,42 @@
   "kholinne-2018"
  ],
  "confidence": "low",
- "gaps": "No EMG study of the rope pushdown (rope vs bar, flare at lockout) was found in Europe PMC. The popular claim that the rope \"hits the lateral head\" is unverified."
+ "gaps": "No EMG study of the rope pushdown (rope vs bar, flare at lockout) was found in Europe PMC. The popular claim that the rope \"hits the lateral head\" is unverified.",
+ "plain": {
+  "summary": "Pushing a cable rope down until your elbows are straight, upper arms by your sides. It works your triceps; you should feel the back of your upper arm.",
+  "phases": {
+   "top": "Elbows bent",
+   "bottom": "Arms straight"
+  },
+  "rom": [
+   {
+    "joint": "Elbows",
+    "text": "From bent at a right angle to fully straight"
+   }
+  ],
+  "findings": [
+   {
+    "text": "With arms at your sides, twelve weeks of cable pushdowns grew the triceps, but less than the same move done with arms overhead.",
+    "studies": [
+     "maeo-2023"
+    ]
+   },
+   {
+    "text": "A computer model suggests the long part of the triceps does the most when your arms hang by your sides.",
+    "studies": [
+     "kholinne-2018"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Arms overhead instead",
+    "effect": "Lighter weights, but the triceps grew more.",
+    "studies": [
+     "maeo-2023"
+    ]
+   }
+  ],
+  "evidence": "Thin: no study has measured the rope pushdown itself, so claims about the rope versus a bar are untested."
+ }
 }

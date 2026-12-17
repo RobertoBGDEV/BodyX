@@ -160,5 +160,77 @@
   "goli-2026"
  ],
  "confidence": "moderate",
- "gaps": "No open %MVIC values through the calf-raise range. Phase levels come from training trials (growth), not EMG."
+ "gaps": "No open %MVIC values through the calf-raise range. Phase levels come from training trials (growth), not EMG.",
+ "plain": {
+  "summary": "Rising onto your toes from a stretched, heels-down position with straight legs. It works your calves; you should feel the back of your lower legs.",
+  "phases": {
+   "bottom": "Heels down",
+   "top": "On toes"
+  },
+  "rom": [
+   {
+    "joint": "Ankles",
+    "text": "From heels dropped below the step to high on your toes"
+   }
+  ],
+  "findings": [
+   {
+    "text": "Over twelve weeks, standing calf raises grew the main calf muscle far more than seated raises.",
+    "studies": [
+     "kinoshita-2023"
+    ]
+   },
+   {
+    "text": "The deeper calf muscle underneath grew about the same standing or seated.",
+    "studies": [
+     "kinoshita-2023"
+    ]
+   },
+   {
+    "text": "Training only the stretched lower half, heels down, grew the calf about twice as much as full range.",
+    "studies": [
+     "kassiano-2023"
+    ]
+   },
+   {
+    "text": "Adding small bottom-half reps once full reps fail gave the same growth with fewer sets.",
+    "studies": [
+     "goli-2026"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Seated, knees bent",
+    "effect": "The deep calf muscle still grows; the main calf muscle barely does.",
+    "studies": [
+     "kinoshita-2023",
+     "kassiano-2023b"
+    ]
+   },
+   {
+    "change": "Toes pointed out",
+    "effect": "The inner side of your calf works more.",
+    "studies": [
+     "riemann-2011"
+    ]
+   },
+   {
+    "change": "Toes pointed in",
+    "effect": "The outer side of your calf works more.",
+    "studies": [
+     "riemann-2011"
+    ]
+   },
+   {
+    "change": "Bottom half only",
+    "effect": "The main calf muscle grew more than with full range.",
+    "studies": [
+     "kassiano-2023",
+     "goli-2026"
+    ]
+   }
+  ],
+  "evidence": "Good training studies agree that straight legs and the stretched part matter; nobody has measured how hard the calf works at each point of the lift."
+ }
 }

@@ -312,5 +312,75 @@
   "topcu-2026"
  ],
  "confidence": "moderate",
- "gaps": "Knee-angle-specific EMG values (Escamilla 1998/2001) are in closed full texts; only directions are available. No measured ROM or force shares. Glute and adductor involvement is inferred from hypertrophy and the follow-up EMG described in the abstract, without numbers."
+ "gaps": "Knee-angle-specific EMG values (Escamilla 1998/2001) are in closed full texts; only directions are available. No measured ROM or force shares. Glute and adductor involvement is inferred from hypertrophy and the follow-up EMG described in the abstract, without numbers.",
+ "plain": {
+  "summary": "Sitting in a machine and pushing a weighted platform away with your feet. It works your quads and glutes.",
+  "phases": {
+   "bottom": "Knees bent",
+   "mid": "Press",
+   "top": "Legs straight"
+  },
+  "rom": [
+   {
+    "joint": "Knees",
+    "text": "From deeply bent to nearly straight"
+   }
+  ],
+  "hardest": {
+   "text": "It is hardest at the bottom, when your knees are most bent.",
+   "studies": [
+    "escamilla-1998"
+   ]
+  },
+  "findings": [
+   {
+    "text": "It grew most of the quads as much as the leg-straightening machine, and also grew the glutes and inner thighs.",
+    "studies": [
+     "kinoshita-2026"
+    ]
+   },
+   {
+    "text": "It barely grew the long quad muscle that also crosses the hip.",
+    "studies": [
+     "kinoshita-2026"
+    ]
+   },
+   {
+    "text": "Your quads work hardest at the bottom, when the knees are most bent.",
+    "studies": [
+     "escamilla-1998"
+    ]
+   },
+   {
+    "text": "Squats worked the quads and hamstrings more than the leg press.",
+    "studies": [
+     "escamilla-2001"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Feet higher or lower",
+    "effect": "No real difference in knee load.",
+    "studies": [
+     "escamilla-2001"
+    ]
+   },
+   {
+    "change": "Feet turned out",
+    "effect": "No change in which muscles work.",
+    "studies": [
+     "escamilla-2001"
+    ]
+   },
+   {
+    "change": "Add the leg-straightening machine",
+    "effect": "Grows the quad muscle the leg press misses.",
+    "studies": [
+     "kinoshita-2026"
+    ]
+   }
+  ],
+  "evidence": "Good training evidence on growth; detailed muscle data by knee angle are in papers that are not freely available."
+ }
 }

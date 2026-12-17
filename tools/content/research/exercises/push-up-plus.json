@@ -146,5 +146,55 @@
   "mendez-rebolledo-2024"
  ],
  "confidence": "moderate",
- "gaps": "Per-exercise values are in closed full texts."
+ "gaps": "Per-exercise values are in closed full texts.",
+ "plain": {
+  "summary": "A push-up where, at the top, you push further so your upper back rounds slightly. It works the muscle along your ribs that steadies your shoulder blades.",
+  "phases": {
+   "push": "Push-up",
+   "plus": "Extra push"
+  },
+  "rom": [
+   {
+    "joint": "Shoulder blades",
+    "text": "Slide forward around your ribs during the extra push at the top"
+   }
+  ],
+  "findings": [
+   {
+    "text": "On your knees, the push-up plus worked the rib muscle and the small deep chest muscle about equally.",
+    "studies": [
+     "castelein-2016"
+    ]
+   },
+   {
+    "text": "Doing it on the floor worked the rib muscle harder than doing it against a wall.",
+    "studies": [
+     "castelein-2016"
+    ]
+   },
+   {
+    "text": "Lying on your back and punching upward works the rib muscle more selectively.",
+    "studies": [
+     "castelein-2016"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Against a wall",
+    "effect": "Easier: both muscles work less.",
+    "studies": [
+     "castelein-2016"
+    ]
+   },
+   {
+    "change": "Lying punch instead",
+    "effect": "More work for the rib muscle, relatively less for the small chest muscle.",
+    "studies": [
+     "castelein-2016"
+    ]
+   }
+  ],
+  "evidence": "Moderate: one study, with its exact numbers behind a paywall; full push-ups on the toes were not tested."
+ }
 }

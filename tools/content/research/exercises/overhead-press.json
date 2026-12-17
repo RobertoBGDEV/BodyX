@@ -518,5 +518,90 @@
   "dicus-2018"
  ],
  "confidence": "moderate",
- "gaps": "No study reports EMG at specific shoulder angles or bar heights during a loaded barbell press, so the bottom/mid/top split is biomechanical, not measured. No musculoskeletal-model force shares exist for the overhead press, so the infographic share bars (40-50% front delt etc.) have no published basis. Triceps heads, lower trapezius and serratus have only qualitative or variation-comparison data. Campos 2020 normalised to an exercise-specific MVIC, so its %MVIC values are not comparable with studies using standard MVIC tests."
+ "gaps": "No study reports EMG at specific shoulder angles or bar heights during a loaded barbell press, so the bottom/mid/top split is biomechanical, not measured. No musculoskeletal-model force shares exist for the overhead press, so the infographic share bars (40-50% front delt etc.) have no published basis. Triceps heads, lower trapezius and serratus have only qualitative or variation-comparison data. Campos 2020 normalised to an exercise-specific MVIC, so its %MVIC values are not comparable with studies using standard MVIC tests.",
+ "plain": {
+  "summary": "Pressing a bar from your collarbone to straight arms overhead. It mainly works the front and side of your shoulders and your triceps; you should feel your shoulders and the back of your arms.",
+  "phases": {
+   "bottom": "Start",
+   "mid": "Hardest part",
+   "top": "Lockout"
+  },
+  "rom": [
+   {
+    "joint": "Shoulders",
+    "text": "From the bar at your collarbone to arms straight overhead"
+   },
+   {
+    "joint": "Elbows",
+    "text": "From bent to fully straight"
+   },
+   {
+    "joint": "Shoulder blades",
+    "text": "Turn upward as your arms go overhead"
+   }
+  ],
+  "hardest": {
+   "text": "It gets hardest around forehead height, roughly halfway up, where the bar slows down most. It is not hardest at the top.",
+   "studies": [
+    "hernandez-belmonte-2021"
+   ]
+  },
+  "findings": [
+   {
+    "text": "The front and side of the shoulder do most of the work, about equally; the rear of the shoulder barely helps.",
+    "studies": [
+     "campos-2020"
+    ]
+   },
+   {
+    "text": "Your muscles work harder pushing the bar up than lowering it.",
+    "studies": [
+     "coratella-2022"
+    ]
+   },
+   {
+    "text": "Pressing all the way to straight arms works the muscles more than stopping halfway.",
+    "studies": [
+     "paoli-2010"
+    ]
+   },
+   {
+    "text": "A barbell works the triceps harder than dumbbells; dumbbells work the front of the shoulder a bit more.",
+    "studies": [
+     "saeterbakken-2013"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Dumbbells instead of a bar",
+    "effect": "The front of the shoulder works a little more and the triceps less; you will lift a bit less.",
+    "studies": [
+     "saeterbakken-2013"
+    ]
+   },
+   {
+    "change": "Sit down",
+    "effect": "The rear of the shoulder and the triceps work a little less.",
+    "studies": [
+     "saeterbakken-2013"
+    ]
+   },
+   {
+    "change": "Free bar, not a machine",
+    "effect": "Studies suggest your shoulders work harder with a free bar.",
+    "studies": [
+     "coratella-2022"
+    ]
+   },
+   {
+    "change": "Go to straight arms",
+    "effect": "Full reps work most muscles more than half reps.",
+    "studies": [
+     "paoli-2010"
+    ]
+   }
+  ],
+  "evidence": "Fairly solid on which muscles work; no study has tracked muscle effort through each part of the press or measured how the work is shared."
+ }
 }

@@ -189,5 +189,65 @@
   "mitsuya-2026"
  ],
  "confidence": "high",
- "gaps": "No surface-EMG or angle-resolved data for the seated curl; evidence is MRI-based (volume and T2)."
+ "gaps": "No surface-EMG or angle-resolved data for the seated curl; evidence is MRI-based (volume and T2).",
+ "plain": {
+  "summary": "Sitting on a machine and bending your knees to push a pad down and back. It works your hamstrings; you should feel the back of your thighs.",
+  "phases": {
+   "extended": "Legs straight",
+   "curled": "Knees bent"
+  },
+  "rom": [
+   {
+    "joint": "Knees",
+    "text": "From straight to fully bent"
+   },
+   {
+    "joint": "Hips",
+    "text": "Stay bent because you are sitting, which stretches the hamstrings"
+   }
+  ],
+  "findings": [
+   {
+    "text": "Over twelve weeks, seated leg curls grew the hamstrings more than lying leg curls.",
+    "studies": [
+     "maeo-2021"
+    ]
+   },
+   {
+    "text": "Sitting stretches the hamstrings at the hip, which seems to be why they grow more.",
+    "studies": [
+     "maeo-2021"
+    ]
+   },
+   {
+    "text": "Slow lowering-only reps on a seated curl grew the hamstrings more than Nordic curls.",
+    "studies": [
+     "maeo-2024"
+    ]
+   },
+   {
+    "text": "Seated and lying curls equally protected the hamstrings from damage after later hard training.",
+    "studies": [
+     "maeo-2021"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Lying leg curl",
+    "effect": "Less hamstring growth.",
+    "studies": [
+     "maeo-2021"
+    ]
+   },
+   {
+    "change": "Nordic curl",
+    "effect": "Grows the small knee-only hamstring muscles more, the main outer hamstring less.",
+    "studies": [
+     "maeo-2024"
+    ]
+   }
+  ],
+  "evidence": "Strong: well-designed training studies using muscle scans; nobody has measured effort through the rep with skin sensors."
+ }
 }

@@ -210,5 +210,55 @@
   "abelleira-lamela-2024"
  ],
  "confidence": "moderate",
- "gaps": "No open %MVIC values; machine designs (path, handle position) vary widely and were not compared. No ROM data."
+ "gaps": "No open %MVIC values; machine designs (path, handle position) vary widely and were not compared. No ROM data.",
+ "plain": {
+  "summary": "Sitting on a machine and pushing handles forward from your chest. It works your chest, the front of your shoulders and your triceps; you should feel your chest.",
+  "phases": {
+   "lowering": "Returning",
+   "pressing": "Pressing"
+  },
+  "rom": [
+   {
+    "joint": "Shoulders",
+    "text": "Arms move from beside your chest to straight in front, along the machine path"
+   }
+  ],
+  "findings": [
+   {
+    "text": "The middle of your chest and the front of your shoulders work as hard as in a barbell bench press.",
+    "studies": [
+     "coratella-2020"
+    ]
+   },
+   {
+    "text": "Your upper chest, triceps and the side of your shoulders work less, as the machine keeps the weight steady for you.",
+    "studies": [
+     "coratella-2020"
+    ]
+   },
+   {
+    "text": "A normal gym chest-press machine worked every muscle harder than an outdoor park chest-press station.",
+    "studies": [
+     "abelleira-lamela-2024"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Barbell bench press",
+    "effect": "More work for your upper chest, triceps and the side of your shoulders.",
+    "studies": [
+     "coratella-2020"
+    ]
+   },
+   {
+    "change": "Outdoor park machine",
+    "effect": "All the muscles work less.",
+    "studies": [
+     "abelleira-lamela-2024"
+    ]
+   }
+  ],
+  "evidence": "Moderate: two studies, but machines differ a lot and nobody has compared designs or measured how far the arms move."
+ }
 }

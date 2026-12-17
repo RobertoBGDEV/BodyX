@@ -373,5 +373,70 @@
   "tanimoto-2023"
  ],
  "confidence": "moderate",
- "gaps": "No measured joint ROM for the narrow grip in open text. Grip widths were set from body measurements in each study; very close (hands touching) grips were not tested."
+ "gaps": "No measured joint ROM for the narrow grip in open text. Grip widths were set from body measurements in each study; very close (hands touching) grips were not tested.",
+ "plain": {
+  "summary": "A bench press with your hands closer together, about shoulder-width. It works your chest, triceps and the front of your shoulders; you should feel your chest and the back of your arms.",
+  "phases": {
+   "bottom": "Bar on chest",
+   "sticking": "Hardest part",
+   "top": "Lockout"
+  },
+  "rom": [
+   {
+    "joint": "Elbows",
+    "text": "From deeply bent with the bar on your chest to fully straight"
+   }
+  ],
+  "hardest": {
+   "text": "It gets hardest a short way up from your chest, as in a normal bench press. Your triceps work harder there than with a wide grip.",
+   "studies": [
+    "larsen-2020"
+   ]
+  },
+  "findings": [
+   {
+    "text": "Your chest works just as hard as with a medium grip and stays the busiest muscle.",
+    "studies": [
+     "saeterbakken-2021"
+    ]
+   },
+   {
+    "text": "Your triceps work a bit harder than with a wide grip.",
+    "studies": [
+     "saeterbakken-2021",
+     "larsen-2020"
+    ]
+   },
+   {
+    "text": "You lift slightly less than with a medium grip.",
+    "studies": [
+     "larsen-2020"
+    ]
+   },
+   {
+    "text": "People naturally push a narrow bar slightly inward and a wide bar outward.",
+    "studies": [
+     "tanimoto-2023"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Medium grip",
+    "effect": "Chest about the same, front of the shoulder a little more, and you can lift a bit more.",
+    "studies": [
+     "saeterbakken-2021",
+     "larsen-2020"
+    ]
+   },
+   {
+    "change": "Wide grip",
+    "effect": "Your triceps work less and your biceps slightly more.",
+    "studies": [
+     "saeterbakken-2021"
+    ]
+   }
+  ],
+  "evidence": "Fairly solid on how hard the muscles work; nobody has tested very close grips with hands touching, or measured joint movement for this grip."
+ }
 }

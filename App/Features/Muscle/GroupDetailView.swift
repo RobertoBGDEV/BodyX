@@ -74,9 +74,9 @@ struct GroupDetailView: View {
                             app.select(s.id)
                         } label: {
                             HStack {
-                                Text(s.name).font(.system(size: 14)).foregroundStyle(Theme.ink)
+                                Text(app.library?.muscle(forBase: s.base)?.name ?? s.name).font(.system(size: 14)).foregroundStyle(Theme.ink)
                                 Spacer()
-                                Text(s.layer <= 1 ? "Superficial" : "Layer \(s.layer)").font(Theme.mono(10.5)).foregroundStyle(Theme.secondaryText)
+                                Text(s.layer <= 1 ? "Near the surface" : "Deeper").font(Theme.mono(10.5)).foregroundStyle(Theme.secondaryText)
                             }
                             .padding(.vertical, 6)
                         }

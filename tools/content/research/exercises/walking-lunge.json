@@ -367,5 +367,73 @@
   "muyor-2020"
  ],
  "confidence": "moderate",
- "gaps": "No study of the walking lunge itself; values come from a forward lunge with return. ROM is from a static split squat. Moment and EMG data for the trailing leg are missing."
+ "gaps": "No study of the walking lunge itself; values come from a forward lunge with return. ROM is from a static split squat. Moment and EMG data for the trailing leg are missing.",
+ "plain": {
+  "summary": "Stepping forward into a deep lunge, then driving up and stepping through. It works your quads and glutes; you should feel the front of your thighs and your buttocks.",
+  "phases": {
+   "descent": "Step and lower",
+   "ascent": "Drive up"
+  },
+  "rom": [
+   {
+    "joint": "Front knee",
+    "text": "From straight to bent a little past a right angle"
+   },
+   {
+    "joint": "Front hip",
+    "text": "Bends to about a right angle as you sink"
+   }
+  ],
+  "findings": [
+   {
+    "text": "Your quads do the most work, close to their maximum, when you drive up from a long step.",
+    "studies": [
+     "escamilla-2025"
+    ]
+   },
+   {
+    "text": "A longer step makes most leg muscles work harder, including the hamstrings, inner thighs and calves.",
+    "studies": [
+     "escamilla-2025"
+    ]
+   },
+   {
+    "text": "Stepping forward each rep, instead of lunging on the spot, makes your glutes work harder as you rise.",
+    "studies": [
+     "escamilla-2025"
+    ]
+   },
+   {
+    "text": "A longer stance shifts more of the work to your hips and less to your knees.",
+    "studies": [
+     "song-2023"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Shorter step",
+    "effect": "Your quads, glutes, hamstrings and calves work less, and your front knee bends more.",
+    "studies": [
+     "escamilla-2025",
+     "song-2023"
+    ]
+   },
+   {
+    "change": "Lunge on the spot",
+    "effect": "Your glutes work less as you rise.",
+    "studies": [
+     "escamilla-2025"
+    ]
+   },
+   {
+    "change": "Longer stance",
+    "effect": "More work for your hips, less for your knees.",
+    "studies": [
+     "song-2023"
+    ]
+   }
+  ],
+  "evidence": "Reasonable, but no study has measured the walking lunge itself; the numbers come from forward lunges and split squats."
+ }
 }

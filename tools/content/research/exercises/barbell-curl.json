@@ -267,5 +267,75 @@
   "barakat-2019"
  ],
  "confidence": "moderate",
- "gaps": "No angle-resolved EMG through the dynamic curl and no measured ROM in a standing curl. Brachialis cannot be measured with surface EMG. Marcolin 2018 values are in figures."
+ "gaps": "No angle-resolved EMG through the dynamic curl and no measured ROM in a standing curl. Brachialis cannot be measured with surface EMG. Marcolin 2018 values are in figures.",
+ "plain": {
+  "summary": "Bending your elbows to lift a bar from your thighs to your shoulders. It works your biceps and forearms; you should feel the front of your upper arm.",
+  "phases": {
+   "bottom": "Arms long",
+   "mid": "Halfway",
+   "top": "Top"
+  },
+  "rom": [
+   {
+    "joint": "Elbows",
+    "text": "From straight to fully bent"
+   }
+  ],
+  "hardest": {
+   "text": "It gets hardest around halfway, when your forearms are level with the floor and the bar is furthest from your elbows. Your arms are also weakest near the bottom.",
+   "studies": [
+    "chen-2026"
+   ]
+  },
+  "findings": [
+   {
+    "text": "Your biceps and forearms work about twice as hard lifting the bar as lowering it.",
+    "studies": [
+     "uysal-2026"
+    ]
+   },
+   {
+    "text": "The forearm muscle near your elbow works as hard as the biceps when lifting, and harder when lowering.",
+    "studies": [
+     "uysal-2026"
+    ]
+   },
+   {
+    "text": "One study found training just the lower half of the curl built more muscle near the elbow, and more strength, than the top half.",
+    "studies": [
+     "pedrosa-2023"
+    ]
+   },
+   {
+    "text": "Your arms are weakest near the bottom, with elbows almost straight, and strong through the middle.",
+    "studies": [
+     "chen-2026"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Bent (EZ) bar",
+    "effect": "Your biceps and forearms worked a bit harder than with dumbbells in one study.",
+    "studies": [
+     "marcolin-2018"
+    ]
+   },
+   {
+    "change": "Palms facing each other",
+    "effect": "Your biceps and forearms work about the same as with palms up.",
+    "studies": [
+     "uysal-2026"
+    ]
+   },
+   {
+    "change": "Change arm angle between sets",
+    "effect": "Your biceps did more total work across the session for the same weights.",
+    "studies": [
+     "barakat-2019"
+    ]
+   }
+  ],
+  "evidence": "Solid on which muscles work; nobody has measured how effort changes through the curl, and the deep muscle under the biceps cannot be measured with skin sensors."
+ }
 }

@@ -1,0 +1,213 @@
+{
+ "exercise_id": "seated-hip-external-rotation",
+ "name": "Seated Hip External Rotation",
+ "in_library": true,
+ "variant_notes": "Seated, knee bent 90 deg, band around the ankle; the foot swings inward so the thigh turns out. No study of this exact exercise was found; evidence comes from fine-wire EMG of the deep rotators during isometric efforts and similar rehab exercises.",
+ "rom": [
+  {
+   "joint": "hip",
+   "motion": "external rotation",
+   "from_deg": 0,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "From neutral to end of external rotation; not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "turn",
+   "label": "Turn out",
+   "range": "foot swings inward",
+   "description": "Deep rotators shorten."
+  },
+  {
+   "id": "return",
+   "label": "Return",
+   "range": "foot comes back",
+   "description": "Deep rotators lengthen under band tension."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "deep hip rotators (obturator internus, piriformis, quadratus femoris)",
+   "target": "deep_rotators",
+   "role": "primary",
+   "action": "hip external rotation",
+   "how": "Obturator internus is active in external rotation and often the first muscle to switch on.",
+   "by_phase": {
+    "turn": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "return": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "hodges-2014",
+    "note": "Obturator internus EMG ranked: extension > external rotation > abduction."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "gluteus maximus",
+   "target": "glute_max",
+   "role": "secondary",
+   "action": "hip external rotation",
+   "how": "Assists.",
+   "by_phase": {
+    "turn": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "return": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "pectineus",
+   "target": "adductors",
+   "role": "stabilizer",
+   "action": "rotational hip stabilisation",
+   "how": "Moderately active during stool hip rotation exercises.",
+   "by_phase": {
+    "turn": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "return": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "giphart-2012"
+   },
+   "rank": null
+  },
+  {
+   "muscle": "sartorius",
+   "target": "sartorius",
+   "role": "secondary",
+   "action": "hip external rotation and flexion",
+   "how": "Not measured.",
+   "by_phase": {
+    "turn": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "return": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "In the first direct recordings of the obturator internus, it was most active in hip extension, then external rotation, then abduction, and was often the first muscle to start in external rotation [hodges-2014].",
+  "Piriformis was most active in static external rotation and abduction with the hip slightly extended; pectineus worked moderately during seated (stool) hip rotation exercises [giphart-2012]."
+ ],
+ "variations": [
+  {
+   "change": "hip slightly extended (lying face down, heel squeeze)",
+   "effect": "Highest mean piriformis activity of 13 exercises",
+   "source": "giphart-2012"
+  }
+ ],
+ "studies": [
+  "hodges-2014",
+  "giphart-2012"
+ ],
+ "confidence": "low",
+ "gaps": "No study of the seated banded external rotation itself. Deep rotator data come from small fine-wire studies of isometric efforts and related rehab exercises.",
+ "plain": {
+  "summary": "Sitting with a band around your ankle and swinging your foot inward so your thigh turns out. It works the small deep muscles under your glutes.",
+  "phases": {
+   "turn": "Turning out",
+   "return": "Returning"
+  },
+  "rom": [
+   {
+    "joint": "Hip",
+    "text": "Thigh turns out as far as is comfortable, then back"
+   }
+  ],
+  "findings": [
+   {
+    "text": "A deep hip muscle that turns the leg out switches on early and works hard when you turn your thigh out.",
+    "studies": [
+     "hodges-2014"
+    ]
+   },
+   {
+    "text": "Another deep hip muscle works most when you turn the leg out with your hip straight rather than bent.",
+    "studies": [
+     "giphart-2012"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Lying face down, heels squeezed",
+    "effect": "The deep hip muscle worked hardest of thirteen exercises.",
+    "studies": [
+     "giphart-2012"
+    ]
+   }
+  ],
+  "evidence": "Thin: no study has tested this exact exercise; the evidence comes from small needle-sensor studies of similar movements."
+ }
+}

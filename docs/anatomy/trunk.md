@@ -32,7 +32,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Medial and lateral pectoral nerves (C6–T1)
 - **On the body**: The bulk of the chest, beside the sternum down to the sixth rib
 - **Highlight**: skin, 2591 vertices per side
-- **Target**: Mid & lower chest (`pec_mid`)
+- **Target**: Middle & lower chest (`pec_mid`)
 - **Primary in**: Barbell Bench Press; Cable Fly; Chest Dip; Close-Grip Bench Press; Dumbbell Bench Press; Machine Chest Press; Push-Up
 - **Secondary in**: Chin-Up; Incline Dumbbell Press; Knee Push-Up Plus [castelein-2016]; Low-to-High Cable Fly; Pull-Up
 - **Steadies**: Lat Pulldown; Seated Dumbbell Shoulder Press
@@ -45,7 +45,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Medial pectoral nerve (C8–T1)
 - **On the body**: The lower edge of the chest, just above the upper abdominals
 - **Highlight**: skin, 870 vertices per side
-- **Target**: Mid & lower chest (`pec_mid`)
+- **Target**: Middle & lower chest (`pec_mid`)
 - **Primary in**: Barbell Bench Press; Cable Fly; Chest Dip; Close-Grip Bench Press; Dumbbell Bench Press; Machine Chest Press; Push-Up
 - **Secondary in**: Chin-Up; Incline Dumbbell Press; Knee Push-Up Plus [castelein-2016]; Low-to-High Cable Fly; Pull-Up
 - **Steadies**: Lat Pulldown; Seated Dumbbell Shoulder Press
@@ -58,7 +58,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Medial pectoral nerve (C8–T1)
 - **On the body**: Deep: under pectoralis major
 - **Highlight**: x-ray (deep mesh)
-- **Target**: Pec minor (`pec_minor`)
+- **Target**: Small chest muscles (`pec_minor`)
 - **Secondary in**: Knee Push-Up Plus [castelein-2016]; Serratus Punch [castelein-2016]
 
 ### Subclavius muscle
@@ -69,7 +69,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Nerve to subclavius (C5–C6)
 - **On the body**: Deep: under the collarbone, behind pectoralis major
 - **Highlight**: x-ray (deep mesh)
-- **Target**: Pec minor (`pec_minor`)
+- **Target**: Small chest muscles (`pec_minor`)
 - **Secondary in**: Knee Push-Up Plus [castelein-2016]; Serratus Punch [castelein-2016]
 
 ### Serratus anterior muscle
@@ -80,7 +80,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Long thoracic nerve (C5–C7)
 - **On the body**: The saw-tooth slips on the side of the ribs, below the armpit between pectoralis major and latissimus dorsi
 - **Highlight**: skin, 1018 vertices per side
-- **Target**: Serratus anterior (`serratus`)
+- **Target**: Side of the ribs (`serratus`)
 - **Primary in**: Knee Push-Up Plus [castelein-2016]; Serratus Punch [castelein-2016]
 - **Secondary in**: Prone Y-Raise
 - **Steadies**: Barbell Bench Press; Cable External Rotation; Cable Lateral Raise; Chest Dip; Dumbbell Lateral Raise; Front Raise; Overhead Press; Plank; Push-Up
@@ -147,7 +147,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Thoracoabdominal nerves (T7–T11), subcostal nerve (T12), iliohypogastric and ilioinguinal nerves (L1)
 - **On the body**: Deep: the innermost layer of the abdominal wall
 - **Highlight**: x-ray (deep mesh)
-- **Target**: Transversus abdominis (`transversus`)
+- **Target**: Deep core (`transversus`)
 - **Primary in**: Dead Bug; Pallof Press; Plank
 - **Secondary in**: Ab Wheel Rollout; Expiratory Muscle Training [tsukamoto-2024]; Side Plank
 - **Steadies**: Farmer's Carry; Pelvic Floor Contraction [dumoulin-2018]; Push-Up
@@ -160,7 +160,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Anterior rami of T12–L4
 - **On the body**: Deep: beside the lumbar spine, in front of the erector spinae
 - **Highlight**: x-ray (deep mesh)
-- **Target**: Quadratus lumborum (`quadratus_lumborum`)
+- **Target**: Deep lower back (`quadratus_lumborum`)
 - **Primary in**: Side Plank
 - **Secondary in**: Farmer's Carry; Hip Hitch [moore-2020]; Pallof Press; Side Plank Hip Abduction [boren-2011]
 - **Steadies**: Conventional Deadlift
@@ -188,7 +188,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Accessory nerve (CN XI)
 - **On the body**: The upper back between the shoulder blades ("middle traps")
 - **Highlight**: skin, 1210 vertices per side
-- **Target**: Mid traps (`traps_mid`)
+- **Target**: Middle traps (`traps_mid`)
 - **Primary in**: Barbell Row; Chest-Supported Row; Face Pull; Seated Cable Row
 - **Secondary in**: Lat Pulldown; Prone Y-Raise; Pull-Up; Reverse Pec Deck; Single-Arm Dumbbell Row; Wide-Grip Upright Row
 - **Steadies**: Dumbbell Lateral Raise; Front Squat
@@ -227,7 +227,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Dorsal scapular nerve (C4–C5)
 - **On the body**: Deep: under the trapezius
 - **Highlight**: x-ray (deep mesh)
-- **Target**: Rhomboids (`rhomboids`)
+- **Target**: Between the shoulder blades (`rhomboids`)
 - **Primary in**: Barbell Row; Chest-Supported Row; Seated Cable Row
 - **Secondary in**: Chin-Up; Face Pull; Lat Pulldown; Pull-Up; Reverse Pec Deck; Single-Arm Dumbbell Row
 
@@ -239,7 +239,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Dorsal scapular nerve (C4–C5)
 - **On the body**: Deep: under the trapezius
 - **Highlight**: x-ray (deep mesh)
-- **Target**: Rhomboids (`rhomboids`)
+- **Target**: Between the shoulder blades (`rhomboids`)
 - **Primary in**: Barbell Row; Chest-Supported Row; Seated Cable Row
 - **Secondary in**: Chin-Up; Face Pull; Lat Pulldown; Pull-Up; Reverse Pec Deck; Single-Arm Dumbbell Row
 
@@ -264,7 +264,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Lower subscapular nerve (C5–C7)
 - **On the body**: The bulge at the outer lower edge of the shoulder blade, at the back of the armpit
 - **Highlight**: skin, 318 vertices per side
-- **Target**: Teres major (`teres_major`)
+- **Target**: Lat helper (`teres_major`)
 - **Secondary in**: Chin-Up; Lat Pulldown; Pull-Up; Straight-Arm Pulldown
 
 ### Serratus posterior superior muscle
@@ -275,7 +275,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Intercostal nerves (T2–T5)
 - **On the body**: Deep: under the rhomboids
 - **Highlight**: x-ray (deep mesh)
-- **Target**: Diaphragm & breathing-in muscles (`diaphragm`)
+- **Target**: Breathing-in muscles (`diaphragm`)
 - **Primary in**: Inspiratory Muscle Training [enright-2006, hajghanbari-2013]
 
 ### Serratus posterior inferior muscle
@@ -299,7 +299,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Dorsal rami of the lower thoracic and lumbar spinal nerves
 - **On the body**: The outer erector column of the lower back, under the thoracolumbar fascia
 - **Highlight**: skin, 511 vertices per side
-- **Target**: Spinal erectors (`erectors`)
+- **Target**: Back muscles along the spine (`erectors`)
 - **Primary in**: Back Extension [bourne-2017, ekstrom-2008]; Conventional Deadlift; Good Morning
 - **Secondary in**: Bird Dog [ekstrom-2008]; Romanian Deadlift; Single-Leg Romanian Deadlift [distefano-2009]
 - **Steadies**: Back Squat; Barbell Hip Thrust; Barbell Row; Bulgarian Split Squat; Chin-Up; Front Squat; Kettlebell Swing; Pull-Up; Seated Cable Row
@@ -312,7 +312,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Dorsal rami of the thoracic spinal nerves
 - **On the body**: Along the angles of the ribs, mostly under the latissimus and trapezius
 - **Highlight**: x-ray (deep mesh)
-- **Target**: Spinal erectors (`erectors`)
+- **Target**: Back muscles along the spine (`erectors`)
 - **Primary in**: Back Extension [bourne-2017, ekstrom-2008]; Conventional Deadlift; Good Morning
 - **Secondary in**: Bird Dog [ekstrom-2008]; Romanian Deadlift; Single-Leg Romanian Deadlift [distefano-2009]
 - **Steadies**: Back Squat; Barbell Hip Thrust; Barbell Row; Bulgarian Split Squat; Chin-Up; Front Squat; Kettlebell Swing; Pull-Up; Seated Cable Row
@@ -325,7 +325,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Dorsal rami of the cervical and upper thoracic spinal nerves
 - **On the body**: Deep: at the base of the back of the neck, under the trapezius
 - **Highlight**: x-ray (deep mesh)
-- **Target**: Neck extensors (`neck_extensors`)
+- **Target**: Back of the neck (`neck_extensors`)
 - **Primary in**: Prone Neck Extension
 
 ### Longissimus thoracis muscle
@@ -336,7 +336,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Dorsal rami of the thoracic and lumbar spinal nerves
 - **On the body**: The thick inner erector column beside the spine in the lower back
 - **Highlight**: skin, 650 vertices per side
-- **Target**: Spinal erectors (`erectors`)
+- **Target**: Back muscles along the spine (`erectors`)
 - **Primary in**: Back Extension [bourne-2017, ekstrom-2008]; Conventional Deadlift; Good Morning
 - **Secondary in**: Bird Dog [ekstrom-2008]; Romanian Deadlift; Single-Leg Romanian Deadlift [distefano-2009]
 - **Steadies**: Back Squat; Barbell Hip Thrust; Barbell Row; Bulgarian Split Squat; Chin-Up; Front Squat; Kettlebell Swing; Pull-Up; Seated Cable Row
@@ -349,7 +349,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Dorsal rami of the cervical and upper thoracic spinal nerves
 - **On the body**: Deep: under the splenius and the trapezius
 - **Highlight**: x-ray (deep mesh)
-- **Target**: Neck extensors (`neck_extensors`)
+- **Target**: Back of the neck (`neck_extensors`)
 - **Primary in**: Prone Neck Extension
 
 ### Longissimus capitis muscle
@@ -360,7 +360,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Dorsal rami of the cervical spinal nerves
 - **On the body**: Deep: under the splenius and the sternocleidomastoid
 - **Highlight**: x-ray (deep mesh)
-- **Target**: Neck extensors (`neck_extensors`)
+- **Target**: Back of the neck (`neck_extensors`)
 - **Primary in**: Prone Neck Extension
 
 ### Spinalis thoracis muscle
@@ -371,7 +371,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Dorsal rami of the thoracic spinal nerves
 - **On the body**: The narrow strip right beside the spinous processes in the middle of the back
 - **Highlight**: x-ray (deep mesh)
-- **Target**: Spinal erectors (`erectors`)
+- **Target**: Back muscles along the spine (`erectors`)
 - **Primary in**: Back Extension [bourne-2017, ekstrom-2008]; Conventional Deadlift; Good Morning
 - **Secondary in**: Bird Dog [ekstrom-2008]; Romanian Deadlift; Single-Leg Romanian Deadlift [distefano-2009]
 - **Steadies**: Back Squat; Barbell Hip Thrust; Barbell Row; Bulgarian Split Squat; Chin-Up; Front Squat; Kettlebell Swing; Pull-Up; Seated Cable Row
@@ -384,7 +384,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Dorsal rami of the cervical spinal nerves
 - **On the body**: Deep: often small or absent
 - **Highlight**: x-ray (deep mesh)
-- **Target**: Neck extensors (`neck_extensors`)
+- **Target**: Back of the neck (`neck_extensors`)
 - **Primary in**: Prone Neck Extension
 
 ### Spinalis capitis muscle
@@ -395,7 +395,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Dorsal rami of the cervical spinal nerves
 - **On the body**: Deep: in the back of the neck
 - **Highlight**: x-ray (deep mesh)
-- **Target**: Neck extensors (`neck_extensors`)
+- **Target**: Back of the neck (`neck_extensors`)
 - **Primary in**: Prone Neck Extension
 
 ### Semispinalis thoracis muscle
@@ -417,7 +417,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Dorsal rami of the cervical spinal nerves
 - **On the body**: Deep: under the semispinalis capitis and splenius
 - **Highlight**: x-ray (deep mesh)
-- **Target**: Neck extensors (`neck_extensors`)
+- **Target**: Back of the neck (`neck_extensors`)
 - **Primary in**: Prone Neck Extension
 
 ### Multifidus lumborum muscle
@@ -428,7 +428,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Medial branches of the lumbar dorsal rami (one level each)
 - **On the body**: Deep: fills the groove beside the lumbar spine under the erector spinae and the thoracolumbar fascia
 - **Highlight**: x-ray (deep mesh)
-- **Target**: Multifidus (`multifidus`)
+- **Target**: Deep spine steadiers (`multifidus`)
 - **Primary in**: Bird Dog [ekstrom-2008]
 - **Secondary in**: Back Extension [bourne-2017, ekstrom-2008]
 
@@ -440,7 +440,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Medial branches of the thoracic dorsal rami
 - **On the body**: Deep: against the vertebrae, under the erector spinae
 - **Highlight**: x-ray (deep mesh)
-- **Target**: Multifidus (`multifidus`)
+- **Target**: Deep spine steadiers (`multifidus`)
 - **Primary in**: Bird Dog [ekstrom-2008]
 - **Secondary in**: Back Extension [bourne-2017, ekstrom-2008]
 
@@ -452,7 +452,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Medial branches of the cervical dorsal rami
 - **On the body**: Deep: against the cervical vertebrae
 - **Highlight**: x-ray (deep mesh)
-- **Target**: Multifidus (`multifidus`)
+- **Target**: Deep spine steadiers (`multifidus`)
 - **Primary in**: Bird Dog [ekstrom-2008]
 - **Secondary in**: Back Extension [bourne-2017, ekstrom-2008]
 
@@ -532,7 +532,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Accessory nerve (CN XI), with sensory fibres from C2–C3
 - **On the body**: The strap from behind the ear down to the top of the sternum
 - **Highlight**: skin, 528 vertices per side
-- **Target**: Neck flexors (`neck_flexors`)
+- **Target**: Front of the neck (`neck_flexors`)
 - **Primary in**: Plate Neck Curl
 - **Secondary in**: Inspiratory Muscle Training [enright-2006, hajghanbari-2013]
 
@@ -554,7 +554,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Dorsal rami of the middle cervical spinal nerves
 - **On the body**: The back of the neck between the trapezius and the sternocleidomastoid
 - **Highlight**: skin, 188 vertices per side
-- **Target**: Neck extensors (`neck_extensors`)
+- **Target**: Back of the neck (`neck_extensors`)
 - **Primary in**: Prone Neck Extension
 
 ### Splenius colli muscle
@@ -565,7 +565,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Dorsal rami of the lower cervical spinal nerves
 - **On the body**: Deep: under the splenius capitis and the levator scapulae
 - **Highlight**: x-ray (deep mesh)
-- **Target**: Neck extensors (`neck_extensors`)
+- **Target**: Back of the neck (`neck_extensors`)
 - **Primary in**: Prone Neck Extension
 
 ### Scalenus anterior muscle
@@ -576,7 +576,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Anterior rami of C4–C6
 - **On the body**: Low in the side of the neck, mostly behind the sternocleidomastoid
 - **Highlight**: x-ray (deep mesh)
-- **Target**: Neck flexors (`neck_flexors`)
+- **Target**: Front of the neck (`neck_flexors`)
 - **Primary in**: Plate Neck Curl
 - **Secondary in**: Inspiratory Muscle Training [enright-2006, hajghanbari-2013]
 
@@ -588,7 +588,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Anterior rami of C3–C8
 - **On the body**: The floor of the hollow above the collarbone, between the sternocleidomastoid and the trapezius
 - **Highlight**: skin, 210 vertices per side
-- **Target**: Neck flexors (`neck_flexors`)
+- **Target**: Front of the neck (`neck_flexors`)
 - **Primary in**: Plate Neck Curl
 - **Secondary in**: Inspiratory Muscle Training [enright-2006, hajghanbari-2013]
 
@@ -600,7 +600,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Anterior rami of C6–C8
 - **On the body**: Low in the side of the neck, behind the scalenus medius
 - **Highlight**: x-ray (deep mesh)
-- **Target**: Neck flexors (`neck_flexors`)
+- **Target**: Front of the neck (`neck_flexors`)
 - **Primary in**: Plate Neck Curl
 - **Secondary in**: Inspiratory Muscle Training [enright-2006, hajghanbari-2013]
 
@@ -612,7 +612,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Anterior rami of C2–C6
 - **On the body**: Deep: on the front of the spine, behind the throat
 - **Highlight**: x-ray (deep mesh)
-- **Target**: Deep neck flexors (`deep_neck_flexors`)
+- **Target**: Deep front of the neck (`deep_neck_flexors`)
 - **Primary in**: Chin Tuck [falla-2003]
 - **Secondary in**: Chin Tuck Against Resistance [yoon-2014]
 
@@ -624,7 +624,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Anterior rami of C1–C3
 - **On the body**: Deep: on the front of the upper spine, behind the throat
 - **Highlight**: x-ray (deep mesh)
-- **Target**: Deep neck flexors (`deep_neck_flexors`)
+- **Target**: Deep front of the neck (`deep_neck_flexors`)
 - **Primary in**: Chin Tuck [falla-2003]
 - **Secondary in**: Chin Tuck Against Resistance [yoon-2014]
 
@@ -636,7 +636,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Anterior rami of C1–C2
 - **On the body**: Deep: between the atlas and the skull
 - **Highlight**: x-ray (deep mesh)
-- **Target**: Deep neck flexors (`deep_neck_flexors`)
+- **Target**: Deep front of the neck (`deep_neck_flexors`)
 - **Primary in**: Chin Tuck [falla-2003]
 - **Secondary in**: Chin Tuck Against Resistance [yoon-2014]
 
@@ -648,7 +648,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Anterior rami of C1–C2
 - **On the body**: Deep: between the atlas and the skull
 - **Highlight**: x-ray (deep mesh)
-- **Target**: Deep neck flexors (`deep_neck_flexors`)
+- **Target**: Deep front of the neck (`deep_neck_flexors`)
 - **Primary in**: Chin Tuck [falla-2003]
 - **Secondary in**: Chin Tuck Against Resistance [yoon-2014]
 
@@ -660,7 +660,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Suboccipital nerve (dorsal ramus of C1)
 - **On the body**: Deep: under the base of the skull (suboccipital)
 - **Highlight**: x-ray (deep mesh)
-- **Target**: Neck extensors (`neck_extensors`)
+- **Target**: Back of the neck (`neck_extensors`)
 - **Primary in**: Prone Neck Extension
 
 ### Rectus capitis posterior minor
@@ -671,7 +671,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Suboccipital nerve (dorsal ramus of C1)
 - **On the body**: Deep: under the base of the skull (suboccipital)
 - **Highlight**: x-ray (deep mesh)
-- **Target**: Neck extensors (`neck_extensors`)
+- **Target**: Back of the neck (`neck_extensors`)
 - **Primary in**: Prone Neck Extension
 
 ### Obliquus capitis inferior
@@ -682,7 +682,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Suboccipital nerve (dorsal ramus of C1)
 - **On the body**: Deep: under the base of the skull (suboccipital)
 - **Highlight**: x-ray (deep mesh)
-- **Target**: Neck extensors (`neck_extensors`)
+- **Target**: Back of the neck (`neck_extensors`)
 - **Primary in**: Prone Neck Extension
 
 ### Obliquus capitis superior
@@ -693,7 +693,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Suboccipital nerve (dorsal ramus of C1)
 - **On the body**: Deep: under the base of the skull (suboccipital)
 - **Highlight**: x-ray (deep mesh)
-- **Target**: Neck extensors (`neck_extensors`)
+- **Target**: Back of the neck (`neck_extensors`)
 - **Primary in**: Prone Neck Extension
 
 ### Anterior belly of digastric muscle
@@ -704,7 +704,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Nerve to mylohyoid (mandibular nerve, CN V3)
 - **On the body**: Under the chin, beneath the platysma: drawn in the x-ray view
 - **Highlight**: x-ray (deep mesh)
-- **Target**: Throat (hyoid) muscles (`hyoid`)
+- **Target**: Throat muscles (`hyoid`)
 - **Primary in**: Chin Tuck Against Resistance [yoon-2014]
 - **Secondary in**: Chin Tuck [falla-2003]
 
@@ -716,7 +716,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Facial nerve (CN VII)
 - **On the body**: Deep: below the ear, behind the angle of the jaw
 - **Highlight**: x-ray (deep mesh)
-- **Target**: Throat (hyoid) muscles (`hyoid`)
+- **Target**: Throat muscles (`hyoid`)
 - **Primary in**: Chin Tuck Against Resistance [yoon-2014]
 - **Secondary in**: Chin Tuck [falla-2003]
 
@@ -728,7 +728,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Nerve to mylohyoid (mandibular nerve, CN V3)
 - **On the body**: Deep: the floor of the mouth, above the digastric
 - **Highlight**: x-ray (deep mesh)
-- **Target**: Throat (hyoid) muscles (`hyoid`)
+- **Target**: Throat muscles (`hyoid`)
 - **Primary in**: Chin Tuck Against Resistance [yoon-2014]
 - **Secondary in**: Chin Tuck [falla-2003]
 
@@ -740,7 +740,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Facial nerve (CN VII)
 - **On the body**: Deep: beside the posterior belly of the digastric
 - **Highlight**: x-ray (deep mesh)
-- **Target**: Throat (hyoid) muscles (`hyoid`)
+- **Target**: Throat muscles (`hyoid`)
 - **Primary in**: Chin Tuck Against Resistance [yoon-2014]
 - **Secondary in**: Chin Tuck [falla-2003]
 
@@ -752,7 +752,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: C1 fibres carried by the hypoglossal nerve
 - **On the body**: Deep: above the mylohyoid
 - **Highlight**: x-ray (deep mesh)
-- **Target**: Throat (hyoid) muscles (`hyoid`)
+- **Target**: Throat muscles (`hyoid`)
 - **Primary in**: Chin Tuck Against Resistance [yoon-2014]
 - **Secondary in**: Chin Tuck [falla-2003]
 
@@ -764,7 +764,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Ansa cervicalis (C1–C3)
 - **On the body**: Thin: its lower belly crosses the hollow above the collarbone
 - **Highlight**: skin, 214 vertices per side
-- **Target**: Throat (hyoid) muscles (`hyoid`)
+- **Target**: Throat muscles (`hyoid`)
 - **Primary in**: Chin Tuck Against Resistance [yoon-2014]
 - **Secondary in**: Chin Tuck [falla-2003]
 
@@ -776,7 +776,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Ansa cervicalis (C1–C3)
 - **On the body**: A thin strap beside the midline of the front of the neck
 - **Highlight**: skin, 385 vertices per side
-- **Target**: Throat (hyoid) muscles (`hyoid`)
+- **Target**: Throat muscles (`hyoid`)
 - **Primary in**: Chin Tuck Against Resistance [yoon-2014]
 - **Secondary in**: Chin Tuck [falla-2003]
 
@@ -788,7 +788,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Ansa cervicalis (C2–C3)
 - **On the body**: Deep: under the sternohyoid
 - **Highlight**: x-ray (deep mesh)
-- **Target**: Throat (hyoid) muscles (`hyoid`)
+- **Target**: Throat muscles (`hyoid`)
 - **Primary in**: Chin Tuck Against Resistance [yoon-2014]
 - **Secondary in**: Chin Tuck [falla-2003]
 
@@ -800,7 +800,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: C1 fibres carried by the hypoglossal nerve
 - **On the body**: Deep: under the omohyoid and sternohyoid
 - **Highlight**: x-ray (deep mesh)
-- **Target**: Throat (hyoid) muscles (`hyoid`)
+- **Target**: Throat muscles (`hyoid`)
 - **Primary in**: Chin Tuck Against Resistance [yoon-2014]
 - **Secondary in**: Chin Tuck [falla-2003]
 
@@ -814,7 +814,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Phrenic nerve (C3–C5)
 - **On the body**: Deep: the dome under the lungs
 - **Highlight**: x-ray (deep mesh)
-- **Target**: Diaphragm & breathing-in muscles (`diaphragm`)
+- **Target**: Breathing-in muscles (`diaphragm`)
 - **Primary in**: Inspiratory Muscle Training [enright-2006, hajghanbari-2013]
 
 ### External intercostal muscles
@@ -825,7 +825,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Intercostal nerves (T1–T11)
 - **On the body**: Deep: between the ribs, under the chest and back muscles
 - **Highlight**: x-ray (deep mesh)
-- **Target**: Diaphragm & breathing-in muscles (`diaphragm`)
+- **Target**: Breathing-in muscles (`diaphragm`)
 - **Primary in**: Inspiratory Muscle Training [enright-2006, hajghanbari-2013]
 
 ### Internal intercostal muscles
@@ -869,7 +869,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Dorsal rami of the thoracic spinal nerves
 - **On the body**: Deep: beside the thoracic spine, under the erector spinae
 - **Highlight**: x-ray (deep mesh)
-- **Target**: Diaphragm & breathing-in muscles (`diaphragm`)
+- **Target**: Breathing-in muscles (`diaphragm`)
 - **Primary in**: Inspiratory Muscle Training [enright-2006, hajghanbari-2013]
 
 ### Levatores costarum breves
@@ -880,7 +880,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Dorsal rami of the thoracic spinal nerves
 - **On the body**: Deep: beside the thoracic spine, under the erector spinae
 - **Highlight**: x-ray (deep mesh)
-- **Target**: Diaphragm & breathing-in muscles (`diaphragm`)
+- **Target**: Breathing-in muscles (`diaphragm`)
 - **Primary in**: Inspiratory Muscle Training [enright-2006, hajghanbari-2013]
 
 ## Studies

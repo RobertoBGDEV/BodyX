@@ -383,5 +383,69 @@
   "dickie-2017"
  ],
  "confidence": "moderate",
- "gaps": "Chin-up-specific %MVIC values are in closed full texts; only ranges across variants are open. No angle-resolved EMG, sticking-region or force-share data."
+ "gaps": "Chin-up-specific %MVIC values are in closed full texts; only ranges across variants are open. No angle-resolved EMG, sticking-region or force-share data.",
+ "plain": {
+  "summary": "Hanging from a bar with palms facing you and pulling your chin over it. It works your lats and biceps; you should feel the sides of your back and the front of your arms.",
+  "phases": {
+   "bottom": "Hanging",
+   "mid": "Halfway up",
+   "top": "Chin over bar"
+  },
+  "rom": [
+   {
+    "joint": "Elbows",
+    "text": "From straight while hanging to fully bent at the top, a little more than in a pull-up"
+   }
+  ],
+  "findings": [
+   {
+    "text": "The lats do more work than any other muscle.",
+    "studies": [
+     "youdas-2010"
+    ]
+   },
+   {
+    "text": "Compared with a palms-away pull-up, your biceps and chest work more and the lower traps less.",
+    "studies": [
+     "youdas-2010"
+    ]
+   },
+   {
+    "text": "Compared with a lat pulldown machine, chin-ups make your biceps and lower back work harder.",
+    "studies": [
+     "doma-2013"
+    ]
+   },
+   {
+    "text": "Your arms and chest work harder pulling up than lowering down.",
+    "studies": [
+     "dickie-2017"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Palms facing away (pull-up)",
+    "effect": "Less biceps and chest; more work for the lower traps between your shoulder blades.",
+    "studies": [
+     "youdas-2010"
+    ]
+   },
+   {
+    "change": "Lat pulldown machine",
+    "effect": "Your biceps and lower back work less than in a chin-up.",
+    "studies": [
+     "doma-2013"
+    ]
+   },
+   {
+    "change": "Palms facing each other",
+    "effect": "About the same overall; the middle of your upper back does a bit less than with palms away.",
+    "studies": [
+     "dickie-2017"
+    ]
+   }
+  ],
+  "evidence": "Fairly solid on which muscles work, but exact numbers for the chin-up alone are behind paywalls, and nobody has tracked effort through each part of the pull."
+ }
 }

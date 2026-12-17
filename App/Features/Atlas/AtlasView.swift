@@ -234,9 +234,9 @@ struct AtlasView: View {
             Menu {
                 Picker("Depth", selection: $sculpture.peelDepth) {
                     Text("Surface").tag(0)
-                    Text("Peel layer 1").tag(1)
-                    Text("Peel layers 1–2").tag(2)
-                    Text("Peel layers 1–3").tag(3)
+                    Text("Peel one layer").tag(1)
+                    Text("Peel two layers").tag(2)
+                    Text("Peel three layers").tag(3)
                     Text("Deepest").tag(4)
                 }
             } label: {

@@ -173,5 +173,42 @@
   "bourne-2017"
  ],
  "confidence": "moderate",
- "gaps": "No glute or erector EMG values; no ROM data."
+ "gaps": "No glute or erector EMG values; no ROM data.",
+ "plain": {
+  "summary": "Lying face down on a slanted bench with your hips on the pad, lowering your upper body, then lifting it back up. It works your hamstrings, glutes and lower back.",
+  "phases": {
+   "bottom": "Bent over",
+   "top": "Body straight"
+  },
+  "rom": [
+   {
+    "joint": "Hips",
+    "text": "From bent forward over the pad to a straight line with your legs"
+   }
+  ],
+  "findings": [
+   {
+    "text": "Of ten hamstring exercises, this one worked the outer hamstring the most compared with the inner ones.",
+    "studies": [
+     "bourne-2017"
+    ]
+   },
+   {
+    "text": "Scans showed the long hamstrings that cross both the hip and knee did most of the work.",
+    "studies": [
+     "bourne-2017"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Nordic curl",
+    "effect": "Works the inner hamstring more than the outer one.",
+    "studies": [
+     "bourne-2017"
+    ]
+   }
+  ],
+  "evidence": "Moderate: one good study of the hamstrings; nobody has measured the glutes or lower back here, or how far the hips move."
+ }
 }

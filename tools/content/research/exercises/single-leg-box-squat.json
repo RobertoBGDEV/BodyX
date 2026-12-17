@@ -1,0 +1,317 @@
+{
+ "exercise_id": "single-leg-box-squat",
+ "name": "Single-Leg Box Squat",
+ "in_library": true,
+ "variant_notes": "Squatting on one leg down to a box and standing back up. Studies used single-leg squats with body weight (DiStefano 2009, Muyor 2020) or a barbell to failure (Mausehund 2019); none used a box.",
+ "rom": [
+  {
+   "joint": "knee",
+   "motion": "flexion",
+   "from_deg": 0,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "From straight to the depth set by the box; not measured."
+  },
+  {
+   "joint": "hip",
+   "motion": "flexion",
+   "from_deg": 0,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Hips sit back toward the box; not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "down",
+   "label": "Sit down",
+   "range": "lowering to the box",
+   "description": "Quads and glutes lengthen under load; the side glute keeps the knee and pelvis in line."
+  },
+  {
+   "id": "up",
+   "label": "Stand up",
+   "range": "rising from the box",
+   "description": "Quads and glutes shorten; about twice as active as when lowering."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "vastus lateralis / medialis",
+   "target": "vasti",
+   "role": "primary",
+   "action": "knee extension",
+   "how": "Highest activity of the muscles measured.",
+   "by_phase": {
+    "down": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "up": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "muyor-2020",
+    "note": "Highest of six muscles; values in mV-labelled table, ranks only."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "gluteus medius",
+   "target": "glute_med",
+   "role": "primary",
+   "action": "hold the pelvis level and the knee in line",
+   "how": "Higher than in split squats; among the highest of common exercises.",
+   "by_phase": {
+    "down": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "up": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 81.9,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "mausehund-2019",
+    "note": "Peak, barbell single-leg squat to failure. DiStefano 2009: 64% mean, body weight."
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "gluteus maximus",
+   "target": "glute_max",
+   "role": "primary",
+   "action": "hip extension",
+   "how": "Similar to split squats; higher than lunges and band walks.",
+   "by_phase": {
+    "down": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "up": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 59,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "distefano-2009",
+    "note": "Mean, body weight."
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "hamstrings (biceps femoris)",
+   "target": "hamstrings",
+   "role": "secondary",
+   "action": "hip extension and knee stability",
+   "how": "Lower co-activation relative to the quads than the rear-foot-elevated split squat.",
+   "by_phase": {
+    "down": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "up": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "mausehund-2019",
+    "note": "Hamstring-to-quad ratio 0.63."
+   },
+   "rank": 4
+  },
+  {
+   "muscle": "rectus femoris",
+   "target": "rectus_femoris",
+   "role": "secondary",
+   "action": "knee extension",
+   "how": "Not higher than in the lunge or step-up.",
+   "by_phase": {
+    "down": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "up": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "muyor-2020"
+   },
+   "rank": 5
+  },
+  {
+   "muscle": "adductors",
+   "target": "adductors",
+   "role": "stabilizer",
+   "action": "knee and pelvis control",
+   "how": "Not measured.",
+   "by_phase": {
+    "down": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "up": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "The single-leg squat produced more gluteus medius activity (82% MVIC) than the rear-foot-elevated split squat (55%) and the split squat (46%), with similar gluteus maximus and vastus lateralis activity [mausehund-2019].",
+  "With body weight, the single-limb squat activated gluteus medius (64% MVIC) and gluteus maximus (59%); with the single-limb deadlift it gave the greatest gluteus maximus activity of 12 exercises [distefano-2009].",
+  "The single-leg squat produced more activity than the forward lunge and lateral step-up in every muscle measured except rectus femoris; all muscles were more active standing up than lowering [muyor-2020]."
+ ],
+ "variations": [
+  {
+   "change": "rear-foot-elevated split squat",
+   "effect": "Less gluteus medius, more hamstring co-activation",
+   "source": "mausehund-2019"
+  },
+  {
+   "change": "lateral step-up or forward lunge",
+   "effect": "Lower activity in glutes, hamstrings and vasti",
+   "source": "muyor-2020"
+  }
+ ],
+ "studies": [
+  "mausehund-2019",
+  "distefano-2009",
+  "muyor-2020"
+ ],
+ "confidence": "moderate",
+ "gaps": "No study used a box; box height (depth) effects are unknown. Muyor 2020 units are ambiguous, so only ranks are used.",
+ "plain": {
+  "summary": "Squatting down on one leg until you touch a box, then standing back up. It works your quads and glutes, including the side of the hip.",
+  "phases": {
+   "down": "Sitting down",
+   "up": "Standing up"
+  },
+  "rom": [
+   {
+    "joint": "Knee",
+    "text": "From straight to bent, as deep as the box"
+   },
+   {
+    "joint": "Hip",
+    "text": "Hips sit back towards the box"
+   }
+  ],
+  "findings": [
+   {
+    "text": "The side of the hip works much harder than in split squats, while the quads and main glute work about the same.",
+    "studies": [
+     "mausehund-2019"
+    ]
+   },
+   {
+    "text": "With body weight alone, it was among the best of twelve exercises for the main glute.",
+    "studies": [
+     "distefano-2009"
+    ]
+   },
+   {
+    "text": "It worked almost every leg muscle harder than lunges or step-ups.",
+    "studies": [
+     "muyor-2020"
+    ]
+   },
+   {
+    "text": "Your muscles work about twice as hard standing up as sitting down.",
+    "studies": [
+     "muyor-2020"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Back foot raised split squat",
+    "effect": "The side of the hip works less; the hamstrings help more.",
+    "studies": [
+     "mausehund-2019"
+    ]
+   },
+   {
+    "change": "Step-up or lunge instead",
+    "effect": "Easier: the glutes and quads work less.",
+    "studies": [
+     "muyor-2020"
+    ]
+   }
+  ],
+  "evidence": "Moderate: three studies agree, but none used a box, so the effect of box height is unknown."
+ }
+}

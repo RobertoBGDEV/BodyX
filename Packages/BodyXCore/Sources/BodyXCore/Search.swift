@@ -57,14 +57,14 @@ public struct SearchIndex: Sendable {
         var d: [Doc] = []
         if let library {
             for e in library.exercises {
-                let words = [e.name, e.aliases.joined(separator: " "), e.equipment.joined(separator: " "), e.pattern,
-                             e.muscles.compactMap { library.targetsById[$0.target]?.name }.joined(separator: " ")]
+                let words = [e.name, e.aliases.joined(separator: " "), e.equipment.joined(separator: " "), e.pattern, e.movement ?? "",
+                             e.muscles.compactMap { library.targetsById[$0.target] }.map { $0.name + " " + ($0.aka ?? "") }.joined(separator: " ")]
                 d.append(Doc(kind: .exercise, key: e.id, title: e.name, subtitle: e.equipmentLabel,
                              tokens: SearchIndex.tokens(words.joined(separator: " ")), boost: e.lab != nil ? 1.25 : 1.1))
             }
             for t in library.targets {
                 d.append(Doc(kind: .target, key: t.id, title: t.name, subtitle: t.anatomical,
-                             tokens: SearchIndex.tokens(t.name + " " + t.anatomical + " " + t.group), boost: 1.2))
+                             tokens: SearchIndex.tokens([t.name, t.aka ?? "", t.anatomical, t.group].joined(separator: " ")), boost: 1.2))
             }
         }
         for g in BodyGroup.all where g.trainable {
@@ -75,8 +75,10 @@ public struct SearchIndex: Sendable {
             var seen = Set<String>()
             for s in catalog.structures where s.isSelectable && !seen.contains(s.base) {
                 seen.insert(s.base)
-                d.append(Doc(kind: .structure, key: s.id, title: s.name, subtitle: BodyGroup.named(s.group).name,
-                             tokens: SearchIndex.tokens(s.base), boost: s.layer == 1 ? 1.0 : 0.85))
+                // the everyday name leads ("Side shoulder"); the anatomical name still finds it
+                let info = library?.muscle(forBase: s.base)
+                d.append(Doc(kind: .structure, key: s.id, title: info?.name ?? s.name, subtitle: BodyGroup.named(s.group).name,
+                             tokens: SearchIndex.tokens(s.base + " " + (info?.name ?? "")), boost: s.layer == 1 ? 1.0 : 0.85))
             }
         }
         docs = d

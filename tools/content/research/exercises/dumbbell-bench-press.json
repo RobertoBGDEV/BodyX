@@ -290,5 +290,61 @@
   "luczak-2013"
  ],
  "confidence": "moderate",
- "gaps": "No %MVIC values in open text for the flat dumbbell press (Luczak values are relative to the task itself). No ROM or angle-resolved data."
+ "gaps": "No %MVIC values in open text for the flat dumbbell press (Luczak values are relative to the task itself). No ROM or angle-resolved data.",
+ "plain": {
+  "summary": "Lying on a bench and pressing two dumbbells up from your chest. It works your chest, the front of your shoulders and your triceps; you should feel your chest most.",
+  "phases": {
+   "lowering": "Lowering",
+   "pressing": "Pressing"
+  },
+  "rom": [
+   {
+    "joint": "Shoulders",
+    "text": "Hands can sink below chest level and come together at the top"
+   }
+  ],
+  "findings": [
+   {
+    "text": "Your chest and the front of your shoulders work just as hard as with a barbell.",
+    "studies": [
+     "saeterbakken-2011"
+    ]
+   },
+   {
+    "text": "Your triceps work a bit less and your biceps a bit more, because dumbbells are harder to keep steady.",
+    "studies": [
+     "saeterbakken-2011"
+    ]
+   },
+   {
+    "text": "Most people lift roughly a sixth less with dumbbells than with a barbell.",
+    "studies": [
+     "saeterbakken-2011"
+    ]
+   },
+   {
+    "text": "Your chest and shoulders work about twice as hard pushing up as lowering.",
+    "studies": [
+     "luczak-2013"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Barbell instead",
+    "effect": "Same chest work, more triceps, and you can lift more.",
+    "studies": [
+     "saeterbakken-2011"
+    ]
+   },
+   {
+    "change": "Inclined bench",
+    "effect": "The front of your shoulders and your traps work more; the middle chest slightly less.",
+    "studies": [
+     "luczak-2013"
+    ]
+   }
+  ],
+  "evidence": "Fairly solid comparison with the barbell; nobody has measured how far the joints move or exact effort levels for dumbbells."
+ }
 }

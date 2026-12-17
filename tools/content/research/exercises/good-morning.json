@@ -170,5 +170,42 @@
   "mcallister-2014"
  ],
  "confidence": "low",
- "gaps": "One study; per-exercise values are in a closed full text. No ROM or phase data."
+ "gaps": "One study; per-exercise values are in a closed full text. No ROM or phase data.",
+ "plain": {
+  "summary": "Bending forward at the hips with a bar on your upper back, then standing back up. It works your hamstrings, glutes and lower back; you should feel the back of your thighs.",
+  "phases": {
+   "descent": "Bending forward",
+   "ascent": "Standing up"
+  },
+  "rom": [
+   {
+    "joint": "Hips",
+    "text": "From standing tall to bent forward as far as your hamstrings allow"
+   }
+  ],
+  "findings": [
+   {
+    "text": "Your hamstrings work in this exercise, but less than in a Romanian deadlift or a glute-ham raise.",
+    "studies": [
+     "mcallister-2014"
+    ]
+   },
+   {
+    "text": "Of four hamstring exercises tested, including leg curls, the Romanian deadlift and glute-ham raise worked the hamstrings hardest.",
+    "studies": [
+     "mcallister-2014"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Romanian deadlift",
+    "effect": "Your hamstrings work harder.",
+    "studies": [
+     "mcallister-2014"
+    ]
+   }
+  ],
+  "evidence": "Thin: one small study, with its detailed numbers behind a paywall; nobody has measured how far the hips move or where it is hardest."
+ }
 }

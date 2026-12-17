@@ -151,5 +151,47 @@
   "kassiano-2023b"
  ],
  "confidence": "moderate",
- "gaps": "No EMG or ROM data for the seated calf raise in open texts."
+ "gaps": "No EMG or ROM data for the seated calf raise in open texts.",
+ "plain": {
+  "summary": "Rising onto your toes while seated with a weight on your knees. It mainly works the deep calf muscle; you should feel the lower part of your calves.",
+  "phases": {
+   "bottom": "Heels down",
+   "top": "On toes"
+  },
+  "rom": [
+   {
+    "joint": "Knees",
+    "text": "Stay bent at a right angle throughout"
+   },
+   {
+    "joint": "Ankles",
+    "text": "From heels down to high on your toes"
+   }
+  ],
+  "findings": [
+   {
+    "text": "Seated raises grew the deep calf muscle as much as standing raises.",
+    "studies": [
+     "kinoshita-2023"
+    ]
+   },
+   {
+    "text": "The main calf muscle, the one you can see, barely grew with seated raises.",
+    "studies": [
+     "kinoshita-2023",
+     "kassiano-2023b"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Standing, knees straight",
+    "effect": "The main calf muscle grows much more; the deep one about the same.",
+    "studies": [
+     "kinoshita-2023"
+    ]
+   }
+  ],
+  "evidence": "One solid training study and one short study agree; nobody has measured how hard the calf works or how far the ankle moves here."
+ }
 }

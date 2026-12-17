@@ -1,7 +1,7 @@
 import SwiftUI
 import BodyXCore
 
-/// The museum placard for a tapped structure, plus what trains it.
+/// The placard for a tapped muscle: its everyday name and what it does, then what trains it.
 struct StructureSheet: View {
     @EnvironmentObject private var app: AppModel
     let structureId: String
@@ -22,7 +22,6 @@ struct StructureSheet: View {
                         if let def = app.catalog?.definition(for: s) {
                             definition(def)
                         }
-                        anatomyFacts(s)
                     }
                     .padding(.horizontal, 20)
                     .padding(.top, 18)
@@ -46,8 +45,16 @@ struct StructureSheet: View {
     private func header(_ s: Structure) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             Eyebrow(text: [BodyGroup.named(s.group).name, s.side.label, layerLabel(s)].filter { !$0.isEmpty }.joined(separator: " · "))
-            Text(s.name).font(Theme.display(32)).fixedSize(horizontal: false, vertical: true)
-            if let f = s.function {
+            // the everyday name leads ("Side shoulder"); the anatomical name stays small underneath
+            let info = app.library?.muscle(forBase: s.base)
+            Text(info?.name ?? s.name).font(Theme.display(32)).fixedSize(horizontal: false, vertical: true)
+            if info != nil {
+                Text(s.name).font(.system(size: 12.5)).foregroundStyle(Theme.secondaryText)
+            }
+            if let does = info?.does {
+                Text(does).font(.system(size: 16)).foregroundStyle(Theme.ink).padding(.top, 4)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else if let f = s.function {
                 Text(functionLabel(f)).font(Theme.display(16, italic: true)).foregroundStyle(Theme.secondaryText)
             }
         }
@@ -89,9 +96,9 @@ struct StructureSheet: View {
         if !ranked.isEmpty {
             VStack(alignment: .leading, spacing: 0) {
                 HStack(alignment: .firstTextBaseline) {
-                    Text("Best trained by").font(.system(size: 17, weight: .bold))
+                    Text("Exercises that train it").font(.system(size: 17, weight: .bold))
                     Spacer()
-                    Eyebrow(text: "ranked by role")
+                    Eyebrow(text: "best first")
                 }
                 .padding(.bottom, 6)
                 ForEach(RankedExercise.list(ranked.prefix(6))) { item in
@@ -117,44 +124,31 @@ struct StructureSheet: View {
                 }
             }
         } else {
-            Text("No direct exercises in the library yet. This is a small or deep structure that works as part of a larger movement.")
+            Text("No exercise in the library trains this one directly yet. It is a small or deep muscle that works as part of bigger movements.")
                 .font(.footnote).foregroundStyle(Theme.secondaryText)
         }
     }
 
+    /// The encyclopedia text uses anatomy terms, so it stays folded away for whoever wants the detail.
     private func definition(_ text: String) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Eyebrow(text: "About")
-            Text(text).font(.system(size: 14.5)).lineSpacing(3).foregroundStyle(Theme.ink)
-            Text("Text adapted from Wikipedia via Z-Anatomy · CC BY-SA").font(.system(size: 11)).foregroundStyle(Theme.secondaryText)
-        }
-        .card()
-    }
-
-    private func anatomyFacts(_ s: Structure) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Eyebrow(text: "On the sculpture")
-            HStack {
-                fact("Layer", s.layer == 0 ? "—" : "\(s.layer)")
-                fact("Exposure", "\(Int(s.exposure * 100))%")
-                fact("Triangles", "\(s.triangles)")
+        DisclosureGroup {
+            VStack(alignment: .leading, spacing: 8) {
+                Text(text).font(.system(size: 14)).lineSpacing(3).foregroundStyle(Theme.ink)
+                Text("Text adapted from Wikipedia via Z-Anatomy · CC BY-SA").font(.system(size: 11)).foregroundStyle(Theme.secondaryText)
             }
+            .padding(.top, 6)
+        } label: {
+            Text("Anatomy detail").font(.system(size: 14, weight: .semibold)).foregroundStyle(Theme.ink)
         }
-    }
-
-    private func fact(_ k: String, _ v: String) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(k.uppercased()).font(Theme.mono(9.5)).foregroundStyle(Theme.secondaryText)
-            Text(v).font(Theme.mono(15, weight: .medium))
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .tint(Theme.emberText)
+        .card()
     }
 
     private func layerLabel(_ s: Structure) -> String {
         switch s.layer {
         case 0: return ""
-        case 1: return "Superficial"
-        default: return "Layer \(s.layer)"
+        case 1: return "Near the surface"
+        default: return "Deep"
         }
     }
 

@@ -1,0 +1,260 @@
+{
+ "exercise_id": "side-plank",
+ "name": "Side Plank",
+ "in_library": true,
+ "variant_notes": "Isometric side bridge on the forearm and the side of the feet, body in a straight line. Healthy adults; surface EMG except Juker 1998 (fine-wire) and Imai 2010 (fine-wire for deep muscles).",
+ "rom": [],
+ "phases": [
+  {
+   "id": "hold",
+   "label": "Hold",
+   "range": "body straight on one forearm and the feet",
+   "description": "Trunk muscles on the lower side hold the pelvis up against gravity."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "external and internal oblique",
+   "target": "obliques",
+   "role": "primary",
+   "action": "resist sideways bending",
+   "how": "Most active muscles; the side plank gave the highest oblique activity of eight stabilisation exercises.",
+   "by_phase": {
+    "hold": {
+     "level": "high",
+     "value": 99,
+     "unit": "%MVIC",
+     "evidence": "measured",
+     "source": "horsak-2017",
+     "note": "External oblique (SD 36); internal oblique 52%."
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 99,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "horsak-2017",
+    "note": "External oblique (SD 36); internal oblique 52%."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "quadratus lumborum",
+   "target": "quadratus_lumborum",
+   "role": "primary",
+   "action": "resist sideways bending",
+   "how": "Not measured in the studies found (anatomy).",
+   "by_phase": {
+    "hold": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "lumbar erector spinae",
+   "target": "erectors",
+   "role": "secondary",
+   "action": "hold the trunk straight",
+   "how": "Highest lumbar erector activity of eight plank variants.",
+   "by_phase": {
+    "hold": {
+     "level": "moderate",
+     "value": 52,
+     "unit": "%MVIC",
+     "evidence": "measured",
+     "source": "horsak-2017",
+     "note": "Lumbar paraspinals."
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": 52,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "horsak-2017",
+    "note": "Lumbar paraspinals."
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "gluteus medius",
+   "target": "glute_med",
+   "role": "secondary",
+   "action": "hold the pelvis up",
+   "how": "Reached strengthening-level activity (>45% MVIC).",
+   "by_phase": {
+    "hold": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "ekstrom-2007",
+     "note": "Above 45% MVIC."
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "ekstrom-2007",
+    "note": "Above 45% MVIC."
+   },
+   "rank": 4
+  },
+  {
+   "muscle": "rectus abdominis",
+   "target": "rectus_abdominis",
+   "role": "stabilizer",
+   "action": "trunk stability",
+   "how": "Moderate.",
+   "by_phase": {
+    "hold": {
+     "level": "low",
+     "value": 28,
+     "unit": "%MVIC",
+     "evidence": "measured",
+     "source": "horsak-2017"
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": 28,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "horsak-2017"
+   },
+   "rank": 5
+  },
+  {
+   "muscle": "psoas",
+   "target": "hip_flexors",
+   "role": "stabilizer",
+   "action": "lumbar stability",
+   "how": "Kept low relative to the abdominal wall.",
+   "by_phase": {
+    "hold": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "juker-1998",
+    "note": "Fine-wire; lower psoas relative to abdominal-wall activity than other isometric abdominal exercises."
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "The side bridge gave the highest external and internal oblique activity of eight stabilisation exercises (99% and 52% MVIC), with lumbar paraspinals at 52% and rectus abdominis at 28% [horsak-2017].",
+  "Fine-wire recordings showed the side support challenged the abdominal wall well while keeping psoas activity low, the best balance of the isometric abdominal exercises tested [juker-1998].",
+  "Side bridges mainly activated the muscles that resist the sideways moment, mostly the obliques; lifting the top leg raised trunk activity further, especially in the obliques [garcia-vaquero-2012].",
+  "Stable and suspended side planks produced the highest lumbar erector spinae activity of eight plank variants [calatayud-2017].",
+  "The side bridge reached strengthening-level activity (>45% MVIC) in gluteus medius and external oblique [ekstrom-2007]."
+ ],
+ "variations": [
+  {
+   "change": "top leg lifted",
+   "effect": "More trunk activity, especially the obliques",
+   "source": "garcia-vaquero-2012"
+  },
+  {
+   "change": "feet in suspension straps",
+   "effect": "Erector spinae as high as the stable version; external oblique among the highest",
+   "source": "calatayud-2017"
+  },
+  {
+   "change": "unstable surface",
+   "effect": "More activity in the larger trunk muscles",
+   "source": "imai-2010"
+  }
+ ],
+ "studies": [
+  "horsak-2017",
+  "juker-1998",
+  "garcia-vaquero-2012",
+  "calatayud-2017",
+  "ekstrom-2007",
+  "imai-2010"
+ ],
+ "confidence": "high",
+ "gaps": "Quadratus lumborum, a main target, was not measured in the open abstracts found. Values vary widely between people (SD up to 36% MVIC) and normalisation differs between studies.",
+ "plain": {
+  "summary": "Holding your body in a straight line on one forearm and the side of your feet. It works the sides of your waist; you should feel the side facing the floor.",
+  "phases": {
+   "hold": "Holding still"
+  },
+  "rom": [],
+  "findings": [
+   {
+    "text": "Of eight core exercises, the side plank made the muscles at the sides of the waist work hardest, close to their maximum.",
+    "studies": [
+     "horsak-2017"
+    ]
+   },
+   {
+    "text": "It works the stomach wall well while keeping the deep hip muscle at the front fairly quiet.",
+    "studies": [
+     "juker-1998"
+    ]
+   },
+   {
+    "text": "It also made the lower back work harder than any of eight plank versions.",
+    "studies": [
+     "calatayud-2017"
+    ]
+   },
+   {
+    "text": "The side of the hip works hard too, enough to build strength.",
+    "studies": [
+     "ekstrom-2007"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Lift your top leg",
+    "effect": "The sides of your waist work even harder.",
+    "studies": [
+     "garcia-vaquero-2012"
+    ]
+   },
+   {
+    "change": "Feet in suspension straps",
+    "effect": "Your lower back and waist muscles work about as hard or harder.",
+    "studies": [
+     "calatayud-2017"
+    ]
+   },
+   {
+    "change": "Wobbly surface",
+    "effect": "The larger trunk muscles work harder.",
+    "studies": [
+     "imai-2010"
+    ]
+   }
+  ],
+  "evidence": "Strong: several studies agree; the deep lower-back muscle at the side of the spine was not measured, and results vary a lot between people."
+ }
+}

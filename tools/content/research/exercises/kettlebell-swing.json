@@ -172,5 +172,48 @@
   "van-gelder-2015"
  ],
  "confidence": "low",
- "gaps": "One descriptive study with large variability (SD about 55-70% of the mean). No erector, quad or core data and no phase-resolved values."
+ "gaps": "One descriptive study with large variability (SD about 55-70% of the mean). No erector, quad or core data and no phase-resolved values.",
+ "plain": {
+  "summary": "Swinging a kettlebell between your legs and up to chest height by snapping your hips forward. It works your hamstrings and glutes; you should feel the back of your thighs and buttocks.",
+  "phases": {
+   "backswing": "Hinge back",
+   "hip-drive": "Hip snap"
+  },
+  "rom": [
+   {
+    "joint": "Hips",
+    "text": "From bent forward with the bell between your legs to standing tall"
+   }
+  ],
+  "findings": [
+   {
+    "text": "Your hamstrings and glutes work hard, around three-quarters of their maximum effort; the side of the hip about half.",
+    "studies": [
+     "van-gelder-2015"
+    ]
+   },
+   {
+    "text": "The hamstrings reach their peak effort before the glutes do.",
+    "studies": [
+     "van-gelder-2015"
+    ]
+   },
+   {
+    "text": "People with more flexible hips at the front used their glutes more.",
+    "studies": [
+     "van-gelder-2015"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "One-handed swing",
+    "effect": "Your muscles work in much the same way.",
+    "studies": [
+     "van-gelder-2015"
+    ]
+   }
+  ],
+  "evidence": "Thin: one small study with very mixed results between people; the lower back, quads and abs were not measured."
+ }
 }

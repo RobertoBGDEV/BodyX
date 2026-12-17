@@ -30,7 +30,7 @@ struct AboutView: View {
                     Button("Show onboarding again") { onboarded = false; dismiss() }
                 }
                 Section("How to read BodyX") {
-                    Text("Curves show the relative shape of muscle activation (%MVIC) across a rep, synthesised from the cited studies. \"Share of the work\" bars are modelled estimates with lower confidence. EMG shows activation, not growth.")
+                    Text("The curves show how hard each muscle works through a rep, drawn from the studies we cite: solid where a study measured it, outlined where it is estimated from how the exercise moves. How hard a muscle works in one rep does not tell you how much it will grow.")
                     Text("BodyX is an educational tool and does not give medical advice. If something hurts, stop and see a physiotherapist.")
                 }
                 .font(.system(size: 14))

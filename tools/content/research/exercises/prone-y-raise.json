@@ -179,5 +179,55 @@
   "mendez-rebolledo-2024"
  ],
  "confidence": "moderate",
- "gaps": "Song 2026 participants had rounded shoulders, and the load and posture differ from a gym Y-raise with dumbbells. No ROM data."
+ "gaps": "Song 2026 participants had rounded shoulders, and the load and posture differ from a gym Y-raise with dumbbells. No ROM data.",
+ "plain": {
+  "summary": "Lying face down and lifting your arms up and out in a Y shape. It works the lower traps and the muscles that steady your shoulder blades; you should feel it below your shoulder blades.",
+  "phases": {
+   "lift": "Lifting",
+   "hold": "Top hold"
+  },
+  "rom": [
+   {
+    "joint": "Shoulders",
+    "text": "Arms rise from hanging down to up past your head in a Y"
+   }
+  ],
+  "findings": [
+   {
+    "text": "The lower traps and the muscle holding your shoulder blades to your ribs work hardest, at about a fifth of their maximum.",
+    "studies": [
+     "song-2026"
+    ]
+   },
+   {
+    "text": "Tightening your stomach before lifting made the lower traps work about a third harder, without extra work for the upper traps.",
+    "studies": [
+     "song-2026"
+    ]
+   },
+   {
+    "text": "Lifting your arms straight out to the side, thumbs up, worked the middle and lower traps hard with little upper-trap work.",
+    "studies": [
+     "mendez-rebolledo-2024"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Brace your stomach first",
+    "effect": "Your lower traps work harder.",
+    "studies": [
+     "song-2026"
+    ]
+   },
+   {
+    "change": "Arms out to the side (T)",
+    "effect": "Middle and lower traps work much harder; the upper traps stay quiet.",
+    "studies": [
+     "mendez-rebolledo-2024"
+    ]
+   }
+  ],
+  "evidence": "Moderate: the main study tested people with rounded shoulders and no weights, so results in the gym may differ."
+ }
 }

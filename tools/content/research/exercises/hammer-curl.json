@@ -218,5 +218,64 @@
   "marcolin-2018"
  ],
  "confidence": "low",
- "gaps": "No dynamic dumbbell hammer-curl EMG study found. The common claim that the hammer curl targets the brachialis is not testable with surface EMG and is unverified."
+ "gaps": "No dynamic dumbbell hammer-curl EMG study found. The common claim that the hammer curl targets the brachialis is not testable with surface EMG and is unverified.",
+ "plain": {
+  "summary": "Curling dumbbells with your palms facing each other. It works your biceps and the forearm muscle near your elbow; you should feel the front of your upper arm and forearm.",
+  "phases": {
+   "bottom": "Arms long",
+   "mid": "Halfway",
+   "top": "Top"
+  },
+  "rom": [
+   {
+    "joint": "Elbows",
+    "text": "From straight to fully bent"
+   }
+  ],
+  "hardest": {
+   "text": "Probably hardest around halfway, when your forearm is level with the floor and the weight is furthest from your elbow.",
+   "studies": [
+    "chen-2026"
+   ]
+  },
+  "findings": [
+   {
+    "text": "With palms facing each other, your arms are stronger than with palms up or palms down.",
+    "studies": [
+     "chen-2026"
+    ]
+   },
+   {
+    "text": "Your biceps works about as hard as in a normal curl; it only does less when your palms face down.",
+    "studies": [
+     "chen-2026",
+     "uysal-2026"
+    ]
+   },
+   {
+    "text": "The forearm muscle near your elbow works very hard, a little more than the biceps.",
+    "studies": [
+     "uysal-2026"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Palms up (normal curl)",
+    "effect": "Biceps and forearms work about the same; you are a little weaker.",
+    "studies": [
+     "uysal-2026",
+     "chen-2026"
+    ]
+   },
+   {
+    "change": "Palms down (reverse curl)",
+    "effect": "Your biceps works less and you are at your weakest.",
+    "studies": [
+     "chen-2026"
+    ]
+   }
+  ],
+  "evidence": "Thin: one study measured a palms-facing barbell curl, not the dumbbell hammer curl, and the claim that it targets the deep muscle under the biceps is untested."
+ }
 }

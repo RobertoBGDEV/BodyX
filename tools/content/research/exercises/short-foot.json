@@ -1,0 +1,165 @@
+{
+ "exercise_id": "short-foot",
+ "name": "Short Foot",
+ "in_library": true,
+ "variant_notes": "Seated or standing; the ball of the foot is drawn toward the heel so the arch rises without curling the toes. Healthy adults and runners; one study in mild hallux valgus.",
+ "rom": [
+  {
+   "joint": "foot",
+   "motion": "arch raise (medial longitudinal arch)",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Arch lifts and the foot shortens slightly; not measured in degrees in the open abstracts."
+  }
+ ],
+ "phases": [
+  {
+   "id": "hold",
+   "label": "Hold",
+   "range": "arch raised",
+   "description": "Plantar intrinsic muscles contract and hold the arch up."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "abductor hallucis and other plantar intrinsic muscles",
+   "target": "foot_intrinsics",
+   "role": "primary",
+   "action": "raise and hold the arch",
+   "how": "All eight plantar intrinsic muscles measured on MRI were activated.",
+   "by_phase": {
+    "hold": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "gooding-2016",
+     "note": "T2 increase 16.7-34.9% across muscles after 40 reps."
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "gooding-2016",
+    "note": "T2 increase 16.7-34.9% across muscles after 40 reps."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "tibialis posterior and long toe flexors",
+   "target": "deep_calf",
+   "role": "stabilizer",
+   "action": "support the arch",
+   "how": "Not measured.",
+   "by_phase": {
+    "hold": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "After 40 repetitions, the short-foot exercise activated every plantar intrinsic muscle measured on MRI (T2 increase 16.7-34.9%) [gooding-2016].",
+  "The short-foot exercise activated abductor hallucis more than a toe curl, both sitting and on one leg, and kept the arch higher [jung-2011].",
+  "Doing it standing on one leg activated abductor hallucis more than doing it seated [jung-2011].",
+  "Four weeks of short-foot training reduced navicular drop by about 2 mm and slightly raised arch height (28% to 29%) in people without symptoms [mulligan-2013].",
+  "The toes-spread-out exercise activated abductor hallucis more than the short-foot exercise in people with mild hallux valgus [kim-2013]."
+ ],
+ "variations": [
+  {
+   "change": "standing on one leg",
+   "effect": "More abductor hallucis activity than sitting",
+   "source": "jung-2011"
+  },
+  {
+   "change": "toe curl instead",
+   "effect": "Less abductor hallucis activity and a lower arch",
+   "source": "jung-2011"
+  },
+  {
+   "change": "toes spread out instead",
+   "effect": "More abductor hallucis activity",
+   "source": "kim-2013"
+  }
+ ],
+ "studies": [
+  "gooding-2016",
+  "jung-2011",
+  "mulligan-2013",
+  "kim-2013"
+ ],
+ "confidence": "moderate",
+ "gaps": "Small samples. The training study had no control group, and long-term effects on pain or injury were not tested here.",
+ "plain": {
+  "summary": "Pulling the ball of your foot towards your heel so your arch lifts, without curling your toes. It works the small muscles in the sole of your foot.",
+  "phases": {
+   "hold": "Arch lifted"
+  },
+  "rom": [
+   {
+    "joint": "Foot",
+    "text": "The arch lifts and the foot gets slightly shorter"
+   }
+  ],
+  "findings": [
+   {
+    "text": "A scan study found this exercise works every small muscle in the sole of the foot.",
+    "studies": [
+     "gooding-2016"
+    ]
+   },
+   {
+    "text": "It works the muscle along the inside of the arch harder than curling your toes, and keeps the arch higher.",
+    "studies": [
+     "jung-2011"
+    ]
+   },
+   {
+    "text": "Doing it standing on one leg works that arch muscle harder than doing it seated.",
+    "studies": [
+     "jung-2011"
+    ]
+   },
+   {
+    "text": "Four weeks of practice made the arch sag a little less when standing.",
+    "studies": [
+     "mulligan-2013"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Stand on one leg",
+    "effect": "The arch muscle works harder.",
+    "studies": [
+     "jung-2011"
+    ]
+   },
+   {
+    "change": "Spread your toes instead",
+    "effect": "The muscle along the inside of the arch works even harder.",
+    "studies": [
+     "kim-2013"
+    ]
+   }
+  ],
+  "evidence": "Moderate: several small studies agree; whether it prevents pain or injury is not yet known."
+ }
+}

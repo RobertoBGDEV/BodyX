@@ -550,5 +550,93 @@
   "campos-2020"
  ],
  "confidence": "high",
- "gaps": "No study gives %MVIC at fixed bar heights for every muscle; phase data are patterns (increase/decrease) with numbers in figures only. No musculoskeletal force-sharing study between pec, delt and triceps was found, so no share percentages are given (the app's 35-45% pec share is unsupported). Serratus anterior was not measured. The app's current curve shows pec EMG falling to ~40 at lockout; heavy-lift data (Elliott 1989) show sustained maximal activation instead."
+ "gaps": "No study gives %MVIC at fixed bar heights for every muscle; phase data are patterns (increase/decrease) with numbers in figures only. No musculoskeletal force-sharing study between pec, delt and triceps was found, so no share percentages are given (the app's 35-45% pec share is unsupported). Serratus anterior was not measured. The app's current curve shows pec EMG falling to ~40 at lockout; heavy-lift data (Elliott 1989) show sustained maximal activation instead.",
+ "plain": {
+  "summary": "Lying on a bench and pressing a bar from your chest to straight arms. It works your chest, the front of your shoulders and your triceps.",
+  "phases": {
+   "bottom": "Off the chest",
+   "mid": "Hardest part",
+   "top": "Lockout"
+  },
+  "rom": [
+   {
+    "joint": "Elbows",
+    "text": "From bent with the bar on your chest to straight"
+   },
+   {
+    "joint": "Shoulders",
+    "text": "Upper arms move from beside your body to pointing up"
+   }
+  ],
+  "hardest": {
+   "text": "It gets hardest a short way above your chest, about one or two hand-widths up, where the bar slows down. Your main muscles are still working near their limit there.",
+   "studies": [
+    "van-den-tillaar-2013"
+   ]
+  },
+  "findings": [
+   {
+    "text": "In trained lifters using heavy weights, the chest and the front of the shoulders both worked close to their maximum.",
+    "studies": [
+     "saeterbakken-2021"
+    ]
+   },
+   {
+    "text": "The triceps worked about two-thirds as hard; the upper back and biceps helped only a little.",
+    "studies": [
+     "saeterbakken-2021"
+    ]
+   },
+   {
+    "text": "With heavy weights the main muscles work near their limit from the bottom all the way to the top.",
+    "studies": [
+     "elliott-1989"
+    ]
+   },
+   {
+    "text": "Grip width barely changes how hard your chest works.",
+    "studies": [
+     "saeterbakken-2021"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Wider grip",
+    "effect": "Your triceps do a little less; the chest stays about the same.",
+    "studies": [
+     "saeterbakken-2021"
+    ]
+   },
+   {
+    "change": "Bench tilted up a little",
+    "effect": "The upper chest works more and the lower chest a bit less.",
+    "studies": [
+     "lauver-2016"
+    ]
+   },
+   {
+    "change": "Steep incline",
+    "effect": "The front of the shoulder takes over and the chest works less.",
+    "studies": [
+     "rodriguez-ridao-2020"
+    ]
+   },
+   {
+    "change": "Dumbbells instead",
+    "effect": "The chest works the same and the triceps a bit less; you lift about a sixth less.",
+    "studies": [
+     "saeterbakken-2011"
+    ]
+   },
+   {
+    "change": "Shoulder blades pulled back",
+    "effect": "A computer model suggests less strain on the small muscles around the shoulder joint.",
+    "studies": [
+     "noteboom-2024"
+    ]
+   }
+  ],
+  "evidence": "Well studied, but studies disagree on exactly how hard each muscle works because they measure it in different ways."
+ }
 }

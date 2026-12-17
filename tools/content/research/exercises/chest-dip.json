@@ -453,5 +453,78 @@
   "mckenzie-2022b"
  ],
  "confidence": "moderate",
- "gaps": "No %MVIC values or cross-muscle ranking; amplitudes are in mV or % of task peak. No study of forward lean vs upright, grip width or added load. No force-share or sticking-region data. Both studies come from one lab."
+ "gaps": "No %MVIC values or cross-muscle ranking; amplitudes are in mV or % of task peak. No study of forward lean vs upright, grip width or added load. No force-share or sticking-region data. Both studies come from one lab.",
+ "plain": {
+  "summary": "Lowering and pushing your body up between two bars. It works your chest, triceps and the front of your shoulders; you should feel a stretch across your chest at the bottom.",
+  "phases": {
+   "top": "Arms straight",
+   "mid": "Halfway",
+   "bottom": "Bottom"
+  },
+  "rom": [
+   {
+    "joint": "Shoulders",
+    "text": "Arms swing back behind your body, about three-quarters as far as they can go"
+   },
+   {
+    "joint": "Elbows",
+    "text": "From straight to bent a bit past a right angle"
+   },
+   {
+    "joint": "Shoulders",
+    "text": "Elbows drift slightly out to the sides on the way down"
+   },
+   {
+    "joint": "Upper body",
+    "text": "Leans forward a little more as you go down"
+   },
+   {
+    "joint": "Shoulders",
+    "text": "Upper arms turn slightly outward near the bottom"
+   }
+  ],
+  "findings": [
+   {
+    "text": "Bar dips work the chest, triceps and front of the shoulders harder than bench dips with your feet on the floor.",
+    "studies": [
+     "mckenzie-2022"
+    ]
+   },
+   {
+    "text": "At the very bottom, no muscle is working at its hardest; the triceps comes closest.",
+    "studies": [
+     "mckenzie-2022b"
+    ]
+   },
+   {
+    "text": "As you tire, your chest and the muscles that hold your shoulder blades work much harder at the bottom.",
+    "studies": [
+     "mckenzie-2022b"
+    ]
+   },
+   {
+    "text": "Bench dips take your shoulders further back than bar dips, to the very end of their normal range.",
+    "studies": [
+     "mckenzie-2022"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Bench dip (feet on floor)",
+    "effect": "Easier: your chest, shoulders and triceps work less, but your shoulders stretch further back.",
+    "studies": [
+     "mckenzie-2022"
+    ]
+   },
+   {
+    "change": "Gymnastic rings",
+    "effect": "Your chest, lats and biceps work harder than on fixed bars.",
+    "studies": [
+     "mckenzie-2022"
+    ]
+   }
+  ],
+  "evidence": "Two studies from one lab measured dips; nobody has yet compared leaning forward with staying upright, or tested grip width and added weight."
+ }
 }

@@ -1,5 +1,6 @@
 import SwiftUI
 import UIKit
+import BodyXCore
 
 /// "Plaster & Ember": grey at rest, Ember when touched, the anatomy spectrum inside analysis.
 enum Theme {
@@ -153,7 +154,7 @@ struct Eyebrow: View {
 
 struct RoleBadge: View {
     let role: String
-    var strong: Bool { role == "Primary" }
+    var strong: Bool { role == MuscleRole.primary.label }
     var body: some View {
         Text(role)
             .font(.system(size: 11, weight: .semibold))

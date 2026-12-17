@@ -121,5 +121,61 @@
   "pedrosa-2022"
  ],
  "confidence": "moderate",
- "gaps": "Angle-specific EMG values (Escamilla 1998) are in a closed full text. Hip angle (seat back) effects were not found in Europe PMC open texts."
+ "gaps": "Angle-specific EMG values (Escamilla 1998) are in a closed full text. Hip angle (seat back) effects were not found in Europe PMC open texts.",
+ "plain": {
+  "summary": "Sitting on a machine and straightening your knees against a pad. It works only your quads; you should feel the front of your thighs.",
+  "phases": {
+   "bent": "Knees bent",
+   "straight": "Almost straight"
+  },
+  "rom": [
+   {
+    "joint": "Knees",
+    "text": "From well bent to almost straight"
+   }
+  ],
+  "findings": [
+   {
+    "text": "This machine grew the long front-thigh muscle that the leg press barely grows; the other quad muscles grew about the same.",
+    "studies": [
+     "kinoshita-2026"
+    ]
+   },
+   {
+    "text": "Your quads work hardest near the top, with legs almost straight, the opposite of squats.",
+    "studies": [
+     "escamilla-1998"
+    ]
+   },
+   {
+    "text": "Training only the bent-knee half grew parts of the quads more than full range.",
+    "studies": [
+     "pedrosa-2022"
+    ]
+   },
+   {
+    "text": "With legs nearly straight, this exercise strains a key knee ligament more than squats or the leg press do.",
+    "studies": [
+     "escamilla-1998"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Bent-knee half only",
+    "effect": "Grew parts of the quads more than full range in one study.",
+    "studies": [
+     "pedrosa-2022"
+    ]
+   },
+   {
+    "change": "Leg press",
+    "effect": "Also grows your glutes and inner thighs, but not the long front-thigh muscle.",
+    "studies": [
+     "kinoshita-2026"
+    ]
+   }
+  ],
+  "evidence": "Good training studies support it, but nobody has tested how the seat angle changes things."
+ }
 }

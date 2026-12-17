@@ -1,0 +1,285 @@
+{
+ "exercise_id": "bird-dog",
+ "name": "Bird Dog",
+ "in_library": true,
+ "variant_notes": "On hands and knees, reaching one arm forward and the opposite leg back and holding. Healthy adults; surface EMG.",
+ "rom": [
+  {
+   "joint": "hip",
+   "motion": "extension",
+   "from_deg": null,
+   "to_deg": 0,
+   "evidence": "expert",
+   "source": null,
+   "note": "Lifted leg reaches straight back to hip height; not measured."
+  },
+  {
+   "joint": "shoulder",
+   "motion": "flexion",
+   "from_deg": 0,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Lifted arm reaches forward to shoulder height; not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "reach",
+   "label": "Reach",
+   "range": "opposite arm and leg lift to horizontal",
+   "description": "Back and hip extensors lift; trunk muscles stop the body twisting."
+  },
+  {
+   "id": "hold",
+   "label": "Hold",
+   "range": "arm and leg held level",
+   "description": "All muscles hold still against rotation."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "lumbar multifidus",
+   "target": "multifidus",
+   "role": "primary",
+   "action": "hold the spine still",
+   "how": "Among the most active muscles (>20% MVIC) on the side of the lifted leg.",
+   "by_phase": {
+    "reach": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "hold": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "stevens-2007",
+     "note": "Above 20% MVIC, lifted-leg side."
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "stevens-2007",
+    "note": "Above 20% MVIC."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "gluteus maximus",
+   "target": "glute_max",
+   "role": "primary",
+   "action": "hip extension of the lifted leg",
+   "how": "Among the most active muscles; reached strengthening level in one study.",
+   "by_phase": {
+    "reach": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "hold": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "stevens-2007",
+     "note": "Above 20% MVIC."
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "ekstrom-2007",
+    "note": "Above 45% MVIC."
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "erector spinae (iliocostalis)",
+   "target": "erectors",
+   "role": "secondary",
+   "action": "hold the spine level",
+   "how": "Most active on the side opposite the lifted arm.",
+   "by_phase": {
+    "reach": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "hold": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "garcia-vaquero-2012"
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "garcia-vaquero-2012"
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "internal and external oblique",
+   "target": "obliques",
+   "role": "stabilizer",
+   "action": "resist trunk rotation",
+   "how": "Internal oblique highest on the side of the lifted arm.",
+   "by_phase": {
+    "reach": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "hold": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "garcia-vaquero-2012"
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "stevens-2007",
+    "note": "Above 20% MVIC in the arm-and-leg version."
+   },
+   "rank": 4
+  },
+  {
+   "muscle": "rectus abdominis",
+   "target": "rectus_abdominis",
+   "role": "stabilizer",
+   "action": "trunk stability",
+   "how": "Very low.",
+   "by_phase": {
+    "reach": {
+     "level": "minimal",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "hold": {
+     "level": "minimal",
+     "value": null,
+     "unit": null,
+     "evidence": "measured",
+     "source": "stevens-2007",
+     "note": "Below 10% MVIC."
+    }
+   },
+   "overall": {
+    "level": "minimal",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "stevens-2007",
+    "note": "Below 10% MVIC."
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "In four-point kneeling exercises, the lumbar multifidus and gluteus maximus on the side of the lifted leg were the most active muscles (>20% MVIC); rectus abdominis stayed below 10% [stevens-2007].",
+  "With the arm and leg lifted, the internal oblique on the arm side and the erector spinae on the opposite side were the most active trunk muscles [garcia-vaquero-2012].",
+  "The quadruped arm and leg lift reached strengthening-level activity (>45% MVIC) in gluteus maximus [ekstrom-2007].",
+  "On an unstable surface, the hand-knee exercise raised activity in the larger trunk muscles [imai-2010]."
+ ],
+ "variations": [
+  {
+   "change": "leg only (arm stays down)",
+   "effect": "Multifidus and gluteus maximus still the most active; obliques also high",
+   "source": "stevens-2007"
+  },
+  {
+   "change": "unstable surface",
+   "effect": "More activity in the larger trunk muscles",
+   "source": "imai-2010"
+  }
+ ],
+ "studies": [
+  "stevens-2007",
+  "garcia-vaquero-2012",
+  "ekstrom-2007",
+  "imai-2010"
+ ],
+ "confidence": "moderate",
+ "gaps": "Exact values are mostly in closed full texts; normalisation differs between studies (20% vs 45% thresholds). Deep muscles like transversus abdominis were not reported for the bird-dog itself.",
+ "plain": {
+  "summary": "On hands and knees, reaching one arm forward and the opposite leg back, then holding. It works your lower back, glutes and the muscles that stop you twisting.",
+  "phases": {
+   "reach": "Reaching out",
+   "hold": "Holding still"
+  },
+  "rom": [
+   {
+    "joint": "Hip",
+    "text": "Lifted leg reaches straight back to hip height"
+   },
+   {
+    "joint": "Shoulder",
+    "text": "Lifted arm reaches forward to shoulder height"
+   }
+  ],
+  "findings": [
+   {
+    "text": "The deep lower-back muscles and the glute of the lifted leg work hardest; the front stomach muscles barely work.",
+    "studies": [
+     "stevens-2007"
+    ]
+   },
+   {
+    "text": "The waist muscle on the arm side and the back muscle on the other side work most to stop you twisting.",
+    "studies": [
+     "garcia-vaquero-2012"
+    ]
+   },
+   {
+    "text": "The glute of the lifted leg worked hard enough to build strength in one study.",
+    "studies": [
+     "ekstrom-2007"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Lift only the leg",
+    "effect": "The lower back and glute still work hardest.",
+    "studies": [
+     "stevens-2007"
+    ]
+   },
+   {
+    "change": "Wobbly surface",
+    "effect": "The larger trunk muscles work harder.",
+    "studies": [
+     "imai-2010"
+    ]
+   }
+  ],
+  "evidence": "Moderate: several studies agree on which muscles work; exact numbers are mostly behind paywalls."
+ }
+}

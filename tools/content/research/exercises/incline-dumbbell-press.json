@@ -354,5 +354,68 @@
   "schutz-2022"
  ],
  "confidence": "moderate",
- "gaps": "Only one dumbbell-specific incline EMG study, in women, with non-MVIC normalisation; an abstract-table discrepancy exists in it (the abstract says the flat bench gave greater concentric clavicular-pec activation, while table 3 marks the incline value 175.0 as greater). Angle-specific data come from barbell studies. No ROM or force-share data for the dumbbell version."
+ "gaps": "Only one dumbbell-specific incline EMG study, in women, with non-MVIC normalisation; an abstract-table discrepancy exists in it (the abstract says the flat bench gave greater concentric clavicular-pec activation, while table 3 marks the incline value 175.0 as greater). Angle-specific data come from barbell studies. No ROM or force-share data for the dumbbell version.",
+ "plain": {
+  "summary": "Pressing dumbbells up from your chest on a bench tilted upward. It works your upper chest, the front of your shoulders and your triceps.",
+  "phases": {
+   "bottom": "Bottom stretch",
+   "mid": "Press",
+   "top": "Arms straight"
+  },
+  "rom": [
+   {
+    "joint": "Elbows",
+    "text": "From bent to straight"
+   },
+   {
+    "joint": "Shoulders",
+    "text": "Upper arms move from below your body to pointing up"
+   }
+  ],
+  "findings": [
+   {
+    "text": "A low incline, about a third of the way to upright, worked the upper chest most of five bench angles.",
+    "studies": [
+     "rodriguez-ridao-2020"
+    ]
+   },
+   {
+    "text": "Steeper benches shift work to the front of the shoulders and away from the chest.",
+    "studies": [
+     "rodriguez-ridao-2020",
+     "lauver-2016"
+    ]
+   },
+   {
+    "text": "Compared with a flat bench, the front of the shoulder worked about twice as hard.",
+    "studies": [
+     "luczak-2013"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Lower incline",
+    "effect": "The most upper-chest work.",
+    "studies": [
+     "rodriguez-ridao-2020"
+    ]
+   },
+   {
+    "change": "Steeper incline",
+    "effect": "The front of the shoulder takes over.",
+    "studies": [
+     "rodriguez-ridao-2020"
+    ]
+   },
+   {
+    "change": "Barbell instead",
+    "effect": "Triceps work more and you can lift more.",
+    "studies": [
+     "saeterbakken-2011"
+    ]
+   }
+  ],
+  "evidence": "Several bench-angle studies agree, but only one used dumbbells on an incline."
+ }
 }

@@ -387,5 +387,60 @@
   "di-fonza-2026"
  ],
  "confidence": "low",
- "gaps": "No open study reports %MVIC for each muscle in a standing barbell row, and none gives phase-specific EMG for it. Rhomboids, brachialis and teres major were not measured. No force or moment shares exist. Everything per-phase is expert unless marked; numbers would need closed full texts (Fenwick 2009) or new studies."
+ "gaps": "No open study reports %MVIC for each muscle in a standing barbell row, and none gives phase-specific EMG for it. Rhomboids, brachialis and teres major were not measured. No force or moment shares exist. Everything per-phase is expert unless marked; numbers would need closed full texts (Fenwick 2009) or new studies.",
+ "plain": {
+  "summary": "Bending forward and pulling a bar to your lower chest or belly. It works your upper back and lats, while your lower back holds the bent position.",
+  "phases": {
+   "bottom": "Arms hanging",
+   "mid": "Pull",
+   "top": "Squeeze"
+  },
+  "rom": [
+   {
+    "joint": "Shoulders",
+    "text": "Arms move from hanging down to beside your body"
+   },
+   {
+    "joint": "Elbows",
+    "text": "From straight to bent"
+   }
+  ],
+  "findings": [
+   {
+    "text": "The bent-over row works the whole back evenly but loads the lower back the most of three rows tested.",
+    "studies": [
+     "fenwick-2009"
+    ]
+   },
+   {
+    "text": "A bodyweight row under a bar worked the lats and upper back harder, with less lower-back load.",
+    "studies": [
+     "fenwick-2009"
+    ]
+   },
+   {
+    "text": "Evidence on grip and torso angle is limited; no set-up is clearly best for the lats.",
+    "studies": [
+     "di-fonza-2026"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Bodyweight row under a bar",
+    "effect": "More back work with less strain on the lower back.",
+    "studies": [
+     "fenwick-2009"
+    ]
+   },
+   {
+    "change": "Chest-supported row",
+    "effect": "Takes the lower back out; pulling only the top half works the lats more.",
+    "studies": [
+     "fischer-2025b"
+    ]
+   }
+  ],
+  "evidence": "Thin: few studies of the standing barbell row, and little is known about grip or torso angle."
+ }
 }

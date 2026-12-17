@@ -260,5 +260,54 @@
   "sung-2026"
  ],
  "confidence": "low",
- "gaps": "No EMG, ROM or training study of the face pull in Europe PMC. Roles of mid traps, rhomboids and rotator cuff are expert opinion. Zhu 2025 is a model, not EMG."
+ "gaps": "No EMG, ROM or training study of the face pull in Europe PMC. Roles of mid traps, rhomboids and rotator cuff are expert opinion. Zhu 2025 is a model, not EMG.",
+ "plain": {
+  "summary": "Pulling a rope towards your face with elbows high, finishing with hands beside your ears. It works the rear of your shoulders and upper back; you should feel it between your shoulder blades.",
+  "phases": {
+   "start": "Arms forward",
+   "pull": "Pulling",
+   "end": "Finish"
+  },
+  "rom": [
+   {
+    "joint": "Shoulders",
+    "text": "Arms move from straight in front to out wide at shoulder height"
+   },
+   {
+    "joint": "Shoulders",
+    "text": "Upper arms turn so your hands finish up beside your ears"
+   }
+  ],
+  "findings": [
+   {
+    "text": "A computer model suggests the rear of the shoulder works about as hard as in a bent-over rear raise, and harder than in a row.",
+    "studies": [
+     "zhu-2025"
+    ]
+   },
+   {
+    "text": "Turning the arms out with elbows at shoulder height makes your traps and the muscle holding your shoulder blades to your ribs work harder.",
+    "studies": [
+     "sung-2026"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Bent-over rear raise",
+    "effect": "Works the rear of the shoulder about the same.",
+    "studies": [
+     "zhu-2025"
+    ]
+   },
+   {
+    "change": "Bent-over row",
+    "effect": "Works the rear of the shoulder less.",
+    "studies": [
+     "zhu-2025"
+    ]
+   }
+  ],
+  "evidence": "Thin: only a computer model and a related band study; nobody has measured the face pull directly or tested it in a training study."
+ }
 }

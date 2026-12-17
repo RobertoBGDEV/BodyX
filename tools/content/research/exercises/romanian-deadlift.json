@@ -368,5 +368,77 @@
   "hegyi-2018"
  ],
  "confidence": "moderate",
- "gaps": "No angle-resolved or phase-resolved (bottom/mid/top) EMG exists for the RDL; per-phase levels are biomechanical. No %MVIC values were available in open text (Lee 2018 uses task-peak normalisation; Dicus 2023 and McAllister 2014 values are in closed full text). No musculoskeletal force shares were found; the app's 35-45% hamstring share is unsupported. The app's current RDL curve is synthesised, as the app itself says."
+ "gaps": "No angle-resolved or phase-resolved (bottom/mid/top) EMG exists for the RDL; per-phase levels are biomechanical. No %MVIC values were available in open text (Lee 2018 uses task-peak normalisation; Dicus 2023 and McAllister 2014 values are in closed full text). No musculoskeletal force shares were found; the app's 35-45% hamstring share is unsupported. The app's current RDL curve is synthesised, as the app itself says.",
+ "plain": {
+  "summary": "Hinging at the hips with soft knees, lowering a bar down your thighs and standing back up. You should feel a strong stretch and work in your hamstrings and glutes.",
+  "phases": {
+   "bottom": "Deep stretch",
+   "mid": "Hips forward",
+   "top": "Standing"
+  },
+  "rom": [
+   {
+    "joint": "Hips",
+    "text": "From standing to folded forward and back"
+   },
+   {
+    "joint": "Knees",
+    "text": "Slightly bent the whole time"
+   }
+  ],
+  "hardest": {
+   "text": "No study has measured this. It is probably hardest at the bottom, where your body leans furthest forward.",
+   "studies": []
+  },
+  "findings": [
+   {
+    "text": "It works the hamstrings and glutes with little help from the quads, which work less than half as hard as in a regular deadlift.",
+    "studies": [
+     "lee-2018"
+    ]
+   },
+   {
+    "text": "Hamstrings worked hardest in this lift and the glute-ham raise, out of four hamstring exercises.",
+    "studies": [
+     "mcallister-2014"
+    ]
+   },
+   {
+    "text": "Standing on a step for a deeper stretch made the glutes and hamstrings work harder.",
+    "studies": [
+     "coratella-2022b"
+    ]
+   },
+   {
+    "text": "Leg curls work the lower part of the hamstrings, near the knee, more than this lift.",
+    "studies": [
+     "schoenfeld-2015"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Stand on a low step",
+    "effect": "A deeper stretch; glutes, hamstrings and lower back work harder.",
+    "studies": [
+     "coratella-2022b"
+    ]
+   },
+   {
+    "change": "Cable pull-through instead",
+    "effect": "Hamstrings and lower back work less.",
+    "studies": [
+     "dicus-2023"
+    ]
+   },
+   {
+    "change": "Regular deadlift instead",
+    "effect": "Quads and glutes work more.",
+    "studies": [
+     "lee-2018"
+    ]
+   }
+  ],
+  "evidence": "Several small studies agree on the main muscles; none has tracked effort through each part of the movement."
+ }
 }

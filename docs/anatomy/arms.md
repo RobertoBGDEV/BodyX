@@ -20,7 +20,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Axillary nerve (C5–C6)
 - **On the body**: The front of the shoulder cap, from the collarbone down toward the biceps
 - **Highlight**: skin, 1679 vertices per side
-- **Target**: Front delt (`delt_front`)
+- **Target**: Front shoulder (`delt_front`)
 - **Primary in**: Arnold Press; Barbell Bench Press; Chest Dip; Close-Grip Bench Press; Dumbbell Bench Press; Front Raise; Incline Dumbbell Press; Machine Chest Press; Overhead Press; Push-Up; Seated Dumbbell Shoulder Press
 - **Secondary in**: Cable Fly; Cable Lateral Raise; Dumbbell Lateral Raise; Low-to-High Cable Fly; Plank; Wide-Grip Upright Row
 - **Steadies**: Barbell Curl; Kettlebell Swing
@@ -33,7 +33,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Axillary nerve (C5–C6)
 - **On the body**: The round side of the shoulder cap
 - **Highlight**: skin, 2529 vertices per side
-- **Target**: Side delt (`delt_side`)
+- **Target**: Side shoulder (`delt_side`)
 - **Primary in**: Cable Lateral Raise; Dumbbell Lateral Raise; Overhead Press; Seated Dumbbell Shoulder Press; Wide-Grip Upright Row
 - **Secondary in**: Arnold Press; Front Raise; Prone Y-Raise
 - **Steadies**: Barbell Bench Press; Close-Grip Bench Press; Incline Dumbbell Press; Machine Chest Press; Seated Cable Row
@@ -46,7 +46,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Axillary nerve (C5–C6)
 - **On the body**: The back of the shoulder cap, below the shoulder-blade spine
 - **Highlight**: skin, 2636 vertices per side
-- **Target**: Rear delt (`delt_rear`)
+- **Target**: Rear shoulder (`delt_rear`)
 - **Primary in**: Face Pull; Prone Y-Raise; Reverse Pec Deck
 - **Secondary in**: Barbell Row; Cable External Rotation; Cable Lateral Raise; Chest-Supported Row; Dumbbell Lateral Raise; Lat Pulldown; Seated Cable Row; Single-Arm Dumbbell Row; Wide-Grip Upright Row
 - **Steadies**: Barbell Bench Press; Close-Grip Bench Press; Overhead Press; Seated Dumbbell Shoulder Press
@@ -139,7 +139,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Musculocutaneous nerve (C5–C7)
 - **On the body**: Deep: high on the inner arm under the short head of the biceps; drawn in the x-ray view
 - **Highlight**: x-ray (deep mesh)
-- **Target**: Brachialis (`brachialis`)
+- **Target**: Under the biceps (`brachialis`)
 - **Primary in**: Barbell Curl; Hammer Curl; Incline Dumbbell Curl; Preacher Curl
 - **Secondary in**: Barbell Row; Chin-Up; Pull-Up
 
@@ -151,7 +151,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Musculocutaneous nerve (C5–C6), with a small branch from the radial nerve
 - **On the body**: Either side of the lower biceps, most on the outer side above the elbow
 - **Highlight**: skin, 1774 vertices per side
-- **Target**: Brachialis (`brachialis`)
+- **Target**: Under the biceps (`brachialis`)
 - **Primary in**: Barbell Curl; Hammer Curl; Incline Dumbbell Curl; Preacher Curl
 - **Secondary in**: Barbell Row; Chin-Up; Pull-Up
 
@@ -163,7 +163,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Radial nerve (C6–C8)
 - **On the body**: The inner back of the upper arm, from the armpit down
 - **Highlight**: skin, 2230 vertices per side
-- **Target**: Triceps long head (`triceps_long`)
+- **Target**: Triceps (long part) (`triceps_long`)
 - **Primary in**: Chest Dip; Close-Grip Bench Press; EZ-Bar Skull Crusher; Overhead Cable Extension; Push-Up; Rope Pushdown; Seated Dumbbell Shoulder Press
 - **Secondary in**: Barbell Bench Press; Dumbbell Bench Press; Machine Chest Press; Overhead Press; Straight-Arm Pulldown
 - **Steadies**: Lat Pulldown
@@ -176,7 +176,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Radial nerve (C6–C8)
 - **On the body**: The outer back of the upper arm, the horseshoe's outer arm
 - **Highlight**: skin, 2373 vertices per side
-- **Target**: Triceps lateral & medial (`triceps_short`)
+- **Target**: Triceps (outer & deep parts) (`triceps_short`)
 - **Primary in**: Barbell Bench Press; Chest Dip; Close-Grip Bench Press; EZ-Bar Skull Crusher; Overhead Cable Extension; Rope Pushdown
 - **Secondary in**: Arnold Press; Dumbbell Bench Press; Incline Dumbbell Press; Machine Chest Press; Overhead Press; Push-Up; Seated Dumbbell Shoulder Press
 - **Steadies**: Knee Push-Up Plus [castelein-2016]
@@ -189,7 +189,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Radial nerve (C6–C8)
 - **On the body**: Mostly covered; shows on both sides just above the elbow
 - **Highlight**: skin, 648 vertices per side
-- **Target**: Triceps lateral & medial (`triceps_short`)
+- **Target**: Triceps (outer & deep parts) (`triceps_short`)
 - **Primary in**: Barbell Bench Press; Chest Dip; Close-Grip Bench Press; EZ-Bar Skull Crusher; Overhead Cable Extension; Rope Pushdown
 - **Secondary in**: Arnold Press; Dumbbell Bench Press; Incline Dumbbell Press; Machine Chest Press; Overhead Press; Push-Up; Seated Dumbbell Shoulder Press
 - **Steadies**: Knee Push-Up Plus [castelein-2016]
@@ -202,7 +202,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Radial nerve (C7–C8)
 - **On the body**: A small triangle at the outer back of the elbow
 - **Highlight**: skin, 490 vertices per side
-- **Target**: Triceps lateral & medial (`triceps_short`)
+- **Target**: Triceps (outer & deep parts) (`triceps_short`)
 - **Primary in**: Barbell Bench Press; Chest Dip; Close-Grip Bench Press; EZ-Bar Skull Crusher; Overhead Cable Extension; Rope Pushdown
 - **Secondary in**: Arnold Press; Dumbbell Bench Press; Incline Dumbbell Press; Machine Chest Press; Overhead Press; Push-Up; Seated Dumbbell Shoulder Press
 - **Steadies**: Knee Push-Up Plus [castelein-2016]
@@ -217,7 +217,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Median nerve (C6–C7)
 - **On the body**: The oblique ridge below the inner elbow crease
 - **Highlight**: skin, 859 vertices per side
-- **Target**: Forearm rotators (`forearm_rotators`)
+- **Target**: Forearm turners (`forearm_rotators`)
 - **Primary in**: Dumbbell Pronation & Supination [gordon-2004, basmajian-travill-1961, travill-basmajian-1961]
 
 ### Deep head of pronator teres
@@ -228,7 +228,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Median nerve (C6–C7)
 - **On the body**: Deep: under the superficial head; drawn in the x-ray view
 - **Highlight**: x-ray (deep mesh)
-- **Target**: Forearm rotators (`forearm_rotators`)
+- **Target**: Forearm turners (`forearm_rotators`)
 - **Primary in**: Dumbbell Pronation & Supination [gordon-2004, basmajian-travill-1961, travill-basmajian-1961]
 
 ### Flexor carpi radialis
@@ -239,7 +239,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Median nerve (C6–C7)
 - **On the body**: The middle of the front of the forearm; its tendon is the one beside the radial pulse
 - **Highlight**: skin, 1240 vertices per side
-- **Target**: Forearm flexors (`forearm_flexors`)
+- **Target**: Grip muscles (`forearm_flexors`)
 - **Primary in**: Farmer's Carry; Hand Gripper Squeeze [hagg-1997]; Plate Pinch Hold [cooney-1985, date-2024]; Wrist Curl
 - **Steadies**: Barbell Curl; Barbell Shrug; Conventional Deadlift; Dumbbell Pronation & Supination [gordon-2004, basmajian-travill-1961, travill-basmajian-1961]; EZ-Bar Skull Crusher; Hammer Curl; Hanging Knee Raise [andersson-1997]; Hanging Leg Raise [andersson-1997]; Kettlebell Swing; Romanian Deadlift
 
@@ -251,7 +251,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Median nerve (C7–C8)
 - **On the body**: A narrow belly in the upper front of the forearm; its tendon stands out at the wrist when the thumb meets the little finger
 - **Highlight**: skin, 574 vertices per side
-- **Target**: Forearm flexors (`forearm_flexors`)
+- **Target**: Grip muscles (`forearm_flexors`)
 - **Primary in**: Farmer's Carry; Hand Gripper Squeeze [hagg-1997]; Plate Pinch Hold [cooney-1985, date-2024]; Wrist Curl
 - **Steadies**: Barbell Curl; Barbell Shrug; Conventional Deadlift; Dumbbell Pronation & Supination [gordon-2004, basmajian-travill-1961, travill-basmajian-1961]; EZ-Bar Skull Crusher; Hammer Curl; Hanging Knee Raise [andersson-1997]; Hanging Leg Raise [andersson-1997]; Kettlebell Swing; Romanian Deadlift
 
@@ -263,7 +263,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Ulnar nerve (C7–T1)
 - **On the body**: The inner border of the forearm
 - **Highlight**: skin, 964 vertices per side
-- **Target**: Forearm flexors (`forearm_flexors`)
+- **Target**: Grip muscles (`forearm_flexors`)
 - **Primary in**: Farmer's Carry; Hand Gripper Squeeze [hagg-1997]; Plate Pinch Hold [cooney-1985, date-2024]; Wrist Curl
 - **Steadies**: Barbell Curl; Barbell Shrug; Conventional Deadlift; Dumbbell Pronation & Supination [gordon-2004, basmajian-travill-1961, travill-basmajian-1961]; EZ-Bar Skull Crusher; Hammer Curl; Hanging Knee Raise [andersson-1997]; Hanging Leg Raise [andersson-1997]; Kettlebell Swing; Romanian Deadlift
 
@@ -275,7 +275,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Ulnar nerve (C7–T1)
 - **On the body**: The inner back border of the forearm along the ulna
 - **Highlight**: skin, 515 vertices per side
-- **Target**: Forearm flexors (`forearm_flexors`)
+- **Target**: Grip muscles (`forearm_flexors`)
 - **Primary in**: Farmer's Carry; Hand Gripper Squeeze [hagg-1997]; Plate Pinch Hold [cooney-1985, date-2024]; Wrist Curl
 - **Steadies**: Barbell Curl; Barbell Shrug; Conventional Deadlift; Dumbbell Pronation & Supination [gordon-2004, basmajian-travill-1961, travill-basmajian-1961]; EZ-Bar Skull Crusher; Hammer Curl; Hanging Knee Raise [andersson-1997]; Hanging Leg Raise [andersson-1997]; Kettlebell Swing; Romanian Deadlift
 
@@ -287,7 +287,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Median nerve (C8–T1)
 - **On the body**: Under the superficial flexors, showing between them toward the inner forearm
 - **Highlight**: skin, 566 vertices per side
-- **Target**: Forearm flexors (`forearm_flexors`)
+- **Target**: Grip muscles (`forearm_flexors`)
 - **Primary in**: Farmer's Carry; Hand Gripper Squeeze [hagg-1997]; Plate Pinch Hold [cooney-1985, date-2024]; Wrist Curl
 - **Steadies**: Barbell Curl; Barbell Shrug; Conventional Deadlift; Dumbbell Pronation & Supination [gordon-2004, basmajian-travill-1961, travill-basmajian-1961]; EZ-Bar Skull Crusher; Hammer Curl; Hanging Knee Raise [andersson-1997]; Hanging Leg Raise [andersson-1997]; Kettlebell Swing; Romanian Deadlift
 
@@ -299,7 +299,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Median nerve (C8–T1)
 - **On the body**: The lower front of the forearm between the radial flexor and the brachioradialis tendons
 - **Highlight**: skin, 888 vertices per side
-- **Target**: Forearm flexors (`forearm_flexors`)
+- **Target**: Grip muscles (`forearm_flexors`)
 - **Primary in**: Farmer's Carry; Hand Gripper Squeeze [hagg-1997]; Plate Pinch Hold [cooney-1985, date-2024]; Wrist Curl
 - **Steadies**: Barbell Curl; Barbell Shrug; Conventional Deadlift; Dumbbell Pronation & Supination [gordon-2004, basmajian-travill-1961, travill-basmajian-1961]; EZ-Bar Skull Crusher; Hammer Curl; Hanging Knee Raise [andersson-1997]; Hanging Leg Raise [andersson-1997]; Kettlebell Swing; Romanian Deadlift
 
@@ -311,7 +311,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Ulnar nerve (ring and little fingers) and anterior interosseous branch of the median nerve (index and middle) (C8–T1)
 - **On the body**: Deep: under the superficial flexors; drawn in the x-ray view
 - **Highlight**: x-ray (deep mesh)
-- **Target**: Forearm flexors (`forearm_flexors`)
+- **Target**: Grip muscles (`forearm_flexors`)
 - **Primary in**: Farmer's Carry; Hand Gripper Squeeze [hagg-1997]; Plate Pinch Hold [cooney-1985, date-2024]; Wrist Curl
 - **Steadies**: Barbell Curl; Barbell Shrug; Conventional Deadlift; Dumbbell Pronation & Supination [gordon-2004, basmajian-travill-1961, travill-basmajian-1961]; EZ-Bar Skull Crusher; Hammer Curl; Hanging Knee Raise [andersson-1997]; Hanging Leg Raise [andersson-1997]; Kettlebell Swing; Romanian Deadlift
 
@@ -323,7 +323,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Anterior interosseous branch of the median nerve (C7–C8)
 - **On the body**: Deep: under the flexors on the thumb side; drawn in the x-ray view
 - **Highlight**: x-ray (deep mesh)
-- **Target**: Forearm flexors (`forearm_flexors`)
+- **Target**: Grip muscles (`forearm_flexors`)
 - **Primary in**: Farmer's Carry; Hand Gripper Squeeze [hagg-1997]; Plate Pinch Hold [cooney-1985, date-2024]; Wrist Curl
 - **Steadies**: Barbell Curl; Barbell Shrug; Conventional Deadlift; Dumbbell Pronation & Supination [gordon-2004, basmajian-travill-1961, travill-basmajian-1961]; EZ-Bar Skull Crusher; Hammer Curl; Hanging Knee Raise [andersson-1997]; Hanging Leg Raise [andersson-1997]; Kettlebell Swing; Romanian Deadlift
 
@@ -335,7 +335,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Anterior interosseous branch of the median nerve (C7–C8)
 - **On the body**: Deep: across the lower forearm under the flexor tendons; drawn in the x-ray view
 - **Highlight**: x-ray (deep mesh)
-- **Target**: Forearm rotators (`forearm_rotators`)
+- **Target**: Forearm turners (`forearm_rotators`)
 - **Primary in**: Dumbbell Pronation & Supination [gordon-2004, basmajian-travill-1961, travill-basmajian-1961]
 
 ## Forearm, back: extensors and supinator
@@ -348,7 +348,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Radial nerve (C5–C6)
 - **On the body**: The thick ridge on the thumb side of the forearm, rising above the elbow
 - **Highlight**: skin, 2065 vertices per side
-- **Target**: Brachioradialis (`brachioradialis`)
+- **Target**: Top of the forearm (`brachioradialis`)
 - **Primary in**: Hammer Curl
 - **Secondary in**: Barbell Curl; Chin-Up; Dumbbell Pronation & Supination [gordon-2004, basmajian-travill-1961, travill-basmajian-1961]; Incline Dumbbell Curl; Preacher Curl; Pull-Up; Wide-Grip Upright Row
 - **Steadies**: Reverse Wrist Curl
@@ -361,7 +361,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Radial nerve (C6–C7)
 - **On the body**: Beside the brachioradialis on the thumb side, below the elbow
 - **Highlight**: skin, 828 vertices per side
-- **Target**: Forearm extensors (`forearm_extensors`)
+- **Target**: Back of the forearm (`forearm_extensors`)
 - **Primary in**: Band Finger Extension [cooney-1985, hagg-1997, van-elk-2004]; Reverse Wrist Curl
 - **Steadies**: Dumbbell Pronation & Supination [gordon-2004, basmajian-travill-1961, travill-basmajian-1961]; Hand Gripper Squeeze [hagg-1997]; Plate Pinch Hold [cooney-1985, date-2024]
 
@@ -373,7 +373,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Deep branch of the radial nerve (C7–C8)
 - **On the body**: Next to the long radial extensor on the back of the forearm
 - **Highlight**: skin, 371 vertices per side
-- **Target**: Forearm extensors (`forearm_extensors`)
+- **Target**: Back of the forearm (`forearm_extensors`)
 - **Primary in**: Band Finger Extension [cooney-1985, hagg-1997, van-elk-2004]; Reverse Wrist Curl
 - **Steadies**: Dumbbell Pronation & Supination [gordon-2004, basmajian-travill-1961, travill-basmajian-1961]; Hand Gripper Squeeze [hagg-1997]; Plate Pinch Hold [cooney-1985, date-2024]
 
@@ -385,7 +385,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Posterior interosseous nerve (C7–C8)
 - **On the body**: The middle of the back of the forearm; its tendons fan over the back of the hand
 - **Highlight**: skin, 1408 vertices per side
-- **Target**: Forearm extensors (`forearm_extensors`)
+- **Target**: Back of the forearm (`forearm_extensors`)
 - **Primary in**: Band Finger Extension [cooney-1985, hagg-1997, van-elk-2004]; Reverse Wrist Curl
 - **Steadies**: Dumbbell Pronation & Supination [gordon-2004, basmajian-travill-1961, travill-basmajian-1961]; Hand Gripper Squeeze [hagg-1997]; Plate Pinch Hold [cooney-1985, date-2024]
 
@@ -397,7 +397,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Posterior interosseous nerve (C7–C8)
 - **On the body**: A narrow strip between the finger extensor and the ulnar extensor
 - **Highlight**: skin, 308 vertices per side
-- **Target**: Forearm extensors (`forearm_extensors`)
+- **Target**: Back of the forearm (`forearm_extensors`)
 - **Primary in**: Band Finger Extension [cooney-1985, hagg-1997, van-elk-2004]; Reverse Wrist Curl
 - **Steadies**: Dumbbell Pronation & Supination [gordon-2004, basmajian-travill-1961, travill-basmajian-1961]; Hand Gripper Squeeze [hagg-1997]; Plate Pinch Hold [cooney-1985, date-2024]
 
@@ -409,7 +409,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Posterior interosseous nerve (C7–C8)
 - **On the body**: The back of the forearm along the ulna
 - **Highlight**: skin, 641 vertices per side
-- **Target**: Forearm extensors (`forearm_extensors`)
+- **Target**: Back of the forearm (`forearm_extensors`)
 - **Primary in**: Band Finger Extension [cooney-1985, hagg-1997, van-elk-2004]; Reverse Wrist Curl
 - **Steadies**: Dumbbell Pronation & Supination [gordon-2004, basmajian-travill-1961, travill-basmajian-1961]; Hand Gripper Squeeze [hagg-1997]; Plate Pinch Hold [cooney-1985, date-2024]
 
@@ -421,7 +421,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Posterior interosseous nerve (C7–C8)
 - **On the body**: Deep: under the humeral head; drawn in the x-ray view
 - **Highlight**: x-ray (deep mesh)
-- **Target**: Forearm extensors (`forearm_extensors`)
+- **Target**: Back of the forearm (`forearm_extensors`)
 - **Primary in**: Band Finger Extension [cooney-1985, hagg-1997, van-elk-2004]; Reverse Wrist Curl
 - **Steadies**: Dumbbell Pronation & Supination [gordon-2004, basmajian-travill-1961, travill-basmajian-1961]; Hand Gripper Squeeze [hagg-1997]; Plate Pinch Hold [cooney-1985, date-2024]
 
@@ -433,7 +433,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Posterior interosseous nerve (C5–C6)
 - **On the body**: Deep: wrapped round the top of the radius under the extensors; drawn in the x-ray view
 - **Highlight**: x-ray (deep mesh)
-- **Target**: Forearm rotators (`forearm_rotators`)
+- **Target**: Forearm turners (`forearm_rotators`)
 - **Primary in**: Dumbbell Pronation & Supination [gordon-2004, basmajian-travill-1961, travill-basmajian-1961]
 
 ### Abductor pollicis longus
@@ -444,7 +444,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Posterior interosseous nerve (C7–C8)
 - **On the body**: Crosses the lower thumb side of the forearm obliquely, over the radial wrist extensors
 - **Highlight**: skin, 521 vertices per side
-- **Target**: Thumb extensors (`thumb_extensors`)
+- **Target**: Thumb straighteners (`thumb_extensors`)
 - **Primary in**: Band Finger Extension [cooney-1985, hagg-1997, van-elk-2004]
 
 ### Extensor pollicis brevis
@@ -455,7 +455,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Posterior interosseous nerve (C7–C8)
 - **On the body**: Beside the long abductor where it crosses the lower forearm
 - **Highlight**: skin, 169 vertices per side
-- **Target**: Thumb extensors (`thumb_extensors`)
+- **Target**: Thumb straighteners (`thumb_extensors`)
 - **Primary in**: Band Finger Extension [cooney-1985, hagg-1997, van-elk-2004]
 
 ### Extensor pollicis longus
@@ -466,7 +466,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Posterior interosseous nerve (C7–C8)
 - **On the body**: The lower back of the forearm by the wrist; its tendon edges the snuffbox
 - **Highlight**: skin, 237 vertices per side
-- **Target**: Thumb extensors (`thumb_extensors`)
+- **Target**: Thumb straighteners (`thumb_extensors`)
 - **Primary in**: Band Finger Extension [cooney-1985, hagg-1997, van-elk-2004]
 
 ### Extensor indicis
@@ -477,7 +477,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Nerve**: Posterior interosseous nerve (C7–C8)
 - **On the body**: Deep: under the finger extensor above the wrist; drawn in the x-ray view
 - **Highlight**: x-ray (deep mesh)
-- **Target**: Forearm extensors (`forearm_extensors`)
+- **Target**: Back of the forearm (`forearm_extensors`)
 - **Primary in**: Band Finger Extension [cooney-1985, hagg-1997, van-elk-2004]; Reverse Wrist Curl
 - **Steadies**: Dumbbell Pronation & Supination [gordon-2004, basmajian-travill-1961, travill-basmajian-1961]; Hand Gripper Squeeze [hagg-1997]; Plate Pinch Hold [cooney-1985, date-2024]
 

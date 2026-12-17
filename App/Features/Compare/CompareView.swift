@@ -71,7 +71,7 @@ struct CompareView: View {
                 }
                 .frame(height: 22)
             }
-            Text("Bars show role tiers (stabiliser · secondary · primary), not exact EMG.")
+            Text("Bars show each muscle's role (steadies · helps · main), not exact effort.")
                 .font(.system(size: 11)).foregroundStyle(Theme.secondaryText)
         }
         .card()
@@ -102,9 +102,9 @@ struct CompareView: View {
 
     private func fact(_ e: Exercise) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Eyebrow(text: "\(e.mechanic) · \(e.level)")
+            Eyebrow(text: "\(e.mechanic == "compound" ? "Several joints" : "One joint") · \(e.level)")
             Text(e.name).font(.system(size: 14, weight: .bold))
-            Text(e.mechanic == "compound" ? "Heavier loads, higher systemic fatigue." : "Lighter loads, low systemic fatigue.")
+            Text(e.mechanic == "compound" ? "Works many muscles at once and takes heavier weights; more tiring." : "Focuses on one area with lighter weights; less tiring.")
                 .font(.system(size: 12.5)).foregroundStyle(Theme.graphite)
         }
         .frame(maxWidth: .infinity, alignment: .leading)

@@ -1,0 +1,285 @@
+{
+ "exercise_id": "straight-arm-pulldown",
+ "name": "Straight-Arm Pulldown",
+ "in_library": true,
+ "variant_notes": "Standing at a high cable, arms nearly straight, pulling the bar or rope from overhead down to the thighs. No dynamic EMG study of this exercise is in Europe PMC; evidence is from isometric pullover/pulldown tests and a narrative review.",
+ "rom": [
+  {
+   "joint": "shoulder",
+   "motion": "extension",
+   "from_deg": null,
+   "to_deg": 0,
+   "evidence": "expert",
+   "source": null,
+   "note": "From arms raised in front (about head height or higher) down to the hands at the thighs; not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "pull",
+   "label": "Pull down",
+   "range": "arms sweep from overhead to the thighs",
+   "description": "Shoulder extensors shorten with the elbows held almost straight."
+  },
+  {
+   "id": "return",
+   "label": "Return",
+   "range": "arms rise back up",
+   "description": "Shoulder extensors lengthen under cable tension."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "latissimus dorsi",
+   "target": "lats",
+   "role": "primary",
+   "action": "shoulder extension",
+   "how": "Main target; its activity depends on shoulder angle.",
+   "by_phase": {
+    "pull": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "return": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "teixeira-2022",
+    "note": "Isometric; varied with shoulder angle, not with exercise choice."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "teres major",
+   "target": "teres_major",
+   "role": "secondary",
+   "action": "shoulder extension",
+   "how": "Not measured.",
+   "by_phase": {
+    "pull": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "return": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "triceps brachii, long head",
+   "target": "triceps_long",
+   "role": "secondary",
+   "action": "shoulder extension; holds the elbow straight",
+   "how": "Not raised by switching to the pullover.",
+   "by_phase": {
+    "pull": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "return": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "posterior deltoid",
+   "target": "delt_rear",
+   "role": "secondary",
+   "action": "shoulder extension",
+   "how": "Activity depends on shoulder angle.",
+   "by_phase": {
+    "pull": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "return": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "teixeira-2022",
+    "note": "Isometric."
+   },
+   "rank": 4
+  },
+  {
+   "muscle": "pectoralis major, sternocostal head",
+   "target": "pec_mid",
+   "role": "stabilizer",
+   "action": "shoulder extension from a raised arm",
+   "how": "Not measured in this exercise; strongly active in the lying pullover.",
+   "by_phase": {
+    "pull": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "return": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": null
+  },
+  {
+   "muscle": "abdominals",
+   "target": "rectus_abdominis",
+   "role": "stabilizer",
+   "action": "keep the ribs down",
+   "how": "Not measured.",
+   "by_phase": {
+    "pull": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "return": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "In isometric tests at five shoulder angles, latissimus dorsi and posterior deltoid activity depended on the shoulder angle, not on whether the movement was a pullover or a pulldown [teixeira-2022].",
+  "A narrative review reports one study (20 adults) in which the barbell pullover produced more EMG than the straight-arm pulldown in most muscles, but not in the lats or triceps [di-fonza-2026].",
+  "The lying barbell pullover worked the pectoralis major more than the latissimus dorsi [marchetti-2011]."
+ ],
+ "variations": [
+  {
+   "change": "lying barbell pullover",
+   "effect": "More pectoralis major than lats; more overall muscle activity except lats and triceps",
+   "source": "marchetti-2011; di-fonza-2026"
+  }
+ ],
+ "studies": [
+  "teixeira-2022",
+  "di-fonza-2026",
+  "marchetti-2011"
+ ],
+ "confidence": "low",
+ "gaps": "No dynamic EMG study of the cable straight-arm pulldown in Europe PMC; the one direct comparison (Muyor 2022, Applied Sciences) is not indexed there and is cited only through the review. Grip and rope vs bar effects are unknown.",
+ "plain": {
+  "summary": "Standing at a high cable and sweeping a bar down to your thighs with almost straight arms. It works your lats; you should feel the sides of your back.",
+  "phases": {
+   "pull": "Pulling down",
+   "return": "Arms back up"
+  },
+  "rom": [
+   {
+    "joint": "Shoulders",
+    "text": "Arms sweep from about head height down to your thighs"
+   }
+  ],
+  "findings": [
+   {
+    "text": "How hard the lats work depends mostly on where your arms are, not on which pulling exercise you choose.",
+    "studies": [
+     "teixeira-2022"
+    ]
+   },
+   {
+    "text": "A review reports that a lying bar pullover works more muscles overall, but not the lats or triceps more.",
+    "studies": [
+     "di-fonza-2026"
+    ]
+   },
+   {
+    "text": "The lying pullover worked the chest more than the lats.",
+    "studies": [
+     "marchetti-2011"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Lying bar pullover",
+    "effect": "Works your chest more; the lats about the same or less.",
+    "studies": [
+     "marchetti-2011",
+     "di-fonza-2026"
+    ]
+   }
+  ],
+  "evidence": "Thin: no study in the main database has measured this cable exercise as people do it; the evidence comes from related tests."
+ }
+}

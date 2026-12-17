@@ -1,0 +1,307 @@
+{
+ "exercise_id": "single-arm-dumbbell-row",
+ "name": "Single-Arm Dumbbell Row",
+ "in_library": true,
+ "variant_notes": "One hand and knee on a bench, rowing a dumbbell with the other arm. Evidence on the back and arm muscles is expert; trunk muscle data come from one-arm cable and free-weight rows.",
+ "rom": [
+  {
+   "joint": "shoulder",
+   "motion": "extension (with scapular retraction)",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "From arm hanging to elbow past the torso; not measured."
+  },
+  {
+   "joint": "elbow",
+   "motion": "flexion",
+   "from_deg": 0,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "From straight to bent; not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "pull",
+   "label": "Pull",
+   "range": "dumbbell rises to the hip",
+   "description": "Back and arm muscles shorten."
+  },
+  {
+   "id": "lower",
+   "label": "Lower",
+   "range": "dumbbell returns to hanging",
+   "description": "The same muscles lengthen under control."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "latissimus dorsi",
+   "target": "lats",
+   "role": "primary",
+   "action": "shoulder extension",
+   "how": "Main mover (not measured in a one-arm dumbbell row).",
+   "by_phase": {
+    "pull": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "lower": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "rhomboids / middle trapezius",
+   "target": "traps_mid",
+   "role": "secondary",
+   "action": "scapular retraction",
+   "how": "Not measured.",
+   "by_phase": {
+    "pull": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "lower": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "posterior deltoid",
+   "target": "delt_rear",
+   "role": "secondary",
+   "action": "shoulder extension",
+   "how": "Not measured.",
+   "by_phase": {
+    "pull": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "lower": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "biceps brachii",
+   "target": "biceps",
+   "role": "secondary",
+   "action": "elbow flexion",
+   "how": "Not measured.",
+   "by_phase": {
+    "pull": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "lower": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 4
+  },
+  {
+   "muscle": "external oblique",
+   "target": "obliques",
+   "role": "stabilizer",
+   "action": "resist trunk twisting",
+   "how": "About two and a half times more active in one-arm rows than in two-arm rows.",
+   "by_phase": {
+    "pull": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "lower": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "saeterbakken-2015",
+    "note": "Bilateral rows produced 37-41% of the unilateral external-oblique activity."
+   },
+   "rank": null
+  },
+  {
+   "muscle": "erector spinae / multifidus",
+   "target": "erectors",
+   "role": "stabilizer",
+   "action": "hold the spine",
+   "how": "Somewhat lower than in two-arm rows.",
+   "by_phase": {
+    "pull": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "lower": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "saeterbakken-2015"
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "Rowing with one arm raised external-oblique activity about 2.5-fold compared with rowing with both arms, in free-weight, cable and machine rows [saeterbakken-2015].",
+  "Erector spinae and multifidus activity were generally lower in one-arm rows than two-arm rows; in a one-arm free-weight row they were higher than in a one-arm machine row [saeterbakken-2015].",
+  "A standing one-arm cable row challenged the trunk muscles that resist twisting [fenwick-2009]."
+ ],
+ "variations": [
+  {
+   "change": "two-arm row",
+   "effect": "Less external oblique, more lower-back muscle activity",
+   "source": "saeterbakken-2015"
+  },
+  {
+   "change": "one-arm machine or cable row",
+   "effect": "Less external oblique and multifidus activity than the free-weight version",
+   "source": "saeterbakken-2015"
+  }
+ ],
+ "studies": [
+  "saeterbakken-2015",
+  "fenwick-2009"
+ ],
+ "confidence": "low",
+ "gaps": "No EMG study of the lats, traps or arms in the bench-supported one-arm dumbbell row was found while Europe PMC search was unavailable; to be checked.",
+ "plain": {
+  "summary": "With one hand and knee on a bench, rowing a dumbbell up to your hip. It works your lats and upper back; you should feel the side of your back.",
+  "phases": {
+   "pull": "Pulling up",
+   "lower": "Lowering"
+  },
+  "rom": [
+   {
+    "joint": "Shoulder",
+    "text": "Arm moves from hanging down to elbow past your body"
+   },
+   {
+    "joint": "Elbow",
+    "text": "From straight to bent"
+   }
+  ],
+  "findings": [
+   {
+    "text": "Rowing with one arm made the muscles at the sides of the waist work about two and a half times harder than rowing with both.",
+    "studies": [
+     "saeterbakken-2015"
+    ]
+   },
+   {
+    "text": "The lower back worked a little less in one-arm rows than in two-arm rows.",
+    "studies": [
+     "saeterbakken-2015"
+    ]
+   },
+   {
+    "text": "A standing one-arm cable row challenged the trunk muscles that stop you twisting.",
+    "studies": [
+     "fenwick-2009"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Both arms at once",
+    "effect": "Less work for the sides of the waist, more for the lower back.",
+    "studies": [
+     "saeterbakken-2015"
+    ]
+   },
+   {
+    "change": "One-arm cable or machine row",
+    "effect": "The sides of the waist work less than with a dumbbell.",
+    "studies": [
+     "saeterbakken-2015"
+    ]
+   }
+  ],
+  "evidence": "Thin: studies so far looked at the trunk muscles; how hard the back and arm muscles work in this row has not been measured."
+ }
+}

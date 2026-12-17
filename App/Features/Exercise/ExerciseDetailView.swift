@@ -4,7 +4,8 @@ import SwiftData
 import BodyXCore
 
 /// Exercise page: which muscles work, (for flagship lifts) the Exercise Lab — scrub the rep and watch the
-/// sculpture re-tint along each muscle's activation curve — and what the studies show (ResearchSection).
+/// sculpture re-tint along how hard each muscle works — and what the studies say (ResearchSection), all in
+/// everyday words.
 struct ExerciseDetailView: View {
     @EnvironmentObject private var app: AppModel
     @Environment(\.modelContext) private var modelContext
@@ -27,7 +28,7 @@ struct ExerciseDetailView: View {
                         .frame(height: 360)
                         .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
                         .overlay(alignment: .bottomLeading) {
-                            Text(lab == nil ? "Ember = primary movers" : "Colours follow the activation curves")
+                            Text(lab == nil ? "Orange = the main muscles" : "Colours follow how hard each muscle works")
                                 .font(Theme.mono(10.5)).padding(8).glassCapsule().padding(10)
                         }
                 }
@@ -80,7 +81,7 @@ struct ExerciseDetailView: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Eyebrow(text: [exercise.mechanic, exercise.level, exercise.pattern.replacingOccurrences(of: "_", with: " ")].joined(separator: " · "))
+            Eyebrow(text: [exercise.level.capitalizedFirst, exercise.movement ?? exercise.pattern.replacingOccurrences(of: "_", with: " ")].joined(separator: " · "))
             Text(exercise.name).font(Theme.display(38)).fixedSize(horizontal: false, vertical: true)
             Text(exercise.equipmentLabel).font(.system(size: 14)).foregroundStyle(Theme.secondaryText)
             Text(exercise.summary).font(.system(size: 15)).foregroundStyle(Theme.ink).padding(.top, 2)
@@ -89,7 +90,7 @@ struct ExerciseDetailView: View {
 
     private var musclesSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Muscles involved").font(.system(size: 17, weight: .bold))
+            Text("Muscles worked").font(.system(size: 17, weight: .bold))
             ForEach(MuscleRole.allCases, id: \.self) { role in
                 let items = exercise.muscles.filter { $0.role == role }
                 if !items.isEmpty {
@@ -123,7 +124,7 @@ struct ExerciseDetailView: View {
 
     private var cuesSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Cues that change the muscles").font(.system(size: 17, weight: .bold))
+            Text("How to do it well").font(.system(size: 17, weight: .bold))
             ForEach(Array(exercise.cues.enumerated()), id: \.offset) { i, cue in
                 HStack(alignment: .top, spacing: 10) {
                     Text(String(format: "%02d", i + 1)).font(Theme.mono(11)).foregroundStyle(Theme.secondaryText)
@@ -177,7 +178,7 @@ struct LabSection: View {
             HStack(alignment: .firstTextBaseline) {
                 Text("Exercise Lab").font(Theme.display(26))
                 Spacer()
-                Eyebrow(text: "grade \(lab.evidence.grade)")
+                Eyebrow(text: lab.evidence.gradeLabel)
             }
             phasePicker
             scrubber
@@ -248,7 +249,7 @@ struct LabSection: View {
             HStack {
                 Text("Share of the work").font(.system(size: 15, weight: .bold))
                 Spacer()
-                Text("Modelled · \(lab.shareConfidence) confidence")
+                Text("Estimated")
                     .font(.system(size: 10.5, weight: .semibold))
                     .padding(.horizontal, 8).padding(.vertical, 3)
                     .background(Color(hex: 0xF5A524).opacity(0.18), in: Capsule())
@@ -268,7 +269,7 @@ struct LabSection: View {
                     Text(s.low == 0 ? "<\(Int(s.high))%" : "\(Int(s.low))–\(Int(s.high))%").font(Theme.mono(11)).frame(width: 54, alignment: .trailing)
                 }
             }
-            Text("Shares combine EMG with joint mechanics, so they carry wider error than the curves.")
+            Text("Estimated, so treat these ranges as rough.")
                 .font(.system(size: 11.5)).foregroundStyle(Color(hex: 0xA4A9B3))
         }
     }
@@ -309,13 +310,13 @@ struct ActivationChartView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Text("Activation across the rep").font(.system(size: 15, weight: .bold))
+                Text("How hard each muscle works").font(.system(size: 15, weight: .bold))
                 Spacer()
-                Text("REL. %MVIC").font(Theme.mono(10)).foregroundStyle(Color(hex: 0xA4A9B3))
+                Text("EFFORT").font(Theme.mono(10)).foregroundStyle(Color(hex: 0xA4A9B3))
             }
             Chart {
                 ForEach(points) { p in
-                    LineMark(x: .value(lab.axisLabel, p.x), y: .value("Activation", p.y))
+                    LineMark(x: .value(lab.axisLabel, p.x), y: .value("Effort", p.y))
                         .foregroundStyle(by: .value("Muscle", p.series))
                         .lineStyle(StrokeStyle(lineWidth: 2.2, lineCap: .round))
                 }
@@ -327,7 +328,7 @@ struct ActivationChartView: View {
             .chartYScale(domain: 0...100)
             .chartLegend(position: .bottom, alignment: .leading, spacing: 8)
             .frame(height: 220)
-            .accessibilityLabel("Activation curves for \(names.joined(separator: ", "))")
+            .accessibilityLabel("How hard each muscle works: \(names.joined(separator: ", "))")
 
             LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible()), GridItem(.flexible())], alignment: .leading, spacing: 6) {
                 ForEach(Array(lab.activation.series.enumerated()), id: \.offset) { i, s in
@@ -339,7 +340,7 @@ struct ActivationChartView: View {
                     }
                 }
             }
-            Text("Curve: \(lab.activation.method), \(lab.activation.confidence) confidence. Relative shape, not a single-trial measurement.")
+            Text("Curves \(lab.activation.method). They show the shape of the effort, not exact numbers.")
                 .font(.system(size: 11)).foregroundStyle(Color(hex: 0xA4A9B3))
         }
     }
@@ -354,13 +355,13 @@ struct EvidenceCard: View {
             HStack {
                 Text("How we know").font(Theme.display(22))
                 Spacer()
-                Text("GRADE \(lab.evidence.grade)").font(Theme.mono(10.5, weight: .medium)).foregroundStyle(Theme.secondaryText)
+                Text(lab.evidence.gradeLabel.uppercased()).font(Theme.mono(10.5, weight: .medium)).foregroundStyle(Theme.secondaryText)
             }
             Text(lab.evidence.summary).font(.system(size: 13.5)).foregroundStyle(Theme.graphite)
             ForEach(lab.evidence.studies, id: \.self) { id in
                 if let st = app.library?.studiesById[id] { StudyRow(study: st) }
             }
-            Text("EMG shows activation, not growth.").font(.system(size: 11.5)).foregroundStyle(Theme.secondaryText)
+            Text("How hard a muscle works in one rep does not tell you how much it will grow.").font(.system(size: 11.5)).foregroundStyle(Theme.secondaryText)
         }
         .padding(16)
         .background(Theme.plaster, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
@@ -377,7 +378,7 @@ struct StudiesCard: View {
         VStack(alignment: .leading, spacing: 10) {
             Text("How we know").font(Theme.display(22))
             ForEach(studies) { StudyRow(study: $0) }
-            Text("EMG and MRI show activation, not growth.").font(.system(size: 11.5)).foregroundStyle(Theme.secondaryText)
+            Text("How hard a muscle works in one rep does not tell you how much it will grow.").font(.system(size: 11.5)).foregroundStyle(Theme.secondaryText)
         }
         .padding(16)
         .background(Theme.plaster, in: RoundedRectangle(cornerRadius: 22, style: .continuous))

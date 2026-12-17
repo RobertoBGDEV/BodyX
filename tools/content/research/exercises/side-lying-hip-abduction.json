@@ -1,0 +1,330 @@
+{
+ "exercise_id": "side-lying-hip-abduction",
+ "name": "Side-Lying Hip Abduction",
+ "in_library": true,
+ "variant_notes": "Lying on the side, top leg straight and lifted with the heel leading. Body weight or a light ankle weight (5% of body mass in McBeth 2012). Healthy adults in all studies.",
+ "rom": [
+  {
+   "joint": "hip",
+   "motion": "abduction",
+   "from_deg": 0,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "From legs stacked to the top of the lift; range not measured in the studies found."
+  }
+ ],
+ "phases": [
+  {
+   "id": "lift",
+   "label": "Lift",
+   "range": "leg rising",
+   "description": "Hip abductors shorten to lift the leg against gravity."
+  },
+  {
+   "id": "lower",
+   "label": "Lower",
+   "range": "leg descending",
+   "description": "Hip abductors lengthen to control the leg down."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "gluteus medius (and minimus)",
+   "target": "glute_med",
+   "role": "primary",
+   "action": "hip abduction",
+   "how": "Main mover; highest gluteus medius activity of 12 common floor and standing exercises.",
+   "by_phase": {
+    "lift": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "lower": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 81,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "distefano-2009",
+    "note": "Mean (SD 42). McBeth 2012: 70% with a 5% body-mass ankle weight."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "tensor fasciae latae",
+   "target": "tfl",
+   "role": "secondary",
+   "action": "hip abduction and flexion",
+   "how": "Works strongly; becomes the most active muscle if the hip is turned out during the lift.",
+   "by_phase": {
+    "lift": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "lower": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": 54.3,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "mcbeth-2012",
+    "note": "71% with the hip turned out (abduction with external rotation)."
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "gluteus maximus",
+   "target": "glute_max",
+   "role": "secondary",
+   "action": "hip abduction (upper fibres)",
+   "how": "Low to moderate.",
+   "by_phase": {
+    "lift": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "lower": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": 25.3,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "mcbeth-2012",
+    "note": "32% with the hip turned out."
+   },
+   "rank": 4
+  },
+  {
+   "muscle": "anterior hip flexors",
+   "target": "hip_flexors",
+   "role": "stabilizer",
+   "action": "hold the hip straight",
+   "how": "Low in the plain lift; much higher when the hip is turned out.",
+   "by_phase": {
+    "lift": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "lower": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": 28.2,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "mcbeth-2012",
+    "note": "54% with the hip turned out."
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "deep hip rotators (piriformis, obturator internus, gemelli)",
+   "target": "deep_rotators",
+   "role": "stabilizer",
+   "action": "hip external rotation and stabilisation",
+   "how": "Clearly active on MRI when the lift is done with the hip turned out.",
+   "by_phase": {
+    "lift": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "lower": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "kim-2026",
+    "note": "Abduction with external rotation: piriformis +23.8%, obturator internus +19.5% T2 change."
+   },
+   "rank": null
+  },
+  {
+   "muscle": "obliques / quadratus lumborum",
+   "target": "obliques",
+   "role": "stabilizer",
+   "action": "keep the pelvis from rolling",
+   "how": "Not measured.",
+   "by_phase": {
+    "lift": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "lower": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "Side-lying hip abduction gave the highest gluteus medius activity of 12 common exercises (81% MVIC), about twice that of clamshells (38-40%) [distefano-2009].",
+  "With a light ankle weight, gluteus medius (70% MVIC) led TFL (54%), the anterior hip flexors (28%) and gluteus maximus (25%) [mcbeth-2012].",
+  "Turning the hip out during the lift made TFL the most active muscle (71% MVIC) and lowered gluteus medius to 53% [mcbeth-2012].",
+  "On muscle MRI, side-lying abduction with the hip turned out activated gluteus medius, minimus, TFL and the deep rotators; it beat the clamshell for gluteus medius (13.2% vs 4.5% T2 change) [kim-2026].",
+  "A meta-analysis listed side-lying abduction with the hip turned in among the best exercises for high (>40% MVIC) middle gluteus medius activity [moore-2020].",
+  "Side-lying abduction activated gluteus medius as much as weight-bearing hip exercises and more than standing hip abduction [bolgla-2005]."
+ ],
+ "variations": [
+  {
+   "change": "hip turned out (toes up)",
+   "effect": "TFL and hip flexors become more active than gluteus medius; deep rotators and gluteus minimus rise on MRI",
+   "source": "mcbeth-2012; kim-2026"
+  },
+  {
+   "change": "hip turned in (toes down)",
+   "effect": "High gluteus medius; placed in the last phase of a post-surgery progression",
+   "source": "philippon-2011; moore-2020"
+  },
+  {
+   "change": "standing hip abduction",
+   "effect": "Lower gluteus medius activity",
+   "source": "bolgla-2005"
+  },
+  {
+   "change": "clamshell",
+   "effect": "About half the gluteus medius activity",
+   "source": "distefano-2009"
+  }
+ ],
+ "studies": [
+  "distefano-2009",
+  "mcbeth-2012",
+  "kim-2026",
+  "bolgla-2005",
+  "philippon-2011",
+  "moore-2020"
+ ],
+ "confidence": "high",
+ "gaps": "No study measured hip range or how effort changes through the lift. The app cue to turn the toes up is mixed: two studies found it shifts work to the TFL and hip flexors, while an MRI study found it also brings in the deep rotators and gluteus minimus.",
+ "plain": {
+  "summary": "Lying on your side and lifting your top leg up and back down. It works the side of your hip; you should feel it on the outside of your buttock.",
+  "phases": {
+   "lift": "Lifting",
+   "lower": "Lowering"
+  },
+  "rom": [
+   {
+    "joint": "Hip",
+    "text": "From legs stacked to your top leg lifted as high as is comfortable"
+   }
+  ],
+  "findings": [
+   {
+    "text": "Of twelve common hip exercises, this one made the side of the hip work hardest, about twice as hard as clamshells.",
+    "studies": [
+     "distefano-2009"
+    ]
+   },
+   {
+    "text": "The side of the hip does most of the work; the front of the hip and the main glute help less.",
+    "studies": [
+     "mcbeth-2012"
+    ]
+   },
+   {
+    "text": "It works the side of the hip about as hard as standing exercises on one leg, and more than lifting the leg out while standing.",
+    "studies": [
+     "bolgla-2005"
+    ]
+   },
+   {
+    "text": "Turning your toes up shifts work to the front of the hip, though a scan study found it also brings in the deep hip muscles.",
+    "studies": [
+     "mcbeth-2012",
+     "kim-2026"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Toes turned up",
+    "effect": "The front of your hip works more and the side less; the deep hip muscles join in.",
+    "studies": [
+     "mcbeth-2012",
+     "kim-2026"
+    ]
+   },
+   {
+    "change": "Toes turned slightly down",
+    "effect": "Keeps the side of the hip working hard; used late in hip rehab.",
+    "studies": [
+     "philippon-2011"
+    ]
+   },
+   {
+    "change": "Standing leg lift instead",
+    "effect": "Easier: the side of the hip works less.",
+    "studies": [
+     "bolgla-2005"
+    ]
+   }
+  ],
+  "evidence": "Strong: several studies agree this is one of the best exercises for the side of the hip; nobody has measured how high the leg goes."
+ }
+}

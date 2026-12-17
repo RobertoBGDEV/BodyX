@@ -209,5 +209,56 @@
   "coratella-2020b"
  ],
  "confidence": "moderate",
- "gaps": "No EMG study of the cable lateral raise itself; humerus-rotation effects are from dumbbells. No resistance-profile measurement."
+ "gaps": "No EMG study of the cable lateral raise itself; humerus-rotation effects are from dumbbells. No resistance-profile measurement.",
+ "plain": {
+  "summary": "Lifting a cable handle out to the side up to shoulder height. It works the side of your shoulder; you should feel the outside of your shoulder.",
+  "phases": {
+   "bottom": "Arm down",
+   "top": "Shoulder height"
+  },
+  "rom": [
+   {
+    "joint": "Shoulder",
+    "text": "From your arm by your side to out level with your shoulder"
+   }
+  ],
+  "findings": [
+   {
+    "text": "Cable and dumbbell side raises grew the side of the shoulder equally over eight weeks.",
+    "studies": [
+     "larsen-2025"
+    ]
+   },
+   {
+    "text": "Lifting with your palm facing the floor works the side of the shoulder best; tipping your thumb down shifts work to the rear shoulder and traps.",
+    "studies": [
+     "coratella-2020b"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Dumbbells instead",
+    "effect": "Same growth for the side of the shoulder.",
+    "studies": [
+     "larsen-2025"
+    ]
+   },
+   {
+    "change": "Thumb tipped down",
+    "effect": "More work for the rear shoulder, traps and triceps.",
+    "studies": [
+     "coratella-2020b"
+    ]
+   },
+   {
+    "change": "Thumb turned up",
+    "effect": "The front of the shoulder works more.",
+    "studies": [
+     "coratella-2020b"
+    ]
+   }
+  ],
+  "evidence": "Moderate: one training study and one dumbbell study; nobody has measured the cable raise itself through the movement."
+ }
 }

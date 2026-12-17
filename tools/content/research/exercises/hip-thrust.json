@@ -318,5 +318,66 @@
   "neto-2019"
  ],
  "confidence": "moderate",
- "gaps": "No within-rep EMG curve for the hip thrust was found in open text; per-phase EMG is comparative (vs deadlift) or moment-based. Hip ROM values were not available. The app's claim of a hip-thrust-specific glute share has no modelling support. EMG superiority did not translate into more glute growth (Plotkin 2023)."
+ "gaps": "No within-rep EMG curve for the hip thrust was found in open text; per-phase EMG is comparative (vs deadlift) or moment-based. Hip ROM values were not available. The app's claim of a hip-thrust-specific glute share has no modelling support. EMG superiority did not translate into more glute growth (Plotkin 2023).",
+ "plain": {
+  "summary": "Resting your upper back on a bench and pushing a bar up with your hips. It mainly works your glutes; you should feel them squeeze hard at the top.",
+  "phases": {
+   "bottom": "Hips low",
+   "mid": "Drive up",
+   "top": "Squeeze"
+  },
+  "rom": [
+   {
+    "joint": "Hips",
+    "text": "From bent near the floor to straight in line with your body"
+   },
+   {
+    "joint": "Knees",
+    "text": "Stay bent, about a right angle at the top"
+   }
+  ],
+  "findings": [
+   {
+    "text": "Your glutes work about twice as hard as in a back squat.",
+    "studies": [
+     "contreras-2015"
+    ]
+   },
+   {
+    "text": "Your quads also work hard, about as hard as in a squat.",
+    "studies": [
+     "contreras-2015"
+    ]
+   },
+   {
+    "text": "The load on your hips is highest at the bottom, just after lowering.",
+    "studies": [
+     "otsuka-2021"
+    ]
+   },
+   {
+    "text": "Even so, nine weeks of hip thrusts grew the glutes no more than squats, and squats grew the thighs more.",
+    "studies": [
+     "plotkin-2023"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Glute bridge on the floor",
+    "effect": "Glutes work a bit more and quads less.",
+    "studies": [
+     "kennedy-2024"
+    ]
+   },
+   {
+    "change": "Deadlift instead",
+    "effect": "Hamstrings work more; glutes work less near the top.",
+    "studies": [
+     "andersen-2018"
+    ]
+   }
+  ],
+  "evidence": "Good evidence on muscle use; training studies show that harder-working muscles do not always grow more."
+ }
 }

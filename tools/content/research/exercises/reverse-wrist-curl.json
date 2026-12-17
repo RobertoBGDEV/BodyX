@@ -129,5 +129,30 @@
  "variations": [],
  "studies": [],
  "confidence": "low",
- "gaps": "No study of the reverse wrist curl found in Europe PMC. Everything here is expert anatomy with no numbers."
+ "gaps": "No study of the reverse wrist curl found in Europe PMC. Everything here is expert anatomy with no numbers.",
+ "plain": {
+  "summary": "Resting your forearms on your thighs, palms down, and lifting a weight using only your wrists. It works the muscles on the back of your forearm.",
+  "phases": {
+   "bottom": "Wrist down",
+   "top": "Wrist raised"
+  },
+  "rom": [
+   {
+    "joint": "Wrist",
+    "text": "From your hand dropped down to lifted up towards you"
+   }
+  ],
+  "findings": [
+   {
+    "text": "No study has measured this exercise yet. By anatomy, the muscles on the back of your forearm do the lifting.",
+    "studies": []
+   },
+   {
+    "text": "The forearm muscle near your elbow probably helps keep your forearm steady.",
+    "studies": []
+   }
+  ],
+  "tips": [],
+  "evidence": "None: no published study has measured the reverse wrist curl, so everything here is based on anatomy."
+ }
 }

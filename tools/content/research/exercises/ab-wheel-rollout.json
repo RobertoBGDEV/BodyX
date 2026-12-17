@@ -1,0 +1,340 @@
+{
+ "exercise_id": "ab-wheel-rollout",
+ "name": "Ab Wheel Rollout",
+ "in_library": true,
+ "variant_notes": "Kneeling, rolling a wheel forward until the body is nearly straight, then pulling back. Studies used the Ab Slide and Power Wheel roll-out (wheel-type devices) and an isometric roll-out plank.",
+ "rom": [
+  {
+   "joint": "shoulder",
+   "motion": "flexion",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Arms reach forward overhead as the wheel rolls out; not measured."
+  },
+  {
+   "joint": "hip",
+   "motion": "extension",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Hips open toward straight; not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "out",
+   "label": "Roll out",
+   "range": "wheel moves forward",
+   "description": "Abdominals lengthen under load to stop the back from sagging."
+  },
+  {
+   "id": "back",
+   "label": "Roll back",
+   "range": "wheel returns",
+   "description": "Abdominals, lats and chest pull the body back."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "rectus abdominis",
+   "target": "rectus_abdominis",
+   "role": "primary",
+   "action": "resist trunk extension",
+   "how": "Among the highest rectus abdominis activity of all abdominal exercises tested.",
+   "by_phase": {
+    "out": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "back": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "escamilla-2006",
+    "note": "Values not in the abstract."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "external and internal oblique",
+   "target": "obliques",
+   "role": "primary",
+   "action": "resist trunk extension",
+   "how": "Among the highest oblique activity.",
+   "by_phase": {
+    "out": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "back": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "escamilla-2006b"
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "latissimus dorsi",
+   "target": "lats",
+   "role": "secondary",
+   "action": "pull the arms back down",
+   "how": "Highest of the abdominal exercises tested.",
+   "by_phase": {
+    "out": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "back": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "escamilla-2006"
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "pectoralis major",
+   "target": "pec_mid",
+   "role": "secondary",
+   "action": "pull the arms back toward the body",
+   "how": "Highest of the abdominal exercises tested.",
+   "by_phase": {
+    "out": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "back": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "escamilla-2006"
+   },
+   "rank": 4
+  },
+  {
+   "muscle": "triceps brachii (long head)",
+   "target": "triceps_long",
+   "role": "secondary",
+   "action": "hold the elbows straight and help pull the arms down",
+   "how": "Highest of the abdominal exercises tested.",
+   "by_phase": {
+    "out": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "back": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "escamilla-2006"
+   },
+   "rank": 5
+  },
+  {
+   "muscle": "rectus femoris / hip flexors",
+   "target": "rectus_femoris",
+   "role": "stabilizer",
+   "action": "hip control",
+   "how": "Low in the roll-out (high in the pike and knee-up versions).",
+   "by_phase": {
+    "out": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "back": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "escamilla-2006"
+   },
+   "rank": null
+  },
+  {
+   "muscle": "lumbar paraspinals",
+   "target": "erectors",
+   "role": "stabilizer",
+   "action": "spine control",
+   "how": "Low.",
+   "by_phase": {
+    "out": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "back": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "escamilla-2006"
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "The Ab Slide gave among the highest rectus abdominis and oblique activity of nine abdominal exercises, plus the highest pectoralis major, triceps and latissimus activity, with low hip flexor and lower-back activity [escamilla-2006].",
+  "The Power Wheel roll-out was among the most effective exercises for upper and lower rectus abdominis, both obliques and latissimus dorsi [escamilla-2006b].",
+  "Held as an isometric roll-out plank on suspension straps, it gave the greatest lower rectus abdominis activity of eight plank variants [calatayud-2017]."
+ ],
+ "variations": [
+  {
+   "change": "pike or knee-up on the wheel",
+   "effect": "Similar abdominal work but much more rectus femoris (hip flexor) activity",
+   "source": "escamilla-2006b"
+  },
+  {
+   "change": "suspension-strap roll-out plank (held)",
+   "effect": "Greatest lower rectus abdominis activity of eight plank variants",
+   "source": "calatayud-2017"
+  }
+ ],
+ "studies": [
+  "escamilla-2006",
+  "escamilla-2006b",
+  "calatayud-2017"
+ ],
+ "confidence": "moderate",
+ "gaps": "No study of the standard kneeling ab wheel itself; similar devices were tested. Values are in closed full texts. Range and lower-back load were not measured.",
+ "plain": {
+  "summary": "Kneeling and rolling a wheel forward until your body is nearly straight, then pulling back. It works your abs hard, plus your lats and chest.",
+  "phases": {
+   "out": "Rolling out",
+   "back": "Rolling back"
+  },
+  "rom": [
+   {
+    "joint": "Shoulders",
+    "text": "Arms reach forward overhead as the wheel rolls out"
+   },
+   {
+    "joint": "Hips",
+    "text": "Open towards straight as you roll out"
+   }
+  ],
+  "findings": [
+   {
+    "text": "Wheel-type roll-outs worked the abs and the sides of the waist among the hardest of all stomach exercises tested.",
+    "studies": [
+     "escamilla-2006",
+     "escamilla-2006b"
+    ]
+   },
+   {
+    "text": "They also made the lats, chest and triceps work, while the lower back and front of the hip stayed quiet.",
+    "studies": [
+     "escamilla-2006"
+    ]
+   },
+   {
+    "text": "Held as a roll-out plank on suspension straps, it worked the lower abs hardest of eight plank versions.",
+    "studies": [
+     "calatayud-2017"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Wheel pike or knee tuck",
+    "effect": "The abs still work hard, but the front of the hip works much more.",
+    "studies": [
+     "escamilla-2006b"
+    ]
+   },
+   {
+    "change": "Held roll-out on straps",
+    "effect": "Your lower abs work hardest.",
+    "studies": [
+     "calatayud-2017"
+    ]
+   }
+  ],
+  "evidence": "Moderate: studies used similar wheel devices rather than the plain kneeling ab wheel, and exact numbers are behind paywalls."
+ }
+}

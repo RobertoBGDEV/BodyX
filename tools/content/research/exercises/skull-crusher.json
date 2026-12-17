@@ -145,5 +145,46 @@
   "maeo-2023"
  ],
  "confidence": "low",
- "gaps": "No skull-crusher EMG, ROM or hypertrophy study found in Europe PMC."
+ "gaps": "No skull-crusher EMG, ROM or hypertrophy study found in Europe PMC.",
+ "plain": {
+  "summary": "Lying on a bench, lowering a bar towards your forehead, then straightening your arms. It works your triceps; you should feel the back of your upper arm.",
+  "phases": {
+   "bottom": "Bar near forehead",
+   "top": "Arms straight"
+  },
+  "rom": [
+   {
+    "joint": "Elbows",
+    "text": "From deeply bent, bar near your forehead, to fully straight"
+   }
+  ],
+  "hardest": {
+   "text": "Probably hardest at the bottom, where your forearms are nearly level and the bar is furthest from your elbows. No study has measured this.",
+   "studies": []
+  },
+  "findings": [
+   {
+    "text": "Training the triceps with arms overhead grew it more than with arms at your sides; the skull crusher sits in between and was not tested.",
+    "studies": [
+     "maeo-2023"
+    ]
+   },
+   {
+    "text": "A computer model suggests the deep inner part of the triceps does the most when your upper arms point straight up.",
+    "studies": [
+     "kholinne-2018"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Arms overhead instead",
+    "effect": "Takes your arms further overhead, which grew the triceps more in one study.",
+    "studies": [
+     "maeo-2023"
+    ]
+   }
+  ],
+  "evidence": "Thin: no study has measured the skull crusher itself; everything here is borrowed from related triceps exercises."
+ }
 }

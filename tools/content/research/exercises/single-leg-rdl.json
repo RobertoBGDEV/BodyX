@@ -1,0 +1,286 @@
+{
+ "exercise_id": "single-leg-rdl",
+ "name": "Single-Leg Romanian Deadlift",
+ "in_library": true,
+ "variant_notes": "Bending forward at the hip on one leg while the free leg reaches back, then standing up. Body-weight single-limb deadlift in DiStefano 2009.",
+ "rom": [
+  {
+   "joint": "hip",
+   "motion": "flexion",
+   "from_deg": 0,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "From standing to the trunk near horizontal; not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "hinge",
+   "label": "Hinge down",
+   "range": "trunk tips forward, free leg reaches back",
+   "description": "Glutes and hamstrings of the standing leg lengthen; the side glute keeps the hips square."
+  },
+  {
+   "id": "rise",
+   "label": "Stand up",
+   "range": "trunk returns upright",
+   "description": "Glutes and hamstrings shorten."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "gluteus maximus",
+   "target": "glute_max",
+   "role": "primary",
+   "action": "hip extension",
+   "how": "Among the highest gluteus maximus activity of 12 common exercises.",
+   "by_phase": {
+    "hinge": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "rise": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 59,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "distefano-2009",
+    "note": "Mean, body weight."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "gluteus medius",
+   "target": "glute_med",
+   "role": "primary",
+   "action": "hold the pelvis level",
+   "how": "High, similar to the single-leg squat.",
+   "by_phase": {
+    "hinge": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "rise": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 58,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "distefano-2009",
+    "note": "Mean, body weight."
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "hamstrings",
+   "target": "hamstrings",
+   "role": "primary",
+   "action": "hip extension",
+   "how": "Not measured in the single-leg version.",
+   "by_phase": {
+    "hinge": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "rise": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "adductor magnus",
+   "target": "adductors",
+   "role": "secondary",
+   "action": "hip extension",
+   "how": "Not measured.",
+   "by_phase": {
+    "hinge": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "rise": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 4
+  },
+  {
+   "muscle": "erector spinae",
+   "target": "erectors",
+   "role": "stabilizer",
+   "action": "hold the spine neutral",
+   "how": "Not measured.",
+   "by_phase": {
+    "hinge": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "rise": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": null
+  },
+  {
+   "muscle": "foot and ankle muscles",
+   "target": "foot_intrinsics",
+   "role": "stabilizer",
+   "action": "balance on one foot",
+   "how": "Not measured.",
+   "by_phase": {
+    "hinge": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "rise": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "With body weight, the single-limb deadlift activated gluteus maximus (59% MVIC) and gluteus medius (58%) as much as the single-limb squat, and more gluteus maximus than band walks, clams and hops [distefano-2009]."
+ ],
+ "variations": [
+  {
+   "change": "single-limb squat",
+   "effect": "Similar gluteus maximus and medius activity",
+   "source": "distefano-2009"
+  },
+  {
+   "change": "lateral band walk",
+   "effect": "Much less gluteus maximus (27% MVIC)",
+   "source": "distefano-2009"
+  }
+ ],
+ "studies": [
+  "distefano-2009"
+ ],
+ "confidence": "low",
+ "gaps": "Only one body-weight study found while Europe PMC search was down; hamstring activity and the effect of added load were not measured.",
+ "plain": {
+  "summary": "Standing on one leg and tipping forward from the hip as the other leg reaches back, then standing up. It works your glutes and hamstrings, and the side of the hip keeps you level.",
+  "phases": {
+   "hinge": "Tipping forward",
+   "rise": "Standing up"
+  },
+  "rom": [
+   {
+    "joint": "Hip",
+    "text": "From standing tall to your body nearly level with the floor"
+   }
+  ],
+  "findings": [
+   {
+    "text": "With body weight alone, it was among the best of twelve exercises for the main glute.",
+    "studies": [
+     "distefano-2009"
+    ]
+   },
+   {
+    "text": "The side of the hip works about as hard as the main glute, to keep your hips level.",
+    "studies": [
+     "distefano-2009"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Single-leg squat instead",
+    "effect": "Your glutes work about the same.",
+    "studies": [
+     "distefano-2009"
+    ]
+   },
+   {
+    "change": "Band side-steps instead",
+    "effect": "Your main glute works much less.",
+    "studies": [
+     "distefano-2009"
+    ]
+   }
+  ],
+  "evidence": "Thin: one body-weight study; the hamstrings and the effect of holding weights were not measured."
+ }
+}

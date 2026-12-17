@@ -98,6 +98,24 @@
   "verified_on": "Europe PMC 2026-12-13",
   "year": 2019
  },
+ "andersson-1997": {
+  "authors": "Andersson EA, Nilsson J, Ma Z, Thorstensson A",
+  "design": "sEMG (rectus abdominis, obliques, rectus femoris, sartorius) and fine-wire iliacus, 6 healthy men, 38 sit-up and leg-lift exercises",
+  "doi": "10.1007/s004210050135",
+  "exercises_covered": [
+   "cable-hip-flexion",
+   "hanging-knee-raise",
+   "hanging-leg-raise"
+  ],
+  "journal": "European journal of applied physiology and occupational physiology",
+  "method": "EMG normalised to the highest observed value",
+  "pmcid": null,
+  "pmid": "9118976",
+  "source_of_numbers": "abstract",
+  "title": "Abdominal and hip flexor muscle activation during various training exercises",
+  "verified_on": "Europe PMC 2026-12-17",
+  "year": 1997
+ },
  "arakawa-2025": {
   "authors": "Arakawa H, Nakashima H, Li X, Tanimoto M",
   "design": "inverse dynamics, 9 trained men, bodyweight Bulgarian split squat with two stance widths and three trunk leans",
@@ -164,6 +182,24 @@
   "title": "The Effects of Varying Glenohumeral Joint Angle on Acute Volume Load, Muscle Activation, Swelling, and Echo-Intensity on the Biceps Brachii in Resistance-Trained Individuals",
   "verified_on": "Europe PMC 2026-12-13",
   "year": 2019
+ },
+ "bolgla-2005": {
+  "authors": "Bolgla LA, Uhl TL",
+  "design": "sEMG of gluteus medius, 16 healthy adults, 3 non-weight-bearing and 3 weight-bearing hip abduction exercises",
+  "doi": "10.2519/jospt.2005.35.8.487",
+  "exercises_covered": [
+   "cable-hip-abduction",
+   "hip-hitch",
+   "side-lying-hip-abduction"
+  ],
+  "journal": "The Journal of orthopaedic and sports physical therapy",
+  "method": "sEMG %MVIC",
+  "pmcid": null,
+  "pmid": "16187509",
+  "source_of_numbers": "abstract",
+  "title": "Electromyographic analysis of hip rehabilitation exercises in a group of healthy subjects",
+  "verified_on": "Europe PMC 2026-12-17",
+  "year": 2005
  },
  "borreani-2015": {
   "authors": "Borreani S, Calatayud J, Colado JC, Moya-Nájera D, Triplett NT, Martin F",
@@ -266,6 +302,23 @@
   "verified_on": "Europe PMC 2026-12-13",
   "year": 2014
  },
+ "calatayud-2017": {
+  "authors": "Calatayud J, Casaña J, Martín F, Jakobsen MD, Colado JC, Andersen LL",
+  "design": "sEMG, 20 university students, 8 isometric plank variants (prone, roll-out, unilateral, lateral; stable vs suspended)",
+  "doi": "10.1097/phm.0000000000000713",
+  "exercises_covered": [
+   "ab-wheel-rollout",
+   "side-plank"
+  ],
+  "journal": "American journal of physical medicine & rehabilitation",
+  "method": "sEMG %MVIC",
+  "pmcid": null,
+  "pmid": "28157133",
+  "source_of_numbers": "abstract",
+  "title": "Progression of Core Stability Exercises Based on the Extent of Muscle Activity",
+  "verified_on": "Europe PMC 2026-12-17",
+  "year": 2017
+ },
  "camara-2016": {
   "authors": "Camara KD, Coburn JW, Dunnick DD, Brown LE, Galpin AJ, Costa PB",
   "design": "crossover sEMG + force plate, 20 men with deadlift experience, straight vs hexagonal bar at 65% and 85% 1RM",
@@ -281,6 +334,22 @@
   "title": "An Examination of Muscle Activation and Power Characteristics While Performing the Deadlift Exercise With Straight and Hexagonal Barbells",
   "verified_on": "Europe PMC 2026-12-13",
   "year": 2016
+ },
+ "cambridge-2012": {
+  "authors": "Cambridge ED, Sidorkewicz N, Ikeda DM, McGill SM",
+  "design": "sEMG (16 channels), 9 healthy men, monster walk and sumo walk with band at knees, ankles or feet",
+  "doi": "10.1016/j.clinbiomech.2012.03.002",
+  "exercises_covered": [
+   "lateral-band-walk"
+  ],
+  "journal": "Clinical biomechanics (Bristol, Avon)",
+  "method": "sEMG mean amplitude",
+  "pmcid": null,
+  "pmid": "22464817",
+  "source_of_numbers": "abstract",
+  "title": "Progressive hip rehabilitation: the effects of resistance band placement on gluteal activation during two common exercises",
+  "verified_on": "Europe PMC 2026-12-17",
+  "year": 2012
  },
  "campos-2020": {
   "authors": "Campos YAC, Vianna JM, Guimarães MP, Oliveira JLD, Hernández-Mosqueira C, da Silva SF, Marchetti PH",
@@ -303,20 +372,20 @@
  },
  "castelein-2016": {
   "authors": "Castelein B, Cagnie B, Parlevliet T, Cools A",
-  "year": 2016,
-  "title": "Serratus anterior or pectoralis minor: Which muscle has the upper hand during protraction exercises?",
-  "journal": "Manual therapy",
-  "doi": "10.1016/j.math.2015.12.002",
-  "pmid": "26749459",
-  "pmcid": null,
   "design": "26 adults, wall push-up plus, knee push-up plus and serratus punch",
-  "method": "surface EMG serratus anterior, fine-wire pectoralis minor",
+  "doi": "10.1016/j.math.2015.12.002",
   "exercises_covered": [
    "push-up-plus",
    "serratus-punch"
   ],
+  "journal": "Manual therapy",
+  "method": "surface EMG serratus anterior, fine-wire pectoralis minor",
+  "pmcid": null,
+  "pmid": "26749459",
+  "source_of_numbers": "abstract",
+  "title": "Serratus anterior or pectoralis minor: Which muscle has the upper hand during protraction exercises?",
   "verified_on": "Europe PMC 2026-12-13",
-  "source_of_numbers": "abstract"
+  "year": 2016
  },
  "caterisano-2002": {
   "authors": "Caterisano A, Moss RF, Pellinger TK, Woodruff K, Lewis VC, Booth W, Khadra T",
@@ -559,6 +628,26 @@
   "verified_on": "Europe PMC 2026-12-13",
   "year": 2023
  },
+ "distefano-2009": {
+  "authors": "Distefano LJ, Blackburn JT, Marshall SW, Padua DA",
+  "design": "sEMG, 21 healthy physically active adults, 12 therapeutic exercises",
+  "doi": "10.2519/jospt.2009.2796",
+  "exercises_covered": [
+   "clamshell",
+   "lateral-band-walk",
+   "side-lying-hip-abduction",
+   "single-leg-box-squat",
+   "single-leg-rdl"
+  ],
+  "journal": "The Journal of orthopaedic and sports physical therapy",
+  "method": "sEMG mean amplitude %MVIC",
+  "pmcid": null,
+  "pmid": "19574661",
+  "source_of_numbers": "abstract",
+  "title": "Gluteal muscle activation during common therapeutic exercises",
+  "verified_on": "Europe PMC 2026-12-17",
+  "year": 2009
+ },
  "doma-2013": {
   "authors": "Doma K, Deakin GB, Ness KF",
   "design": "crossover sEMG + kinematics, chin-up vs lat pull-down",
@@ -575,6 +664,24 @@
   "title": "Kinematic and electromyographic comparisons between chin-ups and lat-pull down exercises",
   "verified_on": "Europe PMC 2026-12-13",
   "year": 2013
+ },
+ "ekstrom-2007": {
+  "authors": "Ekstrom RA, Donatelli RA, Carp KC",
+  "design": "sEMG of 8 trunk, hip and thigh muscles, 30 healthy adults, 9 rehabilitation exercises",
+  "doi": "10.2519/jospt.2007.2471",
+  "exercises_covered": [
+   "bird-dog",
+   "side-plank",
+   "side-plank-hip-abduction"
+  ],
+  "journal": "The Journal of orthopaedic and sports physical therapy",
+  "method": "sEMG %MVIC",
+  "pmcid": null,
+  "pmid": "18560185",
+  "source_of_numbers": "abstract",
+  "title": "Electromyographic analysis of core trunk, hip, and thigh muscles during 9 rehabilitation exercises",
+  "verified_on": "Europe PMC 2026-12-17",
+  "year": 2007
  },
  "elliott-1989": {
   "authors": "Elliott BC, Wilson GJ, Kerr GK",
@@ -642,6 +749,40 @@
   "title": "An electromyographic analysis of sumo and conventional style deadlifts",
   "verified_on": "Europe PMC 2026-12-13",
   "year": 2002
+ },
+ "escamilla-2006": {
+  "authors": "Escamilla RF, McTaggart MS, Fricklas EJ, DeWitt R, Kelleher P, Taylor MK, Hreljac A, Moorman CT",
+  "design": "sEMG of 9 muscles, 14 adults, 7 commercial abdominal devices (incl. Ab Slide) vs crunch and bent-knee sit-up",
+  "doi": "10.2519/jospt.2006.36.2.45",
+  "exercises_covered": [
+   "ab-wheel-rollout"
+  ],
+  "journal": "The Journal of orthopaedic and sports physical therapy",
+  "method": "sEMG normalised to maximum contractions",
+  "pmcid": null,
+  "pmid": "16494072",
+  "source_of_numbers": "abstract",
+  "title": "An electromyographic analysis of commercial and common abdominal exercises: implications for rehabilitation and training",
+  "verified_on": "Europe PMC 2026-12-17",
+  "year": 2006
+ },
+ "escamilla-2006b": {
+  "authors": "Escamilla RF, Babb E, DeWitt R, Jew P, Kelleher P, Burnham T, Busch J, D'Anna K, Mowbray R, Imamura RT",
+  "design": "sEMG of 7 muscles, 21 healthy adults, traditional and nontraditional abdominal exercises (Power Wheel roll-out, pike, knee-up; hanging knee-up with straps; reverse crunch)",
+  "doi": "10.1093/ptj/86.5.656",
+  "exercises_covered": [
+   "ab-wheel-rollout",
+   "hanging-knee-raise",
+   "hanging-leg-raise"
+  ],
+  "journal": "Physical therapy",
+  "method": "sEMG normalised to MVC",
+  "pmcid": null,
+  "pmid": "16649890",
+  "source_of_numbers": "abstract",
+  "title": "Electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training",
+  "verified_on": "Europe PMC 2026-12-17",
+  "year": 2006
  },
  "escamilla-2025": {
   "authors": "Escamilla RF, Thompson IS, Asuncion R, Bravo J, Chang T, Fournier T, Garcia H, Hockenbery E, Nagasawa K, Ozor J, Snoeberger H, Wilk KE, Bizzini M",
@@ -727,6 +868,72 @@
   "verified_on": "Europe PMC 2026-12-13",
   "year": 2025
  },
+ "fraser-2019": {
+  "authors": "Fraser JJ, Hertel J",
+  "design": "randomised controlled trial, 24 healthy young adults, 4-week home intrinsic foot muscle programme vs control",
+  "doi": "10.1123/jsr.2017-0150",
+  "exercises_covered": [
+   "toe-spread"
+  ],
+  "journal": "Journal of sport rehabilitation",
+  "method": "clinician-rated performance, perceived difficulty, ultrasound activation",
+  "pmcid": null,
+  "pmid": "29364026",
+  "source_of_numbers": "abstract",
+  "title": "Effects of a 4-Week Intrinsic Foot Muscle Exercise Program on Motor Function: A Preliminary Randomized Control Trial",
+  "verified_on": "Europe PMC 2026-12-17",
+  "year": 2019
+ },
+ "ganderton-2017": {
+  "authors": "Ganderton C, Pizzari T, Cook J, Semciw A",
+  "design": "fine-wire EMG of 3 gluteus medius and 2 gluteus minimus segments, 10 healthy postmenopausal women, 4 isometric and 3 dynamic exercises",
+  "doi": "10.2519/jospt.2017.7229",
+  "exercises_covered": [
+   "hip-hitch"
+  ],
+  "journal": "The Journal of orthopaedic and sports physical therapy",
+  "method": "normalised fine-wire EMG, ranked",
+  "pmcid": null,
+  "pmid": "29034801",
+  "source_of_numbers": "abstract",
+  "title": "Gluteus Minimus and Gluteus Medius Muscle Activity During Common Rehabilitation Exercises in Healthy Postmenopausal Women",
+  "verified_on": "Europe PMC 2026-12-17",
+  "year": 2017
+ },
+ "garcia-vaquero-2012": {
+  "authors": "García-Vaquero MP, Moreside JM, Brontons-Gil E, Peco-González N, Vera-Garcia FJ",
+  "design": "sEMG, 29 healthy adults, back, front and side bridges with and without leg lift, and bird-dog",
+  "doi": "10.1016/j.jelekin.2012.02.017",
+  "exercises_covered": [
+   "bird-dog",
+   "side-plank",
+   "side-plank-hip-abduction"
+  ],
+  "journal": "Journal of electromyography and kinesiology : official journal of the International Society of Electrophysiological Kinesiology",
+  "method": "sEMG %MVC",
+  "pmcid": null,
+  "pmid": "22436839",
+  "source_of_numbers": "abstract",
+  "title": "Trunk muscle activation during stabilization exercises with single and double leg support",
+  "verified_on": "Europe PMC 2026-12-17",
+  "year": 2012
+ },
+ "giphart-2012": {
+  "authors": "Giphart JE, Stull JD, Laprade RF, Wahoff MS, Philippon MJ",
+  "design": "fine-wire EMG of pectineus and piriformis, 10 healthy adults, 13 hip rehabilitation exercises",
+  "doi": "10.1177/0363546512443812",
+  "exercises_covered": [
+   "seated-hip-external-rotation"
+  ],
+  "journal": "The American journal of sports medicine",
+  "method": "fine-wire EMG %MVC (mean and peak)",
+  "pmcid": null,
+  "pmid": "22523373",
+  "source_of_numbers": "abstract",
+  "title": "Recruitment and activity of the pectineus and piriformis muscles during hip rehabilitation exercises: an electromyography study",
+  "verified_on": "Europe PMC 2026-12-17",
+  "year": 2012
+ },
  "goli-2026": {
   "authors": "Goli A, Attarieh P, Nunes JP, Nehegadar S, Khani S, Fashi M, Ahmadizad S",
   "design": "within-subject RCT, 16 untrained men, 10 weeks, standing calf raise to failure vs failure plus long-length partials",
@@ -742,6 +949,23 @@
   "title": "Does Performing Partial Repetitions Beyond Momentary Failure Enhance Muscle Hypertrophy in Volume-Load-Equated Calf-Raise Resistance Training?",
   "verified_on": "Europe PMC 2026-12-13",
   "year": 2026
+ },
+ "gooding-2016": {
+  "authors": "Gooding TM, Feger MA, Hart JM, Hertel J",
+  "design": "T2 MRI of 8 plantar intrinsic foot muscles, 8 collegiate runners, 40 reps of short-foot, toes spread out, first-toe and lesser-toe extension",
+  "doi": "10.4085/1062-6050-51.10.07",
+  "exercises_covered": [
+   "short-foot",
+   "toe-spread"
+  ],
+  "journal": "Journal of athletic training",
+  "method": "percent change in T2 relaxation time",
+  "pmcid": "PMC5094843",
+  "pmid": "27690528",
+  "source_of_numbers": "abstract",
+  "title": "Intrinsic Foot Muscle Activation During Specific Exercises: A T2 Time Magnetic Resonance Imaging Study",
+  "verified_on": "Europe PMC 2026-12-17",
+  "year": 2016
  },
  "gullett-2009": {
   "authors": "Gullett JC, Tillman MD, Gutierrez GM, Chow JW",
@@ -841,6 +1065,38 @@
   "verified_on": "Europe PMC 2026-12-13",
   "year": 2021
  },
+ "hodges-2014": {
+  "authors": "Hodges PW, McLean L, Hodder J",
+  "design": "fine-wire EMG (obturator internus, gluteus maximus, piriformis, quadratus femoris), 10 adults, isometric hip efforts in 6 directions",
+  "doi": "10.1016/j.jelekin.2014.03.011",
+  "exercises_covered": [
+   "seated-hip-external-rotation"
+  ],
+  "journal": "Journal of electromyography and kinesiology : official journal of the International Society of Electrophysiological Kinesiology",
+  "method": "fine-wire EMG amplitude and onset",
+  "pmcid": null,
+  "pmid": "24788026",
+  "source_of_numbers": "abstract",
+  "title": "Insight into the function of the obturator internus muscle in humans: observations with development and validation of an electromyography recording technique",
+  "verified_on": "Europe PMC 2026-12-17",
+  "year": 2014
+ },
+ "horsak-2017": {
+  "authors": "Horsak B, Wunsch R, Bernhart P, Gorgas AM, Bichler R, Lampel K",
+  "design": "sEMG, 20 healthy young adults, 8 Functional Kinetics stabilisation exercises",
+  "doi": "10.3233/bmr-140259",
+  "exercises_covered": [
+   "side-plank"
+  ],
+  "journal": "Journal of back and musculoskeletal rehabilitation",
+  "method": "sEMG %MVIC",
+  "pmcid": null,
+  "pmid": "28505963",
+  "source_of_numbers": "abstract",
+  "title": "Trunk muscle activation levels during eight stabilization exercises used in the functional kinetics concept: A controlled laboratory study",
+  "verified_on": "Europe PMC 2026-12-17",
+  "year": 2017
+ },
  "ichihashi-2014": {
   "authors": "Ichihashi N, Ibuki S, Otsuka N, Takashima S, Matsumura A",
   "design": "3D kinematics, 16 healthy men, military press with 2 kg vs shoulder flexion",
@@ -856,6 +1112,23 @@
   "title": "Kinematic characteristics of the scapula and clavicle during military press exercise and shoulder flexion",
   "verified_on": "Europe PMC 2026-12-13",
   "year": 2014
+ },
+ "imai-2010": {
+  "authors": "Imai A, Kaneoka K, Okubo Y, Shiina I, Tatsumura M, Izumi S, Shiraki H",
+  "design": "fine-wire and surface EMG, 9 healthy men, 5 stabilisation exercises on stable vs unstable surfaces",
+  "doi": "10.2519/jospt.2010.3211",
+  "exercises_covered": [
+   "bird-dog",
+   "side-plank"
+  ],
+  "journal": "The Journal of orthopaedic and sports physical therapy",
+  "method": "EMG %MVC",
+  "pmcid": null,
+  "pmid": "20511695",
+  "source_of_numbers": "abstract",
+  "title": "Trunk muscle activity during lumbar stabilization exercises on both a stable and unstable surface",
+  "verified_on": "Europe PMC 2026-12-17",
+  "year": 2010
  },
  "intziegianni-2026": {
   "authors": "Intziegianni K, Katsamis E, Michaelides M, Parpa K",
@@ -875,22 +1148,55 @@
  },
  "juan-2024": {
   "authors": "Juan J, Leff G, Kevorken K, Jeanfavre M",
-  "year": 2024,
-  "title": "Hip Flexor Muscle Activation During Common Rehabilitation and Strength Exercises",
-  "journal": "Journal of clinical medicine",
-  "doi": "10.3390/jcm13216617",
-  "pmid": "39518756",
-  "pmcid": "PMC11546833",
   "design": "systematic review of 9 EMG studies (109 adults) of iliopsoas activity during rehabilitation and strength exercises",
-  "method": "review of %MVIC ranges",
+  "doi": "10.3390/jcm13216617",
   "exercises_covered": [
    "cable-hip-flexion",
    "hanging-knee-raise",
    "hanging-leg-raise",
    "lying-leg-raise"
   ],
+  "journal": "Journal of clinical medicine",
+  "method": "review of %MVIC ranges",
+  "pmcid": "PMC11546833",
+  "pmid": "39518756",
+  "source_of_numbers": "abstract",
+  "title": "Hip Flexor Muscle Activation During Common Rehabilitation and Strength Exercises",
   "verified_on": "Europe PMC 2026-12-13",
-  "source_of_numbers": "abstract"
+  "year": 2024
+ },
+ "juker-1998": {
+  "authors": "Juker D, McGill S, Kropf P, Steffen T",
+  "design": "intramuscular EMG of psoas and three abdominal wall layers, 8 adults, wide range of clinical and training tasks",
+  "doi": "10.1097/00005768-199802000-00020",
+  "exercises_covered": [
+   "side-plank"
+  ],
+  "journal": "Medicine and science in sports and exercise",
+  "method": "fine-wire EMG %MVC (peak)",
+  "pmcid": null,
+  "pmid": "9502361",
+  "source_of_numbers": "abstract",
+  "title": "Quantitative intramuscular myoelectric activity of lumbar portions of psoas and the abdominal wall during a wide variety of tasks",
+  "verified_on": "Europe PMC 2026-12-17",
+  "year": 1998
+ },
+ "jung-2011": {
+  "authors": "Jung DY, Kim MH, Koh EK, Kwon OY, Cynn HS, Lee WH",
+  "design": "sEMG of abductor hallucis and arch angle, 20 adults with normal feet, toe curl vs short-foot, sitting and one-leg standing",
+  "doi": "10.1016/j.ptsp.2010.08.001",
+  "exercises_covered": [
+   "short-foot",
+   "towel-toe-curl"
+  ],
+  "journal": "Physical therapy in sport : official journal of the Association of Chartered Physiotherapists in Sports Medicine",
+  "method": "sEMG; medial longitudinal arch angle",
+  "pmcid": null,
+  "pmid": "21256447",
+  "source_of_numbers": "abstract",
+  "title": "A comparison in the muscle activity of the abductor hallucis and the medial longitudinal arch angle during toe curl and short foot exercises",
+  "verified_on": "Europe PMC 2026-12-17",
+  "year": 2011
  },
  "kassiano-2023": {
   "authors": "Kassiano W, Costa B, Kunevaliki G, Soares D, Zacarias G, Manske I, Takaki Y, Ruggiero MF, Stavinski N, Francsuel J, Tricoli I, Carneiro MAS, Cyrino ES",
@@ -975,6 +1281,56 @@
   "title": "Low-load bench press and push-up induce similar muscle hypertrophy and strength gain",
   "verified_on": "Europe PMC 2026-12-13",
   "year": 2017
+ },
+ "kim-2013": {
+  "authors": "Kim MH, Kwon OY, Kim SH, Jung DY",
+  "design": "sEMG of abductor and adductor hallucis, 18 adults with mild hallux valgus, short-foot vs toe-spread-out",
+  "doi": "10.3233/bmr-2012-00363",
+  "exercises_covered": [
+   "short-foot",
+   "toe-spread"
+  ],
+  "journal": "Journal of back and musculoskeletal rehabilitation",
+  "method": "sEMG %MVIC; first-toe angle",
+  "pmcid": null,
+  "pmid": "23640317",
+  "source_of_numbers": "abstract",
+  "title": "Comparison of muscle activities of abductor hallucis and adductor hallucis between the short foot and toe-spread-out exercises in subjects with mild hallux valgus",
+  "verified_on": "Europe PMC 2026-12-17",
+  "year": 2013
+ },
+ "kim-2015": {
+  "authors": "Kim MH, Yi CH, Weon JH, Cynn HS, Jung DY, Kwon OY",
+  "design": "randomised trial, 24 adults with hallux valgus, 8 weeks orthosis vs orthosis plus toe-spread-out",
+  "doi": "10.1589/jpts.27.1019",
+  "exercises_covered": [
+   "toe-spread"
+  ],
+  "journal": "Journal of physical therapy science",
+  "method": "radiographic hallux valgus angle; ultrasound abductor hallucis cross-sectional area",
+  "pmcid": "PMC4433967",
+  "pmid": "25995546",
+  "source_of_numbers": "abstract",
+  "title": "Effect of toe-spread-out exercise on hallux valgus angle and cross-sectional area of abductor hallucis muscle in subjects with hallux valgus",
+  "verified_on": "Europe PMC 2026-12-17",
+  "year": 2015
+ },
+ "kim-2026": {
+  "authors": "Kim S, Burland JP, Morgan KD, DiStefano LJ, Boling MC, Glaviano NR",
+  "design": "muscle functional MRI, 10 healthy active adults, 40 reps of single-leg bridge, clamshell, reverse clamshell, side-lying abduction with external rotation",
+  "doi": "10.1177/19417381251372979",
+  "exercises_covered": [
+   "clamshell",
+   "side-lying-hip-abduction"
+  ],
+  "journal": "Sports health",
+  "method": "percent change in T2 relaxation time",
+  "pmcid": "PMC12454362",
+  "pmid": "40977436",
+  "source_of_numbers": "abstract",
+  "title": "Superficial and Deep Gluteal Muscle Activation During Common Therapeutic Exercises: A Muscle Functional Magnetic Resonance Imaging Analysis",
+  "verified_on": "Europe PMC 2026-12-17",
+  "year": 2026
  },
  "kinoshita-2023": {
   "authors": "Kinoshita M, Maeo S, Kobayashi Y, Eihara Y, Ono M, Sato M, Sugiyama T, Kanehisa H, Isaka T",
@@ -1281,20 +1637,36 @@
  },
  "mandroukas-2022": {
   "authors": "Mandroukas A, Michailidis Y, Kyranoudis AE, Christoulas K, Metaxas T",
-  "year": 2022,
-  "title": "Surface Electromyographic Activity of the Rectus Abdominis and External Oblique during Isometric and Dynamic Exercises",
-  "journal": "Journal of functional morphology and kinesiology",
-  "doi": "10.3390/jfmk7030067",
-  "pmid": "36135425",
-  "pmcid": "PMC9505236",
   "design": "35 male university soccer players, eleven abdominal exercises",
-  "method": "integrated sEMG of upper/lower rectus abdominis and external oblique",
+  "doi": "10.3390/jfmk7030067",
   "exercises_covered": [
    "hanging-leg-raise",
    "lying-leg-raise"
   ],
+  "journal": "Journal of functional morphology and kinesiology",
+  "method": "integrated sEMG of upper/lower rectus abdominis and external oblique",
+  "pmcid": "PMC9505236",
+  "pmid": "36135425",
+  "source_of_numbers": "abstract",
+  "title": "Surface Electromyographic Activity of the Rectus Abdominis and External Oblique during Isometric and Dynamic Exercises",
   "verified_on": "Europe PMC 2026-12-13",
-  "source_of_numbers": "abstract"
+  "year": 2022
+ },
+ "marchetti-2011": {
+  "authors": "Marchetti PH, Uchida MC",
+  "design": "sEMG, 8 healthy men, barbell pullover at 30% body weight, 10 reps",
+  "doi": "10.1123/jab.27.4.380",
+  "exercises_covered": [
+   "straight-arm-pulldown"
+  ],
+  "journal": "Journal of applied biomechanics",
+  "method": "sEMG normalised to MVIC, lifting and lowering phases",
+  "pmcid": null,
+  "pmid": "21975179",
+  "source_of_numbers": "abstract",
+  "title": "Effects of the pullover exercise on the pectoralis major and latissimus dorsi muscles as evaluated by EMG",
+  "verified_on": "Europe PMC 2026-12-17",
+  "year": 2011
  },
  "marchetti-2016": {
   "authors": "Marchetti PH, Jarbas da Silva J, Jon Schoenfeld B, Nardi PS, Pecoraro SL, D'Andréa Greve JM, Hartigan E",
@@ -1371,6 +1743,7 @@
   "exercises_covered": [
    "barbell-bench-press"
   ],
+  "finding": "In a 6-8RM bench press, powerlifters and men were more shoulder-dominant than recreational lifters and women; women showed more long-head triceps and less sternocostal and abdominal pec activity than men.",
   "journal": "Journal of strength and conditioning research",
   "method": "net joint moments, moment arms, sEMG of 6 muscles",
   "pmcid": null,
@@ -1378,24 +1751,23 @@
   "source_of_numbers": "abstract",
   "title": "Understanding Bench Press Biomechanics-Training Expertise and Sex Affect Lifting Technique and Net Joint Moments",
   "verified_on": "Europe PMC 2026-12-13",
-  "year": 2023,
-  "finding": "In a 6-8RM bench press, powerlifters and men were more shoulder-dominant than recreational lifters and women; women showed more long-head triceps and less sternocostal and abdominal pec activity than men."
+  "year": 2023
  },
  "mcallister-2013": {
   "authors": "McAllister MJ, Schilling BK, Hammond KG, Weiss LW, Farney TM",
-  "year": 2013,
-  "title": "Effect of grip width on electromyographic activity during the upright row",
-  "journal": "Journal of strength and conditioning research",
-  "doi": "10.1519/jsc.0b013e31824f23ad",
-  "pmid": "22362088",
-  "pmcid": null,
   "design": "16 weight-trained men, upright row at 50, 100 and 200% biacromial grip width, 85% 1RM",
-  "method": "peak sEMG of deltoid heads, upper/middle trapezius, biceps by phase",
+  "doi": "10.1519/jsc.0b013e31824f23ad",
   "exercises_covered": [
    "upright-row"
   ],
+  "journal": "Journal of strength and conditioning research",
+  "method": "peak sEMG of deltoid heads, upper/middle trapezius, biceps by phase",
+  "pmcid": null,
+  "pmid": "22362088",
+  "source_of_numbers": "abstract",
+  "title": "Effect of grip width on electromyographic activity during the upright row",
   "verified_on": "Europe PMC 2026-12-13",
-  "source_of_numbers": "abstract"
+  "year": 2013
  },
  "mcallister-2014": {
   "authors": "McAllister MJ, Hammond KG, Schilling BK, Ferreria LC, Reed JP, Weiss LW",
@@ -1414,6 +1786,23 @@
   "title": "Muscle activation during various hamstring exercises",
   "verified_on": "Europe PMC 2026-12-13",
   "year": 2014
+ },
+ "mcbeth-2012": {
+  "authors": "McBeth JM, Earl-Boehm JE, Cobb SC, Huddleston WE",
+  "design": "sEMG, 20 healthy distance runners, side-lying hip abduction, abduction with external rotation and clamshell, load 5% body mass",
+  "doi": "10.4085/1062-6050-47.1.15",
+  "exercises_covered": [
+   "clamshell",
+   "side-lying-hip-abduction"
+  ],
+  "journal": "Journal of athletic training",
+  "method": "sEMG RMS %MVIC",
+  "pmcid": "PMC3418110",
+  "pmid": "22488226",
+  "source_of_numbers": "abstract",
+  "title": "Hip muscle activity during 3 side-lying hip-strengthening exercises in distance runners",
+  "verified_on": "Europe PMC 2026-12-17",
+  "year": 2012
  },
  "mckenzie-2022": {
   "authors": "McKenzie A, Crowley-McHattan Z, Meir R, Whitting J, Volschenk W",
@@ -1449,20 +1838,20 @@
  },
  "mendez-rebolledo-2024": {
   "authors": "Mendez-Rebolledo G, Araya-Quintanilla F, Guzmán-Muñoz E, Salazar-Mendez J, Cruz-Montecinos C, Berckmans KR, Calatayud J",
-  "year": 2024,
-  "title": "Comparative Electromyographic Study of Scapular Stabilizing Muscles During Five Main Rehabilitation Exercises",
-  "journal": "American journal of physical medicine & rehabilitation",
-  "doi": "10.1097/phm.0000000000002394",
-  "pmid": "38261765",
-  "pmcid": null,
   "design": "27 healthy adults, five scapular rehabilitation exercises incl. prone horizontal abduction with external rotation",
-  "method": "sEMG amplitude, ratios and onset of serratus and trapezius",
+  "doi": "10.1097/phm.0000000000002394",
   "exercises_covered": [
    "prone-y-raise",
    "push-up-plus"
   ],
+  "journal": "American journal of physical medicine & rehabilitation",
+  "method": "sEMG amplitude, ratios and onset of serratus and trapezius",
+  "pmcid": null,
+  "pmid": "38261765",
+  "source_of_numbers": "abstract",
+  "title": "Comparative Electromyographic Study of Scapular Stabilizing Muscles During Five Main Rehabilitation Exercises",
   "verified_on": "Europe PMC 2026-12-13",
-  "source_of_numbers": "abstract"
+  "year": 2024
  },
  "mitsuya-2026": {
   "authors": "Mitsuya H, Nakazato K, Okada T",
@@ -1481,11 +1870,47 @@
   "verified_on": "Europe PMC 2026-12-13",
   "year": 2026
  },
+ "moore-2020": {
+  "authors": "Moore D, Semciw AI, Pizzari T",
+  "design": "systematic review and meta-analysis of 56 EMG studies of gluteus medius and minimus segments during therapeutic exercises",
+  "doi": "10.26603/ijspt20200856",
+  "exercises_covered": [
+   "cable-hip-abduction",
+   "hip-hitch",
+   "lateral-band-walk",
+   "side-lying-hip-abduction"
+  ],
+  "journal": "International journal of sports physical therapy",
+  "method": "pooled EMG %MVIC; high activity defined as >40% MVIC",
+  "pmcid": "PMC7727410",
+  "pmid": "33344003",
+  "source_of_numbers": "abstract",
+  "title": "A SYSTEMATIC REVIEW AND META-ANALYSIS OF COMMON THERAPEUTIC EXERCISES THAT GENERATE HIGHEST MUSCLE ACTIVITY IN THE GLUTEUS MEDIUS AND GLUTEUS MINIMUS SEGMENTS",
+  "verified_on": "Europe PMC 2026-12-17",
+  "year": 2020
+ },
+ "mulligan-2013": {
+  "authors": "Mulligan EP, Cook PG",
+  "design": "single-group pre-post training study, 21 asymptomatic adults (42 feet), 4 weeks of short-foot exercise",
+  "doi": "10.1016/j.math.2013.02.007",
+  "exercises_covered": [
+   "short-foot"
+  ],
+  "journal": "Manual therapy",
+  "method": "navicular drop, arch height index, balance and reach tests",
+  "pmcid": null,
+  "pmid": "23632367",
+  "source_of_numbers": "abstract",
+  "title": "Effect of plantar intrinsic muscle training on medial longitudinal arch morphology and dynamic function",
+  "verified_on": "Europe PMC 2026-12-17",
+  "year": 2013
+ },
  "muyor-2020": {
   "authors": "Muyor JM, Martín-Fuentes I, Rodríguez-Ridao D, Antequera-Vique JA",
   "design": "20 physically active adults, monopodal squat, forward lunge and lateral step-up (40 cm box) at 60% 5RM",
   "doi": "10.1371/journal.pone.0230841",
   "exercises_covered": [
+   "single-leg-box-squat",
    "step-up",
    "walking-lunge"
   ],
@@ -1529,6 +1954,23 @@
   "title": "Effects of bench press technique variations on musculoskeletal shoulder loads and potential injury risk",
   "verified_on": "Europe PMC 2026-12-13",
   "year": 2024
+ },
+ "okubo-2010": {
+  "authors": "Okubo Y, Kaneoka K, Imai A, Shiina I, Tatsumura M, Izumi S, Miyakawa S",
+  "design": "fine-wire EMG (transversus abdominis, multifidus) and sEMG, 9 healthy men, 11 stabilisation exercises",
+  "doi": "10.2519/jospt.2010.3192",
+  "exercises_covered": [
+   "bird-dog",
+   "side-plank"
+  ],
+  "journal": "The Journal of orthopaedic and sports physical therapy",
+  "method": "EMG %MVC",
+  "pmcid": null,
+  "pmid": "21041966",
+  "source_of_numbers": "abstract",
+  "title": "Electromyographic analysis of transversus abdominis and lumbar multifidus using wire electrodes during lumbar stabilization exercises",
+  "verified_on": "Europe PMC 2026-12-17",
+  "year": 2010
  },
  "otsuka-2021": {
   "authors": "Otsuka M, Honjo T, Nagano A, Isaka T",
@@ -1710,6 +2152,23 @@
   "verified_on": "Europe PMC 2026-12-13",
   "year": 2023
  },
+ "philippon-2011": {
+  "authors": "Philippon MJ, Decker MJ, Giphart JE, Torry MR, Wahoff MS, LaPrade RF",
+  "design": "fine-wire EMG of gluteus medius and iliopsoas, 10 healthy adults, 13 hip rehabilitation exercises",
+  "doi": "10.1177/0363546511406848",
+  "exercises_covered": [
+   "clamshell",
+   "side-lying-hip-abduction"
+  ],
+  "journal": "The American journal of sports medicine",
+  "method": "fine-wire EMG normalised to MVC; iliopsoas/gluteus medius ratio",
+  "pmcid": null,
+  "pmid": "21566069",
+  "source_of_numbers": "abstract",
+  "title": "Rehabilitation exercise progression for the gluteus medius muscle with consideration for iliopsoas tendinitis: an in vivo electromyography study",
+  "verified_on": "Europe PMC 2026-12-17",
+  "year": 2011
+ },
  "plotkin-2023": {
   "authors": "Plotkin DL, Rodas MA, Vigotsky AD, McIntosh MC, Breeze E, Ubrik R, Robitzsch C, Agyin-Birikorang A, Mattingly ML, Michel JM, Kontos NJ, Lennon S, Frugé AD, Wilburn CM, Weimar WH, Bashir A, Beyers RJ, Henselmans M, Contreras BM, Roberts MD",
   "design": "9-week randomised training study, 34 untrained adults, hip thrust vs back squat (set-volume equated)",
@@ -1859,6 +2318,23 @@
   "verified_on": "Europe PMC 2026-12-13",
   "year": 2013
  },
+ "saeterbakken-2015": {
+  "authors": "Saeterbakken A, Andersen V, Brudeseth A, Lund H, Fimland MS",
+  "design": "crossover sEMG, 15 resistance-trained men, free-weight bent-over row, seated cable row and machine row, each bilateral and unilateral at matched effort",
+  "doi": "10.1055/s-0034-1398646",
+  "exercises_covered": [
+   "chest-supported-row",
+   "single-arm-dumbbell-row"
+  ],
+  "journal": "International journal of sports medicine",
+  "method": "sEMG of rectus abdominis, external oblique, erector spinae, multifidus",
+  "pmcid": null,
+  "pmid": "26134664",
+  "source_of_numbers": "abstract",
+  "title": "The Effect of Performing Bi- and Unilateral Row Exercises on Core Muscle Activation",
+  "verified_on": "Europe PMC 2026-12-17",
+  "year": 2015
+ },
  "saeterbakken-2021": {
   "authors": "Saeterbakken AH, Stien N, Pedersen H, Solstad TEJ, Cumming KT, Andersen V",
   "design": "crossover, 28 men (resistance-trained and novice), 6RM bench press with narrow, medium and wide grips",
@@ -1878,19 +2354,19 @@
  },
  "saglam-2026": {
   "authors": "Sağlam AF, Aydın EM, Demirkan E, Gündoğan B, Favre M",
-  "year": 2026,
-  "title": "Effects of Surface Stability on Muscle Activation during Plank Exercise",
-  "journal": "Journal of human kinetics",
-  "doi": "10.5114/jhk/203417",
-  "pmid": "42211810",
-  "pmcid": "PMC13215240",
   "design": "16 recreationally active men, plank on floor vs Bosu vs rings vs both",
-  "method": "sEMG %MVIC of upper/lower rectus abdominis and anterior deltoid",
+  "doi": "10.5114/jhk/203417",
   "exercises_covered": [
    "plank"
   ],
+  "journal": "Journal of human kinetics",
+  "method": "sEMG %MVIC of upper/lower rectus abdominis and anterior deltoid",
+  "pmcid": "PMC13215240",
+  "pmid": "42211810",
+  "source_of_numbers": "open-access full text table 2",
+  "title": "Effects of Surface Stability on Muscle Activation during Plank Exercise",
   "verified_on": "Europe PMC 2026-12-13",
-  "source_of_numbers": "open-access full text table 2"
+  "year": 2026
  },
  "schoenfeld-2015": {
   "authors": "Schoenfeld BJ, Contreras B, Tiryaki-Sonmez G, Wilson JM, Kolber MJ, Peterson MD",
@@ -1926,6 +2402,23 @@
   "title": "Chest Exercises: Movement and Loading of Shoulder, Elbow and Wrist Joints",
   "verified_on": "Europe PMC 2026-12-13",
   "year": 2022
+ },
+ "selkowitz-2013": {
+  "authors": "Selkowitz DM, Beneck GJ, Powers CM",
+  "design": "fine-wire EMG, 20 healthy adults, 11 hip exercises",
+  "doi": "10.2519/jospt.2013.4116",
+  "exercises_covered": [
+   "clamshell",
+   "lateral-band-walk"
+  ],
+  "journal": "The Journal of orthopaedic and sports physical therapy",
+  "method": "fine-wire EMG %MVIC; gluteal-to-TFL activation index",
+  "pmcid": null,
+  "pmid": "23160432",
+  "source_of_numbers": "abstract",
+  "title": "Which exercises target the gluteal muscles while minimizing activation of the tensor fascia lata? Electromyographic assessment using fine-wire electrodes",
+  "verified_on": "Europe PMC 2026-12-17",
+  "year": 2013
  },
  "signorile-2002": {
   "authors": "Signorile JF, Zink AJ, Szwed SP",
@@ -1978,19 +2471,19 @@
  },
  "song-2026": {
   "authors": "Song J, Kim U, Lee H",
-  "year": 2026,
-  "title": "Differential Effects of Abdominal Bracing and Hollowing on Scapular Muscle Activation Patterns During the Y-Raise Exercise",
-  "journal": "Journal of clinical medicine",
-  "doi": "10.3390/jcm15187282",
-  "pmid": "42796054",
-  "pmcid": "PMC13607870",
   "design": "36 adults with rounded shoulders, Y-raise with normal breathing vs abdominal bracing vs hollowing",
-  "method": "sEMG %MVIC of upper/lower trapezius and serratus anterior",
+  "doi": "10.3390/jcm15187282",
   "exercises_covered": [
    "prone-y-raise"
   ],
+  "journal": "Journal of clinical medicine",
+  "method": "sEMG %MVIC of upper/lower trapezius and serratus anterior",
+  "pmcid": "PMC13607870",
+  "pmid": "42796054",
+  "source_of_numbers": "open-access full text table 2",
+  "title": "Differential Effects of Abdominal Bracing and Hollowing on Scapular Muscle Activation Patterns During the Y-Raise Exercise",
   "verified_on": "Europe PMC 2026-12-13",
-  "source_of_numbers": "open-access full text table 2"
+  "year": 2026
  },
  "stastny-2017": {
   "authors": "Stastny P, Gołaś A, Blazek D, Maszczyk A, Wilk M, Pietraszewski P, Petr M, Uhlir P, Zając A",
@@ -2007,6 +2500,22 @@
   "title": "A systematic review of surface electromyography analyses of the bench press movement task",
   "verified_on": "Europe PMC 2026-12-13",
   "year": 2017
+ },
+ "stevens-2007": {
+  "authors": "Stevens VK, Vleeming A, Bouche KG, Mahieu NN, Vanderstraeten GG, Danneels LA",
+  "design": "sEMG of trunk and hip muscles, 30 healthy adults, 3 four-point kneeling stabilisation exercises",
+  "doi": "10.1007/s00586-006-0181-1",
+  "exercises_covered": [
+   "bird-dog"
+  ],
+  "journal": "European spine journal : official publication of the European Spine Society, the European Spinal Deformity Society, and the European Section of the Cervical Spine Research Society",
+  "method": "sEMG %MVIC",
+  "pmcid": "PMC2213547",
+  "pmid": "16896840",
+  "source_of_numbers": "abstract",
+  "title": "Electromyographic activity of trunk and hip muscles during stabilization exercises in four-point kneeling in healthy volunteers",
+  "verified_on": "Europe PMC 2026-12-17",
+  "year": 2007
  },
  "stevens-2022": {
   "authors": "Stevens BM, Nichols BR, Doty HI, Korak JA",
@@ -2026,6 +2535,22 @@
   "title": "Muscle Activation Patterns of the Proximal Medial and Distal Biceps Femoris and Gluteus Maximus Among 6 Hip Extension and Knee Flexion Exercises in Trained Women",
   "verified_on": "Europe PMC 2026-12-13",
   "year": 2022
+ },
+ "sundstrup-2012": {
+  "authors": "Sundstrup E, Jakobsen MD, Andersen CH, Jay K, Andersen LL",
+  "design": "sEMG of 13 muscles, 42 untrained adults, 10RM abdominal crunch on Swiss ball with elastic band vs crunch machine",
+  "doi": null,
+  "exercises_covered": [
+   "cable-crunch"
+  ],
+  "journal": "International journal of sports physical therapy",
+  "method": "sEMG normalised to MVIC",
+  "pmcid": "PMC3414069",
+  "pmid": "22893857",
+  "source_of_numbers": "abstract",
+  "title": "Swiss ball abdominal crunch with added elastic resistance is an effective alternative to training machines",
+  "verified_on": "Europe PMC 2026-12-17",
+  "year": 2012
  },
  "sung-2026": {
   "authors": "Sung JH, Kim GT, Shin H, Lee D, Wang J",
@@ -2060,6 +2585,22 @@
   "verified_on": "Europe PMC 2026-12-13",
   "year": 2023
  },
+ "teixeira-2022": {
+  "authors": "Teixeira LFM, Gomes WA, DA Silva JJ, Magalhaes RA, Marchetti PH",
+  "design": "crossover, 15 resistance-trained men, maximal isometric pullover vs pulldown at 5 shoulder angles (0-180 deg)",
+  "doi": "10.70252/syal7537",
+  "exercises_covered": [
+   "straight-arm-pulldown"
+  ],
+  "journal": "International journal of exercise science",
+  "method": "peak force and integrated sEMG (pectoralis major, latissimus dorsi, posterior deltoid)",
+  "pmcid": "PMC9362894",
+  "pmid": "35992501",
+  "source_of_numbers": "abstract",
+  "title": "Differences Between Pullover and Pulldown Exercises on Maximal Isometric Force and Myoelectric Activity in Recreationally-Trained Men",
+  "verified_on": "Europe PMC 2026-12-17",
+  "year": 2022
+ },
  "topcu-2026": {
   "authors": "Topçu H, Arabacı M, Rodoplu C, Fischer J, Button DC, Konrad A",
   "design": "randomised crossover sEMG, 18 resistance-trained men, 6RM leg press vs flywheel squat",
@@ -2084,6 +2625,7 @@
    "barbell-bench-press",
    "incline-dumbbell-press"
   ],
+  "finding": "At 70% 1RM, the clavicular pec was most active at 44 deg of incline, the sternocostal pec on the flat bench, and the front delt at every incline above flat; flat and incline pressing are both needed to cover the chest.",
   "journal": "Journal of strength and conditioning research",
   "method": "sEMG",
   "pmcid": null,
@@ -2091,8 +2633,7 @@
   "source_of_numbers": "abstract",
   "title": "An electromyography analysis of 3 muscles surrounding the shoulder joint during the performance of a chest press exercise at several angles",
   "verified_on": "Europe PMC 2026-12-13",
-  "year": 2010,
-  "finding": "At 70% 1RM, the clavicular pec was most active at 44 deg of incline, the sternocostal pec on the flat bench, and the front delt at every incline above flat; flat and incline pressing are both needed to cover the chest."
+  "year": 2010
  },
  "uysal-2026": {
   "authors": "Uysal A, Karaduman B, Soslu R, Lök S, Govindasamy K, Tejaswi J, Uysal HŞ",
@@ -2129,19 +2670,19 @@
  },
  "van-gelder-2015": {
   "authors": "Van Gelder LH, Hoogenboom BJ, Alonzo B, Briggs D, Hatzel B",
-  "year": 2015,
-  "title": "EMG Analysis and Sagittal Plane Kinematics of the Two-Handed and Single-Handed Kettlebell Swing: A Descriptive Study",
-  "journal": "International journal of sports physical therapy",
-  "doi": null,
-  "pmid": "26618061",
-  "pmcid": "PMC4637916",
   "design": "23 healthy college-age adults, two-handed and single-handed kettlebell swings",
-  "method": "sEMG %MVIC (gluteus maximus, gluteus medius, biceps femoris), timing, sagittal kinematics",
+  "doi": null,
   "exercises_covered": [
    "kettlebell-swing"
   ],
+  "journal": "International journal of sports physical therapy",
+  "method": "sEMG %MVIC (gluteus maximus, gluteus medius, biceps femoris), timing, sagittal kinematics",
+  "pmcid": "PMC4637916",
+  "pmid": "26618061",
+  "source_of_numbers": "abstract",
+  "title": "EMG Analysis and Sagittal Plane Kinematics of the Two-Handed and Single-Handed Kettlebell Swing: A Descriptive Study",
   "verified_on": "Europe PMC 2026-12-13",
-  "source_of_numbers": "abstract"
+  "year": 2015
  },
  "wickham-2010": {
   "authors": "Wickham J, Pizzari T, Stansfeld K, Burnside A, Watson L",

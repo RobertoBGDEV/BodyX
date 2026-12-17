@@ -539,5 +539,77 @@
   "andersen-2019"
  ],
  "confidence": "high",
- "gaps": "No musculoskeletal force-share study for the deadlift was found in open text, so no share percentages are given. Hanen 2025 normalises to task peak, so its values cannot rank muscles against one another; Escamilla 2002 interval values are in closed full text. Lats and grip muscles have no EMG data here."
+ "gaps": "No musculoskeletal force-share study for the deadlift was found in open text, so no share percentages are given. Hanen 2025 normalises to task peak, so its values cannot rank muscles against one another; Escamilla 2002 interval values are in closed full text. Lats and grip muscles have no EMG data here.",
+ "plain": {
+  "summary": "Lifting a loaded bar from the floor until you stand tall. It works your glutes, hamstrings, quads and lower back, and your grip holds the bar.",
+  "phases": {
+   "bottom": "Off the floor",
+   "mid": "Past the knees",
+   "top": "Lockout"
+  },
+  "rom": [
+   {
+    "joint": "Hips",
+    "text": "From folded over the bar to standing tall"
+   },
+   {
+    "joint": "Knees",
+    "text": "From bent to straight"
+   },
+   {
+    "joint": "Ankles",
+    "text": "Shins move from tipped forward to upright"
+   }
+  ],
+  "hardest": {
+   "text": "It usually gets hardest around knee height, where your hips have to finish the lift on their own.",
+   "studies": [
+    "kompf-2017"
+   ]
+  },
+  "findings": [
+   {
+    "text": "Your hips do far more of the work than your knees, about six times as much off the floor.",
+    "studies": [
+     "hanen-2025"
+    ]
+   },
+   {
+    "text": "Quads and glutes work most in the lower part; hamstrings and upper back work more near the top.",
+    "studies": [
+     "escamilla-2002"
+    ]
+   },
+   {
+    "text": "Your lower back and quads usually work harder than your glutes and hamstrings.",
+    "studies": [
+     "martin-fuentes-2020"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Wide sumo stance",
+    "effect": "Quads work more off the floor; hamstrings and hips a little less.",
+    "studies": [
+     "hanen-2025"
+    ]
+   },
+   {
+    "change": "Hex (trap) bar",
+    "effect": "Quads work more, hamstrings and lower back less; you can lift about the same.",
+    "studies": [
+     "camara-2016"
+    ]
+   },
+   {
+    "change": "Lifting belt",
+    "effect": "Changes how your stomach muscles brace; the front abs work more.",
+    "studies": [
+     "escamilla-2002"
+    ]
+   }
+  ],
+  "evidence": "Good evidence on joint loads and which muscles work; few studies track how muscle effort changes through each part of the lift."
+ }
 }

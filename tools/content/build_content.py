@@ -150,9 +150,101 @@ TARGETS = [
       'Spread and close the fingers, bend the knuckles with the fingers straight and cup the palm.'),
 ]
 
+# Everyday names and notes: BodyX is for everyone, not only gym regulars. The name is what the app shows; the
+# gym name above stays as `aka` (search still finds "front delt"), and `anatomical` stays as the subtitle.
+PLAIN_TARGETS = {
+    'pec_upper': ('Upper chest', None),
+    'pec_mid': ('Middle & lower chest', None),
+    'pec_minor': ('Small chest muscles', 'Two small muscles under the main chest muscle. They pull the shoulder blade forward '
+                  'and steady the collarbone.'),
+    'delt_front': ('Front shoulder', None),
+    'delt_side': ('Side shoulder', 'Gives the shoulders their width.'),
+    'delt_rear': ('Rear shoulder', None),
+    'rotator_cuff': ('Rotator cuff', 'Four small muscles that keep the shoulder joint centred and turn the arm.'),
+    'traps_upper': ('Upper traps', None),
+    'traps_mid': ('Middle traps', None),
+    'traps_lower': ('Lower traps', None),
+    'lats': ('Lats', 'The widest muscles of the back: they pull the arms down and back.'),
+    'teres_major': ('Lat helper', 'A small muscle that helps the lats pull the arm down and back.'),
+    'rhomboids': ('Between the shoulder blades', 'Pull the shoulder blades toward the spine.'),
+    'serratus': ('Side of the ribs', 'Wraps around the ribs and swings the shoulder blade so you can reach overhead.'),
+    'biceps': ('Biceps', None),
+    'brachialis': ('Under the biceps', 'Bends the elbow whichever way the palm faces.'),
+    'brachioradialis': ('Top of the forearm', 'Bends the elbow, strongest with the thumb up.'),
+    'forearm_flexors': ('Grip muscles', 'Bend the wrist and the fingers: every grip uses them.'),
+    'forearm_extensors': ('Back of the forearm', 'They hold the wrist up in every hard grip, so gripping trains them too.'),
+    'triceps_long': ('Triceps (long part)', 'It also reaches the shoulder, so exercises with the arms overhead stretch and train it.'),
+    'triceps_short': ('Triceps (outer & deep parts)', None),
+    'rectus_abdominis': ('Abs', None),
+    'obliques': ('Obliques', 'The sides of the waist: they twist and bend the trunk.'),
+    'transversus': ('Deep core', 'Wraps around the belly like a corset and tightens when you brace.'),
+    'quadratus_lumborum': ('Deep lower back', 'Bends the trunk to the side and steadies the lower back.'),
+    'erectors': ('Back muscles along the spine', 'Keep the back straight when you lift and bend. Their neck parts work with '
+                 'the back of the neck.'),
+    'multifidus': ('Deep spine steadiers', 'Hold each bone of the spine steady.'),
+    'glute_max': ('Big glute', None),
+    'glute_med': ('Side glutes', 'They keep your hips level every time you stand on one leg.'),
+    'tfl': ('Front of the hip & IT band', 'Lifts the leg forward and out, and tightens the band down the outside of the thigh.'),
+    'deep_rotators': ('Deep hip muscles', 'Small muscles under the glutes that turn the leg out and steady the hip.'),
+    'hip_flexors': ('Hip flexors', 'Lift the knee toward the chest. The psoas lies deep behind the belly; only a small part '
+                    'reaches the surface, in the groin.'),
+    'rectus_femoris': ('Middle quad', 'The only quad that also crosses the hip.'),
+    'vasti': ('Quads', 'The three big muscles on the front of the thigh that straighten the knee.'),
+    'sartorius': ("Tailor's muscle", 'The longest muscle in the body: it lifts and turns the leg out, and helps bend the knee.'),
+    'hamstrings': ('Hamstrings', None),
+    'adductors': ('Inner thighs', None),
+    'gastrocnemius': ('Upper calf', 'It crosses the knee, so it works best with the knee straight.'),
+    'soleus': ('Lower calf', 'Works hardest when the knee is bent.'),
+    'deep_calf': ('Arch muscles', 'Deep in the calf: they hold up the arch and press the toes into the ground.'),
+    'popliteus': ('Back of the knee', 'Unlocks the straight knee so it can start to bend.'),
+    'tibialis_anterior': ('Shin muscles', 'Lift the front of the foot so your toes clear the ground.'),
+    'fibularis': ('Outer shin', 'Turn the sole outward and stop the ankle rolling.'),
+    'foot_intrinsics': ('Foot muscles', 'Small muscles in the foot that shape the arch and keep the toes long and spread.'),
+    'pelvic_floor': ('Pelvic floor', 'A sling of muscle across the bottom of the pelvis that holds up the organs and controls '
+                     'the bladder and bowel.'),
+    'neck_flexors': ('Front of the neck', None),
+    'neck_extensors': ('Back of the neck', 'Long muscles from the upper back to the skull, and small ones under the skull that '
+                       'fine-tune the head\'s position.'),
+    'deep_neck_flexors': ('Deep front of the neck', 'They hold the neck\'s natural curve from the front. A slow chin nod trains them.'),
+    'hyoid': ('Throat muscles', 'They move the throat for swallowing and speaking; a chin tuck against resistance trains them.'),
+    'deep_spine': ('Deep spine muscles', 'Short muscles between the bones of the spine that steady and sense each one.'),
+    'diaphragm': ('Breathing-in muscles', 'The diaphragm pulls air in. With the belly muscles it also braces the spine when '
+                  'you lift something heavy.'),
+    'breathing_out': ('Breathing-out muscles', 'Breathing out at rest needs no effort. These muscles work when you breathe out hard.'),
+    'forearm_rotators': ('Forearm turners', 'Turn the palm down and up.'),
+    'thumb_extensors': ('Thumb straighteners', 'Open the thumb away from the hand.'),
+    'thenar': ('Thumb pad', 'The ball of the thumb and the thumb web: they move and clamp the thumb in every pinch.'),
+    'hand_intrinsics': ('Hand muscles', 'Spread and close the fingers, and cup the palm.'),
+}
+for _t in TARGETS:
+    _name, _note = PLAIN_TARGETS[_t['id']]
+    _t['aka'] = _t['name'] if _t['name'] != _name else None
+    _t['name'] = _name
+    _t['note'] = _note
+
+# Everyday labels for the movement patterns, shown in lists and on the exercise card
+MOVEMENT = dict(
+    horizontal_push='Push forward', incline_push='Push up and forward', vertical_push='Push overhead',
+    horizontal_pull='Pull toward you', vertical_pull='Pull down', shoulder_extension='Arms down and back',
+    horizontal_adduction='Arms across the body', horizontal_abduction='Arms back', abduction='Arms out to the side',
+    external_rotation='Turn the arm out', elevation='Shrug', scapular_protraction='Shoulder blades forward',
+    scapular_upward_rotation='Reach overhead', elbow_flexion='Bend the elbow', elbow_extension='Straighten the elbow',
+    wrist_flexion='Bend the wrist', wrist_extension='Lift the wrist', forearm_rotation='Turn the forearm', grip='Grip',
+    finger_extension='Open the fingers', finger_abduction='Spread the fingers', carry='Carry',
+    squat='Squat', lunge='Lunge', hip_hinge='Bend at the hips', hip_extension='Hips forward', hip_flexion='Lift the knee',
+    hip_abduction='Leg out to the side', hip_adduction='Legs together', hip_external_rotation='Turn the leg out',
+    knee_flexion='Bend the knee', knee_extension='Straighten the knee', plantar_flexion='Up on the toes',
+    dorsiflexion='Lift the front of the foot', foot_inversion='Turn the sole in', foot_eversion='Turn the sole out',
+    foot_arch='Lift the arch', toe_control='Toe control', toe_flexion='Curl the toes',
+    flexion='Curl the trunk', spinal_flexion='Curl the trunk', anti_extension='Keep the back from arching',
+    anti_rotation='Resist twisting', anti_lateral_flexion='Resist leaning sideways',
+    neck_flexion='Neck forward', neck_extension='Neck back', breathing='Breathing', pelvic_floor='Pelvic floor squeeze',
+)
+
 # ------------------------------------------------------------------ exercises
 def E(id, name, equipment, pattern, mechanic, level, muscles, cues, summary, aliases=(), lab=None, studies=()):
-    return dict(id=id, name=name, aliases=list(aliases), equipment=equipment, pattern=pattern, mechanic=mechanic, level=level,
+    return dict(id=id, name=name, aliases=list(aliases), equipment=equipment, pattern=pattern, movement=MOVEMENT[pattern],
+                mechanic=mechanic, level=level,
                 muscles=[dict(target=t, role=r) for t, r in muscles], cues=cues, summary=summary, lab=lab, studies=list(studies))
 
 EXERCISES = [
@@ -160,11 +252,11 @@ EXERCISES = [
     E('barbell-bench-press', 'Barbell Bench Press', ['barbell', 'bench'], 'horizontal_push', 'compound', 'intermediate',
       [('pec_mid', P), ('pec_upper', S), ('delt_front', S), ('triceps_short', S), ('triceps_long', S), ('serratus', X)],
       ['Shoulder blades pinned back and down', 'Bar touches the lower chest, forearms vertical', 'Drive feet into the floor'],
-      'The heaviest horizontal press: the chest and front delt both work near their maximum, the triceps finish it.', ['bench', 'flat bench'], 'bench-press'),
+      'The classic heavy chest press: your chest and the front of your shoulders work close to their limit, and your triceps finish the push.', ['bench', 'flat bench'], 'bench-press'),
     E('incline-dumbbell-press', 'Incline Dumbbell Press', ['dumbbells', 'bench'], 'incline_push', 'compound', 'beginner',
       [('pec_upper', P), ('pec_mid', S), ('delt_front', S), ('triceps_short', S)],
       ['Bench at 15–30°', 'Elbows about 45° from the torso', 'Lower until a deep chest stretch'],
-      'A low incline shifts work toward the clavicular (upper) chest without handing the lift to the front delts.', ['incline press']),
+      'A slightly raised bench puts more of the work on your upper chest, without handing it all to the shoulders.', ['incline press']),
     E('dumbbell-bench-press', 'Dumbbell Bench Press', ['dumbbells', 'bench'], 'horizontal_push', 'compound', 'beginner',
       [('pec_mid', P), ('pec_upper', S), ('delt_front', S), ('triceps_short', S)],
       ['Let the dumbbells travel slightly wider than a bar', 'Control the stretch at the bottom'],
@@ -177,24 +269,24 @@ EXERCISES = [
       ['Pulleys low, hands finish at chin height'], 'Line of pull matches the upward-running upper chest fibres.'),
     E('push-up', 'Push-Up', ['bodyweight'], 'horizontal_push', 'compound', 'beginner',
       [('pec_mid', P), ('delt_front', S), ('triceps_short', S), ('serratus', S), ('rectus_abdominis', X), ('transversus', X)],
-      ['Body in one straight line', 'Push the floor away at the top to spread the shoulder blades'], 'A press that also trains the serratus and trunk.', ['pushup', 'press-up']),
+      ['Body in one straight line', 'Push the floor away at the top to spread the shoulder blades'], 'A press with your own bodyweight that also trains the muscles around your ribs and your core.', ['pushup', 'press-up']),
     E('chest-dip', 'Chest Dip', ['dip_bars'], 'vertical_push', 'compound', 'intermediate',
       [('pec_mid', P), ('triceps_short', P), ('delt_front', S), ('triceps_long', S)],
       ['Lean the torso forward', 'Descend until the shoulder is just below the elbow'], 'Biases the lower chest; demanding on the front of the shoulder.', ['dips']),
     E('machine-chest-press', 'Machine Chest Press', ['machine'], 'horizontal_push', 'compound', 'beginner',
       [('pec_mid', P), ('delt_front', S), ('triceps_short', S), ('pec_upper', S)],
-      ['Handles at mid-chest', 'Full stretch, controlled lockout'], 'Stable pressing that lets you push close to failure safely.'),
+      ['Handles at mid-chest', 'Full stretch, then press until the arms are straight'], 'A steady chest press: the machine guides the path, so you can push hard safely.'),
     # shoulders
     E('overhead-press', 'Overhead Press', ['barbell'], 'vertical_push', 'compound', 'intermediate',
       [('delt_front', P), ('delt_side', P), ('triceps_short', S), ('triceps_long', S), ('pec_upper', S), ('traps_upper', X), ('serratus', X),
        ('traps_lower', X), ('rectus_abdominis', X), ('glute_max', X)],
-      ['Glutes tight, ribs down', 'Head back, then through once the bar passes', 'Shrug up at lockout'],
-      'The classic standing press: front and side delts drive it together, the triceps finish overhead.', ['ohp', 'military press', 'press militar', 'shoulder press'], 'overhead-press'),
+      ['Glutes tight, ribs down', 'Head back, then through once the bar passes', 'Shrug up at the top'],
+      'The classic standing press: the front and side of your shoulders drive the bar up together, and your triceps finish it overhead.', ['ohp', 'military press', 'press militar', 'shoulder press'], 'overhead-press'),
     E('seated-dumbbell-press', 'Seated Dumbbell Shoulder Press', ['dumbbells', 'bench'], 'vertical_push', 'compound', 'beginner',
       [('delt_front', P), ('delt_side', S), ('triceps_short', S), ('pec_upper', S)],
-      ['Back supported, elbows slightly forward'], 'More stable than standing, so load can go up; dumbbells raise front-delt activity.'),
+      ['Back supported, elbows slightly forward'], 'Sitting with your back supported makes the press steadier, so you can lift more; dumbbells make the front of the shoulders work harder.'),
     E('arnold-press', 'Arnold Press', ['dumbbells'], 'vertical_push', 'compound', 'intermediate',
-      [('delt_front', P), ('delt_side', S), ('triceps_short', S)], ['Rotate palms from facing you to facing forward as you press'], 'A press with a long front-delt range.'),
+      [('delt_front', P), ('delt_side', S), ('triceps_short', S)], ['Turn the palms from facing you to facing forward as you press'], 'A shoulder press that starts with the palms facing you, so the front of the shoulders works through a longer path.'),
     E('cable-lateral-raise', 'Cable Lateral Raise', ['cable'], 'abduction', 'isolation', 'beginner',
       [('delt_side', P), ('traps_upper', S), ('delt_front', S), ('serratus', X), ('rotator_cuff', X)],
       ['Pulley at hand height or lower, cable behind the body', 'Lead with the elbow'],
@@ -203,49 +295,48 @@ EXERCISES = [
       [('delt_side', P), ('traps_upper', S), ('delt_front', S), ('rotator_cuff', X), ('serratus', X)],
       ['Slight forward lean', 'Raise to shoulder height, pinkies not higher than thumbs'], 'The go-to builder for shoulder width.', ['side raise'], 'lateral-raise'),
     E('front-raise', 'Front Raise', ['dumbbells'], 'flexion', 'isolation', 'beginner',
-      [('delt_front', P), ('pec_upper', S), ('serratus', X)], ['Raise to eye level, no swing'], 'Direct front-delt work; most pressers do not need much of it.'),
+      [('delt_front', P), ('pec_upper', S), ('serratus', X)], ['Raise to eye level, no swing'], "Works the front of the shoulders directly; if you already do presses, you don't need much of it."),
     E('upright-row', 'Wide-Grip Upright Row', ['barbell'], 'abduction', 'compound', 'intermediate',
       [('delt_side', P), ('traps_upper', P), ('biceps', S), ('brachioradialis', S)],
-      ['Hands outside shoulder width', 'Stop when elbows reach shoulder height'], 'Side delts and upper traps together.'),
+      ['Hands outside shoulder width', 'Stop when elbows reach shoulder height'], 'Works the side of the shoulders and the upper traps together.'),
     E('reverse-pec-deck', 'Reverse Pec Deck', ['machine'], 'horizontal_abduction', 'isolation', 'beginner',
       [('delt_rear', P), ('traps_mid', S), ('rhomboids', S), ('rotator_cuff', S)],
-      ['Arms about 90° from the torso', 'Sweep wide, do not squeeze the shoulder blades early'], 'The most direct rear-delt exercise.', ['rear delt fly']),
+      ['Arms about 90° from the torso', 'Sweep wide, do not squeeze the shoulder blades early'], 'The most direct exercise for the rear of the shoulders.', ['rear delt fly']),
     E('face-pull', 'Face Pull', ['cable', 'rope'], 'horizontal_pull', 'compound', 'beginner',
       [('delt_rear', P), ('traps_mid', P), ('rotator_cuff', S), ('rhomboids', S), ('traps_lower', S)],
-      ['Pull to the eyebrows, thumbs back', 'Finish in external rotation'], 'Rear delts, mid traps and external rotators in one move.'),
+      ['Pull to the eyebrows, thumbs back', 'Finish with the hands turned back, beside the ears'], 'Works the rear of the shoulders, the middle traps and the small muscles that turn the arm out, all in one move.'),
     E('cable-external-rotation', 'Cable External Rotation', ['cable'], 'external_rotation', 'isolation', 'beginner',
-      [('rotator_cuff', P), ('delt_rear', S)], ['Towel under the elbow, rotate out slowly'], 'Strengthens infraspinatus and teres minor.'),
+      [('rotator_cuff', P), ('delt_rear', S)], ['Towel under the elbow, turn the forearm out slowly'], 'Strengthens the rotator cuff muscles that turn the arm outward and protect the shoulder.'),
     # back
     E('pull-up', 'Pull-Up', ['pull_up_bar'], 'vertical_pull', 'compound', 'intermediate',
       [('lats', P), ('teres_major', S), ('biceps', S), ('brachialis', S), ('brachioradialis', S), ('rhomboids', S), ('traps_lower', S), ('rectus_abdominis', X)],
       ['Start from a dead hang, pull the shoulder blades down first', 'Drive elbows to the ribs'],
-      'Bodyweight vertical pull; the lats lead, arm flexors finish.', ['pullup', 'dominada'], 'pull-up'),
+      'Pulling your own bodyweight up to a bar: the lats lead and the arms finish.', ['pullup', 'dominada'], 'pull-up'),
     E('chin-up', 'Chin-Up', ['pull_up_bar'], 'vertical_pull', 'compound', 'intermediate',
       [('lats', P), ('biceps', P), ('brachialis', S), ('teres_major', S), ('rhomboids', S)],
-      ['Palms facing you, shoulder-width'], 'Supinated grip: similar lat work, more biceps than a pull-up.', ['chinup']),
+      ['Palms facing you, shoulder-width'], 'A pull-up with the palms facing you: similar back work, more biceps.', ['chinup']),
     E('lat-pulldown', 'Lat Pulldown', ['cable', 'machine'], 'vertical_pull', 'compound', 'beginner',
       [('lats', P), ('teres_major', S), ('biceps', S), ('rhomboids', S), ('traps_lower', S)],
       ['Grip a little wider than shoulders', 'Pull to the upper chest, slight lean back'], 'Scalable vertical pull; grip width matters less than full range.'),
     E('straight-arm-pulldown', 'Straight-Arm Pulldown', ['cable'], 'shoulder_extension', 'isolation', 'beginner',
-      [('lats', P), ('teres_major', S), ('triceps_long', S)], ['Arms long, sweep the bar to the thighs'], 'Lats without the biceps.'),
+      [('lats', P), ('teres_major', S), ('triceps_long', S)], ['Arms long, sweep the bar to the thighs'], 'Trains the lats with straight arms, so the biceps stay out of it.'),
     E('barbell-row', 'Barbell Row', ['barbell'], 'horizontal_pull', 'compound', 'intermediate',
       [('lats', P), ('rhomboids', P), ('traps_mid', P), ('delt_rear', S), ('biceps', S), ('brachialis', S), ('erectors', X), ('hamstrings', X), ('glute_max', X)],
-      ['Hinge to about 45°', 'Row to the lower ribs'], 'Heavy horizontal pull that also loads the hinge.', ['bent-over row']),
+      ['Bend forward from the hips to about 45°', 'Row to the lower ribs'], 'A heavy pull toward your body while bent forward, so your lower back and hamstrings also work to hold the position.', ['bent-over row']),
     E('chest-supported-row', 'Chest-Supported Row', ['dumbbells', 'bench'], 'horizontal_pull', 'compound', 'beginner',
       [('traps_mid', P), ('rhomboids', P), ('lats', P), ('delt_rear', S), ('biceps', S)],
       ['Chest on an incline bench', 'Pull the elbows back, pause'], 'Upper-back focus with no lower-back fatigue.'),
     E('seated-cable-row', 'Seated Cable Row', ['cable'], 'horizontal_pull', 'compound', 'beginner',
       [('lats', P), ('rhomboids', P), ('traps_mid', S), ('biceps', S), ('delt_rear', S)], ['Tall chest, elbows close'], 'Smooth, constant-tension row.'),
     E('single-arm-dumbbell-row', 'Single-Arm Dumbbell Row', ['dumbbells', 'bench'], 'horizontal_pull', 'compound', 'beginner',
-      [('lats', P), ('rhomboids', S), ('traps_mid', S), ('biceps', S), ('delt_rear', S)], ['Pull the elbow toward the hip'], 'Long range of motion for each lat.'),
+      [('lats', P), ('rhomboids', S), ('traps_mid', S), ('biceps', S), ('delt_rear', S)], ['Pull the elbow toward the hip'], 'One arm at a time lets each side of your back move through a long, full path.'),
     E('barbell-shrug', 'Barbell Shrug', ['barbell'], 'elevation', 'isolation', 'beginner',
       [('traps_upper', P), ('forearm_flexors', X)], ['Straight up, no rolling', 'Pause at the top'], 'Direct upper-trap work.', ['shrug']),
     E('prone-y-raise', 'Prone Y-Raise', ['dumbbells', 'bench'], 'scapular_upward_rotation', 'isolation', 'beginner',
       [('traps_lower', P), ('traps_mid', S), ('delt_side', S), ('serratus', S)], ['Thumbs up, arms in a Y'], 'Targets the often-weak lower traps.'),
     E('back-extension', 'Back Extension', ['hyperextension_bench'], 'hip_extension', 'compound', 'beginner',
-      [('erectors', P), ('glute_max', P), ('hamstrings', S), ('multifidus', S), ('deep_spine', S)], ['Hinge at the hips, spine neutral'],
-      'Trains the posterior chain through a full hip range; on a 45° bench it favours the long hamstrings. Extending the '
-      'spine against resistance drives the multifidus and longissimus close to their maximum.',
+      [('erectors', P), ('glute_max', P), ('hamstrings', S), ('multifidus', S), ('deep_spine', S)], ['Bend at the hips and keep your back straight'],
+      'Raising your upper body from a bent-forward position works your lower back, glutes and hamstrings; on a 45° bench the hamstrings do more. The deep back muscles work close to their maximum.',
       studies=['bourne-2017', 'ekstrom-2008']),
     # arms
     E('barbell-curl', 'Barbell Curl', ['barbell'], 'elbow_flexion', 'isolation', 'beginner',
@@ -256,20 +347,20 @@ EXERCISES = [
     E('preacher-curl', 'Preacher Curl', ['ez_bar', 'bench'], 'elbow_flexion', 'isolation', 'beginner',
       [('biceps', P), ('brachialis', P), ('brachioradialis', S)], ['Full stretch at the bottom, no bounce'], 'Hardest at the bottom, where the biceps is long.'),
     E('hammer-curl', 'Hammer Curl', ['dumbbells'], 'elbow_flexion', 'isolation', 'beginner',
-      [('brachioradialis', P), ('brachialis', P), ('biceps', S)], ['Neutral grip, thumbs up'], 'Neutral grip shifts work to brachialis and brachioradialis.'),
+      [('brachioradialis', P), ('brachialis', P), ('biceps', S)], ['Neutral grip, thumbs up'], 'Curling with the thumbs up shifts work to the muscles under the biceps and on top of the forearm.'),
     E('rope-pushdown', 'Rope Pushdown', ['cable', 'rope'], 'elbow_extension', 'isolation', 'beginner',
-      [('triceps_short', P), ('triceps_long', S)], ['Elbows at your sides', 'Spread the rope at the bottom'], 'Lateral and medial heads do most of the work.', ['triceps pushdown']),
+      [('triceps_short', P), ('triceps_long', S)], ['Elbows at your sides', 'Spread the rope at the bottom'], 'The outer and deep parts of the triceps do most of the work.', ['triceps pushdown']),
     E('overhead-cable-extension', 'Overhead Cable Extension', ['cable', 'rope'], 'elbow_extension', 'isolation', 'beginner',
       [('triceps_long', P), ('triceps_short', S)], ['Elbows by the ears', 'Let the hands travel deep behind the head'],
-      'Trains the long head at a long length; grew the triceps more than pushdowns in a 2023 trial.'),
+      'With the arms overhead, the long part of the triceps works on a stretch; in a 2023 study it built more triceps than pushdowns.'),
     E('close-grip-bench-press', 'Close-Grip Bench Press', ['barbell', 'bench'], 'horizontal_push', 'compound', 'intermediate',
       [('triceps_short', P), ('pec_mid', P), ('triceps_long', S), ('delt_front', S)], ['Hands shoulder-width', 'Elbows tucked'], 'Heavy triceps loading.'),
     E('skull-crusher', 'EZ-Bar Skull Crusher', ['ez_bar', 'bench'], 'elbow_extension', 'isolation', 'intermediate',
       [('triceps_long', P), ('triceps_short', P)], ['Lower the bar behind the head, not to the forehead'], 'Long-head friendly when the bar goes behind the head.'),
     E('wrist-curl', 'Wrist Curl', ['dumbbells'], 'wrist_flexion', 'isolation', 'beginner',
-      [('forearm_flexors', P)], ['Forearms on a bench, full range'], 'Direct flexor work for grip and forearm size.'),
+      [('forearm_flexors', P)], ['Forearms on a bench, full range'], 'Works the muscles on the palm side of the forearm, for a stronger grip and bigger forearms.'),
     E('reverse-wrist-curl', 'Reverse Wrist Curl', ['dumbbells'], 'wrist_extension', 'isolation', 'beginner',
-      [('forearm_extensors', P), ('brachioradialis', S)], ['Palms down, slow lowering'], 'Balances the extensors.'),
+      [('forearm_extensors', P), ('brachioradialis', S)], ['Palms down, slow lowering'], 'Works the muscles on the back of the forearm, to balance wrist curls.'),
     E('farmers-carry', "Farmer's Carry", ['dumbbells'], 'carry', 'compound', 'beginner',
       [('forearm_flexors', P), ('traps_upper', P), ('obliques', S), ('quadratus_lumborum', S), ('glute_med', X), ('transversus', X)],
       ['Tall posture, short quick steps'], 'Grip, traps and trunk stability in one.', ['farmer walk']),
@@ -277,51 +368,51 @@ EXERCISES = [
       [('forearm_rotators', P), ('biceps', S), ('brachioradialis', S), ('forearm_flexors', X), ('forearm_extensors', X)],
       ['Forearm on the bench, wrist past the edge', 'Hold one end of the dumbbell (or a hammer)',
        'Turn the palm down, then up, slowly; the further the grip from the weight, the harder'],
-      'Loads the pronators one way and the supinator and biceps the other, the forearm muscles curls and presses leave out.',
+      'Turning the palm down and up against a weight trains the forearm muscles that curls and presses miss.',
       ['pronation', 'supination', 'forearm rotation', 'hammer rotation', 'lever rotation'],
       studies=['gordon-2004', 'basmajian-travill-1961', 'travill-basmajian-1961']),
     E('plate-pinch', 'Plate Pinch Hold', ['plates'], 'grip', 'isolation', 'beginner',
       [('thenar', P), ('forearm_flexors', P), ('hand_intrinsics', S), ('forearm_extensors', X)],
       ['Two smooth plates together, smooth sides out', 'Fingers flat on one side, thumb on the other',
        'Hold for time with the arm straight at your side'],
-      'Pinch grip: the thumb\'s adductor and long flexor share the clamp, the first dorsal interosseous holds the index finger.',
+      "Pinching plates together trains the thumb's clamp and the small muscles that hold the fingers steady.",
       ['pinch grip', 'pinch', 'thumb', 'plate hold'], studies=['cooney-1985', 'date-2024']),
     E('band-finger-extension', 'Band Finger Extension', ['band'], 'finger_extension', 'isolation', 'beginner',
       [('forearm_extensors', P), ('thumb_extensors', P), ('hand_intrinsics', S)],
       ['Rubber band round the fingertips and thumb', 'Open the hand wide, hold a second, close slowly'],
-      'Trains the finger and thumb extensors that every hard grip leans on, against the flexors\' pull.',
+      'Opening the hand against a band trains the muscles that straighten your fingers and thumb, balancing all your gripping.',
       ['finger extension', 'rubber band', 'hand opening'], studies=['cooney-1985', 'hagg-1997', 'van-elk-2004']),
     E('band-finger-spread', 'Finger Spread & Squeeze', ['band'], 'finger_abduction', 'isolation', 'beginner',
       [('hand_intrinsics', P), ('thenar', S)],
       ['Band round the straight fingers: spread them apart and hold', 'Then squeeze a folded towel between straight fingers'],
-      'Spreading works the dorsal interossei and the little-finger abductor; squeezing works the palmar interossei.',
+      'Spreading the fingers against a band works the small muscles between them; squeezing a towel works the ones that close them.',
       ['finger abduction', 'finger adduction', 'interossei', 'hand intrinsics']),
     E('hand-gripper', 'Hand Gripper Squeeze', ['gripper'], 'grip', 'isolation', 'beginner',
       [('forearm_flexors', P), ('hand_intrinsics', S), ('thenar', S), ('forearm_extensors', X)],
       ['Gripper deep in the palm', 'Close fully and pause; open slowly'],
-      'Crushing grip: the deep and superficial finger flexors close the hand while the wrist extensors hold it steady.',
+      'Squeezing a gripper trains the finger muscles that close the hand, while the back of the forearm holds the wrist steady.',
       ['gripper', 'grip trainer', 'crush grip', 'grip'], studies=['hagg-1997']),
     # core
     E('cable-crunch', 'Cable Crunch', ['cable', 'rope'], 'spinal_flexion', 'isolation', 'beginner',
-      [('rectus_abdominis', P), ('obliques', S)], ['Curl the ribs to the pelvis; hips stay still'], 'Loadable ab flexion.'),
+      [('rectus_abdominis', P), ('obliques', S)], ['Curl the ribs toward the hips; keep the hips still'], 'An ab curl you can add weight to.'),
     E('hanging-leg-raise', 'Hanging Leg Raise', ['pull_up_bar'], 'hip_flexion', 'compound', 'intermediate',
       [('rectus_abdominis', P), ('hip_flexors', P), ('obliques', S), ('sartorius', S), ('rectus_femoris', S), ('forearm_flexors', X), ('lats', X)],
-      ['Tilt the pelvis up at the top'], 'Abs and hip flexors together.', studies=['andersson-1997']),
+      ['Curl the hips up at the top'], 'Works the abs and the hip flexors together.', studies=['andersson-1997']),
     E('plank', 'Plank', ['bodyweight'], 'anti_extension', 'isometric', 'beginner',
-      [('rectus_abdominis', P), ('transversus', P), ('obliques', S), ('glute_max', X), ('serratus', X), ('delt_front', X)], ['Squeeze glutes, ribs down'], 'Anti-extension bracing.'),
+      [('rectus_abdominis', P), ('transversus', P), ('obliques', S), ('glute_max', X), ('serratus', X), ('delt_front', X)], ['Squeeze glutes, ribs down'], 'Holding a straight line trains your core to stop your lower back from sagging.'),
     E('side-plank', 'Side Plank', ['bodyweight'], 'anti_lateral_flexion', 'isometric', 'beginner',
-      [('obliques', P), ('quadratus_lumborum', P), ('glute_med', S), ('transversus', S)], ['Hips high, body straight'], 'Lateral trunk stability.'),
+      [('obliques', P), ('quadratus_lumborum', P), ('glute_med', S), ('transversus', S)], ['Hips high, body straight'], 'Holding a sideways line trains the sides of your waist.'),
     E('pallof-press', 'Pallof Press', ['cable'], 'anti_rotation', 'isometric', 'beginner',
-      [('obliques', P), ('transversus', P), ('rectus_abdominis', S), ('quadratus_lumborum', S)], ['Press out and resist the twist'], 'Anti-rotation core work.'),
+      [('obliques', P), ('transversus', P), ('rectus_abdominis', S), ('quadratus_lumborum', S)], ['Press out and resist the twist'], 'Core work where you stop a band from twisting you.'),
     E('ab-wheel-rollout', 'Ab Wheel Rollout', ['ab_wheel'], 'anti_extension', 'compound', 'intermediate',
-      [('rectus_abdominis', P), ('obliques', S), ('lats', S), ('transversus', S)], ['Keep the lower back from sagging'], 'Hard eccentric loading for the abs.'),
+      [('rectus_abdominis', P), ('obliques', S), ('lats', S), ('transversus', S)], ['Keep the lower back from sagging'], 'Very hard work for the abs, mostly as they stop you sagging while you roll out.'),
     E('dead-bug', 'Dead Bug', ['bodyweight'], 'anti_extension', 'isolation', 'beginner',
       [('transversus', P), ('rectus_abdominis', S), ('hip_flexors', S)], ['Lower back stays on the floor'], 'Motor-control drill for the deep core.'),
     # legs
     E('back-squat', 'Back Squat', ['barbell', 'rack'], 'squat', 'compound', 'intermediate',
       [('vasti', P), ('glute_max', P), ('adductors', P), ('rectus_femoris', S), ('erectors', X), ('hamstrings', X), ('soleus', X), ('rectus_abdominis', X)],
       ['Brace, then sit between the hips', 'Knees track over the toes', 'Drive up through the mid-foot'],
-      'Quads, glutes and adductor magnus drive the lift; depth increases glute involvement.', ['squat', 'sentadilla'], 'back-squat'),
+      'Your quads, glutes and inner thighs drive the lift; squatting deeper brings in more glutes.', ['squat', 'sentadilla'], 'back-squat'),
     E('front-squat', 'Front Squat', ['barbell', 'rack'], 'squat', 'compound', 'advanced',
       [('vasti', P), ('glute_max', S), ('adductors', S), ('rectus_femoris', S), ('erectors', S), ('rectus_abdominis', X)], ['Elbows high, torso upright'], 'More upright torso, more quad bias.'),
     E('leg-press', 'Leg Press', ['machine'], 'squat', 'compound', 'beginner',
@@ -341,68 +432,68 @@ EXERCISES = [
     E('deadlift', 'Conventional Deadlift', ['barbell'], 'hip_hinge', 'compound', 'advanced',
       [('glute_max', P), ('hamstrings', P), ('erectors', P), ('vasti', S), ('adductors', S), ('traps_upper', S), ('lats', S), ('forearm_flexors', S),
        ('rectus_abdominis', X), ('quadratus_lumborum', X)],
-      ['Bar over mid-foot', 'Push the floor away, then drive the hips through'], 'Whole posterior chain under heavy load.', ['deadlift', 'peso muerto']),
+      ['Bar over mid-foot', 'Push the floor away, then drive the hips through'], 'Lifting a heavy bar from the floor works the whole back of the body: back, glutes and hamstrings.', ['deadlift', 'peso muerto']),
     E('good-morning', 'Good Morning', ['barbell'], 'hip_hinge', 'compound', 'advanced',
-      [('hamstrings', P), ('erectors', P), ('glute_max', P)], ['Bar on the upper back, hinge with soft knees'], 'Hinge with the load far from the hips.'),
+      [('hamstrings', P), ('erectors', P), ('glute_max', P)], ['Bar on the upper back, bend at the hips with soft knees'], 'Bending forward at the hips with a bar on your back, which loads the hamstrings and lower back.'),
     E('hip-thrust', 'Barbell Hip Thrust', ['barbell', 'bench'], 'hip_extension', 'compound', 'beginner',
       [('glute_max', P), ('hamstrings', S), ('vasti', S), ('glute_med', S), ('adductors', S), ('erectors', X)],
-      ['Shoulders on the bench, chin tucked', 'Lock out with a posterior pelvic tilt'],
-      'Glute max peaks at full hip extension.', ['hip thrust'], 'hip-thrust'),
+      ['Shoulders on the bench, chin tucked', 'At the top, tuck your hips under'],
+      'The most direct glute exercise: your glutes work about twice as hard as in a squat, most of all near the top.', ['hip thrust'], 'hip-thrust'),
     E('kettlebell-swing', 'Kettlebell Swing', ['kettlebell'], 'hip_hinge', 'compound', 'intermediate',
       [('glute_max', P), ('hamstrings', P), ('erectors', S), ('rectus_abdominis', X), ('forearm_flexors', X), ('delt_front', X)],
-      ['Hike the bell back, snap the hips'], 'Explosive hip extension.'),
+      ['Swing the bell back between your legs, then snap the hips forward'], 'A fast, powerful hip snap that swings the bell up.'),
     E('seated-leg-curl', 'Seated Leg Curl', ['machine'], 'knee_flexion', 'isolation', 'beginner',
       [('hamstrings', P), ('gastrocnemius', S), ('popliteus', S), ('sartorius', X)], ['Lean forward to stretch the hamstrings more'],
       'Trains the hamstrings at long lengths; grew them more than lying curls in a 2021 trial.', studies=['maeo-2021']),
     E('lying-leg-curl', 'Lying Leg Curl', ['machine'], 'knee_flexion', 'isolation', 'beginner',
-      [('hamstrings', P), ('gastrocnemius', S), ('popliteus', S)], ['Hips pinned down'], 'Knee-flexion work with the hip extended.'),
+      [('hamstrings', P), ('gastrocnemius', S), ('popliteus', S)], ['Hips pinned down'], 'Bending the knee against a pad while lying face down, to work the hamstrings.'),
     E('nordic-curl', 'Nordic Curl', ['bodyweight'], 'knee_flexion', 'isolation', 'advanced',
       [('hamstrings', P), ('gastrocnemius', S), ('popliteus', S), ('glute_max', X)], ['Lower as slowly as you can'],
-      'Very hard eccentric hamstring work; it leans on the semitendinosus most.', studies=['bourne-2017']),
+      'Very hard hamstring work as you lower yourself slowly; the inner hamstring does the most.', studies=['bourne-2017']),
     E('cable-hip-abduction', 'Cable Hip Abduction', ['cable'], 'hip_abduction', 'isolation', 'beginner',
       [('glute_med', P), ('tfl', S), ('glute_max', S)], ['Slight forward lean, lead with the heel'],
       'Direct glute medius and minimus work.', studies=['moore-2020']),
     E('hip-adduction-machine', 'Hip Adduction Machine', ['machine'], 'hip_adduction', 'isolation', 'beginner',
-      [('adductors', P)], ['Open wide, squeeze in'], 'Direct adductor work.'),
+      [('adductors', P)], ['Open wide, squeeze in'], 'Works the inner thighs directly.'),
     E('standing-calf-raise', 'Standing Calf Raise', ['machine'], 'plantar_flexion', 'isolation', 'beginner',
       [('gastrocnemius', P), ('soleus', P), ('deep_calf', S), ('fibularis', S), ('foot_intrinsics', X)], ['Full stretch at the bottom, pause'],
-      'Straight knee: gastrocnemius plus soleus.', ['calf raise'], studies=['kulig-2004']),
+      'With straight knees, both the upper and the lower calf work.', ['calf raise'], studies=['kulig-2004']),
     E('seated-calf-raise', 'Seated Calf Raise', ['machine'], 'plantar_flexion', 'isolation', 'beginner',
-      [('soleus', P), ('gastrocnemius', S), ('deep_calf', S)], ['Knees bent 90°'], 'Bent knee shifts work to the soleus.'),
+      [('soleus', P), ('gastrocnemius', S), ('deep_calf', S)], ['Knees bent 90°'], 'Bent knees shift the work to the lower calf.'),
     E('tibialis-raise', 'Tibialis Raise', ['bodyweight'], 'dorsiflexion', 'isolation', 'beginner',
       [('tibialis_anterior', P)], ['Back against a wall, lift the toes'], 'Shin strength for the ankles and knees.'),
     E('neck-curl', 'Plate Neck Curl', ['plate', 'bench'], 'neck_flexion', 'isolation', 'beginner',
-      [('neck_flexors', P)], ['Light load, slow range'], 'Direct neck-flexor training.'),
+      [('neck_flexors', P)], ['Light load, slow range'], 'Directly trains the muscles at the front of the neck.'),
     E('neck-extension', 'Prone Neck Extension', ['plate', 'bench'], 'neck_extension', 'isolation', 'beginner',
-      [('neck_extensors', P), ('traps_upper', S)], ['Light load, chin tucked'], 'Direct neck-extensor training.'),
+      [('neck_extensors', P), ('traps_upper', S)], ['Light load, chin tucked'], 'Directly trains the muscles at the back of the neck.'),
     E('hanging-knee-raise', 'Hanging Knee Raise', ['pull_up_bar'], 'hip_flexion', 'compound', 'beginner',
       [('hip_flexors', P), ('rectus_abdominis', S), ('sartorius', S), ('forearm_flexors', X)], ['Knees to chest, no swing'],
       'Easier version of the leg raise.', studies=['andersson-1997']),
     # hips, deep hip and groin
     E('side-lying-hip-abduction', 'Side-Lying Hip Abduction', ['bodyweight'], 'hip_abduction', 'isolation', 'beginner',
       [('glute_med', P), ('tfl', S), ('deep_rotators', S)],
-      ['Bottom knee bent, top leg straight and in line with the body', 'Lead with the heel; turn the toes slightly up to bring in the deep rotators'],
-      'The highest glute medius activity of the common floor exercises.', ['side leg raise'], studies=['distefano-2009', 'kim-2026', 'moore-2020']),
+      ['Bottom knee bent, top leg straight and in line with the body', 'Lead with the heel; turn the toes slightly up to bring in the deep hip muscles'],
+      'Lifting the top leg while lying on your side works the side glutes more than other common floor exercises.', ['side leg raise'], studies=['distefano-2009', 'kim-2026', 'moore-2020']),
     E('clamshell', 'Clamshell', ['band'], 'hip_external_rotation', 'isolation', 'beginner',
       [('glute_med', P), ('deep_rotators', P), ('glute_max', S)],
-      ['Hips stacked, heels together', 'Open the knee without rolling the pelvis back'],
-      'Glutes and deep rotators with very little TFL.', ['clam', 'hip clam'], studies=['selkowitz-2013', 'kim-2026', 'distefano-2009']),
+      ['Hips stacked, heels together', 'Open the knee without rolling the hips back'],
+      'Works the glutes and the deep hip muscles, with little help from the front of the hip.', ['clam', 'hip clam'], studies=['selkowitz-2013', 'kim-2026', 'distefano-2009']),
     E('lateral-band-walk', 'Lateral Band Walk', ['band'], 'hip_abduction', 'compound', 'beginner',
       [('glute_med', P), ('glute_max', S), ('tfl', X)],
       ['Band above the knees or at the feet', 'Half squat, step sideways without letting the knees cave'],
-      'Side-stepping keeps the work on the glutes rather than the TFL.', ['monster walk', 'band side step'], studies=['selkowitz-2013']),
+      'Stepping sideways against a band keeps the work on the glutes rather than the front of the hip.', ['monster walk', 'band side step'], studies=['selkowitz-2013']),
     E('side-plank-hip-abduction', 'Side Plank Hip Abduction', ['bodyweight'], 'hip_abduction', 'compound', 'intermediate',
       [('glute_med', P), ('glute_max', S), ('obliques', S), ('quadratus_lumborum', S), ('tfl', S)],
       ['Side plank on the forearm, hips high', 'Lift the top leg without letting the hips drop'],
-      'The top glute medius exercise in a large EMG comparison; both legs work.', studies=['boren-2011']),
+      'In a large study this was the top exercise for the side glutes; both legs work.', studies=['boren-2011']),
     E('hip-hitch', 'Hip Hitch', ['box'], 'hip_abduction', 'isolation', 'beginner',
       [('glute_med', P), ('quadratus_lumborum', S)],
       ['Stand on one leg on a step, knee straight', 'Let the free hip drop, then lift it above level with the standing hip'],
       'Reaches high activity in every part of the glute medius and minimus.', ['pelvic drop'], studies=['moore-2020']),
     E('single-leg-rdl', 'Single-Leg Romanian Deadlift', ['dumbbells'], 'hip_hinge', 'compound', 'intermediate',
       [('glute_max', P), ('hamstrings', P), ('glute_med', S), ('adductors', S), ('erectors', S), ('foot_intrinsics', X)],
-      ['Hinge on one leg, the free leg reaching back', 'Hips square to the floor'],
-      'Glute max and medius share the work while the stance hip stays level.', ['single-leg deadlift'], studies=['distefano-2009']),
+      ['Bend forward on one leg, the free leg reaching back', 'Hips square to the floor'],
+      'Bending forward on one leg works the big and side glutes, which also keep your hips level.', ['single-leg deadlift'], studies=['distefano-2009']),
     E('single-leg-box-squat', 'Single-Leg Box Squat', ['box'], 'squat', 'compound', 'intermediate',
       [('vasti', P), ('glute_max', P), ('glute_med', P), ('adductors', S), ('rectus_femoris', S), ('foot_intrinsics', X)],
       ['Sit back to a box on one leg', 'Knee tracks over the middle toes'],
@@ -410,7 +501,7 @@ EXERCISES = [
     E('seated-hip-external-rotation', 'Seated Hip External Rotation', ['band'], 'hip_external_rotation', 'isolation', 'beginner',
       [('deep_rotators', P), ('glute_max', S), ('sartorius', X)],
       ['Sit tall, knees bent 90°, band around the ankle', 'Swing the foot inward against the band: the thigh turns out'],
-      'Direct work for the small rotators under the glutes.', ['hip external rotation'], studies=['hodges-2014']),
+      'Direct work for the small muscles under the glutes that turn the leg out.', ['hip external rotation'], studies=['hodges-2014']),
     E('lying-leg-raise', 'Lying Leg Raise', ['bodyweight'], 'hip_flexion', 'compound', 'beginner',
       [('hip_flexors', P), ('rectus_abdominis', S), ('rectus_femoris', S), ('sartorius', S)],
       ['Lower back pressed down', 'Lower both legs slowly, stop before the back arches'],
@@ -422,27 +513,27 @@ EXERCISES = [
     E('copenhagen-adduction', 'Copenhagen Adduction', ['bench'], 'hip_adduction', 'compound', 'intermediate',
       [('adductors', P), ('obliques', X), ('glute_med', X)],
       ['Side plank with the top leg on a bench', 'Lift the hips with the top leg, lower the bottom leg slowly'],
-      'One of the most intense adductor exercises; a programme built on it cut groin problems by 41%.', ['copenhagen plank'],
+      'One of the hardest inner-thigh exercises; a training plan built on it cut groin problems by 41%.', ['copenhagen plank'],
       studies=['serner-2014', 'haroy-2019']),
     E('band-hip-adduction', 'Band Hip Adduction', ['band'], 'hip_adduction', 'isolation', 'beginner',
       [('adductors', P)], ['Band anchored to the side', 'Sweep the leg across the body, control the return'],
-      'High adductor activity with nothing more than a band.', studies=['serner-2014']),
+      'Works the inner thighs hard with nothing more than a band.', studies=['serner-2014']),
     # lower leg and foot
     E('resisted-foot-adduction', 'Resisted Foot Adduction', ['band'], 'foot_inversion', 'isolation', 'beginner',
       [('deep_calf', P)], ['Seated, heel on the floor', 'Sweep the forefoot inward against the band; the knee stays still'],
-      'The most selective exercise for tibialis posterior, the arch support.', ['foot inversion'], studies=['kulig-2004']),
+      'The most targeted exercise for the deep muscle that holds up the arch of your foot.', ['foot inversion'], studies=['kulig-2004']),
     E('band-foot-eversion', 'Band Foot Eversion', ['band'], 'foot_eversion', 'isolation', 'beginner',
       [('fibularis', P)], ['Band around the forefoot', 'Turn the sole outward; the knee stays still'],
-      'Direct fibularis work for ankle stability.', ['ankle eversion'], studies=['mendez-rebolledo-2026']),
+      'Works the outer shin muscles that stop the ankle from rolling.', ['ankle eversion'], studies=['mendez-rebolledo-2026']),
     E('short-foot', 'Short Foot', ['bodyweight'], 'foot_arch', 'isometric', 'beginner',
       [('foot_intrinsics', P)], ['Draw the ball of the foot toward the heel', 'The arch rises; toes stay long, do not curl them'],
       'Raises the arch with the small muscles of the sole.', ['short foot exercise'], studies=['gooding-2016', 'mulligan-2013']),
     E('toe-spread', 'Toe Spread-Out', ['bodyweight'], 'toe_control', 'isolation', 'beginner',
       [('foot_intrinsics', P)], ['Lift all the toes and spread them', 'Set the little toe down, then the big toe out and down'],
-      'Works every plantar intrinsic muscle about as hard as the short foot.', ['toe spread'], studies=['gooding-2016']),
+      'Works the small muscles in the sole of your foot about as hard as the short-foot exercise.', ['toe spread'], studies=['gooding-2016']),
     E('towel-toe-curl', 'Towel Toe Curl', ['towel'], 'toe_flexion', 'isolation', 'beginner',
       [('foot_intrinsics', P), ('deep_calf', S)], ['Heel down, scrunch a towel toward you with the toes'],
-      'Toe flexor strength for push-off.', ['towel scrunch']),
+      'Strengthens the toe muscles you push off with.', ['towel scrunch']),
     # pelvic floor
     E('pelvic-floor-contraction', 'Pelvic Floor Contraction', ['bodyweight'], 'pelvic_floor', 'isometric', 'beginner',
       [('pelvic_floor', P), ('transversus', X)],
@@ -453,33 +544,30 @@ EXERCISES = [
       [('serratus', P), ('pec_minor', S), ('pec_mid', X), ('triceps_short', X)],
       ['Knees down, hands under the shoulders, elbows straight', 'Let the chest sink between the shoulder blades',
        'Push the floor away until the upper back rounds slightly'],
-      'The "plus" is the last push that wraps the shoulder blades around the ribs. Fine-wire EMG found the pec minor '
-      'working about as hard as the serratus anterior here.', aliases=['push-up plus', 'scapular push-up'],
+      'The "plus" is the extra push at the top that wraps the shoulder blades around the ribs; it works the side-of-the-ribs muscle and the small chest muscle about equally.', aliases=['push-up plus', 'scapular push-up'],
       studies=['castelein-2016']),
     E('serratus-punch', 'Serratus Punch', ['dumbbell', 'bench'], 'scapular_protraction', 'isolation', 'beginner',
       [('serratus', P), ('pec_minor', S)],
       ['Lie on your back, arm straight up holding a light dumbbell', 'Punch toward the ceiling by lifting the shoulder blade',
        'Lower slowly without bending the elbow'],
-      'Reaching up off the bench isolates the serratus anterior: it worked harder than in push-up plus variations, with '
-      'less help from the pec minor.', aliases=['supine serratus punch', 'scapular punch'], studies=['castelein-2016']),
+      'Punching up while lying on your back works the side-of-the-ribs muscle harder than a push-up plus, with less help from the chest.', aliases=['supine serratus punch', 'scapular punch'], studies=['castelein-2016']),
     E('bird-dog', 'Bird Dog', ['bodyweight'], 'anti_rotation', 'isometric', 'beginner',
       [('multifidus', P), ('erectors', S), ('deep_spine', S), ('glute_max', S), ('obliques', X)],
       ['Hands under the shoulders, knees under the hips', 'Reach one arm and the opposite leg out, level with the trunk',
        'Keep the hips square; hold, then switch'],
-      'A low-load hold for the back extensors: in a surface EMG study arm and leg raises on all fours kept the multifidus '
-      'and longissimus under half of their maximum, far below loaded back extensions.',
+      'A gentle hold for the back: reaching out an arm and the opposite leg works the deep back muscles at under half their maximum, far less than loaded back extensions.',
       aliases=['quadruped arm and leg raise'], studies=['ekstrom-2008']),
     E('chin-tuck', 'Chin Tuck', ['bodyweight'], 'neck_flexion', 'isolation', 'beginner',
       [('deep_neck_flexors', P), ('hyoid', S)],
       ['Lie on your back with the head level', 'Nod the chin in as if saying yes, without lifting the head',
        'Hold for 10 seconds; the front of the neck stays soft'],
-      'The craniocervical flexion test used as an exercise: deep neck flexor activity rises step by step as the nod deepens.',
+      'A gentle nod that trains the deep muscles at the front of the neck; they work harder as the nod deepens.',
       aliases=['craniocervical flexion', 'deep neck flexor training'], studies=['falla-2003']),
     E('chin-tuck-against-resistance', 'Chin Tuck Against Resistance', ['ball'], 'neck_flexion', 'isolation', 'beginner',
       [('hyoid', P), ('deep_neck_flexors', S)],
-      ['Sit tall with a small ball between the chin and the top of the sternum', 'Tuck the chin down to squeeze the ball',
+      ['Sit tall with a small ball between the chin and the top of the breastbone', 'Tuck the chin down to squeeze the ball',
        'Hold, or do slow squeezes'],
-      'Squeezing a ball under the chin works the muscles above the hyoid harder than the lying head lift, and feels easier.',
+      'Squeezing a ball under the chin works the muscles under the jaw harder than lifting your head while lying down, and feels easier.',
       aliases=['CTAR'], studies=['yoon-2014']),
     E('inspiratory-muscle-training', 'Inspiratory Muscle Training', ['breathing_trainer'], 'breathing', 'isolation', 'beginner',
       [('diaphragm', P), ('neck_flexors', S)],
@@ -821,6 +909,54 @@ def level(v):
                 studies=ids(v.get('source')), note=v.get('note'))
 
 
+NAMES = json.load(open(os.path.join(ROOT, 'tools', 'content', 'muscle_names.json')))
+PHASE_PLAIN = {'Lockout': 'Top', 'Lockout (top)': 'Top', 'Near lockout': 'Near the top'}
+PLAIN_MISSING = []                        # research files without a "plain" block: left out of the app until they have one
+
+
+def plain_level(v):
+    """A level as the app shows it: no study notes, the unit in plain words."""
+    if not v:
+        return None
+    return dict({k: v[k] for k in ('level', 'value', 'evidence', 'studies')}, phase=v.get('phase'),
+                unit=NAMES['units'].get(v['unit'], v['unit']) if v.get('unit') else None)
+
+
+def plain_research(d, muscles, sp, takeaways):
+    """The app's view of one research file: everyday names and text from its "plain" block (tools/content/research
+    README: written for someone who has never been in a gym), the measured levels and the study ids."""
+    pl = d.get('plain')
+    if not pl:
+        PLAIN_MISSING.append(d['exercise_id'])
+        return None
+    tname = {t['id']: t['name'] for t in TARGETS}
+    rom = []
+    for i, r in enumerate(d.get('rom') or []):
+        q = (pl.get('rom') or [])[i] if i < len(pl.get('rom') or []) else None
+        deg = ' (%d° to %d°)' % (r['from_deg'], r['to_deg']) if r.get('from_deg') is not None and r.get('to_deg') is not None else ''
+        rom.append(dict(joint=(q or {}).get('joint') or r['joint'][:1].upper() + r['joint'][1:],
+                        text=(q or {}).get('text') or r['motion'] + deg, studies=ids(r.get('source'))))
+    hardest = None
+    if pl.get('hardest'):
+        hardest = dict(text=pl['hardest']['text'], studies=pl['hardest'].get('studies') or (sp or {}).get('studies') or [])
+    elif sp:
+        hardest = dict(text='%s. %s' % (sp['where'].rstrip('.'), sp['why']), studies=sp['studies'])
+    findings = [dict(text=f['text'], studies=f.get('studies') or []) for f in pl.get('findings') or []] or takeaways
+    tips = [dict(change=t['change'], effect=t['effect'], studies=t.get('studies') or []) for t in pl.get('tips') or []]
+    if not pl.get('tips'):
+        tips = [dict(change=v['change'][:1].upper() + v['change'][1:], effect=v['effect'], studies=ids(v.get('source')))
+                for v in d.get('variations') or []]
+    return app_text(dict(
+        confidence=d.get('confidence') or 'low', summary=pl.get('summary'),
+        rom=rom,
+        phases=[dict(id=p['id'], name=PHASE_PLAIN.get(n, n)) for p in d['phases'] for n in [(pl.get('phases') or {}).get(p['id']) or p['label']]],
+        muscles=[dict(name=NAMES['research'].get(m['name'].lower()) or tname.get(m['target'], m['name']), anatomical=m['name'],
+                      target=m['target'], role=m['role'], phases=[plain_level(x) for x in m['phases']],
+                      overall=plain_level(m['overall'])) for m in muscles],
+        hardest=hardest, findings=findings, tips=tips, evidence=pl.get('evidence') or d.get('gaps'),
+        studies=d.get('studies') or []))
+
+
 def load_research():
     """-> ({exercise id: research}, {study id: study dict in the app's shape})"""
     if not os.path.isdir(RESEARCH):
@@ -863,16 +999,9 @@ def load_research():
         if sp:
             for i in sp['studies']:
                 notes.setdefault(i, 'Sticking point: %s. %s' % (sp['where'], sp['why']))
-        curves = [dict(muscle=c['muscle'], unit=c.get('unit'), studies=ids(c.get('source')), note=c.get('note'),
-                       points=[dict(label=str(q['x']), value=q['value']) for q in c['points']]) for c in d.get('curve') or []]
-        per[d['exercise_id']] = app_text(dict(
-            confidence=d.get('confidence') or 'low', notes=d.get('variant_notes'),
-            rom=[dict(joint=r['joint'], motion=r['motion'], fromDeg=r.get('from_deg'), toDeg=r.get('to_deg'),
-                      evidence=r.get('evidence') or 'none', studies=ids(r.get('source')), note=r.get('note')) for r in d.get('rom') or []],
-            phases=[dict(id=p['id'], name=p['label'], range=p.get('range'), description=p.get('description')) for p in d['phases']],
-            muscles=muscles, stickingPoint=sp, takeaways=takeaways,
-            variations=[dict(change=v['change'], effect=v['effect'], studies=ids(v.get('source'))) for v in d.get('variations') or []],
-            curves=curves, gaps=d.get('gaps'), studies=d.get('studies') or []))
+        r = plain_research(d, muscles, sp, takeaways)
+        if r:
+            per[d['exercise_id']] = r
     studies = {}
     for k, v in raw.items():
         studies[k] = dict(id=k, authors=v['authors'], year=v['year'], title=v['title'].rstrip('.'), journal=v['journal'],
@@ -888,34 +1017,39 @@ def load_research():
 # share-of-work bars are gone: no study measured force shares for these lifts.
 LEVEL = dict(minimal=12, low=35, moderate=62, high=92)
 GRADE = dict(high='A', moderate='B', low='C')
+WORKS = dict(minimal='barely works', low='works a little', moderate='works moderately', high='works hard')
+AXIS_PLAIN = {'overhead-press': 'How high the arms are', 'bench-press': 'Through the rep',
+              'back-squat': 'Through the rep, bottom to standing', 'romanian-deadlift': 'Through the rep, bottom to standing',
+              'pull-up': 'Through the rep, hanging to chin over the bar', 'hip-thrust': 'Through the rep, bottom to top',
+              'lateral-raise': 'How high the arms are'}
+CAPTION_PLAIN = {'Through the sticking point': 'Through the hardest part', 'Full hip extension': 'Hips fully straight',
+                 'Deepest point': 'At the bottom'}
 LAB_EVIDENCE = {
     'overhead-press': (['campos-2020', 'hernandez-belmonte-2021', 'saeterbakken-2013', 'coratella-2022'],
-        'Front and side delts are both prime movers: 33% and 28% MVIC at 60% 1RM, far above the rear delt (11%). '
-        'The bar slows most at mid-press, about 46% of its travel, as shoulder drive fades before the triceps take over. '
-        'No study has measured activation angle by angle through a loaded press.'),
+        'The front and side of the shoulders do most of the work, the front a little more; the rear of the shoulder '
+        'barely helps. The bar slows most around forehead height, as the shoulders tire before the triceps take over. '
+        'No study has measured every muscle at every point of a heavy press.'),
     'bench-press': (['saeterbakken-2021', 'elliott-1989', 'larsen-2022', 'lauver-2016'],
-        'At 6RM the sternal chest (98% MVIC), front delt (96%) and clavicular chest (89%) all work near maximum, with the '
-        'triceps long head at 69%. In heavy lifts the prime movers reach full activation early in the press and hold it to '
-        'lockout; the triceps ramp up after the sticking region, 5–20 cm off the chest.'),
+        'With a heavy weight, the chest and the front of the shoulders work close to their limit from the start of the '
+        'push to the top. The triceps work hard too, and take over more after the hardest part, a hand\'s width or so '
+        'above the chest.'),
     'back-squat': (['park-2026', 'larsen-2021', 'kubo-2019'],
-        'The quads dominate: vastus lateralis and medialis reach about 95% MVIC in deep squats at 80% 1RM, glute max about '
-        '29%. Quad activity falls after the sticking region while glute max and the hamstrings rise. Full squats still grew '
-        'the glutes and adductors more than half squats.'),
+        'The quads do most of the work, far more than the glutes. Past the hardest part the quads ease off while the '
+        'glutes and hamstrings work more. Deep squats still built more glute and inner-thigh muscle than half squats.'),
     'romanian-deadlift': (['lee-2018', 'mcallister-2014', 'martin-fuentes-2020'],
-        'A hamstring-and-glute hinge with little quad work: rectus femoris activity is less than half that of a '
-        'conventional deadlift. Hamstring activity is among the highest of the hamstring exercises, erector activity '
-        'lower than the hamstrings.'),
+        'Mostly hamstrings and glutes: the front of the thigh does less than half of what it does in a normal deadlift. '
+        'The hamstrings work about as hard as in any hamstring exercise, and the lower back less than they do.'),
     'pull-up': (['youdas-2010', 'dickie-2017'],
-        'The lats exceed their isometric maximum (117–130% MVIC), followed by the biceps (78–96%). Activity is '
-        'sequential: the lower traps and chest peak first, the biceps and lats finish the rep. Grip changes the arms more '
-        'than the back.'),
+        'The lats work very hard, followed by the biceps. The muscles take turns: the lower traps and chest start the '
+        'pull, and the biceps and lats finish it. Changing the grip changes the arms more than the back.'),
     'hip-thrust': (['contreras-2015', 'otsuka-2021', 'plotkin-2023'],
-        'More than double the glute max activity of a back squat at 10RM (lower glutes 87% vs 45% MVIC), with the quads '
-        'as active as in the squat. The hip extension moment peaks at the bottom. Even so, 9 weeks of hip thrusts grew the '
-        'glutes no more than squats did.'),
+        'The glutes work about twice as hard as in a squat with a similar effort, and the quads work just as hard as in '
+        'the squat. The hips are hardest to push at the bottom. Even so, 9 weeks of hip thrusts built no more glute '
+        'muscle than squats did.'),
     'lateral-raise': (['campos-2020', 'reed-2013', 'coratella-2020b', 'wickham-2010'],
-        'The side delt leads (30% MVIC at 60% 1RM), with the rear delt (24%) ahead of the front (21%). The supraspinatus '
-        'does not start the raise: it switches on with the deltoid. A neutral upper arm gives the most side-delt work.'),
+        'The side of the shoulder leads, with the rear of the shoulder helping a little more than the front. The rotator '
+        'cuff does not start the lift on its own: it switches on together with the shoulder. Keeping the upper arm '
+        'neutral gives the side of the shoulder the most work.'),
 }
 
 
@@ -953,14 +1087,16 @@ def lab_from_research(lab, r):
             if not lv or m['target'] in done or len(notes) == 4:
                 continue
             done.add(m['target'])
-            text = '— %s%s.' % (lv['level'], ', measured' if lv['evidence'] == 'measured' else '')
-            if lv.get('note'):
-                text += ' ' + first_sentence(lv['note'])
+            text = '%s%s.' % (WORKS[lv['level']], ' (measured in studies)' if lv['evidence'] == 'measured' else '')
             notes.append(dict(target=m['target'], text=text))
         p['notes'] = notes
+        p['name'] = rp[k]['name']
+        p['caption'] = CAPTION_PLAIN.get(p['caption'], p['caption'])
     studies, summary = LAB_EVIDENCE[lab['id']]
     lab['activation'] = dict(x=xs, series=series[:7], confidence=r['confidence'],
-                             method='drawn from the per-phase levels in the studies (measured where marked, otherwise biomechanics)')
+                             method='drawn from the studies: measured where they measured it, otherwise estimated from how '
+                                    'the exercise moves')
+    lab['axisLabel'] = AXIS_PLAIN[lab['id']]
     lab['share'], lab['shareConfidence'] = [], 'none'
     lab['evidence'] = dict(grade=GRADE.get(r['confidence'], 'C'), studies=studies, summary=summary)
 
@@ -999,8 +1135,8 @@ def main():
     for k, r in research.items():
         if k not in eids:
             errors.append(f'research for an exercise not in the library: {k}')
-        refs = list(r['studies']) + [i for x in r['takeaways'] + r['variations'] + r['rom'] + r['curves'] for i in x['studies']]
-        refs += (r['stickingPoint'] or {}).get('studies', [])
+        refs = list(r['studies']) + [i for x in r['findings'] + r['tips'] + r['rom'] for i in x['studies']]
+        refs += (r['hardest'] or {}).get('studies', [])
         for m in r['muscles']:
             if m['target'] not in tids:
                 errors.append(f'{k}: research names an unknown target {m["target"]}')
@@ -1035,10 +1171,20 @@ def main():
             for b in t['bases']:
                 if b not in bases:
                     errors.append(f"target {t['id']}: base not in sculpture: {b}")
+    # every muscle in the curated references gets an everyday name and a one-line action (tools/content/muscle_names.json)
+    ref = {}
+    for f in sorted(glob.glob(os.path.join(ROOT, 'tools', 'muscle', 'data', '*.json'))):
+        for m in json.load(open(f)).get('muscles', []):
+            ref[m['base']] = m
+    muscles = [dict(base=b, name=n, does=d) for b, (n, d) in NAMES['muscles'].items()]
+    errors += [f'no everyday name for {b}' for b in sorted(set(ref) - set(NAMES['muscles']))]
+    errors += [f'everyday name for a muscle not in the references: {b}' for b in sorted(set(NAMES['muscles']) - set(ref))]
     if errors:
         print('\n'.join(errors))
         sys.exit(1)
-    out = dict(version=1, targets=TARGETS, exercises=EXERCISES, labs=LABS, studies=STUDIES)
+    if PLAIN_MISSING:
+        print(f'note: {len(PLAIN_MISSING)} research files have no plain block yet and are left out: {", ".join(PLAIN_MISSING)}')
+    out = dict(version=1, targets=TARGETS, muscles=muscles, exercises=EXERCISES, labs=LABS, studies=STUDIES)
     os.makedirs(os.path.join(ROOT, 'Content'), exist_ok=True)
     with open(os.path.join(ROOT, 'Content', 'content.json'), 'w') as f:
         json.dump(out, f, ensure_ascii=False, indent=1)

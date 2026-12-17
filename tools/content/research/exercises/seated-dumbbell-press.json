@@ -330,5 +330,68 @@
   "dicus-2018"
  ],
  "confidence": "moderate",
- "gaps": "No %MVIC values for the seated dumbbell press in open text (Saeterbakken values are relative differences; Luczak relative to the flat press). No angle-resolved EMG or ROM."
+ "gaps": "No %MVIC values for the seated dumbbell press in open text (Saeterbakken values are relative differences; Luczak relative to the flat press). No angle-resolved EMG or ROM.",
+ "plain": {
+  "summary": "Sitting and pressing two dumbbells from shoulder height to straight arms overhead. It works the front and side of your shoulders and your triceps; you should feel your shoulders most.",
+  "phases": {
+   "lowering": "Lowering",
+   "pressing": "Pressing"
+  },
+  "rom": [
+   {
+    "joint": "Shoulders",
+    "text": "From dumbbells at shoulder height to arms straight overhead"
+   }
+  ],
+  "findings": [
+   {
+    "text": "Sitting lets you lift about a tenth more than standing, but the side and rear of your shoulders work less.",
+    "studies": [
+     "saeterbakken-2013"
+    ]
+   },
+   {
+    "text": "Dumbbells make the front of your shoulders work a little harder than a barbell.",
+    "studies": [
+     "saeterbakken-2013"
+    ]
+   },
+   {
+    "text": "Compared with bench presses, this works the front of the shoulders and the traps much harder and the chest much less.",
+    "studies": [
+     "luczak-2013"
+    ]
+   },
+   {
+    "text": "A dumbbell worked the front of the shoulder slightly harder than a kettlebell.",
+    "studies": [
+     "dicus-2018"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Standing up",
+    "effect": "The side and rear of your shoulders work more; you lift a little less.",
+    "studies": [
+     "saeterbakken-2013"
+    ]
+   },
+   {
+    "change": "Barbell instead",
+    "effect": "The front of the shoulder works less; triceps and biceps more.",
+    "studies": [
+     "saeterbakken-2013"
+    ]
+   },
+   {
+    "change": "Kettlebell instead",
+    "effect": "The front of your shoulder works slightly less.",
+    "studies": [
+     "dicus-2018"
+    ]
+   }
+  ],
+  "evidence": "Fairly solid comparisons between versions; nobody has given exact effort levels for this press or tracked it through each part of the rep."
+ }
 }

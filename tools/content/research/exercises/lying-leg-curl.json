@@ -184,5 +184,61 @@
   "mcallister-2014"
  ],
  "confidence": "moderate",
- "gaps": "No angle-resolved EMG through the curl. Mitsuya 2026 is a small bodybuilder sample using MRI T2, not EMG."
+ "gaps": "No angle-resolved EMG through the curl. Mitsuya 2026 is a small bodybuilder sample using MRI T2, not EMG.",
+ "plain": {
+  "summary": "Lying face down on a machine and bending your knees to pull a pad towards your buttocks. It works your hamstrings; you should feel the back of your thighs.",
+  "phases": {
+   "extended": "Legs straight",
+   "curled": "Knees bent"
+  },
+  "rom": [
+   {
+    "joint": "Knees",
+    "text": "From straight to fully bent, heels near your buttocks"
+   }
+  ],
+  "findings": [
+   {
+    "text": "Over twelve weeks, seated leg curls grew the hamstrings more than lying leg curls.",
+    "studies": [
+     "maeo-2021"
+    ]
+   },
+   {
+    "text": "Lying leg curls worked the lower hamstrings, near the knee, more than stiff-legged deadlifts.",
+    "studies": [
+     "schoenfeld-2015"
+    ]
+   },
+   {
+    "text": "The inner hamstring works hardest in leg curls.",
+    "studies": [
+     "mitsuya-2026"
+    ]
+   },
+   {
+    "text": "Leg curls worked the outer hamstring harder than Romanian deadlifts or step-ups.",
+    "studies": [
+     "stevens-2022"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Seated leg curl",
+    "effect": "Your hamstrings grew more than with lying curls.",
+    "studies": [
+     "maeo-2021"
+    ]
+   },
+   {
+    "change": "Stiff-legged deadlift",
+    "effect": "Works the upper hamstrings more and the part near the knee less.",
+    "studies": [
+     "schoenfeld-2015"
+    ]
+   }
+  ],
+  "evidence": "Solid training and muscle-use studies; nobody has measured how effort changes as the knee bends."
+ }
 }

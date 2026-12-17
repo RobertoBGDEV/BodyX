@@ -72,8 +72,8 @@ struct ExerciseRow: View {
                     .font(.system(size: 12.5)).foregroundStyle(Theme.secondaryText).lineLimit(1)
             }
             Spacer()
-            if exercise.lab != nil {
-                Text("LAB").font(Theme.mono(10, weight: .bold))
+            if exercise.research != nil || exercise.lab != nil {
+                Text("STUDIED").font(Theme.mono(10, weight: .bold))
                     .padding(.horizontal, 6).padding(.vertical, 3)
                     .background(Theme.ember.opacity(0.15), in: Capsule())
                     .foregroundStyle(Theme.emberText)

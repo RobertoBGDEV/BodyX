@@ -113,5 +113,49 @@
   "saglam-2026"
  ],
  "confidence": "moderate",
- "gaps": "Obliques, transversus and erectors were not measured in the open study found."
+ "gaps": "Obliques, transversus and erectors were not measured in the open study found.",
+ "plain": {
+  "summary": "Holding your body in a straight line on your forearms and toes. It works your abs and the front of your shoulders; you should feel your stomach muscles.",
+  "phases": {
+   "hold": "Holding still"
+  },
+  "rom": [],
+  "findings": [
+   {
+    "text": "On the floor, your abs work at about a third of their maximum and the front of your shoulders a little less.",
+    "studies": [
+     "saglam-2026"
+    ]
+   },
+   {
+    "text": "Putting your feet in gymnastic rings and forearms on a wobbly dome about doubled how hard your upper abs worked.",
+    "studies": [
+     "saglam-2026"
+    ]
+   },
+   {
+    "text": "A wobbly dome under the forearms alone made little difference.",
+    "studies": [
+     "saglam-2026"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Feet in gymnastic rings",
+    "effect": "Your abs work harder.",
+    "studies": [
+     "saglam-2026"
+    ]
+   },
+   {
+    "change": "Rings plus wobbly dome",
+    "effect": "Your abs work about twice as hard; your shoulders a little less.",
+    "studies": [
+     "saglam-2026"
+    ]
+   }
+  ],
+  "evidence": "Moderate: one recent study; the sides of the waist, the deep stomach muscles and the lower back were not measured."
+ }
 }
