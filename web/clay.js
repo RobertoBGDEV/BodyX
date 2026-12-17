@@ -18,6 +18,12 @@
 // are cut into the mesh (tools/muscle/cut_borders.py), so colours change on a smooth line, not across a triangle,
 // and its texture coordinate u holds each point's exact distance to that line.
 //
+// Fibres: a tapped muscle comes closer (the camera zooms onto it) and shows its fibres, like an anatomy chart: the
+// fibre texture of the atlas (Assets/Anatomy/fibre_albedo.png, fibre_normal.png) laid along each muscle's own fibre
+// directions (fibres.bin next to the surface, tools/muscle/fibres.py from the research in tools/muscle/data/fibres.json:
+// fan muscles converge, feather-shaped muscles slant onto their tendons). Groups, exercises and the map show the
+// fibres of the muscles they light, and deep muscles show them in the x-ray.
+//
 // Query parameters: body (studio | fit | woman | anatomical), assets (folder with surface.bxm, surface_labels.json/.bin;
 // overrides body), catalog, content, muscle (a catalog base name to select on load), view=map (open the map),
 // by=group (the map by training group).
@@ -106,12 +112,12 @@ const controls = new OrbitControls(camera, renderer.domElement);
 controls.target.set(0, 0.95, 0);
 camera.position.set(1.55, 1.25, 3.6);
 controls.enableDamping = true;
-controls.minDistance = 0.6; controls.maxDistance = 7;
+controls.minDistance = 0.3; controls.maxDistance = 7;
 controls.update();
 keyTarget.position.copy(controls.target);
 
 // ---------------------------------------------------------------- data
-const [sbuf, lj, lbuf, catalog, content, dbuf, clayCat] = await Promise.all([
+const [sbuf, lj, lbuf, catalog, content, dbuf, clayCat, fbuf] = await Promise.all([
   fetch(ASSETS + 'surface.bxm').then((r) => r.arrayBuffer()),
   fetch(ASSETS + 'surface_labels.json').then((r) => r.json()),
   fetch(ASSETS + 'surface_labels.bin').then((r) => r.arrayBuffer()),
@@ -120,6 +126,8 @@ const [sbuf, lj, lbuf, catalog, content, dbuf, clayCat] = await Promise.all([
   fetch(ASSETS + 'deep.bxm').then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null),
   // the app pack's catalog (clay_pack.py): curated muscle actions (tools/muscle/data) replace the atlas's categories
   fetch(ASSETS + CLAY_CATALOG).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+  // fibre texture coordinates per point (tools/muscle/fibres.py): two float16, across and along the fibres
+  fetch(ASSETS + 'fibres.bin').then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null),
 ]);
 const surf = parseBXM(sbuf).meshes[0];
 const geom = surf.geometry;
@@ -138,7 +146,8 @@ const selectable = L.filter((l) => l.s && l.s.tissue === 'muscle' && (lj.counts[
 const plainByBase = Object.fromEntries((content?.muscles || []).map((m) => [m.base, m]));
 const newMuscle = (s) => {
   const p = plainByBase[s.base];
-  return { name: p?.name || s.name, anatomical: p ? s.name : null, group: s.group, fn: p?.does || s.function, base: s.base, labels: [] };
+  return { name: p?.name || s.name, anatomical: p ? s.name : null, group: s.group, fn: p?.does || s.function, base: s.base,
+    fibres: p?.fibres || null, labels: [] };
 };
 const muscles = new Map();
 for (const l of selectable) {
@@ -146,13 +155,22 @@ for (const l of selectable) {
   if (!muscles.has(k)) muscles.set(k, newMuscle(l.s));
   muscles.get(k).labels.push(l.i);
 }
-// deep muscles: their own meshes inside the body, drawn only in the x-ray
+// the atlas's fibre texture (tiling: 8 bundles of 2.8 mm across, 7 cm along): grey shading and a normal map
+const fibTex = (f) => {
+  const t = new THREE.TextureLoader().load('../Assets/Anatomy/' + f);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  return t;
+};
+const FIB_A = fibTex('fibre_albedo.png'), FIB_N = fibTex('fibre_normal.png');
+// deep muscles: their own meshes inside the body, drawn only in the x-ray, with the atlas's fibre coordinates
 const deep = new Map();                                   // id -> THREE.Mesh
 if (dbuf) {
   for (const dm of parseBXM(dbuf).meshes) {
     const s = byId[dm.id];
     if (!s) continue;
-    const m3 = new THREE.Mesh(dm.geometry, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5, metalness: 0 }));
+    const m3 = new THREE.Mesh(dm.geometry, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5, metalness: 0,
+      map: FIB_A, normalMap: FIB_N, normalScale: new THREE.Vector2(0.8, 0.8) }));
     m3.visible = false;
     m3.renderOrder = 1;
     m3.userData.id = dm.id;
@@ -198,20 +216,49 @@ const bdist = new Float32Array(nV).fill(BD_CAP);            // distance to the n
 geom.setAttribute('bd', new THREE.BufferAttribute(bdist, 1));
 const lineW = new Float32Array(nV).fill(1);                  // the outline's strength (a selection fades the rest)
 geom.setAttribute('lw', new THREE.BufferAttribute(lineW, 1));
-const mapU = { uMap: { value: 0 }, uLine: { value: LINE }, uPx: { value: 1e-3 } };
+// fibres: each point's texture coordinates across and along its muscle's fibres (fibres.bin; none off the muscles),
+// and the fibre layer's strength (1 on the lit muscles)
+const fibUV = new Float32Array(nV * 2), hasFib = new Uint8Array(nV);
+if (fbuf && fbuf.byteLength === nV * 4) {
+  const h = new Uint16Array(fbuf), half = THREE.DataUtils.fromHalfFloat;
+  for (let v = 0; v < nV; v++) {
+    const a = half(h[2 * v]), b = half(h[2 * v + 1]);
+    if (Number.isFinite(a) && Number.isFinite(b)) { fibUV[2 * v] = a; fibUV[2 * v + 1] = b; hasFib[v] = 1; }
+  }
+}
+geom.setAttribute('fib', new THREE.BufferAttribute(fibUV, 2));
+const fibW = new Float32Array(nV);
+geom.setAttribute('fw', new THREE.BufferAttribute(fibW, 1));
+const mapU = { uMap: { value: 0 }, uLine: { value: LINE }, uPx: { value: 1e-3 },
+  uFibA: { value: FIB_A }, uFibN: { value: FIB_N }, uFibShade: { value: 0.5 }, uFibBump: { value: 0.9 } };
 const mat = new THREE.MeshStandardMaterial({ color: 0xffffff, vertexColors: true, roughness: 0.55, metalness: 0 });
 mat.onBeforeCompile = (sh) => {
   Object.assign(sh.uniforms, mapU);
-  sh.vertexShader = 'attribute vec3 hle;\nattribute float bd;\nattribute float lw;\nvarying vec3 vHle;\nvarying float vBd;\nvarying float vLw;\nvarying float vDepth;\n' +
-    sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vHle = hle;\n vBd = bd;\n vLw = lw;')
+  sh.vertexShader = 'attribute vec3 hle;\nattribute float bd;\nattribute float lw;\nattribute vec2 fib;\nattribute float fw;\n' +
+    'varying vec3 vHle;\nvarying float vBd;\nvarying float vLw;\nvarying float vDepth;\nvarying vec2 vFib;\nvarying float vFw;\n' +
+    sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vHle = hle;\n vBd = bd;\n vLw = lw;\n vFib = fib;\n vFw = fw;')
       .replace('#include <project_vertex>', '#include <project_vertex>\n vDepth = -mvPosition.z;');
+  // fibres: the texture's grooves darken the colour (and the glow) and bend the normal; the tangent frame comes from
+  // the screen-space derivatives of the fibre coordinates (no tangents needed)
   // the map's outline: points within half a line width of a border, the width about two screen pixels at the
   // point's depth (uPx: metres per pixel at one metre) and at least a millimetre, the edge antialiased
-  sh.fragmentShader = 'varying vec3 vHle;\nvarying float vBd;\nvarying float vLw;\nvarying float vDepth;\nuniform float uMap;\nuniform vec3 uLine;\nuniform float uPx;\n' + sh.fragmentShader
-    .replace('#include <color_fragment>', '#include <color_fragment>\n if (uMap > 0.5) { float hw = max(0.0005, 0.9 * uPx * vDepth);' +
+  sh.fragmentShader = 'varying vec3 vHle;\nvarying float vBd;\nvarying float vLw;\nvarying float vDepth;\nvarying vec2 vFib;\nvarying float vFw;\n' +
+    'uniform float uMap;\nuniform vec3 uLine;\nuniform float uPx;\nuniform sampler2D uFibA;\nuniform sampler2D uFibN;\nuniform float uFibShade;\nuniform float uFibBump;\n' + sh.fragmentShader
+    .replace('#include <color_fragment>', '#include <color_fragment>\n float fibShade = 1.0;\n' +
+      ' if (vFw > 0.001) { float fa = texture2D(uFibA, vFib).r;' +
+      ' fibShade = mix(1.0, mix(1.0 - uFibShade, 1.0 + 0.2 * uFibShade, smoothstep(0.69, 1.0, fa)), vFw);' +
+      ' diffuseColor.rgb *= fibShade; }\n' +
+      ' if (uMap > 0.5) { float hw = max(0.0005, 0.9 * uPx * vDepth);' +
       ' float aa = max(fwidth(vBd), 1e-6) * 0.7; float k = 1.0 - smoothstep(hw - aa, hw + aa, vBd);' +
       ' diffuseColor.rgb = mix(diffuseColor.rgb, uLine, k * vLw); }')
-    .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += vHle;');
+    .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' +
+      ' if (vFw > 0.001) { vec3 q0 = dFdx(-vViewPosition), q1 = dFdy(-vViewPosition);' +
+      ' vec2 st0 = dFdx(vFib), st1 = dFdy(vFib); vec3 q1p = cross(q1, normal), q0p = cross(normal, q0);' +
+      ' vec3 ft = q1p * st0.x + q0p * st1.x, fb = q1p * st0.y + q0p * st1.y;' +
+      ' float det = max(dot(ft, ft), dot(fb, fb));' +
+      ' if (det > 0.0) { float sc = inversesqrt(det); vec3 mn = texture2D(uFibN, vFib).xyz * 2.0 - 1.0;' +
+      ' mn.xy *= uFibBump * vFw; normal = normalize(mat3(ft * sc, fb * sc, normal) * mn); } }')
+    .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += vHle * fibShade;');
 };
 const mesh = new THREE.Mesh(geom, mat);
 mesh.castShadow = mesh.receiveShadow = true;
@@ -327,8 +374,15 @@ if (lj.cut) {
   bdist.set(spread(d, BD_CAP, (a, b) => lab[a] === lab[b]));
 }
 
-// roles: { primary: [label indices], secondary: [...], stabilizer: [...] }; deepRoles: the same with deep mesh ids
-function paint(roles, deepRoles = {}) {
+// the fibre layer on the given labels (and nowhere else)
+function showFibres(labels) {
+  for (let v = 0; v < nV; v++) fibW[v] = hasFib[v] && labels && labels.has(lab[v]) ? 1 : 0;
+  geom.attributes.fw.needsUpdate = true;
+}
+
+// roles: { primary: [label indices], secondary: [...], stabilizer: [...] }; deepRoles: the same with deep mesh ids;
+// view.zoom: come close to the selection (a tapped muscle; view.at: the tapped point, for its side)
+function paint(roles, deepRoles = {}, view = null) {
   let anyDeep = false;
   for (const m3 of deep.values()) m3.visible = false;
   for (const role of ROLE_ORDER) for (const id of deepRoles[role] || []) {
@@ -341,7 +395,7 @@ function paint(roles, deepRoles = {}) {
     anyDeep = true;
   }
   xray(anyDeep);
-  if (mode === 'map') { paintMap(roles, deepRoles, anyDeep); return; }
+  if (mode === 'map') { paintMap(roles, deepRoles, anyDeep, view); return; }
   for (let v = 0; v < nV; v++) {
     colors[3 * v] = CLAY.r; colors[3 * v + 1] = CLAY.g; colors[3 * v + 2] = CLAY.b;
     emis[3 * v] = emis[3 * v + 1] = emis[3 * v + 2] = 0;
@@ -366,11 +420,12 @@ function paint(roles, deepRoles = {}) {
   geom.attributes.color.needsUpdate = true;
   geom.attributes.hle.needsUpdate = true;
   const all = Object.values(roles).flat();
-  if (all.length) faceSelection(new Set(all));
-  else if (anyDeep) faceDeep(Object.values(deepRoles).flat());
+  showFibres(all.length ? new Set(all) : null);
+  if (all.length) faceSelection(new Set(all), view);
+  else if (anyDeep) faceDeep(Object.values(deepRoles).flat(), view);
 }
 // the map: every muscle (or group) in its chart colour; with a selection, the rest fades toward the clay
-function paintMap(roles, deepRoles, anyDeep) {
+function paintMap(roles, deepRoles, anyDeep, view) {
   const all = Object.values(roles).flat();
   const focus = all.length ? new Set(all) : null;
   const cols = mapBy === 'group' ? groupCol : muscleCol;
@@ -385,27 +440,98 @@ function paintMap(roles, deepRoles, anyDeep) {
   geom.attributes.color.needsUpdate = true;
   geom.attributes.hle.needsUpdate = true;
   geom.attributes.lw.needsUpdate = true;
-  if (focus) faceSelection(focus);
-  else if (anyDeep) faceDeep(Object.values(deepRoles).flat());
+  showFibres(focus);
+  if (focus) faceSelection(focus, view);
+  else if (anyDeep) faceDeep(Object.values(deepRoles).flat(), view);
 }
 
 // a deep-only selection: look at it from the side of the body it lies nearest
-function faceDeep(ids) {
+function faceDeep(ids, view) {
+  if (view?.zoom) {
+    // one side (the tapped one, else the one nearer the camera); both if the two lie close together
+    const sideOf = (id) => (id.endsWith('_l') ? 1 : id.endsWith('_r') ? -1 : 0);
+    const boxOf = (sel) => { const b = new THREE.Box3(); for (const id of sel) if (deep.get(id)) { deep.get(id).geometry.computeBoundingBox(); b.union(deep.get(id).geometry.boundingBox); } return b; };
+    const L_ = ids.filter((id) => sideOf(id) > 0), R_ = ids.filter((id) => sideOf(id) < 0);
+    let pick = ids;
+    if (L_.length && R_.length) {
+      const cl = boxOf(L_).getCenter(new THREE.Vector3()), cr = boxOf(R_).getCenter(new THREE.Vector3());
+      if (cl.distanceTo(cr) > 0.12) {
+        const left = view.at ? view.at.x >= 0 : cl.distanceTo(camera.position) <= cr.distanceTo(camera.position);
+        pick = [...(left ? L_ : R_), ...ids.filter((id) => !sideOf(id))];
+      }
+    }
+    const box = boxOf(pick);
+    if (box.isEmpty()) return;
+    const c = box.getCenter(new THREE.Vector3()), r = box.getSize(new THREE.Vector3()).length() / 2;
+    const n = new THREE.Vector3(Math.abs(c.x) > 0.06 ? Math.sign(c.x) * 0.7 : 0, 0.15, c.z >= -0.02 ? 1 : -1).normalize();
+    zoomTo(c, n, r);
+    return;
+  }
   const box = new THREE.Box3();
   for (const id of ids) if (deep.get(id)) { deep.get(id).geometry.computeBoundingBox(); box.union(deep.get(id).geometry.boundingBox); }
   if (box.isEmpty()) return;
   const c = box.getCenter(new THREE.Vector3());
   const n = new THREE.Vector3(Math.abs(c.x) > 0.12 ? Math.sign(c.x) * 0.5 : 0, 0, c.z >= -0.02 ? 1 : -1).normalize();
-  const dist = camera.position.distanceTo(controls.target);
+  const dist = Math.max(camera.position.distanceTo(controls.target), FAR);
   const target = new THREE.Vector3(0, THREE.MathUtils.lerp(0.95, c.y, 0.5), 0);
   const to = target.clone().addScaledVector(n, dist).setY(target.y + 0.3);
   tween = { t: 0, fromP: camera.position.clone(), fromT: controls.target.clone(), toP: to, toT: target };
 }
 
+// come close: aim at c from direction n, near enough that a selection of radius r fills most of the view
+const FAR = 3.2;                                            // metres: a group or an exercise shows the whole body
+function zoomTo(c, n, r) {
+  const tanH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * Math.min(1, camera.aspect);
+  const d = THREE.MathUtils.clamp((2.0 * r) / tanH, 0.5, 2.8);
+  tween = { t: 0, fromP: camera.position.clone(), fromT: controls.target.clone(), toP: c.clone().addScaledVector(n, d), toT: c.clone() };
+}
+// a tapped muscle: its side nearest the tap (or the camera), from the way its surface faces
+const labelSide = L.map((l) => { const b = l.id.split('#')[0]; return b.endsWith('_l') ? 1 : b.endsWith('_r') ? -1 : 0; });
+function zoomOn(labels, at) {
+  const acc = { 1: [new THREE.Vector3(), 0], [-1]: [new THREE.Vector3(), 0], 0: [new THREE.Vector3(), 0] };
+  for (let v = 0; v < nV; v += 2) {
+    if (!labels.has(lab[v])) continue;
+    const a = acc[labelSide[lab[v]]];
+    a[0].x += pos[3 * v]; a[0].y += pos[3 * v + 1]; a[0].z += pos[3 * v + 2]; a[1]++;
+  }
+  const cen = (s) => (acc[s][1] ? acc[s][0].clone().multiplyScalar(1 / acc[s][1]) : null);
+  const cl = cen(1), cr = cen(-1);
+  let sides = new Set([1, -1, 0]);
+  if (cl && cr && cl.distanceTo(cr) > 0.12) {
+    const left = at ? at.x >= 0 : cl.distanceTo(camera.position) <= cr.distanceTo(camera.position);
+    sides = new Set([left ? 1 : -1, 0]);
+  }
+  const c = new THREE.Vector3(), n = new THREE.Vector3(), pts = [];
+  for (let v = 0; v < nV; v += 2) {
+    if (!labels.has(lab[v]) || !sides.has(labelSide[lab[v]])) continue;
+    c.x += pos[3 * v]; c.y += pos[3 * v + 1]; c.z += pos[3 * v + 2];
+    n.x += nrm[3 * v]; n.y += nrm[3 * v + 1]; n.z += nrm[3 * v + 2];
+    pts.push(v);
+  }
+  if (!pts.length) return false;
+  c.multiplyScalar(1 / pts.length);
+  // the radius that holds 95% of the points
+  const ds = pts.map((v) => Math.hypot(pos[3 * v] - c.x, pos[3 * v + 1] - c.y, pos[3 * v + 2] - c.z)).sort((a, b) => a - b);
+  const r = Math.max(ds[Math.floor(0.95 * (ds.length - 1))], 0.03);
+  // the way the surface faces; a muscle that wraps round (the deltoid) or faces straight up looks from the side
+  // of the body it lies on, a little from above
+  const m = n.length() / pts.length;
+  n.normalize();
+  const radial = new THREE.Vector3(c.x, 0, c.z - 0.02);
+  if (radial.length() < 0.05) radial.set(0, 0, 1);
+  radial.normalize();
+  if (m < 0.35 || Math.abs(n.y) > 0.8) n.copy(radial).setY(0.25);
+  n.y = THREE.MathUtils.clamp(n.y, -0.3, 0.55);
+  n.normalize();
+  zoomTo(c, n, r);
+  return true;
+}
+
 // turn the camera to the selection: aim at its centre from the side its surface faces (lats: the back)
 const nrm = geom.attributes.normal.array;
 let tween = null;
-function faceSelection(labels) {
+function faceSelection(labels, view) {
+  if (view?.zoom && zoomOn(labels, view.at)) return;
   const c = new THREE.Vector3(), n = new THREE.Vector3();
   let k = 0;
   for (let v = 0; v < nV; v += 3) {
@@ -421,7 +547,7 @@ function faceSelection(labels) {
   n.y = 0;
   if (n.length() < 0.15 * k) n.copy(cur); else n.normalize();
   if (Math.abs(n.z) > 0.3) n.set(0.35 * Math.sign(cur.x || 1), 0, Math.sign(n.z)).normalize();
-  const dist = camera.position.distanceTo(controls.target);
+  const dist = Math.max(camera.position.distanceTo(controls.target), FAR);
   const target = new THREE.Vector3(0, THREE.MathUtils.lerp(0.95, c.y, 0.5), 0);
   const to = target.clone().addScaledVector(n, dist).setY(target.y + 0.3);
   tween = { t: 0, fromP: camera.position.clone(), fromT: controls.target.clone(), toP: to, toT: target };
@@ -451,12 +577,13 @@ function card(html) { $('card').innerHTML = html; $('card').style.display = html
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const groupName = (g) => (GROUPS.find(([k]) => k === g) || [g, g])[1];
 
-function selectMuscle(m) {
+function selectMuscle(m, at = null) {
   current = { kind: 'muscle', key: m.name };
-  paint({ primary: m.labels }, { primary: m.deep || [] });
+  paint({ primary: m.labels }, { primary: m.deep || [] }, { zoom: true, at });
   const depth = m.labels.length ? '' : ' · deep inside, shown see-through';
   card(`<h2>${esc(m.name)}</h2>${m.anatomical ? `<p class="anat">${esc(m.anatomical)}</p>` : ''}` +
-       `${m.fn ? `<p class="does">${esc(m.fn)}</p>` : ''}<p>${esc(groupName(m.group))}${depth}</p>${exercisesFor(m)}`);
+       `${m.fn ? `<p class="does">${esc(m.fn)}</p>` : ''}${m.fibres ? `<p class="fib"><b>Fibres</b> ${esc(m.fibres)}</p>` : ''}` +
+       `<p>${esc(groupName(m.group))}${depth}</p>${exercisesFor(m)}`);
   renderList();
 }
 function selectGroup(g) {
@@ -651,7 +778,7 @@ renderer.domElement.addEventListener('pointerup', (e) => {
   ray.setFromCamera(ndc, camera);
   const lit = [...deep.values()].filter((m3) => m3.visible);
   const dh = mat.transparent && lit.length ? ray.intersectObjects(lit, false)[0] : null;
-  if (dh) { const dm = muscleOfDeep.get(dh.object.userData.id); if (dm) { if (mode === 'exercises') setMode('muscles'); selectMuscle(dm); } return; }
+  if (dh) { const dm = muscleOfDeep.get(dh.object.userData.id); if (dm) { if (mode === 'exercises') setMode('muscles'); selectMuscle(dm, dh.point); } return; }
   const hit = ray.intersectObject(mesh, false)[0];
   if (!hit) return;
   const f = hit.face, p = hit.point;
@@ -660,7 +787,7 @@ renderer.domElement.addEventListener('pointerup', (e) => {
   if (!m) return;
   if (mode === 'exercises') setMode('muscles');
   // the map by group: a tap picks the muscle's whole group
-  if (mode === 'map' && mapBy === 'group') selectGroup(m.group); else selectMuscle(m);
+  if (mode === 'map' && mapBy === 'group') selectGroup(m.group); else selectMuscle(m, p);
 });
 
 const pxScale = () => { mapU.uPx.value = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) / innerHeight; };

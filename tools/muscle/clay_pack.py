@@ -16,12 +16,14 @@ picks, tints and frames it like any other model variant (tap a muscle, a group, 
 - Muscle entries copy the anatomy catalog's names, groups, functions and definitions; their bounds,
   centre, radius and triangle count are measured on the clay mesh. Every muscle is on the surface, so
   layer 0, exposure 1, and no covering muscles (nothing steps aside).
-- Every submesh is material "clay" (matte white, tinted for highlights by the app). The surface's texture
-  coordinates are kept: on a cut surface (cut_borders.py) u is each point's distance to the nearest muscle border,
-  for an outline.
+- Every submesh is material "clay" (matte white, tinted for highlights by the app). Texture coordinates: with
+  <surface dir>/fibres.bin (fibres.py), each muscle's fibre coordinates (across and along its fibres, in tiles of
+  the atlas's fibre texture), so the app can draw a selected muscle's fibres; tangents follow them. Without it the
+  surface's own are kept (on a cut surface, cut_borders.py, u is each point's distance to the nearest border).
 - Deep muscles (<surface dir>/deep.bxm from studio_muscles.py --deep, if present) are added as their own
   meshes, layer 2 and exposure 0: they never reach the skin, so the app draws them only when they are
-  selected or worked by an exercise, seen through the translucent surface (an x-ray view).
+  selected or worked by an exercise, seen through the translucent surface (an x-ray view). They keep deep.bxm's
+  texture coordinates (fibres.py gives them the atlas's fibre coordinates).
 - A muscle listed in a reference file (tools/muscle/data/*.json, e.g. lower_body.json) takes its `function`
   from the reference's action, which replaces the atlas's coarse category ("Adductor", "Biarticular").
 - Chart colours for the muscle map (the colour-coded anatomy chart view): every surface muscle gets `mapColor`
@@ -156,6 +158,12 @@ def main():
     src, cat_path, out = argv[:3]
     name = argv[argv.index('--name') + 1] if '--name' in argv else 'clay'
     P, N, UV0, T, names, lab = read_labelled(src)       # UV0: cut_borders.py's u = metres to the nearest border
+    fib_path = os.path.join(src, 'fibres.bin')
+    if os.path.exists(fib_path):                        # fibres.py: fibre texture coordinates (NaN off the muscles)
+        F = np.fromfile(fib_path, '<f2').astype(np.float64).reshape(-1, 2)
+        if len(F) != len(P):
+            raise SystemExit('fibres.bin (%d) does not match the surface (%d vertices) in %s' % (len(F), len(P), src))
+        UV0 = np.where(np.isfinite(F), F, 0.0)
     cat = json.load(open(cat_path))
     by_id = {x['id']: x for x in cat['structures']}
     act = actions()
@@ -186,7 +194,7 @@ def main():
         used, inv = np.unique(tris.ravel(), return_inverse=True)
         Pk, Nk, UV = P[used], N[used], UV0[used]
         Tk = inv.reshape(-1, 3)
-        Tg, Sg = bxm_py.tangents(Pk, Nk, np.zeros((len(Pk), 2)), Tk)
+        Tg, Sg = bxm_py.tangents(Pk, Nk, UV, Tk)
         meshes.append(dict(id=k, P=Pk, N=Nk, UV=UV, T=Tg, S=Sg, I=Tk.astype(np.uint32), sub=[('clay', 0, Tk.size)]))
         lo, hi = Pk.min(0), Pk.max(0)
         ctr = 0.5 * (lo + hi)
@@ -212,7 +220,7 @@ def main():
             d = D[k]
             Pk, Nk = d['positions'].astype(np.float64), d['normals'].astype(np.float64)
             Tk = d['indices'].reshape(-1, 3).astype(np.int64)
-            UV = np.zeros((len(Pk), 2))
+            UV = d['uvs'].astype(np.float64)
             Tg, Sg = bxm_py.tangents(Pk, Nk, UV, Tk)
             meshes.append(dict(id=k, P=Pk, N=Nk, UV=UV, T=Tg, S=Sg, I=Tk.astype(np.uint32), sub=[('clay', 0, Tk.size)]))
             lo, hi = Pk.min(0), Pk.max(0)

@@ -721,3 +721,100 @@ and the exercises.
   - web, in headless Chromium: each body loads in 2.3–3.0 s, the switch moves between them, the back squat
     lights the woman's thighs, and the Chest group highlights on every body. The only console messages are the
     software renderer's ReadPixels warnings.
+
+### Muscle fibres: tap to zoom in and see how a muscle's fibres run (December 17)
+
+Tapping a muscle now flies the camera in close and draws its fibres on it, in the direction they really run,
+as on hand-drawn anatomy charts. The card says the same thing in words ("Fibres: fan-shaped, from the upper
+ribs the fibres close to a tendon on the arm..."). This works on all three clay bodies, for the muscles on the
+skin and for the x-ray muscles, in the web viewer and the iOS app.
+
+**Research: how the fibres run in every marked muscle (`tools/muscle/data/fibres.json`).**
+- One entry per muscle: all 185 the bodies mark (86 on the skin, 99 x-ray). Each gives:
+  - the arrangement: parallel 106, unipennate 32, fan 28, bipennate 8, sheet 7, multipennate 3, circular 1;
+  - the pennation angle (how far the fibres slant off the tendon);
+  - the measured values with their study and the part measured;
+  - one plain sentence for the card.
+- **Angles**: the drawn angle is the mean of the adult studies (Ward 2009, 21 donors; Charles 2019, 10 living
+  adults by diffusion MRI; Liu 2014 for the forearm; Kawakami 1993 for the triceps). The single 104-year-old
+  donor (Ruggiero 2016) is used only where nothing else exists. Without a measurement the angle is the type's
+  usual value (10° one-sided, 12° two-sided, 15° many-sided), and the entry is flagged `typical` (8 muscles).
+- **Shapes**:
+  - Brown 2011: the abdominal wall muscles are about 0°;
+  - Leijnse 2008: the side deltoid is multipennate with 3–4 tendon sheets, and the front and back parts converge;
+  - Kenhub, Physiopedia and GPnotebook: the trapezius's three fibre directions, the 180° twist of the chest and
+    lat fibres, and the serratus slips.
+- **Sheets**: muscles too thin to have a centre line follow a fixed direction on the body:
+  - external oblique: down and toward the middle;
+  - internal oblique: up and toward the middle;
+  - transversus: straight across;
+  - platysma: up and toward the middle;
+  - external intercostals: down and forward round the chest;
+  - internal and innermost intercostals: up and forward round the chest.
+- `build_content.py` copies each sentence into `Content/content.json` (`muscles[].fibres`) and stops the build
+  if a muscle has none.
+
+**The fibre field on each body (`tools/muscle/fibres.py`, step 6 of `build_body.sh`, about 10 s per body).**
+- **Fan muscles** (chest, lats, front and back deltoid, trapezius, gluteus maximus, serratus...): a Laplace field
+  on the atlas muscle (Choi & Blemker 2013). Its value is 0 on the whole origin area and 1 on the whole
+  insertion area, so the fibres converge from a wide origin onto a narrow tendon. The field's direction is
+  carried onto the clay through the registration.
+- **The other muscles**: the tangent of the muscle's centre line. The line is made of slice centres between
+  the origin and the insertion, so long muscles follow their own curve (the sartorius crosses the thigh).
+  - An earlier version used the Laplace field for every muscle. It ran sideways where an origin is a long strip
+    (shin muscle 0.33 along its line of pull, teres minor 0.40).
+  - Carrying the field's value instead of its direction made the front deltoid swirl.
+- **On the skin**: the field is laid into the surface and smoothed. Two coordinates are then solved on each
+  muscle, least squares on its own triangles:
+  - one along the fibres;
+  - one across them, which keeps one stripe per fibre bundle.
+- **Slant**:
+  - one-sided: the fibres slant at the muscle's angle from the side nearest the insertion;
+  - two-sided: they slant from a seam down the middle (the rectus femoris "feather");
+  - many-sided: they zig-zag in bands (side deltoid, soleus).
+- **Output**: texture coordinates in tiles of the shared fibre texture (`Assets/Anatomy/fibre_albedo.png` and
+  `fibre_normal.png`, 8 bundles per tile, 2.2 cm across and 7 cm along):
+  - `fibres.bin` for the web viewer (half floats per point);
+  - the app pack (`clay_pack.py` writes them as UVs, with tangents that follow);
+  - `deep.bxm` (the x-ray meshes take the atlas mesh's fibre coordinates).
+
+**Web (`web/clay.js`).**
+- **Zoom**: a tap flies the camera in on the muscle, from the side that was tapped (or the side nearest the
+  camera). The distance frames 95% of the muscle's points; the view looks at the muscle's own surface, so a
+  side muscle is seen from the side. Other selections (groups, exercises) keep the full-body framing.
+- **Fibres**: drawn on every highlighted muscle. The fibre texture darkens the grooves between bundles and adds
+  relief with its normal map, whatever the highlight colour. In the map view only the selection shows its
+  fibres. The x-ray muscles use the same texture.
+
+**iOS.**
+- `MaterialLibrary` has a `clayfibre` material: the highlight colour times the fibre texture, with the fibre
+  normal map, tiling.
+- `SculptureController.setTints(_:fibres:)` draws the highlighted clay muscles with it: the selection and its
+  twin, a group, or an exercise's muscles. The map view shows fibres only on its focus; heat and recovery maps
+  have none.
+- A tap already flies to the muscle (`OrbitState.focus`, 1.9× its radius), close enough to see the bundles.
+- `StructureSheet` shows the fibre sentence under what the muscle does.
+- The iOS code is parse-checked only (no Xcode here). On the device the stripes will look a little softer than
+  on the web, because RealityKit multiplies the colour by the texture without the web's extra darkening.
+
+**Result.**
+- **Coverage**: every muscle point has fibres on all three bodies (256,771 points on the muscular body, 244,640
+  fit man, 248,054 woman), with none off the muscles. All x-ray meshes get fibre coordinates (197, 199 and 197).
+- **Along the line of pull** (mean |cos| between the drawn fibres and the origin-to-insertion line):
+  - non-fan muscles: median 0.95–0.97, and 90% score above 0.85;
+  - fans: median 0.77–0.83, as expected since their fibres converge;
+  - the lowest non-fans are the teres major (0.69) and the foot's little-toe abductor (0.69).
+- **Checked by eye** on all three bodies against the chart the request came with:
+  - the chest fans to the arm, and the lats sweep up and outward;
+  - the upper traps run from the neck to the shoulder;
+  - the outer obliques run down and in;
+  - the middle quad is a feather with a central seam, and the shin muscle a herringbone;
+  - the side deltoid shows chevrons, and the front deltoid's lines close onto the arm;
+  - x-ray muscles (supraspinatus, psoas, small chest muscle) show their stripes through the clay.
+- **Checks**:
+  - Swift: 34 tests pass. The new `testFibreCoordinates` checks, on every body:
+    - every muscle mesh has finite, non-flat fibre coordinates and tangents on its surface;
+    - the drawn lines of the front thigh, shin, six-pack and sartorius run up and down;
+    - every muscle has a fibre sentence.
+  - Web, headless Chromium: the three bodies, the x-ray muscles and the map view load and zoom with no console
+    errors.

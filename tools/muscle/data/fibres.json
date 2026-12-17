@@ -1,0 +1,2592 @@
+{
+ "title": "How the fibres run in every marked muscle",
+ "note": "One entry per muscle (catalog base name). type: parallel (strap or spindle: fibres along the line of pull), fan (convergent: fibres close onto one tendon), unipennate / bipennate / multipennate (fibres slant onto one side of a tendon, both sides of a central tendon, or several tendon sheets), circular (a ring) or sheet (fibres follow a fixed direction on the body, given by rule: down, up, medial, around = forward round the chest). The drawn path of the fibres (tools/muscle/fibres.py): on fan muscles a Laplace field between the muscle's whole origin and insertion areas (choi2013), so they converge; on the others the muscle's centre line from origin to insertion (its line of pull); on sheets the rule. angle: degrees between the fibres and that path, drawn on pennate muscles: the mean of the adult studies in measured (Ward 2009, Charles 2019, Liu 2014, the low end of Kawakami 1993's range), Ruggiero 2016 (one 104-year-old donor) only when nothing else was found; typical: no measurement was found, so a typical angle for the type is drawn. bands: how many feather-like bands a multipennate muscle is drawn with. direction: the plain description shown in the app.",
+ "sources": {
+  "ward2009": "Ward SR, Eng CM, Smallwood LH, Lieber RL. Are current measurements of lower extremity muscle architecture accurate? Clin Orthop Relat Res 2009;467:1074-1082 (PMC2650051). 21 adult donors; pennation measured with a goniometer against the distal tendon.",
+  "charles2019": "Charles JP et al. In vivo human lower limb muscle architecture dataset obtained using diffusion tensor imaging. PLoS One 2019 (PMC6793854). 10 living young adults.",
+  "liu2014": "Liu et al. Human forearm muscle compartments. J Anat 2014;225:12-18 (PMC4089342). Pennation of each compartment (radial and ulnar parts, or the two heads).",
+  "ruggiero2016": "Ruggiero M et al. Upper and lower limb muscle architecture of a 104 year-old cadaver. PLoS One 2016 (PMC5199092). One very old donor: used only where nothing else was found.",
+  "brown2011": "Brown SHM, Ward SR, Cook MS, Lieber RL. Architectural analysis of human abdominal wall muscles. Spine 2011;36:355-362 (PMC3017737). All four abdominal muscles about 0 degrees.",
+  "leijnse2008": "Leijnse JN, Han SH, Kwon YH. Morphology of deltoid origin and end tendons: a generic model. J Anat 2008;213:733-742 (PMC2666142). Front part 1-2 tendon sheets, middle part 3-4 (multipennate), back part one sheet in half the shoulders.",
+  "kawakami1993": "Kawakami Y, Abe T, Fukunaga T. Muscle-fiber pennation angles are greater in hypertrophied than in normal muscles. J Appl Physiol 1993;74:2740-2744. Triceps by ultrasound in 32 men.",
+  "choi2013": "Choi HF, Blemker SS. Skeletal muscle fascicle arrangements can be reconstructed using a Laplacian vector field simulation. PLoS One 2013;8:e77576 (PMC3808403). The method used to draw the fibres.",
+  "openstax": "OpenStax Anatomy and Physiology 2e, 11.1: parallel, fusiform, convergent (fan), pennate and circular fascicle arrangements (CC BY 4.0).",
+  "gray": "Gray's Anatomy, 42nd edition: attachments and fibre directions (with Kenhub and TeachMeAnatomy for the plain descriptions).",
+  "kenhub_trap": "Kenhub, Trapezius: descending fibres from the skull and neck to the outer collarbone, transverse fibres across to the acromion, ascending fibres up and out to the shoulder blade spine.",
+  "pec_twist": "Physiopedia and GPnotebook, Pectoralis major and Latissimus dorsi: convergent muscles whose fibres twist about 180 degrees, so the lowest fibres attach highest on the arm bone.",
+  "physio_serratus": "Physiopedia, Serratus anterior: finger-like slips from the upper eight or nine ribs to the rib side of the shoulder blade, most of them to its lower corner."
+ },
+ "fibres": [
+  {
+   "base": "Clavicular part of deltoid muscle",
+   "type": "fan",
+   "angle": 0,
+   "measured": [
+    [
+     29.8,
+     "ruggiero2016",
+     "front deltoid"
+    ]
+   ],
+   "direction": "From the front of the collarbone the fibres run down and out over the front of the shoulder, closing together onto the outside of the upper arm bone.",
+   "src": [
+    "gray",
+    "leijnse2008",
+    "ruggiero2016"
+   ]
+  },
+  {
+   "base": "Acromial part of deltoid muscle",
+   "type": "multipennate",
+   "typical": true,
+   "angle": 15,
+   "bands": 4,
+   "measured": [
+    [
+     0,
+     "ruggiero2016",
+     "middle deltoid"
+    ]
+   ],
+   "direction": "Three or four feather-like bands hang straight down from the top of the shoulder to the outside of the arm bone; inside each band the short fibres slant in onto a thin tendon sheet.",
+   "src": [
+    "gray",
+    "leijnse2008",
+    "ruggiero2016"
+   ]
+  },
+  {
+   "base": "Scapular spinal part of deltoid muscle",
+   "type": "fan",
+   "angle": 0,
+   "measured": [
+    [
+     10,
+     "ruggiero2016",
+     "back deltoid"
+    ]
+   ],
+   "direction": "From the ridge of the shoulder blade the fibres run out and down round the back of the shoulder to the outside of the arm bone.",
+   "src": [
+    "gray",
+    "leijnse2008",
+    "ruggiero2016"
+   ]
+  },
+  {
+   "base": "Supraspinatus muscle",
+   "type": "bipennate",
+   "typical": true,
+   "angle": 12,
+   "measured": [
+    [
+     0,
+     "ruggiero2016"
+    ]
+   ],
+   "direction": "From the hollow above the shoulder blade ridge the fibres run out sideways under the top of the shoulder, slanting in from both sides onto a tendon that reaches the top of the arm bone.",
+   "src": [
+    "gray",
+    "ruggiero2016"
+   ]
+  },
+  {
+   "base": "Infraspinatus muscle",
+   "type": "bipennate",
+   "angle": 17.5,
+   "measured": [
+    [
+     17.5,
+     "ruggiero2016"
+    ]
+   ],
+   "direction": "From the flat back of the shoulder blade the fibres run out to the back of the arm bone, slanting in from above and below onto a tendon down the middle.",
+   "src": [
+    "gray",
+    "ruggiero2016"
+   ]
+  },
+  {
+   "base": "Teres minor muscle",
+   "type": "parallel",
+   "angle": 0,
+   "measured": [
+    [
+     0,
+     "ruggiero2016"
+    ]
+   ],
+   "direction": "From the outer edge of the shoulder blade the fibres run up and out to the back of the arm bone.",
+   "src": [
+    "gray",
+    "ruggiero2016"
+   ]
+  },
+  {
+   "base": "Subscapularis muscle",
+   "type": "multipennate",
+   "angle": 15.5,
+   "measured": [
+    [
+     15.5,
+     "ruggiero2016"
+    ]
+   ],
+   "direction": "On the rib side of the shoulder blade the fibres run out to the front of the arm bone in several bundles, each slanting onto its own strip of tendon.",
+   "src": [
+    "gray",
+    "ruggiero2016"
+   ]
+  },
+  {
+   "base": "Long head of biceps brachii",
+   "type": "parallel",
+   "angle": 0,
+   "measured": [
+    [
+     0,
+     "ruggiero2016"
+    ]
+   ],
+   "direction": "Spindle-shaped: the fibres run straight down the front of the upper arm from the shoulder tendon to the elbow tendon.",
+   "src": [
+    "gray",
+    "ruggiero2016"
+   ]
+  },
+  {
+   "base": "Short head of biceps brachii",
+   "type": "parallel",
+   "angle": 0,
+   "measured": [
+    [
+     0,
+     "ruggiero2016"
+    ]
+   ],
+   "direction": "Spindle-shaped: the fibres run straight down the inner front of the upper arm to the elbow tendon.",
+   "src": [
+    "gray",
+    "ruggiero2016"
+   ]
+  },
+  {
+   "base": "Coracobrachialis muscle",
+   "type": "parallel",
+   "angle": 0,
+   "measured": [
+    [
+     0,
+     "ruggiero2016"
+    ]
+   ],
+   "direction": "From the small point at the front of the shoulder the fibres run down the inner side of the upper arm.",
+   "src": [
+    "gray",
+    "ruggiero2016"
+   ]
+  },
+  {
+   "base": "Brachialis muscle",
+   "type": "parallel",
+   "angle": 0,
+   "measured": [
+    [
+     0,
+     "ruggiero2016"
+    ]
+   ],
+   "direction": "Under the biceps the fibres run straight down the front of the arm bone and across the elbow to the forearm.",
+   "src": [
+    "gray",
+    "ruggiero2016"
+   ]
+  },
+  {
+   "base": "Long head of triceps brachii",
+   "type": "unipennate",
+   "angle": 15.0,
+   "measured": [
+    [
+     "15-53",
+     "kawakami1993",
+     "men, normal to bodybuilders"
+    ],
+    [
+     0,
+     "ruggiero2016"
+    ]
+   ],
+   "direction": "The fibres run down the back of the upper arm and slant onto the broad tendon sheet over the lower back of the arm; they slant more in big, trained arms.",
+   "src": [
+    "gray",
+    "kawakami1993",
+    "ruggiero2016"
+   ]
+  },
+  {
+   "base": "Lateral head of triceps brachii",
+   "type": "unipennate",
+   "typical": true,
+   "angle": 10,
+   "measured": [
+    [
+     0,
+     "ruggiero2016"
+    ]
+   ],
+   "direction": "From the back of the arm bone the fibres run down and in, slanting onto the shared triceps tendon above the elbow.",
+   "src": [
+    "gray",
+    "ruggiero2016"
+   ]
+  },
+  {
+   "base": "Medial head of triceps brachii",
+   "type": "unipennate",
+   "angle": 9.0,
+   "measured": [
+    [
+     "9-26",
+     "kawakami1993",
+     "men, normal to bodybuilders"
+    ],
+    [
+     0,
+     "ruggiero2016"
+    ]
+   ],
+   "direction": "Deep and low on the back of the arm the fibres run down onto the triceps tendon just above the elbow.",
+   "src": [
+    "gray",
+    "kawakami1993",
+    "ruggiero2016"
+   ]
+  },
+  {
+   "base": "Anconeus muscle",
+   "type": "fan",
+   "angle": 0,
+   "measured": [
+    [
+     0,
+     "ruggiero2016"
+    ]
+   ],
+   "direction": "Short fibres fan out from the knob on the outer elbow to the side of the elbow point.",
+   "src": [
+    "gray",
+    "ruggiero2016"
+   ]
+  },
+  {
+   "base": "Superficial head of pronator teres",
+   "type": "unipennate",
+   "angle": 11.9,
+   "measured": [
+    [
+     11.95,
+     "liu2014",
+     "humeral head"
+    ],
+    [
+     0,
+     "ruggiero2016"
+    ]
+   ],
+   "direction": "From the inner elbow knob the fibres run down and out across the front of the forearm to the middle of the outer forearm bone.",
+   "src": [
+    "gray",
+    "liu2014",
+    "ruggiero2016"
+   ]
+  },
+  {
+   "base": "Deep head of pronator teres",
+   "type": "unipennate",
+   "angle": 9.8,
+   "measured": [
+    [
+     9.85,
+     "liu2014",
+     "ulnar head"
+    ]
+   ],
+   "direction": "A thin slip from the inner forearm bone joining the main head on its way out across the forearm.",
+   "src": [
+    "gray",
+    "liu2014"
+   ]
+  },
+  {
+   "base": "Flexor carpi radialis",
+   "type": "bipennate",
+   "angle": 10.0,
+   "measured": [
+    [
+     13.25,
+     "liu2014",
+     "radial part"
+    ],
+    [
+     6.8,
+     "liu2014",
+     "ulnar part"
+    ],
+    [
+     0,
+     "ruggiero2016"
+    ]
+   ],
+   "direction": "From the inner elbow knob the fibres run down the front of the forearm toward the thumb side of the wrist, slanting onto a central tendon like a feather.",
+   "src": [
+    "gray",
+    "liu2014",
+    "ruggiero2016"
+   ]
+  },
+  {
+   "base": "Palmaris longus muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "A short spindle of fibres from the inner elbow knob runs into a long thin tendon down the middle of the wrist.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Humeral head of flexor carpi ulnaris",
+   "type": "unipennate",
+   "angle": 15.1,
+   "measured": [
+    [
+     13.5,
+     "liu2014",
+     "radial part"
+    ],
+    [
+     16.75,
+     "liu2014",
+     "ulnar part"
+    ],
+    [
+     3.1,
+     "ruggiero2016"
+    ]
+   ],
+   "direction": "From the inner elbow knob the fibres run down the little-finger side of the forearm, slanting onto the tendon along its front edge.",
+   "src": [
+    "gray",
+    "liu2014",
+    "ruggiero2016"
+   ]
+  },
+  {
+   "base": "Ulnar head of flexor carpi ulnaris",
+   "type": "unipennate",
+   "angle": 15.1,
+   "measured": [
+    [
+     13.5,
+     "liu2014",
+     "radial part"
+    ],
+    [
+     16.75,
+     "liu2014",
+     "ulnar part"
+    ],
+    [
+     3.1,
+     "ruggiero2016"
+    ]
+   ],
+   "direction": "From the elbow point and the back edge of the inner forearm bone the fibres slant down onto the same tendon to the wrist.",
+   "src": [
+    "gray",
+    "liu2014",
+    "ruggiero2016"
+   ]
+  },
+  {
+   "base": "Humero-ulnar head of flexor digitorum superficialis",
+   "type": "unipennate",
+   "angle": 5.3,
+   "measured": [
+    [
+     7.4,
+     "ruggiero2016",
+     "index"
+    ],
+    [
+     7.0,
+     "ruggiero2016",
+     "middle"
+    ],
+    [
+     3.8,
+     "ruggiero2016",
+     "ring"
+    ],
+    [
+     3.0,
+     "ruggiero2016",
+     "little"
+    ]
+   ],
+   "direction": "From the inner elbow the fibres run down the middle of the front of the forearm into four finger tendons.",
+   "src": [
+    "gray",
+    "ruggiero2016"
+   ]
+  },
+  {
+   "base": "Radial head of flexor digitorum superficialis",
+   "type": "unipennate",
+   "angle": 5.3,
+   "measured": [
+    [
+     7.4,
+     "ruggiero2016",
+     "index"
+    ],
+    [
+     7.0,
+     "ruggiero2016",
+     "middle"
+    ],
+    [
+     3.8,
+     "ruggiero2016",
+     "ring"
+    ],
+    [
+     3.0,
+     "ruggiero2016",
+     "little"
+    ]
+   ],
+   "direction": "A thin sheet from the outer forearm bone whose fibres run down and in to join the finger tendons.",
+   "src": [
+    "gray",
+    "ruggiero2016"
+   ]
+  },
+  {
+   "base": "Flexor digitorum profundus",
+   "type": "unipennate",
+   "angle": 6.0,
+   "measured": [
+    [
+     4.6,
+     "ruggiero2016",
+     "index"
+    ],
+    [
+     8.8,
+     "ruggiero2016",
+     "middle"
+    ],
+    [
+     4.8,
+     "ruggiero2016",
+     "ring"
+    ],
+    [
+     5.6,
+     "ruggiero2016",
+     "little"
+    ]
+   ],
+   "direction": "Deep on the inner forearm bone the fibres run down into four tendons to the fingertips.",
+   "src": [
+    "gray",
+    "ruggiero2016"
+   ]
+  },
+  {
+   "base": "Flexor pollicis longus",
+   "type": "unipennate",
+   "angle": 10.1,
+   "measured": [
+    [
+     10.1,
+     "ruggiero2016"
+    ]
+   ],
+   "direction": "Deep on the outer forearm bone the fibres slant onto one side of a tendon that runs to the tip of the thumb.",
+   "src": [
+    "gray",
+    "ruggiero2016"
+   ]
+  },
+  {
+   "base": "Pronator quadratus",
+   "type": "parallel",
+   "angle": 0,
+   "measured": [
+    [
+     0,
+     "ruggiero2016"
+    ]
+   ],
+   "direction": "Fibres run straight across the front of the forearm just above the wrist, from one forearm bone to the other.",
+   "src": [
+    "gray",
+    "ruggiero2016"
+   ]
+  },
+  {
+   "base": "Brachioradialis muscle",
+   "type": "parallel",
+   "angle": 0,
+   "measured": [
+    [
+     0,
+     "ruggiero2016"
+    ]
+   ],
+   "direction": "Long fibres run from the outer side of the arm bone above the elbow down the thumb side of the forearm to the wrist.",
+   "src": [
+    "gray",
+    "ruggiero2016"
+   ]
+  },
+  {
+   "base": "Extensor carpi radialis longus",
+   "type": "parallel",
+   "angle": 0,
+   "measured": [
+    [
+     0,
+     "ruggiero2016"
+    ]
+   ],
+   "direction": "From just above the outer elbow the fibres run down the thumb side of the back of the forearm into a long tendon.",
+   "src": [
+    "gray",
+    "ruggiero2016"
+   ]
+  },
+  {
+   "base": "Extensor carpi radialis brevis",
+   "type": "unipennate",
+   "angle": 9.0,
+   "measured": [
+    [
+     10.0,
+     "liu2014",
+     "radial part"
+    ],
+    [
+     8.05,
+     "liu2014",
+     "ulnar part"
+    ],
+    [
+     11.5,
+     "ruggiero2016"
+    ]
+   ],
+   "direction": "From the outer elbow knob the fibres run down the back of the forearm, slanting onto a tendon to the back of the hand.",
+   "src": [
+    "gray",
+    "liu2014",
+    "ruggiero2016"
+   ]
+  },
+  {
+   "base": "Extensor digitorum",
+   "type": "parallel",
+   "angle": 0,
+   "measured": [
+    [
+     0,
+     "ruggiero2016"
+    ]
+   ],
+   "direction": "From the outer elbow knob the fibres run straight down the middle of the back of the forearm into four finger tendons.",
+   "src": [
+    "gray",
+    "ruggiero2016"
+   ]
+  },
+  {
+   "base": "Extensor digiti minimi",
+   "type": "parallel",
+   "angle": 0,
+   "measured": [
+    [
+     0,
+     "ruggiero2016"
+    ]
+   ],
+   "direction": "A slim band beside the finger extensor, running down the back of the forearm to the little finger.",
+   "src": [
+    "gray",
+    "ruggiero2016"
+   ]
+  },
+  {
+   "base": "Humeral head of extensor carpi ulnaris",
+   "type": "unipennate",
+   "angle": 9.0,
+   "measured": [
+    [
+     7.8,
+     "liu2014",
+     "radial part"
+    ],
+    [
+     10.2,
+     "liu2014",
+     "ulnar part"
+    ],
+    [
+     0,
+     "ruggiero2016"
+    ]
+   ],
+   "direction": "From the outer elbow knob the fibres run down the little-finger side of the back of the forearm onto a tendon to the wrist.",
+   "src": [
+    "gray",
+    "liu2014",
+    "ruggiero2016"
+   ]
+  },
+  {
+   "base": "Ulnar head of extensor carpi ulnaris",
+   "type": "unipennate",
+   "angle": 9.0,
+   "measured": [
+    [
+     7.8,
+     "liu2014",
+     "radial part"
+    ],
+    [
+     10.2,
+     "liu2014",
+     "ulnar part"
+    ],
+    [
+     0,
+     "ruggiero2016"
+    ]
+   ],
+   "direction": "From the back edge of the inner forearm bone the fibres slant down onto the same wrist tendon.",
+   "src": [
+    "gray",
+    "liu2014",
+    "ruggiero2016"
+   ]
+  },
+  {
+   "base": "Supinator",
+   "type": "parallel",
+   "angle": 0,
+   "measured": [
+    [
+     0,
+     "ruggiero2016"
+    ]
+   ],
+   "direction": "The fibres wrap round the back and outside of the top of the outer forearm bone, from the outer elbow to its front.",
+   "src": [
+    "gray",
+    "ruggiero2016"
+   ]
+  },
+  {
+   "base": "Abductor pollicis longus",
+   "type": "unipennate",
+   "angle": 9.6,
+   "measured": [
+    [
+     9.6,
+     "ruggiero2016"
+    ]
+   ],
+   "direction": "From the back of both forearm bones the fibres run down and out across the back of the wrist toward the thumb.",
+   "src": [
+    "gray",
+    "ruggiero2016"
+   ]
+  },
+  {
+   "base": "Extensor pollicis brevis",
+   "type": "parallel",
+   "angle": 0,
+   "measured": [
+    [
+     0,
+     "ruggiero2016"
+    ]
+   ],
+   "direction": "A slim band beside the thumb abductor, running down and out across the wrist to the thumb.",
+   "src": [
+    "gray",
+    "ruggiero2016"
+   ]
+  },
+  {
+   "base": "Extensor pollicis longus",
+   "type": "parallel",
+   "angle": 0,
+   "measured": [
+    [
+     0,
+     "ruggiero2016"
+    ]
+   ],
+   "direction": "From the back of the inner forearm bone the fibres run down and out to a tendon that hooks round to the thumb.",
+   "src": [
+    "gray",
+    "ruggiero2016"
+   ]
+  },
+  {
+   "base": "Extensor indicis",
+   "type": "parallel",
+   "angle": 0,
+   "measured": [
+    [
+     0,
+     "ruggiero2016"
+    ]
+   ],
+   "direction": "Low on the back of the forearm the fibres run down to the tendon of the index finger.",
+   "src": [
+    "gray",
+    "ruggiero2016"
+   ]
+  },
+  {
+   "base": "Abductor pollicis brevis",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "From the wrist bones the fibres run out along the thumb side of the palm to the base of the thumb.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Superficial head of flexor pollicis brevis",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "From the wrist the fibres run out across the ball of the thumb to its base.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Deep head of flexor pollicis brevis",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "Deep in the ball of the thumb the fibres run out from the wrist bones to the base of the thumb.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Opponens pollicis muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "From the wrist the fibres run out along the whole thumb-side edge of the thumb bone in the palm.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Oblique head of adductor pollicis",
+   "type": "fan",
+   "angle": 0,
+   "direction": "The fibres fan in from the middle of the palm toward the base of the thumb.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Transverse head of adductor pollicis",
+   "type": "fan",
+   "angle": 0,
+   "direction": "The fibres run across the palm from the middle finger bone and close in on the base of the thumb.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Abductor digiti minimi of hand",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "Along the little-finger edge of the palm the fibres run from the wrist to the base of the little finger.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Flexor digiti minimi of hand",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "Beside the little-finger abductor the fibres run from the wrist to the base of the little finger.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Opponens digiti minimi muscle of hand",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "Deep in the little-finger edge of the palm the fibres run down and in along the little finger bone.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Lumbrical muscles of hand",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "Thin worm-like fibres run from the finger tendons in the palm to the thumb side of each finger.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Dorsal interossei muscles of hand",
+   "type": "bipennate",
+   "typical": true,
+   "angle": 12,
+   "direction": "Between the hand bones: each one has two heads whose fibres slant in from both bones onto a tendon to a finger.",
+   "src": [
+    "gray",
+    "openstax"
+   ]
+  },
+  {
+   "base": "Palmar interossei muscles",
+   "type": "unipennate",
+   "typical": true,
+   "angle": 10,
+   "direction": "Between the hand bones on the palm side: the fibres slant from one bone onto a tendon to a finger.",
+   "src": [
+    "gray",
+    "openstax"
+   ]
+  },
+  {
+   "base": "Clavicular head of pectoralis major muscle",
+   "type": "fan",
+   "angle": 0,
+   "measured": [
+    [
+     39.2,
+     "ruggiero2016",
+     "whole muscle"
+    ]
+   ],
+   "direction": "From the inner half of the collarbone the fibres run down and out to the front of the upper arm bone: the top layer of the chest.",
+   "src": [
+    "gray",
+    "pec_twist",
+    "ruggiero2016"
+   ]
+  },
+  {
+   "base": "Sternocostal head of pectoralis major muscle",
+   "type": "fan",
+   "angle": 0,
+   "measured": [
+    [
+     39.2,
+     "ruggiero2016",
+     "whole muscle"
+    ]
+   ],
+   "direction": "Fan-shaped: from the breastbone and upper ribs the fibres close together toward the arm; the lower ones twist under the upper ones and attach highest on the arm bone.",
+   "src": [
+    "gray",
+    "pec_twist",
+    "ruggiero2016"
+   ]
+  },
+  {
+   "base": "(Abdominal part of pectoralis major muscle)",
+   "type": "fan",
+   "angle": 0,
+   "measured": [
+    [
+     39.2,
+     "ruggiero2016",
+     "whole muscle"
+    ]
+   ],
+   "direction": "From the top of the belly wall the fibres run up and out, the deepest of the chest, to the top of the arm bone.",
+   "src": [
+    "gray",
+    "pec_twist",
+    "ruggiero2016"
+   ]
+  },
+  {
+   "base": "Pectoralis minor muscle",
+   "type": "fan",
+   "angle": 0,
+   "measured": [
+    [
+     11.8,
+     "ruggiero2016"
+    ]
+   ],
+   "direction": "From ribs three to five the fibres run up and out, closing onto the small point at the front of the shoulder.",
+   "src": [
+    "gray",
+    "ruggiero2016"
+   ]
+  },
+  {
+   "base": "Subclavius muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "A small band runs out under the collarbone from the first rib.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Serratus anterior muscle",
+   "type": "fan",
+   "angle": 0,
+   "measured": [
+    [
+     16.8,
+     "ruggiero2016"
+    ]
+   ],
+   "direction": "Finger-like slips from the side ribs; their fibres run back and up round the chest wall, closing on the inner edge of the shoulder blade, most of them on its lower corner.",
+   "src": [
+    "gray",
+    "physio_serratus",
+    "ruggiero2016"
+   ]
+  },
+  {
+   "base": "Rectus abdominis muscle",
+   "type": "parallel",
+   "angle": 0,
+   "measured": [
+    [
+     0,
+     "brown2011"
+    ]
+   ],
+   "direction": "Straight up and down, from the pubic bone to the lower ribs, crossed by three or four tendon bands that make the six-pack.",
+   "src": [
+    "brown2011",
+    "gray"
+   ]
+  },
+  {
+   "base": "Pyramidalis muscle",
+   "type": "fan",
+   "angle": 0,
+   "direction": "A small triangle: from the pubic bone the fibres run up and in to the midline.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "External abdominal oblique muscle",
+   "type": "sheet",
+   "angle": 0,
+   "rule": "down+medial",
+   "measured": [
+    [
+     0,
+     "brown2011"
+    ]
+   ],
+   "direction": "Down and toward the middle, like hands in front pockets; at the side of the waist they run almost straight down to the hip bone.",
+   "src": [
+    "brown2011",
+    "gray"
+   ]
+  },
+  {
+   "base": "Internal abdominal oblique muscle",
+   "type": "sheet",
+   "angle": 0,
+   "rule": "up+medial",
+   "measured": [
+    [
+     0,
+     "brown2011"
+    ]
+   ],
+   "direction": "Up and toward the middle, crossing the outer layer at right angles; low down they run across.",
+   "src": [
+    "brown2011",
+    "gray"
+   ]
+  },
+  {
+   "base": "Transversus abdominis muscle",
+   "type": "sheet",
+   "angle": 0,
+   "rule": "medial",
+   "measured": [
+    [
+     0,
+     "brown2011"
+    ]
+   ],
+   "direction": "Straight across the belly, round the waist like a corset.",
+   "src": [
+    "brown2011",
+    "gray"
+   ]
+  },
+  {
+   "base": "Quadratus lumborum muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "From the top of the pelvis the fibres run up to the lowest rib and in to the spine of the lower back.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Descending part of trapezius muscle",
+   "type": "fan",
+   "angle": 0,
+   "measured": [
+    [
+     43.5,
+     "ruggiero2016",
+     "whole muscle"
+    ]
+   ],
+   "direction": "From the base of the skull and the back of the neck the fibres run down and out to the outer end of the collarbone.",
+   "src": [
+    "gray",
+    "kenhub_trap",
+    "ruggiero2016"
+   ]
+  },
+  {
+   "base": "Transverse part of trapezius muscle",
+   "type": "fan",
+   "angle": 0,
+   "measured": [
+    [
+     43.5,
+     "ruggiero2016",
+     "whole muscle"
+    ]
+   ],
+   "direction": "From the spine at the base of the neck the fibres run straight out to the top of the shoulder.",
+   "src": [
+    "gray",
+    "kenhub_trap",
+    "ruggiero2016"
+   ]
+  },
+  {
+   "base": "Ascending part of trapezius muscle",
+   "type": "fan",
+   "angle": 0,
+   "measured": [
+    [
+     43.5,
+     "ruggiero2016",
+     "whole muscle"
+    ]
+   ],
+   "direction": "From the middle of the back the fibres run up and out, closing onto the inner end of the shoulder blade ridge.",
+   "src": [
+    "gray",
+    "kenhub_trap",
+    "ruggiero2016"
+   ]
+  },
+  {
+   "base": "Levator scapulae",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "From the side of the upper neck the fibres run down and back to the top corner of the shoulder blade, with a slight twist.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Rhomboid major muscle",
+   "type": "parallel",
+   "angle": 0,
+   "measured": [
+    [
+     0,
+     "ruggiero2016",
+     "rhomboids"
+    ]
+   ],
+   "direction": "From the spine the fibres run down and out to the inner edge of the shoulder blade.",
+   "src": [
+    "gray",
+    "ruggiero2016"
+   ]
+  },
+  {
+   "base": "Rhomboid minor muscle",
+   "type": "parallel",
+   "angle": 0,
+   "measured": [
+    [
+     0,
+     "ruggiero2016",
+     "rhomboids"
+    ]
+   ],
+   "direction": "From the base of the neck the fibres run down and out to the inner edge of the shoulder blade.",
+   "src": [
+    "gray",
+    "ruggiero2016"
+   ]
+  },
+  {
+   "base": "Latissimus dorsi muscle",
+   "type": "fan",
+   "angle": 0,
+   "measured": [
+    [
+     21.8,
+     "ruggiero2016"
+    ]
+   ],
+   "direction": "From the lower back and the back of the pelvis the fibres sweep up and out, closing into a twisted tendon under the armpit; the lowest fibres reach the arm highest.",
+   "src": [
+    "gray",
+    "pec_twist",
+    "ruggiero2016"
+   ]
+  },
+  {
+   "base": "Teres major muscle",
+   "type": "parallel",
+   "angle": 0,
+   "measured": [
+    [
+     0,
+     "ruggiero2016"
+    ]
+   ],
+   "direction": "From the lower corner of the shoulder blade the fibres run up and out under the armpit to the front of the arm bone.",
+   "src": [
+    "gray",
+    "ruggiero2016"
+   ]
+  },
+  {
+   "base": "Serratus posterior superior muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "Thin fibres run down and out from the spine at the base of the neck to the upper ribs.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Serratus posterior inferior muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "Thin fibres run up and out from the spine of the lower back to the bottom four ribs.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Iliocostalis lumborum muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "Long fibres run straight up the outer column of the back muscles, from the back of the pelvis to the lower ribs.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Iliocostalis thoracis muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "Long fibres run straight up the outer column of the back muscles, from rib to rib up the back of the chest.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Iliocostalis colli muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "Long fibres run straight up the outer column of the back muscles, from the upper ribs into the neck.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Longissimus thoracis muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "Long fibres run straight up the middle column of the back muscles, from the pelvis to the ribs and vertebrae.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Longissimus colli muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "Long fibres run straight up the middle column of the back muscles, from the upper back into the neck.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Longissimus capitis muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "Long fibres run straight up the middle column of the back muscles, from the upper back to the bone behind the ear.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Spinalis thoracis muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "Close against the spine the fibres run straight up, from spine bump to spine bump up the back of the chest.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Spinalis colli muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "Close against the spine the fibres run straight up, from the base of the neck to the top of the neck.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Spinalis capitis muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "Close against the spine the fibres run straight up, from the base of the neck to the back of the skull.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Semispinalis thoracis muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "The fibres run up and in, from the side of each vertebra to the spine bumps four to six levels higher.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Semispinalis colli muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "The fibres run up and in, from the side of each vertebra to the spine bumps of the neck, four to six levels higher.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Multifidus lumborum muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "Short fibres run up and in, from the back of the pelvis and each lower-back vertebra to the spine bump two to four levels above.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Multifidus thoracis muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "Short fibres run up and in, from the side of each chest vertebra to the spine bump two to four levels above.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Multifidus colli muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "Short fibres run up and in, from each neck vertebra to the spine bump two to four levels above.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Rotatores",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "Very short fibres run up and in to the vertebra one or two levels above.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Interspinales colli muscles",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "Short straight fibres join each spine bump of the neck to the one above.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Interspinales thoracis muscles",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "Short straight fibres join each spine bump of the upper and lower chest spine to the one above.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Interspinales lumborum muscles",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "Short straight fibres join each spine bump of the lower back to the one above.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Dorsal parts of lateral intertransversarii lumborum muscles",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "Short straight fibres join the side bumps of neighbouring lower-back vertebrae.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Ventral parts of lateral intertransversarii lumborum muscles",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "Short straight fibres join the side bumps of neighbouring lower-back vertebrae.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Sternocleidomastoid muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "From the top of the breastbone and the collarbone the fibres run up and back along the side of the neck to the bone behind the ear.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Platysma",
+   "type": "sheet",
+   "angle": 0,
+   "rule": "up+medial",
+   "direction": "A thin sheet in the skin: from the upper chest the fibres run up and in over the collarbone and the front of the neck to the jaw.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Splenius capitis muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "From the spine at the base of the neck the fibres run up and out to the bone behind the ear.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Splenius colli muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "From the upper back spine the fibres run up and out to the side of the top of the neck.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Scalenus anterior muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "From the side bumps of the neck vertebrae the fibres run down and slightly out to the first rib.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Scalenus medius muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "From the side bumps of the neck vertebrae the fibres run down and slightly out to the first rib.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Scalenus posterior muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "From the side bumps of the neck vertebrae the fibres run down and slightly out to the second rib.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Longus colli muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "Up the front of the neck vertebrae, from the upper chest spine to the top of the neck.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Longus capitis muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "From the front of the neck vertebrae the fibres run up to the base of the skull.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Rectus anterior capitis muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "Short fibres run straight up from the top neck vertebra to the base of the skull.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Rectus lateralis capitis muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "Short fibres run straight up from the side of the top neck vertebra to the skull.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Rectus posterior major capitis muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "From the second neck vertebra the fibres run up and out to the back of the skull.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Rectus posterior minor capitis muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "From the top neck vertebra the fibres run straight up to the back of the skull.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Obliquus inferior capitis muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "From the second neck vertebra the fibres run out and up to the side of the top vertebra.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Obliquus superior capitis muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "From the side of the top neck vertebra the fibres run up and back to the skull.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Anterior belly of digastric muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "From the inside of the chin the fibres run back to a tendon held on the throat bone.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Posterior belly of digastric muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "From behind the ear the fibres run down and forward to the same tendon on the throat bone.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Mylohyoid muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "From the inside of the jaw the fibres run in to a seam down the middle: the floor of the mouth.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Stylohyoid muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "From a spike under the ear the fibres run down and forward to the throat bone.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Geniohyoid muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "From the inside of the chin the fibres run straight back to the throat bone.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Omohyoid muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "Two thin straps joined by a short tendon: from the top of the shoulder blade forward across the neck to the throat bone.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Sternohyoid muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "A thin strap straight up the front of the neck from the breastbone to the throat bone.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Sternothyroid muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "A thin strap from the breastbone straight up to the voice box.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Thyrohyoid muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "A short strap from the voice box straight up to the throat bone.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Diaphragm",
+   "type": "fan",
+   "angle": 0,
+   "direction": "From the rim of the lower ribs, the breastbone and the spine the fibres rise and close in on the flat tendon at the top of the dome.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "External intercostal muscles",
+   "type": "sheet",
+   "angle": 0,
+   "rule": "down+around",
+   "direction": "Between the ribs, down and forward, the same way as the outer belly muscle.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Internal intercostal muscles",
+   "type": "sheet",
+   "angle": 0,
+   "rule": "up+around",
+   "direction": "Between the ribs, down and back, crossing the outer layer at right angles.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Innermost intercostal muscles",
+   "type": "sheet",
+   "angle": 0,
+   "rule": "up+around",
+   "direction": "Inside the ribs, the same way as the inner layer: down and back.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Transversus thoracis muscle",
+   "type": "fan",
+   "angle": 0,
+   "direction": "Inside the front of the chest: from the lower breastbone the fibres fan up and out to the rib ends.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Levatores longi costarum",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "From the side of each vertebra the fibres run down and out to the rib two below.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Levatores breves costarum",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "From the side of each vertebra the fibres run down and out to the rib just below.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Gluteus maximus muscle",
+   "type": "parallel",
+   "angle": 0,
+   "measured": [
+    [
+     21.9,
+     "ward2009",
+     "large spread: 26 degrees"
+    ],
+    [
+     0,
+     "ruggiero2016"
+    ]
+   ],
+   "direction": "Thick, coarse bundles run down and out from the back of the pelvis and the tailbone to the side of the thigh.",
+   "src": [
+    "gray",
+    "ruggiero2016",
+    "ward2009"
+   ]
+  },
+  {
+   "base": "Gluteus medius muscle",
+   "type": "fan",
+   "angle": 0,
+   "measured": [
+    [
+     20.5,
+     "ward2009"
+    ],
+    [
+     53.0,
+     "ruggiero2016"
+    ]
+   ],
+   "direction": "Fan-shaped: from the outer pelvis the fibres close onto the bony knob at the top of the thigh bone; the front ones run down and back, the back ones down and forward.",
+   "src": [
+    "gray",
+    "ruggiero2016",
+    "ward2009"
+   ]
+  },
+  {
+   "base": "Gluteus minimus muscle",
+   "type": "fan",
+   "angle": 0,
+   "direction": "Under the middle buttock muscle the fibres fan down from the outer pelvis onto the front of the hip knob.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Tensor fasciae latae",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "From the front of the hip crest the fibres run down and slightly back into the tough band on the side of the thigh.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Iliotibial tract",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "Not muscle but a tough band: its fibres run straight down the outside of the thigh from the hip to below the knee.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Piriformis muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "From the front of the tailbone the fibres run out sideways through the hip notch to the top of the thigh bone.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Superior gemellus muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "Short fibres run straight out sideways from the hip bone to the thigh bone.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Obturator internus",
+   "type": "fan",
+   "angle": 0,
+   "direction": "The fibres fan out inside the pelvis, then close and turn round the hip bone to the thigh bone.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Inferior gemellus muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "Short fibres run straight out sideways from the sitting bone to the thigh bone.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Quadratus femoris muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "Fibres run straight across from the sitting bone to the back of the thigh bone.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Obturator externus",
+   "type": "fan",
+   "angle": 0,
+   "direction": "From the outside of the hole in the hip bone the fibres close in under the hip joint to the thigh bone.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Iliacus muscle",
+   "type": "fan",
+   "angle": 0,
+   "measured": [
+    [
+     14.3,
+     "ward2009"
+    ],
+    [
+     0,
+     "ruggiero2016",
+     "iliopsoas"
+    ]
+   ],
+   "direction": "Fan-shaped: from the inner bowl of the pelvis the fibres close down onto the tendon it shares with the psoas.",
+   "src": [
+    "gray",
+    "ruggiero2016",
+    "ward2009"
+   ]
+  },
+  {
+   "base": "Psoas major",
+   "type": "parallel",
+   "angle": 0,
+   "measured": [
+    [
+     10.6,
+     "ward2009"
+    ]
+   ],
+   "direction": "Long fibres run down beside the lower spine, over the front of the pelvis to the inner top of the thigh bone.",
+   "src": [
+    "gray",
+    "ward2009"
+   ]
+  },
+  {
+   "base": "Rectus femoris muscle",
+   "type": "bipennate",
+   "angle": 10.9,
+   "measured": [
+    [
+     13.9,
+     "ward2009"
+    ],
+    [
+     8,
+     "charles2019"
+    ]
+   ],
+   "direction": "Like a feather down the front of the thigh: the fibres slant in from both sides onto a tendon down the middle.",
+   "src": [
+    "charles2019",
+    "gray",
+    "openstax",
+    "ward2009"
+   ]
+  },
+  {
+   "base": "Vastus lateralis muscle",
+   "type": "unipennate",
+   "angle": 16.7,
+   "measured": [
+    [
+     18.4,
+     "ward2009"
+    ],
+    [
+     15,
+     "charles2019"
+    ]
+   ],
+   "direction": "On the outer thigh the fibres run down and forward, slanting onto the kneecap tendon.",
+   "src": [
+    "charles2019",
+    "gray",
+    "ward2009"
+   ]
+  },
+  {
+   "base": "Vastus medialis muscle",
+   "type": "unipennate",
+   "angle": 21.8,
+   "measured": [
+    [
+     29.6,
+     "ward2009"
+    ],
+    [
+     14,
+     "charles2019"
+    ]
+   ],
+   "direction": "The teardrop above the inner knee: its fibres slant down and out onto the inner edge of the kneecap; the lowest ones run almost across.",
+   "src": [
+    "charles2019",
+    "gray",
+    "ward2009"
+   ]
+  },
+  {
+   "base": "Vastus intermedius muscle",
+   "type": "unipennate",
+   "angle": 7.8,
+   "measured": [
+    [
+     4.5,
+     "ward2009"
+    ],
+    [
+     11,
+     "charles2019"
+    ]
+   ],
+   "direction": "Deep on the front of the thigh bone the fibres run down onto the back of the kneecap tendon.",
+   "src": [
+    "charles2019",
+    "gray",
+    "ward2009"
+   ]
+  },
+  {
+   "base": "Sartorius muscle",
+   "type": "parallel",
+   "angle": 0,
+   "measured": [
+    [
+     1.3,
+     "ward2009"
+    ]
+   ],
+   "direction": "The longest muscle: a strap whose fibres run the whole way from the front of the hip crest across the thigh to the inner knee.",
+   "src": [
+    "gray",
+    "openstax",
+    "ward2009"
+   ]
+  },
+  {
+   "base": "Adductor longus",
+   "type": "fan",
+   "angle": 0,
+   "measured": [
+    [
+     7.1,
+     "ward2009"
+    ],
+    [
+     12,
+     "charles2019"
+    ]
+   ],
+   "direction": "From the pubic bone the fibres spread down and out to the middle of the back of the thigh bone.",
+   "src": [
+    "charles2019",
+    "gray",
+    "ward2009"
+   ]
+  },
+  {
+   "base": "Adductor brevis",
+   "type": "fan",
+   "angle": 0,
+   "measured": [
+    [
+     6.1,
+     "ward2009"
+    ],
+    [
+     11,
+     "charles2019"
+    ]
+   ],
+   "direction": "From the pubic bone the fibres spread down and out to the upper back of the thigh bone.",
+   "src": [
+    "charles2019",
+    "gray",
+    "ward2009"
+   ]
+  },
+  {
+   "base": "Adductor magnus",
+   "type": "fan",
+   "angle": 0,
+   "measured": [
+    [
+     15.5,
+     "ward2009"
+    ],
+    [
+     12,
+     "charles2019"
+    ],
+    [
+     0,
+     "ruggiero2016"
+    ]
+   ],
+   "direction": "A big fan: from the pubic bone and the sitting bone the fibres spread out along the whole back of the thigh bone; the back part runs straight down to the inner knee.",
+   "src": [
+    "charles2019",
+    "gray",
+    "ruggiero2016",
+    "ward2009"
+   ]
+  },
+  {
+   "base": "(Adductor minimus)",
+   "type": "fan",
+   "angle": 0,
+   "direction": "The top slip of the big adductor: its fibres run nearly across, from the pubic bone to the top of the thigh bone.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Gracilis muscle",
+   "type": "parallel",
+   "angle": 0,
+   "measured": [
+    [
+     8.2,
+     "ward2009"
+    ],
+    [
+     6,
+     "charles2019"
+    ]
+   ],
+   "direction": "A long thin strap down the inner thigh from the pubic bone to below the inner knee.",
+   "src": [
+    "charles2019",
+    "gray",
+    "ward2009"
+   ]
+  },
+  {
+   "base": "Pectineus muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "From the front of the pubic bone the fibres run down, out and back to the thigh bone below the hip.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Long head of biceps femoris",
+   "type": "unipennate",
+   "angle": 11.3,
+   "measured": [
+    [
+     11.6,
+     "ward2009"
+    ],
+    [
+     11,
+     "charles2019"
+    ],
+    [
+     6.1,
+     "ruggiero2016"
+    ]
+   ],
+   "direction": "From the sitting bone the fibres run down the outer back of the thigh, slanting onto the tendon to the outside of the knee.",
+   "src": [
+    "charles2019",
+    "gray",
+    "ruggiero2016",
+    "ward2009"
+   ]
+  },
+  {
+   "base": "Short head of biceps femoris",
+   "type": "unipennate",
+   "angle": 10.7,
+   "measured": [
+    [
+     12.3,
+     "ward2009"
+    ],
+    [
+     9,
+     "charles2019"
+    ],
+    [
+     24.5,
+     "ruggiero2016"
+    ]
+   ],
+   "direction": "Low on the back of the thigh bone the fibres run down and out onto the same tendon to the outside of the knee.",
+   "src": [
+    "charles2019",
+    "gray",
+    "ruggiero2016",
+    "ward2009"
+   ]
+  },
+  {
+   "base": "Semitendinosus muscle",
+   "type": "parallel",
+   "angle": 0,
+   "measured": [
+    [
+     12.9,
+     "ward2009"
+    ],
+    [
+     8,
+     "charles2019"
+    ]
+   ],
+   "direction": "Long fibres run down the inner back of the thigh, crossed by one tendon band, into a long cord-like tendon to the inner knee.",
+   "src": [
+    "charles2019",
+    "gray",
+    "ward2009"
+   ]
+  },
+  {
+   "base": "Semimembranosus muscle",
+   "type": "unipennate",
+   "angle": 13.6,
+   "measured": [
+    [
+     15.1,
+     "ward2009"
+    ],
+    [
+     12,
+     "charles2019"
+    ]
+   ],
+   "direction": "Under the semitendinosus the fibres run down the inner back of the thigh, slanting onto its flat tendon sheets.",
+   "src": [
+    "charles2019",
+    "gray",
+    "ward2009"
+   ]
+  },
+  {
+   "base": "Medial head of gastrocnemius",
+   "type": "unipennate",
+   "angle": 9.9,
+   "measured": [
+    [
+     9.9,
+     "ward2009"
+    ],
+    [
+     10,
+     "charles2019"
+    ],
+    [
+     14.4,
+     "ruggiero2016"
+    ]
+   ],
+   "direction": "The inner calf bulge: short fibres slant down and in between two tendon sheets onto the Achilles tendon.",
+   "src": [
+    "charles2019",
+    "gray",
+    "ruggiero2016",
+    "ward2009"
+   ]
+  },
+  {
+   "base": "Lateral head of gastrocnemius",
+   "type": "unipennate",
+   "angle": 10.5,
+   "measured": [
+    [
+     12.0,
+     "ward2009"
+    ],
+    [
+     9,
+     "charles2019"
+    ],
+    [
+     6.7,
+     "ruggiero2016"
+    ]
+   ],
+   "direction": "The outer calf bulge: short fibres slant down and in between two tendon sheets onto the Achilles tendon.",
+   "src": [
+    "charles2019",
+    "gray",
+    "ruggiero2016",
+    "ward2009"
+   ]
+  },
+  {
+   "base": "Soleus muscle",
+   "type": "multipennate",
+   "angle": 20.1,
+   "bands": 3,
+   "measured": [
+    [
+     28.3,
+     "ward2009"
+    ],
+    [
+     12,
+     "charles2019"
+    ]
+   ],
+   "direction": "Under the calf: short fibres slant onto several tendon sheets inside the muscle, all pulling down on the Achilles tendon.",
+   "src": [
+    "charles2019",
+    "gray",
+    "ward2009"
+   ]
+  },
+  {
+   "base": "Plantaris muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "A small spindle behind the knee with a very long thin tendon to the heel.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Popliteus muscle",
+   "type": "parallel",
+   "angle": 0,
+   "measured": [
+    [
+     8,
+     "charles2019"
+    ]
+   ],
+   "direction": "Behind the knee the fibres run down and in from the outer thigh bone to the back of the shin bone.",
+   "src": [
+    "charles2019",
+    "gray"
+   ]
+  },
+  {
+   "base": "Tibialis posterior muscle",
+   "type": "bipennate",
+   "angle": 13.7,
+   "measured": [
+    [
+     13.7,
+     "ward2009"
+    ]
+   ],
+   "direction": "Deep in the calf the fibres slant in from both shin bones onto a central tendon that runs behind the inner ankle.",
+   "src": [
+    "gray",
+    "ward2009"
+   ]
+  },
+  {
+   "base": "Flexor digitorum longus",
+   "type": "unipennate",
+   "angle": 13.6,
+   "measured": [
+    [
+     13.6,
+     "ward2009"
+    ],
+    [
+     12.0,
+     "ruggiero2016"
+    ]
+   ],
+   "direction": "Deep on the back of the shin bone the fibres slant onto a tendon that runs behind the inner ankle to the toes.",
+   "src": [
+    "gray",
+    "ruggiero2016",
+    "ward2009"
+   ]
+  },
+  {
+   "base": "Flexor hallucis longus",
+   "type": "unipennate",
+   "angle": 16.9,
+   "measured": [
+    [
+     16.9,
+     "ward2009"
+    ],
+    [
+     15.9,
+     "ruggiero2016"
+    ]
+   ],
+   "direction": "Deep on the back of the outer shin bone the fibres slant onto a tendon to the big toe.",
+   "src": [
+    "gray",
+    "ruggiero2016",
+    "ward2009"
+   ]
+  },
+  {
+   "base": "Tibialis anterior muscle",
+   "type": "bipennate",
+   "angle": 8.3,
+   "measured": [
+    [
+     9.6,
+     "ward2009"
+    ],
+    [
+     7,
+     "charles2019"
+    ]
+   ],
+   "direction": "Down the front of the shin: the fibres slant in from both sides onto a central tendon that crosses the front of the ankle.",
+   "src": [
+    "charles2019",
+    "gray",
+    "ward2009"
+   ]
+  },
+  {
+   "base": "Extensor digitorum longus",
+   "type": "unipennate",
+   "angle": 8.9,
+   "measured": [
+    [
+     10.8,
+     "ward2009"
+    ],
+    [
+     7,
+     "charles2019"
+    ],
+    [
+     16.3,
+     "ruggiero2016"
+    ]
+   ],
+   "direction": "Beside the shin muscle the fibres slant down onto one side of a tendon that splits to the four small toes.",
+   "src": [
+    "charles2019",
+    "gray",
+    "openstax",
+    "ruggiero2016",
+    "ward2009"
+   ]
+  },
+  {
+   "base": "Extensor hallucis longus",
+   "type": "unipennate",
+   "angle": 8.2,
+   "measured": [
+    [
+     9.4,
+     "ward2009"
+    ],
+    [
+     7,
+     "charles2019"
+    ],
+    [
+     12.2,
+     "ruggiero2016"
+    ]
+   ],
+   "direction": "Low on the front of the leg the fibres slant onto a tendon to the big toe.",
+   "src": [
+    "charles2019",
+    "gray",
+    "ruggiero2016",
+    "ward2009"
+   ]
+  },
+  {
+   "base": "Fibularis longus muscle",
+   "type": "unipennate",
+   "angle": 14.1,
+   "measured": [
+    [
+     14.1,
+     "ward2009"
+    ]
+   ],
+   "direction": "On the outside of the leg the fibres run down onto a tendon that turns under the foot.",
+   "src": [
+    "gray",
+    "ward2009"
+   ]
+  },
+  {
+   "base": "Fibularis brevis muscle",
+   "type": "unipennate",
+   "angle": 11.5,
+   "measured": [
+    [
+     11.5,
+     "ward2009"
+    ]
+   ],
+   "direction": "Under the long one, low on the outside of the leg, the fibres slant onto a tendon round the outer ankle.",
+   "src": [
+    "gray",
+    "ward2009"
+   ]
+  },
+  {
+   "base": "Fibularis tertius muscle",
+   "type": "unipennate",
+   "typical": true,
+   "angle": 10,
+   "direction": "A small slip low on the front of the leg, slanting onto a tendon to the outer foot.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Abductor hallucis",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "From the heel the fibres run forward along the inner edge of the foot to the big toe.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Flexor digitorum brevis",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "In the middle of the sole the fibres run forward from the heel to the four small toes.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Abductor digiti minimi of foot",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "Along the outer edge of the sole the fibres run forward from the heel to the little toe.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Quadratus plantae muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "Deep in the sole the fibres run forward from the heel onto the long toe tendon.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Lumbrical muscles of foot",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "Thin worm-like fibres run forward from the long toe tendons to the inner side of each small toe.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Medial head of flexor hallucis brevis",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "Under the big toe bone the fibres run forward to the base of the big toe.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Lateral head of flexor hallucis brevis",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "Beside the inner head the fibres run forward to the base of the big toe.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Oblique head of adductor hallucis",
+   "type": "fan",
+   "angle": 0,
+   "direction": "Deep in the sole the fibres run forward and in, closing on the base of the big toe.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Transverse head of adductor hallucis",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "Across the ball of the foot the fibres run in toward the big toe.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Flexor digiti minimi of foot",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "Under the little toe bone the fibres run forward to the base of the little toe.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "(Opponens digiti minimi muscle of foot)",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "An occasional small slip along the little toe bone.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Plantar interossei muscles",
+   "type": "unipennate",
+   "typical": true,
+   "angle": 10,
+   "direction": "Between the foot bones on the sole side: the fibres slant from one bone onto a tendon to a toe.",
+   "src": [
+    "gray",
+    "openstax"
+   ]
+  },
+  {
+   "base": "Dorsal interossei muscles of foot",
+   "type": "bipennate",
+   "typical": true,
+   "angle": 12,
+   "direction": "Between the foot bones: each has two heads whose fibres slant in from both bones onto a tendon to a toe.",
+   "src": [
+    "gray",
+    "openstax"
+   ]
+  },
+  {
+   "base": "Extensor digitorum brevis",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "On top of the foot the fibres run forward and in from the heel bone to the toes.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Extensor hallucis brevis",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "On top of the foot the fibres run forward and in from the heel bone to the big toe.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Pubococcygeus muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "In the floor of the pelvis the fibres run back from the pubic bone to the tailbone.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Pubo-analis muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "From the pubic bone the fibres run back and loop round the back passage.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Iliococcygeus muscle",
+   "type": "parallel",
+   "angle": 0,
+   "direction": "In the floor of the pelvis the fibres run back and in from the side wall to the tailbone.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "Coccygeus muscle",
+   "type": "fan",
+   "angle": 0,
+   "direction": "A small fan from the hip bone in to the edges of the tailbone.",
+   "src": [
+    "gray"
+   ]
+  },
+  {
+   "base": "External anal sphincter",
+   "type": "circular",
+   "angle": 0,
+   "direction": "A ring: the fibres run round the back passage.",
+   "src": [
+    "gray",
+    "openstax"
+   ]
+  }
+ ]
+}

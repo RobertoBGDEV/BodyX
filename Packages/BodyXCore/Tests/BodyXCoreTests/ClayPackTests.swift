@@ -19,6 +19,9 @@ import Foundation
 ///   a ray at the face is blocked by the unlabelled skin
 /// - the muscle map: every surface muscle has chart colours, a muscle's two sides share them, and two muscles
 ///   (or two groups) whose meshes touch never share one
+/// - fibres (tools/muscle/fibres.py): every muscle mesh has fibre texture coordinates (finite, not flat) and
+///   tangents across them; long straight muscles (front thigh, shin, six-pack) have fibres running up and down;
+///   every muscle in content.json says in words how its fibres run
 final class ClayPackTests: XCTestCase {
     static let repo: URL = URL(fileURLWithPath: #filePath)
         .deletingLastPathComponent().deletingLastPathComponent()
@@ -108,6 +111,60 @@ final class ClayPackTests: XCTestCase {
             }
             XCTAssertGreaterThan(pairs.count, 200, "\(b.name): the muscles should touch along their borders")
             XCTAssertEqual(clashes, [], "\(b.name): touching muscles share a map colour")
+        }
+    }
+
+    func testFibreCoordinates() throws {
+        for b in try load() {
+            let byId = Dictionary(uniqueKeysWithValues: b.catalog.structures.map { ($0.id, $0) })
+            var problems: [String] = []
+            for m in b.pack.meshes {
+                guard let s = byId[m.id], s.tissue == .muscle else { continue }
+                if m.uvs.contains(where: { !$0.x.isFinite || !$0.y.isFinite }) { problems.append("\(m.id): a texture coordinate is not a number"); continue }
+                let us = m.uvs.map(\.x), vs = m.uvs.map(\.y)
+                let spanU = (us.max() ?? 0) - (us.min() ?? 0), spanV = (vs.max() ?? 0) - (vs.min() ?? 0)
+                // a muscle spans some of the texture both across (u) and along (v) its fibres (a tile is 2.2 cm
+                // across, 7 cm along; a muscle showing only a fingertip of skin is too small to tell)
+                if s.radius > 0.02 && (spanU < 0.2 || spanV < 0.2) { problems.append("\(m.id): flat fibre coordinates (u \(spanU), v \(spanV) tiles)") }
+                let weak = zip(m.tangents, m.normals).filter { t, n in
+                    let t3 = Vec3(t.x, t.y, t.z)
+                    return vlength(t3) < 0.5 || abs(vdot(vnormalize(t3), n)) > 0.2
+                }.count
+                if Float(weak) > 0.02 * Float(m.tangents.count) { problems.append("\(m.id): \(weak) tangents missing or off the surface") }
+            }
+            XCTAssertTrue(problems.isEmpty, "\(b.name):\n" + problems.prefix(20).joined(separator: "\n"))
+
+            // the drawn fibre lines (where u stays the same, ∂P/∂v) of long straight muscles run up and down
+            let meshes = Dictionary(uniqueKeysWithValues: b.pack.meshes.map { ($0.id, $0) })
+            for id in ["rectus_femoris_muscle_l", "tibialis_anterior_muscle_r", "rectus_abdominis_muscle_l", "sartorius_muscle_r"] {
+                guard let m = meshes[id] else { continue }
+                var up: Float = 0, total: Float = 0
+                for f in stride(from: 0, to: m.indices.count, by: 3) {
+                    let (i0, i1, i2) = (Int(m.indices[f]), Int(m.indices[f + 1]), Int(m.indices[f + 2]))
+                    let e1 = m.positions[i1] - m.positions[i0], e2 = m.positions[i2] - m.positions[i0]
+                    let d1 = m.uvs[i1] - m.uvs[i0], d2 = m.uvs[i2] - m.uvs[i0]
+                    let det = d1.x * d2.y - d2.x * d1.y
+                    guard abs(det) > 1e-9 else { continue }
+                    let along = (e2 * d1.x - e1 * d2.x) * (1 / det)
+                    let area = vlength(vcross(e1, e2))
+                    guard vlength(along) > 1e-9 else { continue }
+                    up += abs(vnormalize(along).y) * area
+                    total += area
+                }
+                XCTAssertGreaterThan(total, 0, "\(b.name) \(id)")
+                // sartorius runs down and inward across the thigh, the others nearly straight down
+                let least: Float = id.hasPrefix("sartorius") ? 0.6 : 0.8
+                XCTAssertGreaterThan(up / max(total, 1e-9), least, "\(b.name) \(id): fibres do not run along the muscle")
+            }
+        }
+        // the card's words: every muscle of every body says how its fibres run
+        let contentURL = Self.repo.appendingPathComponent("Content/content.json")
+        let library = try ContentLibrary.load(Data(contentsOf: contentURL))
+        let silent = (library.bundle.muscles ?? []).filter { ($0.fibres ?? "").count < 20 }.map(\.base)
+        XCTAssertEqual(silent, [], "muscles without a fibre description")
+        for b in try load() {
+            let missing = Set(b.catalog.structures.filter { $0.tissue == .muscle && library.muscle(forBase: $0.base)?.fibres == nil }.map(\.base))
+            XCTAssertEqual(missing, [], "\(b.name): muscles the card cannot describe")
         }
     }
 

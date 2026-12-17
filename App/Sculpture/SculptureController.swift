@@ -61,6 +61,8 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
     private var hasSculptedHead = false
     /// The clay athlete (tools/muscle/clay_pack.py): one surface mesh per muscle plus deep muscles inside it.
     private var isClayPack = false
+    /// Clay athlete: highlighted muscles drawn with their fibres (setTints).
+    private var fibreIds: Set<String> = []
     /// Deep clay muscles to draw (a selection or an exercise's movers); while any is drawn the clay surface
     /// turns translucent so they show through it (the x-ray view).
     private var xrayIds: Set<String> = []
@@ -242,6 +244,7 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
         submeshKinds = []
         hasSculptedHead = false
         isClayPack = false
+        fibreIds = []
         xrayIds = []
         xrayOn = false
         planner = nil
@@ -306,8 +309,10 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
     // MARK: - Appearance
 
     /// Per-structure tint overrides (id → colour). Everything else keeps its tissue colour.
-    func setTints(_ map: [String: UIColor]) {
+    /// fibres: the clay muscles that show their fibre texture (nil: every tinted one; ignored by other packs).
+    func setTints(_ map: [String: UIColor], fibres: Set<String>? = nil) {
         tints = map
+        fibreIds = fibres ?? Set(map.keys)
         applyMaterials()
     }
 
@@ -335,7 +340,8 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
             guard let s = structures[i] else { continue }
             let tint = tints[s.id]
             let isBodySkin = s.tissue == .skin
-            let key = (tint.map(MaterialLibrary.key) ?? "-") + (isBodySkin && greyBody ? "|grey" : "")
+            let fibres = isClayPack && tint != nil && s.tissue == .muscle && fibreIds.contains(s.id)
+            let key = (tint.map(MaterialLibrary.key) ?? "-") + (isBodySkin && greyBody ? "|grey" : "") + (fibres ? "|fibres" : "")
             if appliedKeys[i] == key && !(paletteChanged && s.isSkinPatch) { continue }
             appliedKeys[i] = key
             let kinds = submeshKinds[i]
@@ -352,6 +358,7 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
                     return lib.material(kind: kind)
                 }
                 guard let tint, !MaterialLibrary.fixedKinds.contains(kind) else { return lib.material(kind: kind) }
+                if fibres && kind == "clay" { return lib.material(kind: "clayfibre", tint: tint) }
                 // a muscle's tendon takes a paler tint; a structure with no belly (a tendon, ligament or tract
                 // such as the iliotibial tract) the full one
                 if kind == "tendon" && kinds.contains("muscle") { return lib.material(kind: kind, tint: tint.mixed(with: Theme.uiTendon, amount: 0.55)) }

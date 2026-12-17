@@ -311,6 +311,8 @@ public struct MuscleInfo: Codable, Hashable, Sendable {
     public var base: String
     public var name: String
     public var does: String
+    /// how its fibres run, in plain words (absent in old bundles)
+    public var fibres: String? = nil
 }
 
 public struct ContentBundle: Codable, Sendable {

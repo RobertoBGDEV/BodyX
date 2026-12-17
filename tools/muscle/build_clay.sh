@@ -13,13 +13,14 @@
 #      meshes); group_lines.py moves the outlines of the training groups (chest, shoulders, abs...) into the sculpt's
 #      grooves; borders.py redraws every muscle border as a smooth curve along the grooves (same areas);
 #      cut_borders.py cuts the mesh along those curves, so colours and per-muscle meshes change on a clean line;
-#      clay_pack.py builds the app pack, with the muscle map's chart colours; all of it is installed to
+#      fibres.py lays each muscle's fibre directions (tools/muscle/data/fibres.json) on the skin and the x-ray
+#      meshes as texture coordinates, for the fibre layer drawn on a selected muscle; clay_pack.py builds the app pack, with the muscle map's chart colours; all of it is installed to
 #      Assets/ClayStudio/ (the muscular man) and docs/anatomy/{lower-body,trunk,arms}.md are regenerated
 #   6. with a fit man's and a fit woman's model: the same, made symmetric first, into Assets/ClayFit/ and
 #      Assets/ClayFitWoman/ (app packs body_clay_fit / body_clay_woman); then the muscle map's colours are chosen
 #      over all the bodies built (clay_pack.py --shared), so every body shows each muscle in the same colour
 # Usage: tools/muscle/build_clay.sh <python-with-bpy> [workdir] [studio-model.glb] [fit-model.glb] [woman-model.glb]
-#        (about 12 minutes and 10 GB RAM, plus about 12 minutes per studio model)
+#        (about 12 minutes and 10 GB RAM, plus about 13 minutes per studio model)
 set -euo pipefail
 PY=${1:?usage: build_clay.sh <python-with-bpy> [workdir]}
 WORK=${2:-$(mktemp -d)}

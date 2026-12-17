@@ -237,13 +237,13 @@ final class AppModel: ObservableObject {
             if muscleMap == .groups { focus.formUnion(structureIds(forGroup: s.group)) }
             else if let m = mirror(of: s) { focus.insert(m.id) }
             sculpture.reveal(selected: s.id)
-            sculpture.setTints(mapTints(focus: focus))
+            sculpture.setTints(mapTints(focus: focus), fibres: focus)
             sculpture.setXray(focus)
             return
         }
         guard let s = structure(selectedId) else {
             if mapOn {
-                sculpture.setTints(mapTints(focus: nil))
+                sculpture.setTints(mapTints(focus: nil), fibres: [])
                 sculpture.reveal(selected: nil)
                 sculpture.setXray([])
                 return
@@ -312,7 +312,7 @@ final class AppModel: ObservableObject {
             for s in structures where s.tissue == .muscle { map[s.id] = c }
             for t in targets(inGroupTrainable: group) { hero[t] = c }
         }
-        sculpture.setTints(map)
+        sculpture.setTints(map, fibres: [])
         sculpture.reveal(structures: Array(map.keys))
         sculpture.setXray([])
         heroTints = hero
@@ -329,7 +329,7 @@ final class AppModel: ObservableObject {
             for s in structures where s.tissue == .muscle { map[s.id] = c }
             for t in targets(inGroupTrainable: group) { hero[t] = c }
         }
-        sculpture.setTints(map)
+        sculpture.setTints(map, fibres: [])
         sculpture.reveal(structures: Array(map.keys))
         sculpture.setXray([])
         heroTints = hero
@@ -362,7 +362,7 @@ final class AppModel: ObservableObject {
         selectedId = first
         var map: [String: UIColor] = [:]
         for id in ids { map[id] = Theme.uiEmber }
-        sculpture.setTints(mapOn ? mapTints(focus: Set(ids)) : map)
+        sculpture.setTints(mapOn ? mapTints(focus: Set(ids)) : map, fibres: Set(ids))
         sculpture.reveal(structures: ids.filter { structure($0)?.layer ?? 9 <= 1 })
         // clay athlete: a group with nothing on the surface (breathing, deep core) shows through the clay
         let onSurface = ids.contains { (structure($0)?.layer ?? 0) == 0 }

@@ -8,18 +8,20 @@
 #   3. group_lines.py    the training groups' outlines into the sculpt's grooves
 #   4. borders.py        every muscle border as a smooth curve along the grooves (same areas)
 #   5. cut_borders.py    the mesh cut along those curves (colours change on a clean line)
-#   6. clay_pack.py      the app pack, with the muscle map's chart colours
+#   6. fibres.py         which way the fibres run on every muscle (tools/muscle/data/fibres.json): fibre texture
+#                        coordinates for the surface (fibres.bin) and the deep muscles (deep.bxm)
+#   7. clay_pack.py      the app pack, with the muscle map's chart colours and the fibre coordinates
 # Usage: tools/muscle/build_body.sh <python-with-bpy> <model.glb> <posed clay dir> <workdir> <install dir> [suffix]
 #        [--symmetric] [--shared <dir>,<dir>...]
 #   posed clay dir  the clay build after pose.py (build_clay.sh's <workdir>/posed)
-#   install dir     e.g. Assets/ClayFit: gets surface.bxm, surface_labels.{json,bin}, deep.{bxm,json} and
+#   install dir     e.g. Assets/ClayFit: gets surface.bxm, surface_labels.{json,bin}, deep.{bxm,json}, fibres.bin and
 #                   studio_muscles.json (web/clay.js), and the app pack body_clay<suffix>.bxm + catalog_clay<suffix>.json
 #                   (web/clay.js and the iOS app look for these names: '' for Assets/ClayStudio, _fit for
 #                   Assets/ClayFit, _woman for Assets/ClayFitWoman)
 #   --symmetric     for a model whose sides differ (ai_surface.py --symmetric); the labelling mirrors the left side
 #   --shared        the other bodies' labelled surfaces (their <workdir>/studio_cut): the muscle map is coloured over
 #                   all of them, so every body gets the same colours (clay_pack.py --shared)
-# About 12 minutes and 6 GB RAM. Check the model's licence before installing it (see ai_surface.py).
+# About 13 minutes and 6 GB RAM. Check the model's licence before installing it (see ai_surface.py).
 set -euo pipefail
 PY=${1:?usage: build_body.sh <python-with-bpy> <model.glb> <posed clay dir> <workdir> <install dir> [suffix] [--symmetric] [--shared dirs]}
 MODEL=${2:?model}
@@ -49,10 +51,12 @@ mkdir -p "$WORK"
 "$PY" "$HERE/group_lines.py" "$WORK/studio_arms" "$WORK/studio_groups"
 "$PY" "$HERE/borders.py" "$WORK/studio_groups" "$WORK/studio_borders"
 "$PY" "$HERE/cut_borders.py" "$WORK/studio_borders" "$WORK/studio_cut"
+"$PY" "$HERE/fibres.py" -- "$ATLAS" "$POSED" "$WORK/studio/registered" "$WORK/studio_cut"
 "$PY" "$HERE/clay_pack.py" -- "$WORK/studio_cut" "$ATLAS/catalog.json" "$WORK/studio_cut" ${SHARED[@]+"${SHARED[@]}"}
 mkdir -p "$DEST"
 DEST=$(cd "$DEST" && pwd)
-(cd "$WORK/studio_cut" && cp surface.bxm surface_labels.json surface_labels.bin deep.bxm deep.json studio_muscles.json "$DEST/")
+(cd "$WORK/studio_cut" && cp surface.bxm surface_labels.json surface_labels.bin deep.bxm deep.json fibres.bin \
+  studio_muscles.json "$DEST/")
 cp "$WORK/studio_cut/body_clay.bxm" "$DEST/body_clay$SUFFIX.bxm"
 cp "$WORK/studio_cut/catalog_clay.json" "$DEST/catalog_clay$SUFFIX.json"
 echo "installed $DEST"

@@ -750,927 +750,1112 @@
   {
    "base": "Gluteus maximus muscle",
    "name": "Big glute",
-   "does": "Pushes your hips forward as you stand up, climb stairs or sprint, and turns the leg outward."
+   "does": "Pushes your hips forward as you stand up, climb stairs or sprint, and turns the leg outward.",
+   "fibres": "Thick, coarse bundles run down and out from the back of the pelvis and the tailbone to the side of the thigh."
   },
   {
    "base": "Gluteus medius muscle",
    "name": "Side glute",
-   "does": "Lifts the leg out to the side and keeps your hips level when you stand on one leg."
+   "does": "Lifts the leg out to the side and keeps your hips level when you stand on one leg.",
+   "fibres": "Fan-shaped: from the outer pelvis the fibres close onto the bony knob at the top of the thigh bone; the front ones run down and back, the back ones down and forward."
   },
   {
    "base": "Gluteus minimus muscle",
    "name": "Small side glute",
-   "does": "Lifts the leg out to the side and keeps the hip joint snug."
+   "does": "Lifts the leg out to the side and keeps the hip joint snug.",
+   "fibres": "Under the middle buttock muscle the fibres fan down from the outer pelvis onto the front of the hip knob."
   },
   {
    "base": "Tensor fasciae latae",
    "name": "Front of the hip (TFL)",
-   "does": "Lifts the leg forward and out, and tightens the band down the outside of the thigh."
+   "does": "Lifts the leg forward and out, and tightens the band down the outside of the thigh.",
+   "fibres": "From the front of the hip crest the fibres run down and slightly back into the tough band on the side of the thigh."
   },
   {
    "base": "Iliotibial tract",
    "name": "Outer thigh band (IT band)",
-   "does": "Not a muscle: a tough band down the outside of the thigh that steadies the hip and knee."
+   "does": "Not a muscle: a tough band down the outside of the thigh that steadies the hip and knee.",
+   "fibres": "Not muscle but a tough band: its fibres run straight down the outside of the thigh from the hip to below the knee."
   },
   {
    "base": "Piriformis muscle",
    "name": "Piriformis",
-   "does": "Turns the leg outward and steadies the hip from deep under the glutes."
+   "does": "Turns the leg outward and steadies the hip from deep under the glutes.",
+   "fibres": "From the front of the tailbone the fibres run out sideways through the hip notch to the top of the thigh bone."
   },
   {
    "base": "Superior gemellus muscle",
    "name": "Deep hip turner (upper twin)",
-   "does": "Turns the leg outward and holds the hip joint steady."
+   "does": "Turns the leg outward and holds the hip joint steady.",
+   "fibres": "Short fibres run straight out sideways from the hip bone to the thigh bone."
   },
   {
    "base": "Obturator internus",
    "name": "Deep hip turner (inner)",
-   "does": "Turns the leg outward and holds the hip joint steady."
+   "does": "Turns the leg outward and holds the hip joint steady.",
+   "fibres": "The fibres fan out inside the pelvis, then close and turn round the hip bone to the thigh bone."
   },
   {
    "base": "Inferior gemellus muscle",
    "name": "Deep hip turner (lower twin)",
-   "does": "Turns the leg outward and holds the hip joint steady."
+   "does": "Turns the leg outward and holds the hip joint steady.",
+   "fibres": "Short fibres run straight out sideways from the sitting bone to the thigh bone."
   },
   {
    "base": "Quadratus femoris muscle",
    "name": "Deep hip turner (square)",
-   "does": "Turns the leg outward."
+   "does": "Turns the leg outward.",
+   "fibres": "Fibres run straight across from the sitting bone to the back of the thigh bone."
   },
   {
    "base": "Obturator externus",
    "name": "Deep hip turner (outer)",
-   "does": "Turns the leg outward and keeps the hip joint centred."
+   "does": "Turns the leg outward and keeps the hip joint centred.",
+   "fibres": "From the outside of the hole in the hip bone the fibres close in under the hip joint to the thigh bone."
   },
   {
    "base": "Iliacus muscle",
    "name": "Hip flexor (iliacus)",
-   "does": "Lifts your knee toward your chest and tips the pelvis forward."
+   "does": "Lifts your knee toward your chest and tips the pelvis forward.",
+   "fibres": "Fan-shaped: from the inner bowl of the pelvis the fibres close down onto the tendon it shares with the psoas."
   },
   {
    "base": "Psoas major",
    "name": "Psoas (deep hip flexor)",
-   "does": "Lifts your knee toward your chest and steadies the lower spine."
+   "does": "Lifts your knee toward your chest and steadies the lower spine.",
+   "fibres": "Long fibres run down beside the lower spine, over the front of the pelvis to the inner top of the thigh bone."
   },
   {
    "base": "Rectus femoris muscle",
    "name": "Middle quad",
-   "does": "Straightens the knee and helps lift the leg forward; the only quad that crosses the hip."
+   "does": "Straightens the knee and helps lift the leg forward; the only quad that crosses the hip.",
+   "fibres": "Like a feather down the front of the thigh: the fibres slant in from both sides onto a tendon down the middle."
   },
   {
    "base": "Vastus lateralis muscle",
    "name": "Outer quad",
-   "does": "Straightens the knee: the biggest of the four muscles on the front of the thigh."
+   "does": "Straightens the knee: the biggest of the four muscles on the front of the thigh.",
+   "fibres": "On the outer thigh the fibres run down and forward, slanting onto the kneecap tendon."
   },
   {
    "base": "Vastus medialis muscle",
    "name": "Inner quad (teardrop)",
-   "does": "Straightens the knee and helps keep the kneecap on track."
+   "does": "Straightens the knee and helps keep the kneecap on track.",
+   "fibres": "The teardrop above the inner knee: its fibres slant down and out onto the inner edge of the kneecap; the lowest ones run almost across."
   },
   {
    "base": "Vastus intermedius muscle",
    "name": "Deep quad",
-   "does": "Straightens the knee from underneath the middle quad."
+   "does": "Straightens the knee from underneath the middle quad.",
+   "fibres": "Deep on the front of the thigh bone the fibres run down onto the back of the kneecap tendon."
   },
   {
    "base": "Sartorius muscle",
    "name": "Sartorius (tailor's muscle)",
-   "does": "The longest muscle in the body: lifts and turns the leg out, as when you sit cross-legged."
+   "does": "The longest muscle in the body: lifts and turns the leg out, as when you sit cross-legged.",
+   "fibres": "The longest muscle: a strap whose fibres run the whole way from the front of the hip crest across the thigh to the inner knee."
   },
   {
    "base": "Adductor longus",
    "name": "Inner thigh (long)",
-   "does": "Pulls the leg in toward the other one and helps lift it forward."
+   "does": "Pulls the leg in toward the other one and helps lift it forward.",
+   "fibres": "From the pubic bone the fibres spread down and out to the middle of the back of the thigh bone."
   },
   {
    "base": "Adductor brevis",
    "name": "Inner thigh (short)",
-   "does": "Pulls the leg in toward the other one and helps lift it forward."
+   "does": "Pulls the leg in toward the other one and helps lift it forward.",
+   "fibres": "From the pubic bone the fibres spread down and out to the upper back of the thigh bone."
   },
   {
    "base": "Adductor magnus",
    "name": "Inner thigh (big)",
-   "does": "Pulls the leg in, and its back part helps the glutes straighten the hip as you stand up."
+   "does": "Pulls the leg in, and its back part helps the glutes straighten the hip as you stand up.",
+   "fibres": "A big fan: from the pubic bone and the sitting bone the fibres spread out along the whole back of the thigh bone; the back part runs straight down to the inner knee."
   },
   {
    "base": "(Adductor minimus)",
    "name": "Inner thigh (top slip)",
-   "does": "Pulls the leg in and turns it outward."
+   "does": "Pulls the leg in and turns it outward.",
+   "fibres": "The top slip of the big adductor: its fibres run nearly across, from the pubic bone to the top of the thigh bone."
   },
   {
    "base": "Gracilis muscle",
    "name": "Inner thigh (thin)",
-   "does": "Pulls the leg in and helps bend the knee."
+   "does": "Pulls the leg in and helps bend the knee.",
+   "fibres": "A long thin strap down the inner thigh from the pubic bone to below the inner knee."
   },
   {
    "base": "Pectineus muscle",
    "name": "Inner thigh (upper)",
-   "does": "Pulls the leg in and lifts it forward."
+   "does": "Pulls the leg in and lifts it forward.",
+   "fibres": "From the front of the pubic bone the fibres run down, out and back to the thigh bone below the hip."
   },
   {
    "base": "Long head of biceps femoris",
    "name": "Outer hamstring (long part)",
-   "does": "Bends the knee and swings the leg back; works hard when you sprint or bend forward at the hips."
+   "does": "Bends the knee and swings the leg back; works hard when you sprint or bend forward at the hips.",
+   "fibres": "From the sitting bone the fibres run down the outer back of the thigh, slanting onto the tendon to the outside of the knee."
   },
   {
    "base": "Short head of biceps femoris",
    "name": "Outer hamstring (short part)",
-   "does": "Bends the knee; the only hamstring that doesn't reach the hip."
+   "does": "Bends the knee; the only hamstring that doesn't reach the hip.",
+   "fibres": "Low on the back of the thigh bone the fibres run down and out onto the same tendon to the outside of the knee."
   },
   {
    "base": "Semitendinosus muscle",
    "name": "Inner hamstring",
-   "does": "Bends the knee and swings the leg back; turns the bent knee inward."
+   "does": "Bends the knee and swings the leg back; turns the bent knee inward.",
+   "fibres": "Long fibres run down the inner back of the thigh, crossed by one tendon band, into a long cord-like tendon to the inner knee."
   },
   {
    "base": "Semimembranosus muscle",
    "name": "Deep inner hamstring",
-   "does": "Bends the knee and swings the leg back; turns the bent knee inward."
+   "does": "Bends the knee and swings the leg back; turns the bent knee inward.",
+   "fibres": "Under the semitendinosus the fibres run down the inner back of the thigh, slanting onto its flat tendon sheets."
   },
   {
    "base": "Medial head of gastrocnemius",
    "name": "Inner calf",
-   "does": "Points the foot down to push you up on your toes, and helps bend the knee."
+   "does": "Points the foot down to push you up on your toes, and helps bend the knee.",
+   "fibres": "The inner calf bulge: short fibres slant down and in between two tendon sheets onto the Achilles tendon."
   },
   {
    "base": "Lateral head of gastrocnemius",
    "name": "Outer calf",
-   "does": "Points the foot down to push you up on your toes, and helps bend the knee."
+   "does": "Points the foot down to push you up on your toes, and helps bend the knee.",
+   "fibres": "The outer calf bulge: short fibres slant down and in between two tendon sheets onto the Achilles tendon."
   },
   {
    "base": "Soleus muscle",
    "name": "Deep calf (soleus)",
-   "does": "Points the foot down, most of all with the knee bent; keeps you balanced when you stand and walk."
+   "does": "Points the foot down, most of all with the knee bent; keeps you balanced when you stand and walk.",
+   "fibres": "Under the calf: short fibres slant onto several tendon sheets inside the muscle, all pulling down on the Achilles tendon."
   },
   {
    "base": "Plantaris muscle",
    "name": "Thin calf muscle (plantaris)",
-   "does": "A small, thin muscle that helps the calf a little; some people don't have one."
+   "does": "A small, thin muscle that helps the calf a little; some people don't have one.",
+   "fibres": "A small spindle behind the knee with a very long thin tendon to the heel."
   },
   {
    "base": "Popliteus muscle",
    "name": "Back of the knee",
-   "does": "Unlocks the straight knee so it can start to bend."
+   "does": "Unlocks the straight knee so it can start to bend.",
+   "fibres": "Behind the knee the fibres run down and in from the outer thigh bone to the back of the shin bone."
   },
   {
    "base": "Tibialis posterior muscle",
    "name": "Arch support muscle",
-   "does": "Holds up the inner arch of the foot and points the foot down."
+   "does": "Holds up the inner arch of the foot and points the foot down.",
+   "fibres": "Deep in the calf the fibres slant in from both shin bones onto a central tendon that runs behind the inner ankle."
   },
   {
    "base": "Flexor digitorum longus",
    "name": "Toe curler (long)",
-   "does": "Curls the four smaller toes and helps support the arch."
+   "does": "Curls the four smaller toes and helps support the arch.",
+   "fibres": "Deep on the back of the shin bone the fibres slant onto a tendon that runs behind the inner ankle to the toes."
   },
   {
    "base": "Flexor hallucis longus",
    "name": "Big-toe curler (long)",
-   "does": "Curls the big toe and helps you push off when you walk."
+   "does": "Curls the big toe and helps you push off when you walk.",
+   "fibres": "Deep on the back of the outer shin bone the fibres slant onto a tendon to the big toe."
   },
   {
    "base": "Tibialis anterior muscle",
    "name": "Shin muscle",
-   "does": "Lifts the front of the foot, so your toes clear the ground as you walk."
+   "does": "Lifts the front of the foot, so your toes clear the ground as you walk.",
+   "fibres": "Down the front of the shin: the fibres slant in from both sides onto a central tendon that crosses the front of the ankle."
   },
   {
    "base": "Extensor digitorum longus",
    "name": "Toe lifter (long)",
-   "does": "Lifts the four smaller toes and the front of the foot."
+   "does": "Lifts the four smaller toes and the front of the foot.",
+   "fibres": "Beside the shin muscle the fibres slant down onto one side of a tendon that splits to the four small toes."
   },
   {
    "base": "Extensor hallucis longus",
    "name": "Big-toe lifter (long)",
-   "does": "Lifts the big toe and the front of the foot."
+   "does": "Lifts the big toe and the front of the foot.",
+   "fibres": "Low on the front of the leg the fibres slant onto a tendon to the big toe."
   },
   {
    "base": "Fibularis longus muscle",
    "name": "Outer shin (long)",
-   "does": "Turns the sole outward and points the foot; helps support the arch."
+   "does": "Turns the sole outward and points the foot; helps support the arch.",
+   "fibres": "On the outside of the leg the fibres run down onto a tendon that turns under the foot."
   },
   {
    "base": "Fibularis brevis muscle",
    "name": "Outer shin (short)",
-   "does": "Turns the sole outward and steadies the ankle."
+   "does": "Turns the sole outward and steadies the ankle.",
+   "fibres": "Under the long one, low on the outside of the leg, the fibres slant onto a tendon round the outer ankle."
   },
   {
    "base": "Fibularis tertius muscle",
    "name": "Outer shin (front)",
-   "does": "Lifts the front of the foot and turns the sole outward."
+   "does": "Lifts the front of the foot and turns the sole outward.",
+   "fibres": "A small slip low on the front of the leg, slanting onto a tendon to the outer foot."
   },
   {
    "base": "Abductor hallucis",
    "name": "Big-toe spreader",
-   "does": "Moves the big toe away from the others and supports the inner arch."
+   "does": "Moves the big toe away from the others and supports the inner arch.",
+   "fibres": "From the heel the fibres run forward along the inner edge of the foot to the big toe."
   },
   {
    "base": "Flexor digitorum brevis",
    "name": "Toe curler (short)",
-   "does": "Curls the four smaller toes."
+   "does": "Curls the four smaller toes.",
+   "fibres": "In the middle of the sole the fibres run forward from the heel to the four small toes."
   },
   {
    "base": "Abductor digiti minimi of foot",
    "name": "Little-toe spreader",
-   "does": "Moves the little toe outward and curls it."
+   "does": "Moves the little toe outward and curls it.",
+   "fibres": "Along the outer edge of the sole the fibres run forward from the heel to the little toe."
   },
   {
    "base": "Quadratus plantae muscle",
    "name": "Sole helper",
-   "does": "Helps the long toe curler pull straight."
+   "does": "Helps the long toe curler pull straight.",
+   "fibres": "Deep in the sole the fibres run forward from the heel onto the long toe tendon."
   },
   {
    "base": "Lumbrical muscles of foot",
    "name": "Small toe muscles",
-   "does": "Bend the toes at the ball of the foot while keeping them straight."
+   "does": "Bend the toes at the ball of the foot while keeping them straight.",
+   "fibres": "Thin worm-like fibres run forward from the long toe tendons to the inner side of each small toe."
   },
   {
    "base": "Medial head of flexor hallucis brevis",
    "name": "Big-toe bender (inner)",
-   "does": "Bends the big toe at the ball of the foot."
+   "does": "Bends the big toe at the ball of the foot.",
+   "fibres": "Under the big toe bone the fibres run forward to the base of the big toe."
   },
   {
    "base": "Lateral head of flexor hallucis brevis",
    "name": "Big-toe bender (outer)",
-   "does": "Bends the big toe at the ball of the foot."
+   "does": "Bends the big toe at the ball of the foot.",
+   "fibres": "Beside the inner head the fibres run forward to the base of the big toe."
   },
   {
    "base": "Oblique head of adductor hallucis",
    "name": "Big-toe puller (angled part)",
-   "does": "Pulls the big toe toward the others and supports the arch."
+   "does": "Pulls the big toe toward the others and supports the arch.",
+   "fibres": "Deep in the sole the fibres run forward and in, closing on the base of the big toe."
   },
   {
    "base": "Transverse head of adductor hallucis",
    "name": "Big-toe puller (cross part)",
-   "does": "Pulls the big toe in and holds the front of the foot together."
+   "does": "Pulls the big toe in and holds the front of the foot together.",
+   "fibres": "Across the ball of the foot the fibres run in toward the big toe."
   },
   {
    "base": "Flexor digiti minimi of foot",
    "name": "Little-toe bender",
-   "does": "Bends the little toe at the ball of the foot."
+   "does": "Bends the little toe at the ball of the foot.",
+   "fibres": "Under the little toe bone the fibres run forward to the base of the little toe."
   },
   {
    "base": "(Opponens digiti minimi muscle of foot)",
    "name": "Little-toe positioner",
-   "does": "Draws the outer edge of the foot down and in."
+   "does": "Draws the outer edge of the foot down and in.",
+   "fibres": "An occasional small slip along the little toe bone."
   },
   {
    "base": "Plantar interossei muscles",
    "name": "Toe squeezers",
-   "does": "Pull the smaller toes together."
+   "does": "Pull the smaller toes together.",
+   "fibres": "Between the foot bones on the sole side: the fibres slant from one bone onto a tendon to a toe."
   },
   {
    "base": "Dorsal interossei muscles of foot",
    "name": "Toe spreaders",
-   "does": "Spread the toes apart."
+   "does": "Spread the toes apart.",
+   "fibres": "Between the foot bones: each has two heads whose fibres slant in from both bones onto a tendon to a toe."
   },
   {
    "base": "Extensor digitorum brevis",
    "name": "Toe lifter (short)",
-   "does": "Lifts the middle toes."
+   "does": "Lifts the middle toes.",
+   "fibres": "On top of the foot the fibres run forward and in from the heel bone to the toes."
   },
   {
    "base": "Extensor hallucis brevis",
    "name": "Big-toe lifter (short)",
-   "does": "Lifts the big toe."
+   "does": "Lifts the big toe.",
+   "fibres": "On top of the foot the fibres run forward and in from the heel bone to the big toe."
   },
   {
    "base": "Pubococcygeus muscle",
    "name": "Pelvic floor (front sling)",
-   "does": "Holds up the bladder and other pelvic organs and helps you stay continent."
+   "does": "Holds up the bladder and other pelvic organs and helps you stay continent.",
+   "fibres": "In the floor of the pelvis the fibres run back from the pubic bone to the tailbone."
   },
   {
    "base": "Pubo-analis muscle",
    "name": "Pelvic floor (back sling)",
-   "does": "Lifts and supports the back passage; helps with bowel control."
+   "does": "Lifts and supports the back passage; helps with bowel control.",
+   "fibres": "From the pubic bone the fibres run back and loop round the back passage."
   },
   {
    "base": "Iliococcygeus muscle",
    "name": "Pelvic floor (back sheet)",
-   "does": "The flat back part of the pelvic floor that holds the organs up."
+   "does": "The flat back part of the pelvic floor that holds the organs up.",
+   "fibres": "In the floor of the pelvis the fibres run back and in from the side wall to the tailbone."
   },
   {
    "base": "Coccygeus muscle",
    "name": "Tailbone muscle",
-   "does": "Completes the back of the pelvic floor and pulls the tailbone forward."
+   "does": "Completes the back of the pelvic floor and pulls the tailbone forward.",
+   "fibres": "A small fan from the hip bone in to the edges of the tailbone."
   },
   {
    "base": "External anal sphincter",
    "name": "Anal sphincter",
-   "does": "Closes the back passage: the muscle of bowel control."
+   "does": "Closes the back passage: the muscle of bowel control.",
+   "fibres": "A ring: the fibres run round the back passage."
   },
   {
    "base": "Clavicular head of pectoralis major muscle",
    "name": "Upper chest",
-   "does": "Lifts the arm forward and across the body: the part that works most in incline presses."
+   "does": "Lifts the arm forward and across the body: the part that works most in incline presses.",
+   "fibres": "From the inner half of the collarbone the fibres run down and out to the front of the upper arm bone: the top layer of the chest."
   },
   {
    "base": "Sternocostal head of pectoralis major muscle",
    "name": "Middle chest",
-   "does": "Brings the arm across the body and down: the main muscle of push-ups, bench presses and flyes."
+   "does": "Brings the arm across the body and down: the main muscle of push-ups, bench presses and flyes.",
+   "fibres": "Fan-shaped: from the breastbone and upper ribs the fibres close together toward the arm; the lower ones twist under the upper ones and attach highest on the arm bone."
   },
   {
    "base": "(Abdominal part of pectoralis major muscle)",
    "name": "Lower chest",
-   "does": "Pulls the arm down and forward, as in dips."
+   "does": "Pulls the arm down and forward, as in dips.",
+   "fibres": "From the top of the belly wall the fibres run up and out, the deepest of the chest, to the top of the arm bone."
   },
   {
    "base": "Pectoralis minor muscle",
    "name": "Small chest muscle",
-   "does": "Lies under the chest: pulls the shoulder blade forward and down, and lifts the ribs when you breathe hard."
+   "does": "Lies under the chest: pulls the shoulder blade forward and down, and lifts the ribs when you breathe hard.",
+   "fibres": "From ribs three to five the fibres run up and out, closing onto the small point at the front of the shoulder."
   },
   {
    "base": "Subclavius muscle",
    "name": "Collarbone muscle",
-   "does": "Holds the collarbone steady against the breastbone."
+   "does": "Holds the collarbone steady against the breastbone.",
+   "fibres": "A small band runs out under the collarbone from the first rib."
   },
   {
    "base": "Serratus anterior muscle",
    "name": "Serratus (side of the ribs)",
-   "does": "Wraps the shoulder blade around the ribs, helps you reach overhead and keeps the shoulder blade flat."
+   "does": "Wraps the shoulder blade around the ribs, helps you reach overhead and keeps the shoulder blade flat.",
+   "fibres": "Finger-like slips from the side ribs; their fibres run back and up round the chest wall, closing on the inner edge of the shoulder blade, most of them on its lower corner."
   },
   {
    "base": "Rectus abdominis muscle",
    "name": "Abs (six-pack)",
-   "does": "Curls the ribs toward the hips and braces the belly."
+   "does": "Curls the ribs toward the hips and braces the belly.",
+   "fibres": "Straight up and down, from the pubic bone to the lower ribs, crossed by three or four tendon bands that make the six-pack."
   },
   {
    "base": "Pyramidalis muscle",
    "name": "Small lower-ab muscle",
-   "does": "Tightens the middle line of the lower belly; many people don't have one."
+   "does": "Tightens the middle line of the lower belly; many people don't have one.",
+   "fibres": "A small triangle: from the pubic bone the fibres run up and in to the midline."
   },
   {
    "base": "External abdominal oblique muscle",
    "name": "Obliques (outer)",
-   "does": "Twists and bends the trunk and squeezes the belly."
+   "does": "Twists and bends the trunk and squeezes the belly.",
+   "fibres": "Down and toward the middle, like hands in front pockets; at the side of the waist they run almost straight down to the hip bone."
   },
   {
    "base": "Internal abdominal oblique muscle",
    "name": "Obliques (inner)",
-   "does": "Twists and bends the trunk from under the outer obliques, and squeezes the belly."
+   "does": "Twists and bends the trunk from under the outer obliques, and squeezes the belly.",
+   "fibres": "Up and toward the middle, crossing the outer layer at right angles; low down they run across."
   },
   {
    "base": "Transversus abdominis muscle",
    "name": "Deep core (corset muscle)",
-   "does": "Wraps around the belly like a corset and tightens when you brace or breathe out hard."
+   "does": "Wraps around the belly like a corset and tightens when you brace or breathe out hard.",
+   "fibres": "Straight across the belly, round the waist like a corset."
   },
   {
    "base": "Quadratus lumborum muscle",
    "name": "Deep lower back (QL)",
-   "does": "Bends the trunk to the side, hitches the hip up and steadies the lower back."
+   "does": "Bends the trunk to the side, hitches the hip up and steadies the lower back.",
+   "fibres": "From the top of the pelvis the fibres run up to the lowest rib and in to the spine of the lower back."
   },
   {
    "base": "Descending part of trapezius muscle",
    "name": "Upper traps",
-   "does": "Shrugs the shoulders, helps tip the shoulder blade up when you reach overhead, and helps hold up the head."
+   "does": "Shrugs the shoulders, helps tip the shoulder blade up when you reach overhead, and helps hold up the head.",
+   "fibres": "From the base of the skull and the back of the neck the fibres run down and out to the outer end of the collarbone."
   },
   {
    "base": "Transverse part of trapezius muscle",
    "name": "Middle traps",
-   "does": "Squeezes the shoulder blades together."
+   "does": "Squeezes the shoulder blades together.",
+   "fibres": "From the spine at the base of the neck the fibres run straight out to the top of the shoulder."
   },
   {
    "base": "Ascending part of trapezius muscle",
    "name": "Lower traps",
-   "does": "Pulls the shoulder blades down and helps you reach overhead."
+   "does": "Pulls the shoulder blades down and helps you reach overhead.",
+   "fibres": "From the middle of the back the fibres run up and out, closing onto the inner end of the shoulder blade ridge."
   },
   {
    "base": "Levator scapulae",
    "name": "Shoulder-blade lifter",
-   "does": "Lifts the shoulder blade and tilts the neck to the side."
+   "does": "Lifts the shoulder blade and tilts the neck to the side.",
+   "fibres": "From the side of the upper neck the fibres run down and back to the top corner of the shoulder blade, with a slight twist."
   },
   {
    "base": "Rhomboid major muscle",
    "name": "Rhomboids (large)",
-   "does": "Pull the shoulder blade toward the spine and hold it against the ribs."
+   "does": "Pull the shoulder blade toward the spine and hold it against the ribs.",
+   "fibres": "From the spine the fibres run down and out to the inner edge of the shoulder blade."
   },
   {
    "base": "Rhomboid minor muscle",
    "name": "Rhomboids (small)",
-   "does": "Pull the shoulder blade toward the spine."
+   "does": "Pull the shoulder blade toward the spine.",
+   "fibres": "From the base of the neck the fibres run down and out to the inner edge of the shoulder blade."
   },
   {
    "base": "Latissimus dorsi muscle",
    "name": "Lats",
-   "does": "Pull the arms down and back: the main muscle of pull-ups, rows and pulldowns."
+   "does": "Pull the arms down and back: the main muscle of pull-ups, rows and pulldowns.",
+   "fibres": "From the lower back and the back of the pelvis the fibres sweep up and out, closing into a twisted tendon under the armpit; the lowest fibres reach the arm highest."
   },
   {
    "base": "Teres major muscle",
    "name": "Lat helper (teres major)",
-   "does": "Helps the lats pull the arm down and back."
+   "does": "Helps the lats pull the arm down and back.",
+   "fibres": "From the lower corner of the shoulder blade the fibres run up and out under the armpit to the front of the arm bone."
   },
   {
    "base": "Serratus posterior superior muscle",
    "name": "Upper back rib muscle",
-   "does": "A thin muscle over the upper ribs; it may help you breathe in and sense your posture."
+   "does": "A thin muscle over the upper ribs; it may help you breathe in and sense your posture.",
+   "fibres": "Thin fibres run down and out from the spine at the base of the neck to the upper ribs."
   },
   {
    "base": "Serratus posterior inferior muscle",
    "name": "Lower back rib muscle",
-   "does": "Holds the lower ribs steady when you breathe in."
+   "does": "Holds the lower ribs steady when you breathe in.",
+   "fibres": "Thin fibres run up and out from the spine of the lower back to the bottom four ribs."
   },
   {
    "base": "Iliocostalis lumborum muscle",
    "name": "Lower back (outer column)",
-   "does": "Straightens and side-bends the lower back; holds the trunk upright when you bend forward."
+   "does": "Straightens and side-bends the lower back; holds the trunk upright when you bend forward.",
+   "fibres": "Long fibres run straight up the outer column of the back muscles, from the back of the pelvis to the lower ribs."
   },
   {
    "base": "Iliocostalis thoracis muscle",
    "name": "Middle back (outer column)",
-   "does": "Straightens and side-bends the middle of the back."
+   "does": "Straightens and side-bends the middle of the back.",
+   "fibres": "Long fibres run straight up the outer column of the back muscles, from rib to rib up the back of the chest."
   },
   {
    "base": "Iliocostalis colli muscle",
    "name": "Neck (outer column)",
-   "does": "Straightens and side-bends the neck."
+   "does": "Straightens and side-bends the neck.",
+   "fibres": "Long fibres run straight up the outer column of the back muscles, from the upper ribs into the neck."
   },
   {
    "base": "Longissimus thoracis muscle",
    "name": "Lower back (middle column)",
-   "does": "Straightens the back: the main lower-back muscle when you deadlift or bend forward."
+   "does": "Straightens the back: the main lower-back muscle when you deadlift or bend forward.",
+   "fibres": "Long fibres run straight up the middle column of the back muscles, from the pelvis to the ribs and vertebrae."
   },
   {
    "base": "Longissimus colli muscle",
    "name": "Neck (middle column)",
-   "does": "Straightens and side-bends the neck."
+   "does": "Straightens and side-bends the neck.",
+   "fibres": "Long fibres run straight up the middle column of the back muscles, from the upper back into the neck."
   },
   {
    "base": "Longissimus capitis muscle",
    "name": "Back of the head (middle column)",
-   "does": "Tips the head back and turns it to the same side."
+   "does": "Tips the head back and turns it to the same side.",
+   "fibres": "Long fibres run straight up the middle column of the back muscles, from the upper back to the bone behind the ear."
   },
   {
    "base": "Spinalis thoracis muscle",
    "name": "Middle back (inner column)",
-   "does": "Straightens the middle of the back."
+   "does": "Straightens the middle of the back.",
+   "fibres": "Close against the spine the fibres run straight up, from spine bump to spine bump up the back of the chest."
   },
   {
    "base": "Spinalis colli muscle",
    "name": "Neck (inner column)",
-   "does": "Straightens the neck."
+   "does": "Straightens the neck.",
+   "fibres": "Close against the spine the fibres run straight up, from the base of the neck to the top of the neck."
   },
   {
    "base": "Spinalis capitis muscle",
    "name": "Back of the head (inner column)",
-   "does": "Tips the head back."
+   "does": "Tips the head back.",
+   "fibres": "Close against the spine the fibres run straight up, from the base of the neck to the back of the skull."
   },
   {
    "base": "Semispinalis thoracis muscle",
    "name": "Deep upper back",
-   "does": "Straightens and twists the upper back."
+   "does": "Straightens and twists the upper back.",
+   "fibres": "The fibres run up and in, from the side of each vertebra to the spine bumps four to six levels higher."
   },
   {
    "base": "Semispinalis colli muscle",
    "name": "Deep neck",
-   "does": "Straightens and twists the neck, and holds its natural curve."
+   "does": "Straightens and twists the neck, and holds its natural curve.",
+   "fibres": "The fibres run up and in, from the side of each vertebra to the spine bumps of the neck, four to six levels higher."
   },
   {
    "base": "Multifidus lumborum muscle",
    "name": "Deep spine steadier (lower back)",
-   "does": "Holds each bone of the lower back steady."
+   "does": "Holds each bone of the lower back steady.",
+   "fibres": "Short fibres run up and in, from the back of the pelvis and each lower-back vertebra to the spine bump two to four levels above."
   },
   {
    "base": "Multifidus thoracis muscle",
    "name": "Deep spine steadier (middle back)",
-   "does": "Holds each bone of the middle back steady."
+   "does": "Holds each bone of the middle back steady.",
+   "fibres": "Short fibres run up and in, from the side of each chest vertebra to the spine bump two to four levels above."
   },
   {
    "base": "Multifidus colli muscle",
    "name": "Deep spine steadier (neck)",
-   "does": "Holds each bone of the neck steady."
+   "does": "Holds each bone of the neck steady.",
+   "fibres": "Short fibres run up and in, from each neck vertebra to the spine bump two to four levels above."
   },
   {
    "base": "Rotatores",
    "name": "Tiny spine twisters",
-   "does": "Hold each bone of the spine in place and sense its position."
+   "does": "Hold each bone of the spine in place and sense its position.",
+   "fibres": "Very short fibres run up and in to the vertebra one or two levels above."
   },
   {
    "base": "Interspinales colli muscles",
    "name": "Tiny neck muscles",
-   "does": "Straighten the neck one bone at a time and sense its position."
+   "does": "Straighten the neck one bone at a time and sense its position.",
+   "fibres": "Short straight fibres join each spine bump of the neck to the one above."
   },
   {
    "base": "Interspinales thoracis muscles",
    "name": "Tiny middle-back muscles",
-   "does": "Straighten the spine one bone at a time."
+   "does": "Straighten the spine one bone at a time.",
+   "fibres": "Short straight fibres join each spine bump of the upper and lower chest spine to the one above."
   },
   {
    "base": "Interspinales lumborum muscles",
    "name": "Tiny lower-back muscles",
-   "does": "Straighten the lower back one bone at a time."
+   "does": "Straighten the lower back one bone at a time.",
+   "fibres": "Short straight fibres join each spine bump of the lower back to the one above."
   },
   {
    "base": "Dorsal parts of lateral intertransversarii lumborum muscles",
    "name": "Tiny side-bend muscles (back)",
-   "does": "Bend the lower back to the side one bone at a time."
+   "does": "Bend the lower back to the side one bone at a time.",
+   "fibres": "Short straight fibres join the side bumps of neighbouring lower-back vertebrae."
   },
   {
    "base": "Ventral parts of lateral intertransversarii lumborum muscles",
    "name": "Tiny side-bend muscles (front)",
-   "does": "Bend the lower back to the side one bone at a time."
+   "does": "Bend the lower back to the side one bone at a time.",
+   "fibres": "Short straight fibres join the side bumps of neighbouring lower-back vertebrae."
   },
   {
    "base": "Sternocleidomastoid muscle",
    "name": "Front of the neck (SCM)",
-   "does": "Turns and tilts the head and pulls it forward; helps you breathe in hard."
+   "does": "Turns and tilts the head and pulls it forward; helps you breathe in hard.",
+   "fibres": "From the top of the breastbone and the collarbone the fibres run up and back along the side of the neck to the bone behind the ear."
   },
   {
    "base": "Platysma",
    "name": "Neck skin muscle",
-   "does": "Tightens the skin of the neck and pulls the corners of the mouth down."
+   "does": "Tightens the skin of the neck and pulls the corners of the mouth down.",
+   "fibres": "A thin sheet in the skin: from the upper chest the fibres run up and in over the collarbone and the front of the neck to the jaw."
   },
   {
    "base": "Splenius capitis muscle",
    "name": "Back of the neck (upper strap)",
-   "does": "Tips the head back and turns it to the same side."
+   "does": "Tips the head back and turns it to the same side.",
+   "fibres": "From the spine at the base of the neck the fibres run up and out to the bone behind the ear."
   },
   {
    "base": "Splenius colli muscle",
    "name": "Back of the neck (lower strap)",
-   "does": "Tips the neck back and turns it to the same side."
+   "does": "Tips the neck back and turns it to the same side.",
+   "fibres": "From the upper back spine the fibres run up and out to the side of the top of the neck."
   },
   {
    "base": "Scalenus anterior muscle",
    "name": "Side of the neck (front)",
-   "does": "Lifts the top rib when you breathe in hard, and bends the neck forward and sideways."
+   "does": "Lifts the top rib when you breathe in hard, and bends the neck forward and sideways.",
+   "fibres": "From the side bumps of the neck vertebrae the fibres run down and slightly out to the first rib."
   },
   {
    "base": "Scalenus medius muscle",
    "name": "Side of the neck (middle)",
-   "does": "Lifts the top rib when you breathe in, and bends the neck to the side."
+   "does": "Lifts the top rib when you breathe in, and bends the neck to the side.",
+   "fibres": "From the side bumps of the neck vertebrae the fibres run down and slightly out to the first rib."
   },
   {
    "base": "Scalenus posterior muscle",
    "name": "Side of the neck (back)",
-   "does": "Lifts the second rib when you breathe in, and bends the neck to the side."
+   "does": "Lifts the second rib when you breathe in, and bends the neck to the side.",
+   "fibres": "From the side bumps of the neck vertebrae the fibres run down and slightly out to the second rib."
   },
   {
    "base": "Longus colli muscle",
    "name": "Deep front of the neck",
-   "does": "Holds the neck's natural curve and bends it forward: the main deep muscle for neck posture."
+   "does": "Holds the neck's natural curve and bends it forward: the main deep muscle for neck posture.",
+   "fibres": "Up the front of the neck vertebrae, from the upper chest spine to the top of the neck."
   },
   {
    "base": "Longus capitis muscle",
    "name": "Deep nodding muscle",
-   "does": "Nods the head forward."
+   "does": "Nods the head forward.",
+   "fibres": "From the front of the neck vertebrae the fibres run up to the base of the skull."
   },
   {
    "base": "Rectus anterior capitis muscle",
    "name": "Small nodding muscle",
-   "does": "Nods the head forward a little."
+   "does": "Nods the head forward a little.",
+   "fibres": "Short fibres run straight up from the top neck vertebra to the base of the skull."
   },
   {
    "base": "Rectus lateralis capitis muscle",
    "name": "Small head-tilt muscle",
-   "does": "Tilts the head to the side."
+   "does": "Tilts the head to the side.",
+   "fibres": "Short fibres run straight up from the side of the top neck vertebra to the skull."
   },
   {
    "base": "Rectus posterior major capitis muscle",
    "name": "Small head-raise muscle (larger)",
-   "does": "Tips the head back and turns it."
+   "does": "Tips the head back and turns it.",
+   "fibres": "From the second neck vertebra the fibres run up and out to the back of the skull."
   },
   {
    "base": "Rectus posterior minor capitis muscle",
    "name": "Small head-raise muscle (smaller)",
-   "does": "Tips the head back and senses its position."
+   "does": "Tips the head back and senses its position.",
+   "fibres": "From the top neck vertebra the fibres run straight up to the back of the skull."
   },
   {
    "base": "Obliquus inferior capitis muscle",
    "name": "Small head-turning muscle",
-   "does": "Turns the head to the same side."
+   "does": "Turns the head to the same side.",
+   "fibres": "From the second neck vertebra the fibres run out and up to the side of the top vertebra."
   },
   {
    "base": "Obliquus superior capitis muscle",
    "name": "Small head-tilt muscle (upper)",
-   "does": "Tips the head back and tilts it to the side."
+   "does": "Tips the head back and tilts it to the side.",
+   "fibres": "From the side of the top neck vertebra the fibres run up and back to the skull."
   },
   {
    "base": "Anterior belly of digastric muscle",
    "name": "Jaw opener (front)",
-   "does": "Opens the jaw and lifts the throat when you swallow."
+   "does": "Opens the jaw and lifts the throat when you swallow.",
+   "fibres": "From the inside of the chin the fibres run back to a tendon held on the throat bone."
   },
   {
    "base": "Posterior belly of digastric muscle",
    "name": "Jaw opener (back)",
-   "does": "Lifts the throat and helps open the jaw."
+   "does": "Lifts the throat and helps open the jaw.",
+   "fibres": "From behind the ear the fibres run down and forward to the same tendon on the throat bone."
   },
   {
    "base": "Mylohyoid muscle",
    "name": "Floor of the mouth",
-   "does": "Forms the floor of the mouth and lifts the tongue when you swallow."
+   "does": "Forms the floor of the mouth and lifts the tongue when you swallow.",
+   "fibres": "From the inside of the jaw the fibres run in to a seam down the middle: the floor of the mouth."
   },
   {
    "base": "Stylohyoid muscle",
    "name": "Swallowing muscle",
-   "does": "Lifts the throat when you swallow."
+   "does": "Lifts the throat when you swallow.",
+   "fibres": "From a spike under the ear the fibres run down and forward to the throat bone."
   },
   {
    "base": "Geniohyoid muscle",
    "name": "Chin-to-throat muscle",
-   "does": "Pulls the throat forward and up, and helps open the jaw."
+   "does": "Pulls the throat forward and up, and helps open the jaw.",
+   "fibres": "From the inside of the chin the fibres run straight back to the throat bone."
   },
   {
    "base": "Omohyoid muscle",
    "name": "Throat steadier",
-   "does": "Lowers and steadies the throat after you swallow and when you speak."
+   "does": "Lowers and steadies the throat after you swallow and when you speak.",
+   "fibres": "Two thin straps joined by a short tendon: from the top of the shoulder blade forward across the neck to the throat bone."
   },
   {
    "base": "Sternohyoid muscle",
    "name": "Throat lowerer",
-   "does": "Pulls the throat down after you swallow."
+   "does": "Pulls the throat down after you swallow.",
+   "fibres": "A thin strap straight up the front of the neck from the breastbone to the throat bone."
   },
   {
    "base": "Sternothyroid muscle",
    "name": "Voice-box lowerer",
-   "does": "Pulls the voice box down."
+   "does": "Pulls the voice box down.",
+   "fibres": "A thin strap from the breastbone straight up to the voice box."
   },
   {
    "base": "Thyrohyoid muscle",
    "name": "Voice-box lifter",
-   "does": "Lowers the throat bone, or lifts the voice box."
+   "does": "Lowers the throat bone, or lifts the voice box.",
+   "fibres": "A short strap from the voice box straight up to the throat bone."
   },
   {
    "base": "Diaphragm",
    "name": "Diaphragm",
-   "does": "Your main breathing muscle: it flattens to pull air into the lungs, and helps you brace."
+   "does": "Your main breathing muscle: it flattens to pull air into the lungs, and helps you brace.",
+   "fibres": "From the rim of the lower ribs, the breastbone and the spine the fibres rise and close in on the flat tendon at the top of the dome."
   },
   {
    "base": "External intercostal muscles",
    "name": "Rib muscles (outer)",
-   "does": "Lift the ribs when you breathe in."
+   "does": "Lift the ribs when you breathe in.",
+   "fibres": "Between the ribs, down and forward, the same way as the outer belly muscle."
   },
   {
    "base": "Internal intercostal muscles",
    "name": "Rib muscles (inner)",
-   "does": "Pull the ribs down when you breathe out hard."
+   "does": "Pull the ribs down when you breathe out hard.",
+   "fibres": "Between the ribs, down and back, crossing the outer layer at right angles."
   },
   {
    "base": "Innermost intercostal muscles",
    "name": "Rib muscles (innermost)",
-   "does": "Pull the ribs down when you breathe out hard."
+   "does": "Pull the ribs down when you breathe out hard.",
+   "fibres": "Inside the ribs, the same way as the inner layer: down and back."
   },
   {
    "base": "Transversus thoracis muscle",
    "name": "Inner chest breathing muscle",
-   "does": "Pulls the front of the ribs down when you breathe out hard."
+   "does": "Pulls the front of the ribs down when you breathe out hard.",
+   "fibres": "Inside the front of the chest: from the lower breastbone the fibres fan up and out to the rib ends."
   },
   {
    "base": "Levatores longi costarum",
    "name": "Rib lifters (long)",
-   "does": "Lift the ribs and help steady the spine."
+   "does": "Lift the ribs and help steady the spine.",
+   "fibres": "From the side of each vertebra the fibres run down and out to the rib two below."
   },
   {
    "base": "Levatores breves costarum",
    "name": "Rib lifters (short)",
-   "does": "Lift the ribs and help steady the spine."
+   "does": "Lift the ribs and help steady the spine.",
+   "fibres": "From the side of each vertebra the fibres run down and out to the rib just below."
   },
   {
    "base": "Clavicular part of deltoid muscle",
    "name": "Front shoulder",
-   "does": "Lifts the arm forward and up: the main shoulder muscle in presses and front raises."
+   "does": "Lifts the arm forward and up: the main shoulder muscle in presses and front raises.",
+   "fibres": "From the front of the collarbone the fibres run down and out over the front of the shoulder, closing together onto the outside of the upper arm bone."
   },
   {
    "base": "Acromial part of deltoid muscle",
    "name": "Side shoulder",
-   "does": "Lifts the arm out to the side: the muscle of lateral raises that gives the shoulders their width."
+   "does": "Lifts the arm out to the side: the muscle of lateral raises that gives the shoulders their width.",
+   "fibres": "Three or four feather-like bands hang straight down from the top of the shoulder to the outside of the arm bone; inside each band the short fibres slant in onto a thin tendon sheet."
   },
   {
    "base": "Scapular spinal part of deltoid muscle",
    "name": "Rear shoulder",
-   "does": "Pulls the arm back: works in rows, reverse flyes and face pulls."
+   "does": "Pulls the arm back: works in rows, reverse flyes and face pulls.",
+   "fibres": "From the ridge of the shoulder blade the fibres run out and down round the back of the shoulder to the outside of the arm bone."
   },
   {
    "base": "Supraspinatus muscle",
    "name": "Rotator cuff (top)",
-   "does": "Helps lift the arm to the side and keeps the shoulder joint centred."
+   "does": "Helps lift the arm to the side and keeps the shoulder joint centred.",
+   "fibres": "From the hollow above the shoulder blade ridge the fibres run out sideways under the top of the shoulder, slanting in from both sides onto a tendon that reaches the top of the arm bone."
   },
   {
    "base": "Infraspinatus muscle",
    "name": "Rotator cuff (back)",
-   "does": "Turns the arm outward and keeps the shoulder joint steady."
+   "does": "Turns the arm outward and keeps the shoulder joint steady.",
+   "fibres": "From the flat back of the shoulder blade the fibres run out to the back of the arm bone, slanting in from above and below onto a tendon down the middle."
   },
   {
    "base": "Teres minor muscle",
    "name": "Rotator cuff (small, back)",
-   "does": "Turns the arm outward and keeps the shoulder joint steady."
+   "does": "Turns the arm outward and keeps the shoulder joint steady.",
+   "fibres": "From the outer edge of the shoulder blade the fibres run up and out to the back of the arm bone."
   },
   {
    "base": "Subscapularis muscle",
    "name": "Rotator cuff (front)",
-   "does": "Turns the arm inward and steadies the shoulder from the front."
+   "does": "Turns the arm inward and steadies the shoulder from the front.",
+   "fibres": "On the rib side of the shoulder blade the fibres run out to the front of the arm bone in several bundles, each slanting onto its own strip of tendon."
   },
   {
    "base": "Long head of biceps brachii",
    "name": "Biceps (outer part)",
-   "does": "Bends the elbow and turns the palm up; helps lift the arm forward."
+   "does": "Bends the elbow and turns the palm up; helps lift the arm forward.",
+   "fibres": "Spindle-shaped: the fibres run straight down the front of the upper arm from the shoulder tendon to the elbow tendon."
   },
   {
    "base": "Short head of biceps brachii",
    "name": "Biceps (inner part)",
-   "does": "Bends the elbow and turns the palm up."
+   "does": "Bends the elbow and turns the palm up.",
+   "fibres": "Spindle-shaped: the fibres run straight down the inner front of the upper arm to the elbow tendon."
   },
   {
    "base": "Coracobrachialis muscle",
    "name": "Upper inner arm",
-   "does": "Helps lift the arm forward and pull it in."
+   "does": "Helps lift the arm forward and pull it in.",
+   "fibres": "From the small point at the front of the shoulder the fibres run down the inner side of the upper arm."
   },
   {
    "base": "Brachialis muscle",
    "name": "Brachialis (under the biceps)",
-   "does": "The elbow's main bender, whichever way your palm faces."
+   "does": "The elbow's main bender, whichever way your palm faces.",
+   "fibres": "Under the biceps the fibres run straight down the front of the arm bone and across the elbow to the forearm."
   },
   {
    "base": "Long head of triceps brachii",
    "name": "Triceps (long part)",
-   "does": "Straightens the elbow and pulls the arm down; overhead exercises stretch it."
+   "does": "Straightens the elbow and pulls the arm down; overhead exercises stretch it.",
+   "fibres": "The fibres run down the back of the upper arm and slant onto the broad tendon sheet over the lower back of the arm; they slant more in big, trained arms."
   },
   {
    "base": "Lateral head of triceps brachii",
    "name": "Triceps (outer part)",
-   "does": "Straightens the elbow; strongest against heavy weights."
+   "does": "Straightens the elbow; strongest against heavy weights.",
+   "fibres": "From the back of the arm bone the fibres run down and in, slanting onto the shared triceps tendon above the elbow."
   },
   {
    "base": "Medial head of triceps brachii",
    "name": "Triceps (deep part)",
-   "does": "Straightens the elbow in every push, even light ones."
+   "does": "Straightens the elbow in every push, even light ones.",
+   "fibres": "Deep and low on the back of the arm the fibres run down onto the triceps tendon just above the elbow."
   },
   {
    "base": "Anconeus muscle",
    "name": "Small elbow muscle",
-   "does": "Helps straighten the elbow and steadies it as the forearm turns."
+   "does": "Helps straighten the elbow and steadies it as the forearm turns.",
+   "fibres": "Short fibres fan out from the knob on the outer elbow to the side of the elbow point."
   },
   {
    "base": "Superficial head of pronator teres",
    "name": "Palm-down turner (outer)",
-   "does": "Turns the palm down and helps bend the elbow."
+   "does": "Turns the palm down and helps bend the elbow.",
+   "fibres": "From the inner elbow knob the fibres run down and out across the front of the forearm to the middle of the outer forearm bone."
   },
   {
    "base": "Deep head of pronator teres",
    "name": "Palm-down turner (deep)",
-   "does": "Turns the palm down."
+   "does": "Turns the palm down.",
+   "fibres": "A thin slip from the inner forearm bone joining the main head on its way out across the forearm."
   },
   {
    "base": "Flexor carpi radialis",
    "name": "Wrist bender (thumb side)",
-   "does": "Bends the wrist forward and toward the thumb."
+   "does": "Bends the wrist forward and toward the thumb.",
+   "fibres": "From the inner elbow knob the fibres run down the front of the forearm toward the thumb side of the wrist, slanting onto a central tendon like a feather."
   },
   {
    "base": "Palmaris longus muscle",
    "name": "Palm tightener",
-   "does": "Bends the wrist and tightens the palm; about one person in seven doesn't have one."
+   "does": "Bends the wrist and tightens the palm; about one person in seven doesn't have one.",
+   "fibres": "A short spindle of fibres from the inner elbow knob runs into a long thin tendon down the middle of the wrist."
   },
   {
    "base": "Humeral head of flexor carpi ulnaris",
    "name": "Wrist bender (little-finger side)",
-   "does": "Bends the wrist forward and toward the little finger."
+   "does": "Bends the wrist forward and toward the little finger.",
+   "fibres": "From the inner elbow knob the fibres run down the little-finger side of the forearm, slanting onto the tendon along its front edge."
   },
   {
    "base": "Ulnar head of flexor carpi ulnaris",
    "name": "Wrist bender (little-finger side, lower)",
-   "does": "Bends the wrist forward and toward the little finger."
+   "does": "Bends the wrist forward and toward the little finger.",
+   "fibres": "From the elbow point and the back edge of the inner forearm bone the fibres slant down onto the same tendon to the wrist."
   },
   {
    "base": "Humero-ulnar head of flexor digitorum superficialis",
    "name": "Finger bender",
-   "does": "Bends the fingers and the wrist: the grip for carrying and holding."
+   "does": "Bends the fingers and the wrist: the grip for carrying and holding.",
+   "fibres": "From the inner elbow the fibres run down the middle of the front of the forearm into four finger tendons."
   },
   {
    "base": "Radial head of flexor digitorum superficialis",
    "name": "Finger bender (thumb-side part)",
-   "does": "Bends the fingers at their middle joints."
+   "does": "Bends the fingers at their middle joints.",
+   "fibres": "A thin sheet from the outer forearm bone whose fibres run down and in to join the finger tendons."
   },
   {
    "base": "Flexor digitorum profundus",
    "name": "Fingertip bender (deep grip)",
-   "does": "Bends the fingertips: it works in every hard grip."
+   "does": "Bends the fingertips: it works in every hard grip.",
+   "fibres": "Deep on the inner forearm bone the fibres run down into four tendons to the fingertips."
   },
   {
    "base": "Flexor pollicis longus",
    "name": "Thumb-tip bender",
-   "does": "Bends the tip of the thumb for pinching and gripping."
+   "does": "Bends the tip of the thumb for pinching and gripping.",
+   "fibres": "Deep on the outer forearm bone the fibres slant onto one side of a tendon that runs to the tip of the thumb."
   },
   {
    "base": "Pronator quadratus",
    "name": "Palm-down turner (wrist)",
-   "does": "The main muscle that turns the palm down; it also holds the forearm bones together."
+   "does": "The main muscle that turns the palm down; it also holds the forearm bones together.",
+   "fibres": "Fibres run straight across the front of the forearm just above the wrist, from one forearm bone to the other."
   },
   {
    "base": "Brachioradialis muscle",
    "name": "Top of the forearm (brachioradialis)",
-   "does": "Bends the elbow, strongest with the thumb up, as in hammer curls."
+   "does": "Bends the elbow, strongest with the thumb up, as in hammer curls.",
+   "fibres": "Long fibres run from the outer side of the arm bone above the elbow down the thumb side of the forearm to the wrist."
   },
   {
    "base": "Extensor carpi radialis longus",
    "name": "Wrist lifter (thumb side, long)",
-   "does": "Lifts the back of the hand and holds the wrist steady when you grip."
+   "does": "Lifts the back of the hand and holds the wrist steady when you grip.",
+   "fibres": "From just above the outer elbow the fibres run down the thumb side of the back of the forearm into a long tendon."
   },
   {
    "base": "Extensor carpi radialis brevis",
    "name": "Wrist lifter (thumb side, short)",
-   "does": "Holds the wrist up in every strong grip; its tendon is the one behind tennis elbow."
+   "does": "Holds the wrist up in every strong grip; its tendon is the one behind tennis elbow.",
+   "fibres": "From the outer elbow knob the fibres run down the back of the forearm, slanting onto a tendon to the back of the hand."
   },
   {
    "base": "Extensor digitorum",
    "name": "Finger straightener",
-   "does": "Straightens the fingers and helps lift the wrist."
+   "does": "Straightens the fingers and helps lift the wrist.",
+   "fibres": "From the outer elbow knob the fibres run straight down the middle of the back of the forearm into four finger tendons."
   },
   {
    "base": "Extensor digiti minimi",
    "name": "Little-finger straightener",
-   "does": "Straightens the little finger."
+   "does": "Straightens the little finger.",
+   "fibres": "A slim band beside the finger extensor, running down the back of the forearm to the little finger."
   },
   {
    "base": "Humeral head of extensor carpi ulnaris",
    "name": "Wrist lifter (little-finger side)",
-   "does": "Lifts the back of the hand and bends the wrist toward the little finger."
+   "does": "Lifts the back of the hand and bends the wrist toward the little finger.",
+   "fibres": "From the outer elbow knob the fibres run down the little-finger side of the back of the forearm onto a tendon to the wrist."
   },
   {
    "base": "Ulnar head of extensor carpi ulnaris",
    "name": "Wrist lifter (little-finger side, lower)",
-   "does": "Lifts the back of the hand and bends the wrist toward the little finger."
+   "does": "Lifts the back of the hand and bends the wrist toward the little finger.",
+   "fibres": "From the back edge of the inner forearm bone the fibres slant down onto the same wrist tendon."
   },
   {
    "base": "Supinator",
    "name": "Palm-up turner",
-   "does": "Turns the palm up, with the biceps helping when there is resistance."
+   "does": "Turns the palm up, with the biceps helping when there is resistance.",
+   "fibres": "The fibres wrap round the back and outside of the top of the outer forearm bone, from the outer elbow to its front."
   },
   {
    "base": "Abductor pollicis longus",
    "name": "Thumb mover",
-   "does": "Moves the thumb out from the palm."
+   "does": "Moves the thumb out from the palm.",
+   "fibres": "From the back of both forearm bones the fibres run down and out across the back of the wrist toward the thumb."
   },
   {
    "base": "Extensor pollicis brevis",
    "name": "Thumb straightener (short)",
-   "does": "Straightens the thumb at its knuckle."
+   "does": "Straightens the thumb at its knuckle.",
+   "fibres": "A slim band beside the thumb abductor, running down and out across the wrist to the thumb."
   },
   {
    "base": "Extensor pollicis longus",
    "name": "Thumb straightener (long)",
-   "does": "Straightens the thumb tip and draws the thumb back."
+   "does": "Straightens the thumb tip and draws the thumb back.",
+   "fibres": "From the back of the inner forearm bone the fibres run down and out to a tendon that hooks round to the thumb."
   },
   {
    "base": "Extensor indicis",
    "name": "Pointing muscle",
-   "does": "Straightens the index finger on its own, for pointing."
+   "does": "Straightens the index finger on its own, for pointing.",
+   "fibres": "Low on the back of the forearm the fibres run down to the tendon of the index finger."
   },
   {
    "base": "Abductor pollicis brevis",
    "name": "Thumb pad (outer)",
-   "does": "Moves the thumb away from the palm: the start of every grasp."
+   "does": "Moves the thumb away from the palm: the start of every grasp.",
+   "fibres": "From the wrist bones the fibres run out along the thumb side of the palm to the base of the thumb."
   },
   {
    "base": "Superficial head of flexor pollicis brevis",
    "name": "Thumb pad (bender)",
-   "does": "Bends the thumb at its knuckle and helps it pinch."
+   "does": "Bends the thumb at its knuckle and helps it pinch.",
+   "fibres": "From the wrist the fibres run out across the ball of the thumb to its base."
   },
   {
    "base": "Deep head of flexor pollicis brevis",
    "name": "Thumb pad (deep bender)",
-   "does": "Bends the thumb at its knuckle."
+   "does": "Bends the thumb at its knuckle.",
+   "fibres": "Deep in the ball of the thumb the fibres run out from the wrist bones to the base of the thumb."
   },
   {
    "base": "Opponens pollicis muscle",
    "name": "Thumb pad (swing)",
-   "does": "Swings the thumb across the palm to meet the fingertips."
+   "does": "Swings the thumb across the palm to meet the fingertips.",
+   "fibres": "From the wrist the fibres run out along the whole thumb-side edge of the thumb bone in the palm."
   },
   {
    "base": "Oblique head of adductor pollicis",
    "name": "Thumb clamp (angled part)",
-   "does": "Pulls the thumb against the palm, as when you hold a key."
+   "does": "Pulls the thumb against the palm, as when you hold a key.",
+   "fibres": "The fibres fan in from the middle of the palm toward the base of the thumb."
   },
   {
    "base": "Transverse head of adductor pollicis",
    "name": "Thumb clamp (cross part)",
-   "does": "Pulls the thumb against the palm."
+   "does": "Pulls the thumb against the palm.",
+   "fibres": "The fibres run across the palm from the middle finger bone and close in on the base of the thumb."
   },
   {
    "base": "Abductor digiti minimi of hand",
    "name": "Little-finger spreader",
-   "does": "Spreads the little finger and helps you grip round objects."
+   "does": "Spreads the little finger and helps you grip round objects.",
+   "fibres": "Along the little-finger edge of the palm the fibres run from the wrist to the base of the little finger."
   },
   {
    "base": "Flexor digiti minimi of hand",
    "name": "Little-finger bender",
-   "does": "Bends the little finger at its knuckle."
+   "does": "Bends the little finger at its knuckle.",
+   "fibres": "Beside the little-finger abductor the fibres run from the wrist to the base of the little finger."
   },
   {
    "base": "Opponens digiti minimi muscle of hand",
    "name": "Palm cupper",
-   "does": "Cups the palm by drawing the little-finger side forward."
+   "does": "Cups the palm by drawing the little-finger side forward.",
+   "fibres": "Deep in the little-finger edge of the palm the fibres run down and in along the little finger bone."
   },
   {
    "base": "Lumbrical muscles of hand",
    "name": "Small finger muscles",
-   "does": "Bend the knuckles while keeping the fingers straight, for fine finger control."
+   "does": "Bend the knuckles while keeping the fingers straight, for fine finger control.",
+   "fibres": "Thin worm-like fibres run from the finger tendons in the palm to the thumb side of each finger."
   },
   {
    "base": "Dorsal interossei muscles of hand",
    "name": "Finger spreaders",
-   "does": "Spread the fingers apart and steady the index finger when you pinch."
+   "does": "Spread the fingers apart and steady the index finger when you pinch.",
+   "fibres": "Between the hand bones: each one has two heads whose fibres slant in from both bones onto a tendon to a finger."
   },
   {
    "base": "Palmar interossei muscles",
    "name": "Finger squeezers",
-   "does": "Pull the fingers together."
+   "does": "Pull the fingers together.",
+   "fibres": "Between the hand bones on the palm side: the fibres slant from one bone onto a tendon to a finger."
   }
  ],
  "exercises": [

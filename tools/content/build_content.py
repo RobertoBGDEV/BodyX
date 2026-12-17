@@ -1176,7 +1176,11 @@ def main():
     for f in sorted(glob.glob(os.path.join(ROOT, 'tools', 'muscle', 'data', '*.json'))):
         for m in json.load(open(f)).get('muscles', []):
             ref[m['base']] = m
-    muscles = [dict(base=b, name=n, does=d) for b, (n, d) in NAMES['muscles'].items()]
+    # and how its fibres run, in plain words (tools/muscle/data/fibres.json: the research behind the fibre drawing)
+    fibres = {e['base']: e['direction'] for e in
+              json.load(open(os.path.join(ROOT, 'tools', 'muscle', 'data', 'fibres.json')))['fibres']}
+    muscles = [dict(base=b, name=n, does=d, fibres=fibres.get(b)) for b, (n, d) in NAMES['muscles'].items()]
+    errors += [f'no fibre description for {b}' for b in sorted(set(NAMES['muscles']) - set(fibres))]
     errors += [f'no everyday name for {b}' for b in sorted(set(ref) - set(NAMES['muscles']))]
     errors += [f'everyday name for a muscle not in the references: {b}' for b in sorted(set(NAMES['muscles']) - set(ref))]
     if errors:

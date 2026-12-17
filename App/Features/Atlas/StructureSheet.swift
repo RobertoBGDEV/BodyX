@@ -57,6 +57,13 @@ struct StructureSheet: View {
             } else if let f = s.function {
                 Text(functionLabel(f)).font(Theme.display(16, italic: true)).foregroundStyle(Theme.secondaryText)
             }
+            // how its fibres run (drawn on the clay athlete when it is selected)
+            if let fibres = info?.fibres {
+                (Text("Fibres  ").font(.system(size: 13, weight: .semibold)).foregroundStyle(Theme.ink)
+                 + Text(fibres).font(.system(size: 13)).foregroundStyle(Theme.secondaryText))
+                    .padding(.top, 2)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
         .padding(.top, 4)
         .overlay(alignment: .topLeading) {
