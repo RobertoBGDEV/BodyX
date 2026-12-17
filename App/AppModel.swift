@@ -39,8 +39,8 @@ final class AppModel: ObservableObject {
         sculpture.exerciseCutaway = false
         guard let e else {
             sculpture.reveal(structures: [])
-            sculpture.clearTints()
             sculpture.setXray([])
+            if mapOn { paintSelection() } else { sculpture.clearTints() }
             return
         }
         if sculpture.presentation != .exercise { sculpture.presentation = .exercise }
@@ -188,11 +188,58 @@ final class AppModel: ObservableObject {
         return structureIndex?[base + other]
     }
 
+    // MARK: - Muscle map
+
+    /// The muscle map on the clay athlete: every surface muscle in its own colour, like a colour-coded anatomy
+    /// chart (the pack's mapColor: muscles that touch never share one), or every training group in one
+    /// (groupColor). The pack's per-muscle meshes are cut along smooth borders (tools/muscle/cut_borders.py), so
+    /// each colour ends on a clean line.
+    enum MuscleMap: String { case off, muscles, groups }
+    @Published var muscleMap: MuscleMap = .off {
+        didSet { if muscleMap != oldValue { paintSelection() } }
+    }
+    /// The loaded model carries map colours (the clay athlete).
+    var hasMuscleMap: Bool { catalog?.structures.contains { $0.mapColor != nil } ?? false }
+    /// The map shows unless an exercise is being shown (its own colours, by role).
+    private var mapOn: Bool { muscleMap != .off && hasMuscleMap && selectedExercise == nil }
+
+    /// Map tints for every surface muscle; with a focus, the rest fade toward the clay and a focused deep muscle
+    /// (no map colour) glows Ember inside the translucent body.
+    func mapTints(focus: Set<String>?) -> [String: UIColor] {
+        guard let catalog else { return [:] }
+        let clay = UIColor(hex: 0xDCDAD6)
+        var map: [String: UIColor] = [:]
+        for s in catalog.structures {
+            guard let hex = Structure.hexValue(muscleMap == .groups ? s.groupColor ?? s.mapColor : s.mapColor) else { continue }
+            let c = UIColor(hex: hex)
+            let inFocus = focus?.contains(s.id) ?? true
+            map[s.id] = inFocus ? c : c.mixed(with: clay, amount: 0.72)
+        }
+        for id in focus ?? [] where map[id] == nil { map[id] = Theme.uiEmber }
+        return map
+    }
+
     // MARK: - Painting
 
-    /// Ember on the selected structure, a softer Ember on its mirror twin.
+    /// Ember on the selected structure, a softer Ember on its mirror twin; on the muscle map, the selection keeps
+    /// its colour and the rest fades.
     func paintSelection() {
+        if mapOn, let s = structure(selectedId) {
+            var focus: Set<String> = [s.id]
+            if muscleMap == .groups { focus.formUnion(structureIds(forGroup: s.group)) }
+            else if let m = mirror(of: s) { focus.insert(m.id) }
+            sculpture.reveal(selected: s.id)
+            sculpture.setTints(mapTints(focus: focus))
+            sculpture.setXray(focus)
+            return
+        }
         guard let s = structure(selectedId) else {
+            if mapOn {
+                sculpture.setTints(mapTints(focus: nil))
+                sculpture.reveal(selected: nil)
+                sculpture.setXray([])
+                return
+            }
             sculpture.clearTints()
             if selectedTarget == nil { heroTints = [:] }
             if let e = selectedExercise { paint(exercise: e) } else { sculpture.reveal(selected: nil); sculpture.setXray([]) }
@@ -307,7 +354,7 @@ final class AppModel: ObservableObject {
         selectedId = first
         var map: [String: UIColor] = [:]
         for id in ids { map[id] = Theme.uiEmber }
-        sculpture.setTints(map)
+        sculpture.setTints(mapOn ? mapTints(focus: Set(ids)) : map)
         sculpture.reveal(structures: ids.filter { structure($0)?.layer ?? 9 <= 1 })
         // clay athlete: a group with nothing on the surface (breathing, deep core) shows through the clay
         let onSurface = ids.contains { (structure($0)?.layer ?? 0) == 0 }

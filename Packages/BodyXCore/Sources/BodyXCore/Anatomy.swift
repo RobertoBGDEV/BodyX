@@ -39,6 +39,16 @@ public struct Structure: Codable, Identifiable, Hashable, Sendable {
     /// Named as in the JSON; optional, so older packs still decode.
     public var covered: Double?
     public var covered_by: [String]?
+    /// Clay athlete: the muscle map's chart colours ("#rrggbb", clay_pack.py): the muscle's own (both sides share
+    /// it, muscles that touch never do) and its training group's. Optional, so other packs still decode.
+    public var mapColor: String?
+    public var groupColor: String?
+
+    /// A chart colour as 0xRRGGBB (nil if absent or malformed).
+    public static func hexValue(_ s: String?) -> UInt32? {
+        guard let s, s.count == 7, s.first == "#" else { return nil }
+        return UInt32(s.dropFirst(), radix: 16)
+    }
 
     /// What steps aside when this structure is selected: the muscles lying over a mostly covered one
     /// (the medial head of the triceps under the long and lateral heads), so the user sees what they chose.

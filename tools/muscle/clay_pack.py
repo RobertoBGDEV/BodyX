@@ -16,16 +16,23 @@ picks, tints and frames it like any other model variant (tap a muscle, a group, 
 - Muscle entries copy the anatomy catalog's names, groups, functions and definitions; their bounds,
   centre, radius and triangle count are measured on the clay mesh. Every muscle is on the surface, so
   layer 0, exposure 1, and no covering muscles (nothing steps aside).
-- Every submesh is material "clay" (matte white, tinted for highlights by the app).
+- Every submesh is material "clay" (matte white, tinted for highlights by the app). The surface's texture
+  coordinates are kept: on a cut surface (cut_borders.py) u is each point's distance to the nearest muscle border,
+  for an outline.
 - Deep muscles (<surface dir>/deep.bxm from studio_muscles.py --deep, if present) are added as their own
   meshes, layer 2 and exposure 0: they never reach the skin, so the app draws them only when they are
   selected or worked by an exercise, seen through the translucent surface (an x-ray view).
 - A muscle listed in a reference file (tools/muscle/data/*.json, e.g. lower_body.json) takes its `function`
   from the reference's action, which replaces the atlas's coarse category ("Adductor", "Biarticular").
+- Chart colours for the muscle map (the colour-coded anatomy chart view): every surface muscle gets `mapColor`
+  and `groupColor` (hex), so that two muscles (or two training groups) whose skin touches never share a colour,
+  while a muscle's two sides and its segments do. Touching is read on the surface, by edge and by position (a
+  cut border, cut_borders.py, doubles its points).
 """
 import sys
 import os
 import json
+import hashlib
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -33,6 +40,51 @@ sys.path.insert(0, os.path.join(HERE, '..', 'anatomy-pipeline'))
 import bxm_py  # noqa: E402
 
 SHELL = 'clay_body'
+# bold colours in the spirit of hand-coloured anatomy charts, each at least 21 CIELAB units from every other
+# and well away from the clay (as tools/muscle/review/muscle_map.py)
+PALETTE = ['#e5533d', '#f08c2e', '#f4c430', '#9bc53d', '#2fa36b', '#1fb5ad', '#3a9ad9', '#3f5fbf', '#8a5cc7', '#d45ba8',
+           '#f4a6a0', '#b08a5a', '#8c2f39', '#6a4c93']
+
+
+def lab(hexes):
+    """CIELAB (D65) of sRGB hex colours, for colour differences."""
+    c = np.array([[int(h[i:i + 2], 16) / 255.0 for i in (1, 3, 5)] for h in hexes])
+    c = np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+    xyz = c @ np.array([[0.4124, 0.3576, 0.1805], [0.2126, 0.7152, 0.0722], [0.0193, 0.1192, 0.9505]]).T
+    xyz /= np.array([0.95047, 1.0, 1.08883])
+    f = np.where(xyz > 0.008856, np.cbrt(xyz), 7.787 * xyz + 16 / 116)
+    return np.stack([116 * f[:, 1] - 16, 500 * (f[:, 0] - f[:, 1]), 200 * (f[:, 1] - f[:, 2])], 1)
+
+
+def chart_colours(P, T, vkey, keys):
+    """key -> hex colour: greedy graph colouring, most-connected key first, so two keys whose skin touches never
+    share a colour; of the free colours, the one most unlike the neighbours' (CIELAB distance, enough at 45), a
+    stable hash choosing among equals. vkey: each vertex's key index (-1: none)."""
+    e = np.vstack([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]])
+    _, weld = np.unique(np.round(P, 6), axis=0, return_inverse=True)
+    weld = weld.ravel()
+    o = np.argsort(weld, kind='stable')
+    twin = weld[o[1:]] == weld[o[:-1]]                       # the copies of a point on a cut border
+    a = np.concatenate([vkey[e[:, 0]], vkey[o[:-1][twin]]])
+    b = np.concatenate([vkey[e[:, 1]], vkey[o[1:][twin]]])
+    m = (a != b) & (a >= 0) & (b >= 0)
+    nb = {i: set() for i in range(len(keys))}
+    for x, y in set(zip(a[m].tolist(), b[m].tolist())):
+        nb[x].add(y)
+        nb[y].add(x)
+    h = lambda k: hashlib.md5(k.encode()).hexdigest()
+    col = {}
+    lab_of = dict(zip(PALETTE, lab(PALETTE)))
+    for i in sorted(range(len(keys)), key=lambda i: (-len(nb[i]), h(keys[i]))):
+        near = [lab_of[col[j]] for j in nb[i] if j in col]
+        start = int(h(keys[i]), 16) % len(PALETTE)
+
+        def score(r):
+            c = PALETTE[(start + r) % len(PALETTE)]
+            d = min((float(np.linalg.norm(lab_of[c] - x)) for x in near), default=99.0)
+            return (-min(d, 45.0), r)
+        col[i] = PALETTE[(start + min(range(len(PALETTE)), key=score)) % len(PALETTE)]
+    return {keys[i]: c for i, c in col.items()}
 
 
 def actions():
@@ -56,6 +108,7 @@ def main():
     s = m['body_surface']
     P = s['positions'].astype(np.float64)
     N = s['normals'].astype(np.float64)
+    UV0 = s['uvs'].astype(np.float64)                        # cut_borders.py: u = metres to the nearest muscle border
     T = s['indices'].reshape(-1, 3).astype(np.int64)
     names = json.load(open(os.path.join(src, 'surface_labels.json')))['labels']
     lab = np.fromfile(os.path.join(src, 'surface_labels.bin'), np.uint16).astype(np.int64)
@@ -76,6 +129,15 @@ def main():
         sid.append(base if e is not None and e.get('tissue') == 'muscle' else SHELL)
     sid = np.array(sid, dtype=object)
 
+    # chart colours: by muscle (both sides, all segments) and by training group
+    colours = {}
+    for field, of in (('mapColor', 'base'), ('groupColor', 'group')):
+        lk = [by_id[x][of] if x != SHELL else None for x in sid]
+        keys = sorted({k for k in lk if k})
+        kid = {k: i for i, k in enumerate(keys)}
+        vkey = np.array([kid[k] if k else -1 for k in lk], np.int64)[lab]
+        colours[field] = (of, chart_colours(P, T, vkey, keys))
+
     a, b, c = lab[T[:, 0]], lab[T[:, 1]], lab[T[:, 2]]
     tl = np.where((b == c) & (a != b), b, a)                 # majority of the three corners, else the first
     tri_sid = sid[tl]
@@ -85,10 +147,9 @@ def main():
     for k in order:
         tris = T[tri_sid == k]
         used, inv = np.unique(tris.ravel(), return_inverse=True)
-        Pk, Nk = P[used], N[used]
+        Pk, Nk, UV = P[used], N[used], UV0[used]
         Tk = inv.reshape(-1, 3)
-        UV = np.zeros((len(Pk), 2))
-        Tg, Sg = bxm_py.tangents(Pk, Nk, UV, Tk)
+        Tg, Sg = bxm_py.tangents(Pk, Nk, np.zeros((len(Pk), 2)), Tk)
         meshes.append(dict(id=k, P=Pk, N=Nk, UV=UV, T=Tg, S=Sg, I=Tk.astype(np.uint32), sub=[('clay', 0, Tk.size)]))
         lo, hi = Pk.min(0), Pk.max(0)
         ctr = 0.5 * (lo + hi)
@@ -100,6 +161,8 @@ def main():
         else:
             e = {f: v for f, v in by_id[k].items() if f not in ('covered', 'covered_by')}
             e.update(layer=0, exposure=1.0)
+            for field, (of, cmap) in colours.items():
+                e[field] = cmap[e[of]]
         e.update(geo)
         structures.append(e)
 

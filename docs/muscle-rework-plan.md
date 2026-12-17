@@ -556,3 +556,94 @@ anatomical and gym names stay underneath, for search and as small subtitles.
   raise and band finger spread have none, so their cards say they rest on anatomy. The wrist curls still have no
   study of their muscles; two training studies are cited. Europe PMC search was down during the last stretch,
   so the partial files are the first to retry.
+
+### Clean muscle borders and the muscle map (December 17)
+
+The aim: every muscle on the studio body drawn like a colour-coded anatomy chart, in its own colour with a
+clean outline. Before this step the borders came out of the region passes one skin point at a time, so they
+were ragged: wiggles of a few millimetres to a centimetre, single-point spikes, a bare notch on the side of
+the waist and a toothed edge along every triangle.
+
+**What the research says.** No public per-vertex muscle map exists for a body mesh. SMPL has none, and
+SOMA/SKIM is the closest ([SOMA supplement](https://cg.cs.tu-dortmund.de/publications/2026-soma.supplementary.pdf)).
+Projects transfer an atlas onto their mesh, as this pipeline does
+([Anatomy Transfer](https://users.cs.utah.edu/~ladislav/alihamadi13anatomy/alihamadi13anatomy.html)), and then
+clean the borders with mesh segmentation methods:
+- **The minima rule**: people see part boundaries in concave creases, so borders should run in the sculpt's
+  grooves. See [random-walk segmentation](https://orca.cardiff.ac.uk/5281/1/RandomWalkSegJ.pdf)
+  ([also](https://cg.cs.tsinghua.edu.cn/people/~laiyk/papers/spm08seg.pdf)) and
+  [concavity-aware fields](https://scholars.cityu.edu.hk/en/publications/mesh-segmentation-with-concavity-aware-fields/).
+- **Smooth borders**: borders are made smooth by
+  [geodesic curvature flow (Mesh Snapping)](https://diglib.eg.org:443/xmlui/handle/10.2312/CGF.v29i2pp517-526),
+  by [heat-flow boundary relaxation](https://diglib.eg.org:443/bitstream/handle/10.2312/stag20171222/017-022.pdf),
+  or by smoothing the label indicators and cutting the mesh along their iso-contours
+  ([arXiv 1907.10163](https://arxiv.org/pdf/1907.10163)).
+- **Interactive tools**: [intelligent scissors](https://www.cs.princeton.edu/~funk/sig04a.pdf) and
+  [3D snakes](https://pure.mpg.de/pubman/item/item_1329718_4/component/file_3583446/Intelligent-Mesh-Scissoring-Using-3D-Snakes.pdf)
+  snap a drawn border to the nearest groove ([also](https://pmc.ncbi.nlm.nih.gov/articles/PMC7013310)).
+- **Artists**: they do the same by hand with
+  [ZBrush polygroups](https://novedge.com/blogs/design-news/zbrush-tip-mask-to-polygroup-workflow-for-rapid-segmentation).
+- **Outlines**: chart-like outlines are drawn in the shader from a distance field, antialiased with screen-space
+  derivatives ([1](https://www.redblobgames.com/x/1730-terrain-shader-experiments/),
+  [2](https://docs.kdab.com/kdgpu/unstable/wireframe_geometry.html)).
+
+**What changed.**
+- **Rib and scapula rule (trunk pass)**: the ribs, the costal cartilages and the lower 45% of the scapula lie
+  under muscle on a living body, so they never name the skin (`covered`). The studio's lean waist brings the
+  atlas's 8th–9th costal cartilages 5–7 mm under the skin. That left a bare notch of 283 points per side in the
+  external oblique; the oblique now covers it. Over the scapula's blade the skin keeps its label, so the arms
+  pass still shares it among the rotator cuff muscles.
+- **Pubic rule (lower and trunk passes)**: the rectus abdominis ends at the pubic crest. On the sculpt that
+  crest is the crease where the belly meets the bulge between the thighs. The atlas pelvis registers a few
+  centimetres low there, so the crease is found on the sculpt: the deepest dip of the front midline profile
+  above the atlas crest. Skin below it no longer carries the abs (`below_pubis`), so the bulge is bare clay, as
+  on the charts.
+- **`tools/muscle/borders.py`** redraws every border, after `group_lines.py`:
+  - each muscle's skin becomes an indicator field, and the fields diffuse together for 80 steps (heat flow).
+    Diffusion is weak across the sculpt's valleys (the minima rule);
+  - the largest field wins at each point;
+  - a per-muscle offset keeps every muscle's area within 2%;
+  - small hand, foot and face muscles stay as they were;
+  - specks join their neighbours, no muscle loses over 15%, and the right side mirrors the left.
+- **`tools/muscle/cut_borders.py`** cuts the mesh along the borders:
+  - the label indicators are smoothed, and every triangle on a border is split where the two fields are
+    equal. A point sticking out past the curve (a stair tooth) keeps its muscle, but the cut hugs it;
+  - the points on a cut are doubled, one copy per muscle, with the same position and normal. Shading stays
+    seamless, while colours and the per-muscle meshes change exactly at the cut;
+  - each point's exact distance to the nearest cut is stored in the surface's spare texture coordinate (u),
+    for the outline;
+  - no muscle gains or loses a region; only the line between them moves, by less than one edge.
+- **`clay_pack.py`** gives every surface muscle chart colours, `mapColor` and `groupColor`:
+  - a greedy graph colouring over the muscles that touch (by edge, or by a doubled point on a cut);
+  - of the free colours, it picks the one most unlike the neighbours' (CIELAB);
+  - the palette has 14 colours, each at least 21 CIELAB units from every other and well away from the clay;
+  - both sides of a muscle and all its segments share a colour.
+
+  The pack keeps the outline distance in each mesh's texture coordinates.
+- **Web (`web/clay.html` Map button)**:
+  - every muscle in its colour, or every training group ("Each muscle" / "Muscle groups");
+  - a thin dark outline about two screen pixels wide at any zoom, drawn in the shader from the stored distance
+    and the camera depth, with antialiased edges;
+  - tapping a muscle shows its card and fades the rest toward the clay; with groups, a tap picks the whole
+    group;
+  - the ordinary highlight still feathers across the cut, because the doubled points are joined by zero-length
+    edges;
+  - `?view=map&by=group` opens the map directly.
+- **iOS**: a palette button in the Atlas tool column (No colours / Each muscle / Muscle groups) tints every
+  clay muscle mesh with its colour. A selection keeps its colour and the rest fades. Showing an exercise uses
+  its own colours. The pack's meshes are cut along the smooth borders, so each colour ends on a clean line.
+  iOS draws no outline yet: the distance is in the meshes' texture coordinates for a future surface shader. The
+  iOS code is parse-checked only (no Xcode here).
+
+**Result.**
+- Total border length: 55.2 m → 51.5 m (left side). Share of border points in a groove: 36% → 40%. Separate
+  muscle patches: 113 → 111.
+- About 11,800 skin points changed muscle; every muscle is within 2% of its area.
+- The cut adds 67,900 points (252,200 → 320,148) and 67,500 triangles. The pack grows from 13.6 MB to 14.9 MB,
+  and the surface from 11.1 MB to 13.3 MB.
+- **Checks**:
+  - `testMuscleMapColours` checks every surface muscle's colours on the real pack: both sides match, and no
+    two touching muscles (or groups) share one;
+  - all 32 Swift tests pass;
+  - web: the Map, Muscles and Exercises modes were checked in headless Chromium. A selection costs about
+    60 ms of script.

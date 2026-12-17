@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="data:,">
 <title>BodyX · Clay athlete</title>
-<meta name="description" content="The BodyX clay athlete: tap a muscle or pick an exercise and the worked muscles glow.">
+<meta name="description" content="The BodyX clay athlete: tap a muscle or pick an exercise and the worked muscles glow, or see every muscle in its own colour on the map.">
 <style>
   :root {
     --bg: #17191c; --panel: rgba(30,32,36,0.72); --line: rgba(255,255,255,0.10); --ink: #eef0f3; --secondary: #a3a8b0;
@@ -37,6 +37,7 @@
   #list button small { display: block; color: var(--secondary); font-size: 12px; }
   #list button:hover, #list button:focus-visible { background: rgba(255,255,255,0.07); outline: none; }
   #list button[aria-pressed="true"] { background: rgba(255,90,31,0.18); }
+  #list button i.sw { float: left; width: 12px; height: 12px; border-radius: 6px; margin: 4px 9px 0 0; box-shadow: 0 0 0 1px rgba(0,0,0,.35); }
   #chips { display: flex; flex-wrap: wrap; gap: 6px; }
   #chips button { height: 30px; padding: 0 12px; border-radius: 15px; border: 1px solid var(--line); background: rgba(255,255,255,0.04); font-size: 13px; cursor: pointer; }
   #chips button[aria-pressed="true"] { background: var(--ember); border-color: var(--ember); color: #111317; font-weight: 600; }
@@ -98,6 +99,7 @@
   <div id="modes" class="glass seg" role="group" aria-label="Mode">
     <button id="m-muscles" aria-pressed="true">Muscles</button>
     <button id="m-exercises" aria-pressed="false">Exercises</button>
+    <button id="m-map" aria-pressed="false" hidden>Map</button>
   </div>
 </header>
 <aside id="side" class="glass">

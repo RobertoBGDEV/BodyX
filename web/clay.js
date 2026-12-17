@@ -10,8 +10,16 @@
 // selecting one, or an exercise that works one, turns the clay translucent (an x-ray) and lights the muscle
 // inside it.
 //
+// Map: every muscle in its own colour with a thin dark outline, like a colour-coded anatomy chart (or every
+// training group in its own colour). The colours come from the app pack (catalog_clay.json mapColor and
+// groupColor, tools/muscle/clay_pack.py: muscles that touch never share one); the outline is drawn in the shader
+// from each point's distance to the nearest border, about two pixels wide at any zoom. The studio body's borders
+// are cut into the mesh (tools/muscle/cut_borders.py), so colours change on a smooth line, not across a triangle,
+// and its texture coordinate u holds each point's exact distance to that line.
+//
 // Query parameters: body (studio | anatomical), assets (folder with surface.bxm, surface_labels.json/.bin;
-// overrides body), catalog, content, muscle (a catalog base name to select on load).
+// overrides body), catalog, content, muscle (a catalog base name to select on load), view=map (open the map),
+// by=group (the map by training group).
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -43,6 +51,9 @@ const ROLE_ORDER = ['stabilizer', 'secondary', 'primary'];   // painted in this 
 const ROLE_WORD = { primary: 'Main', secondary: 'Helps', stabilizer: 'Steadies' };
 const CLAY = new THREE.Color(0xdcdad6);
 const GLOW_OUT = 0.008, RAMP_IN = 0.005;                    // metres: falloff outside a region, ramp inside it
+const LINE = new THREE.Color(0x1d1f23);                      // the map's outline
+const BD_CAP = 0.03;                                         // metres: border distances are only needed near borders
+const MAP_FADE = 0.72;                                       // map with a selection: the rest fades this far to clay
 const GROUPS = [
   ['chest', 'Chest'], ['shoulders', 'Shoulders'], ['rotator_cuff', 'Rotator cuff'], ['biceps', 'Biceps'], ['triceps', 'Triceps'],
   ['forearms', 'Forearms'], ['hands', 'Hands'],
@@ -105,6 +116,9 @@ const lab = new Uint16Array(lbuf);
 const nV = geom.attributes.position.count;
 const byId = Object.fromEntries(catalog.structures.map((s) => [s.id, s]));
 for (const s of clayCat?.structures || []) if (byId[s.id] && s.function) byId[s.id] = { ...byId[s.id], function: s.function };
+// chart colours of the map, by catalog id (surface muscles only)
+const chart = Object.fromEntries((clayCat?.structures || []).filter((s) => s.mapColor).map((s) => [s.id, s]));
+const hasMap = Object.keys(chart).length > 0;
 // every surface label with its catalog entry; segments (rectus_abdominis_muscle_l#2) share their muscle's entry
 const L = lj.labels.map((id, i) => ({ i, id, s: byId[id.split('#')[0]] || null }));
 const selectable = L.filter((l) => l.s && l.s.tissue === 'muscle' && (lj.counts[l.id] || 0) > 0);
@@ -148,6 +162,11 @@ const muscleOfDeep = new Map();
 for (const m of muscles.values()) for (const id of m.deep || []) muscleOfDeep.set(id, m);
 const muscleOfLabel = new Map();
 for (const m of muscles.values()) for (const i of m.labels) muscleOfLabel.set(i, m);
+// each label's map colours (null: bare skin, which stays clay)
+const labelChart = L.map((l) => chart[l.id.split('#')[0]] || null);
+const muscleCol = labelChart.map((c) => (c ? new THREE.Color(c.mapColor) : null));
+const groupCol = labelChart.map((c) => (c ? new THREE.Color(c.groupColor || c.mapColor) : null));
+const hexOf = (m, by) => { const c = labelChart[m.labels[0]]; return c ? (by === 'group' ? c.groupColor || c.mapColor : c.mapColor) : null; };
 // content targets name catalog bases ("(...)" marks a minor part, still shown)
 const labelsOfBase = new Map();
 for (const l of selectable) {
@@ -164,10 +183,24 @@ const emis = new Float32Array(nV * 3);
 for (let v = 0; v < nV; v++) { colors[3 * v] = CLAY.r; colors[3 * v + 1] = CLAY.g; colors[3 * v + 2] = CLAY.b; }
 geom.setAttribute('color', new THREE.BufferAttribute(colors, 3));
 geom.setAttribute('hle', new THREE.BufferAttribute(emis, 3));
+const bdist = new Float32Array(nV).fill(BD_CAP);            // distance to the nearest muscle border (filled below)
+geom.setAttribute('bd', new THREE.BufferAttribute(bdist, 1));
+const lineW = new Float32Array(nV).fill(1);                  // the outline's strength (a selection fades the rest)
+geom.setAttribute('lw', new THREE.BufferAttribute(lineW, 1));
+const mapU = { uMap: { value: 0 }, uLine: { value: LINE }, uPx: { value: 1e-3 } };
 const mat = new THREE.MeshStandardMaterial({ color: 0xffffff, vertexColors: true, roughness: 0.55, metalness: 0 });
 mat.onBeforeCompile = (sh) => {
-  sh.vertexShader = 'attribute vec3 hle;\nvarying vec3 vHle;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vHle = hle;');
-  sh.fragmentShader = 'varying vec3 vHle;\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += vHle;');
+  Object.assign(sh.uniforms, mapU);
+  sh.vertexShader = 'attribute vec3 hle;\nattribute float bd;\nattribute float lw;\nvarying vec3 vHle;\nvarying float vBd;\nvarying float vLw;\nvarying float vDepth;\n' +
+    sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vHle = hle;\n vBd = bd;\n vLw = lw;')
+      .replace('#include <project_vertex>', '#include <project_vertex>\n vDepth = -mvPosition.z;');
+  // the map's outline: points within half a line width of a border, the width about two screen pixels at the
+  // point's depth (uPx: metres per pixel at one metre) and at least a millimetre, the edge antialiased
+  sh.fragmentShader = 'varying vec3 vHle;\nvarying float vBd;\nvarying float vLw;\nvarying float vDepth;\nuniform float uMap;\nuniform vec3 uLine;\nuniform float uPx;\n' + sh.fragmentShader
+    .replace('#include <color_fragment>', '#include <color_fragment>\n if (uMap > 0.5) { float hw = max(0.0005, 0.9 * uPx * vDepth);' +
+      ' float aa = max(fwidth(vBd), 1e-6) * 0.7; float k = 1.0 - smoothstep(hw - aa, hw + aa, vBd);' +
+      ' diffuseColor.rgb = mix(diffuseColor.rgb, uLine, k * vLw); }')
+    .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += vHle;');
 };
 const mesh = new THREE.Mesh(geom, mat);
 mesh.castShadow = mesh.receiveShadow = true;
@@ -185,10 +218,22 @@ function xray(on) {
   mat.needsUpdate = true;
 }
 
-// edge graph (CSR) once; each highlight is a capped Dijkstra from the region border
+// edge graph (CSR) once; each highlight is a capped Dijkstra from the region border. Points on a cut border
+// (cut_borders.py) are doubled, one copy per muscle: the copies are joined by zero-length edges, so distances
+// (and the highlight's feathering) run across the cut
 const pos = geom.attributes.position.array, idx = geom.index.array;
+const twins = [];
+{
+  const bits = new Uint32Array(pos.buffer, pos.byteOffset, pos.length), seen = new Map();
+  for (let v = 0; v < nV; v++) {
+    const k = bits[3 * v] + ',' + bits[3 * v + 1] + ',' + bits[3 * v + 2], w = seen.get(k);
+    if (w !== undefined) twins.push(w, v);
+    seen.set(k, v);
+  }
+}
 const deg = new Int32Array(nV + 1);
 for (let k = 0; k < idx.length; k++) deg[idx[k] + 1] += 2;
+for (let k = 0; k < twins.length; k++) deg[twins[k] + 1] += 1;
 for (let v = 0; v < nV; v++) deg[v + 1] += deg[v];
 const adj = new Int32Array(deg[nV]), elen = new Float32Array(deg[nV]);
 {
@@ -198,11 +243,15 @@ const adj = new Int32Array(deg[nV]), elen = new Float32Array(deg[nV]);
     const a = idx[t + e], b = idx[t + (e + 1) % 3], d = len(a, b);
     adj[fp[a]] = b; elen[fp[a]++] = d; adj[fp[b]] = a; elen[fp[b]++] = d;
   }
+  for (let k = 0; k < twins.length; k += 2) {
+    const a = twins[k], b = twins[k + 1];
+    adj[fp[a]] = b; elen[fp[a]++] = 0; adj[fp[b]] = a; elen[fp[b]++] = 0;
+  }
 }
 
-function regionWeights(member) {
-  // smoothstep of the signed edge distance to the region border (inside +), capped
-  const dist = new Float32Array(nV).fill(1e9);
+// capped Dijkstra: dist (a Float64Array: with the zero-length edges, float32 rounding would let two copies of a
+// point re-queue each other forever) holds the seeds, and grows across edges whose ends `same` joins
+function spread(dist, cap, same) {
   const hd = [], hv = [];
   const push = (d, v) => {
     hd.push(d); hv.push(v);
@@ -225,18 +274,25 @@ function regionWeights(member) {
     }
     return [d, v];
   };
-  for (let a = 0; a < nV; a++) for (let k = deg[a]; k < deg[a + 1]; k++) {
-    if (member[a] !== member[adj[k]]) { const d = 0.5 * elen[k]; if (d < dist[a]) { dist[a] = d; push(d, a); } }
-  }
-  const cap = Math.max(GLOW_OUT, RAMP_IN) * 1.5;
+  for (let v = 0; v < dist.length; v++) if (dist[v] < cap) push(dist[v], v);
   while (hd.length) {
     const [d, a] = pop();
     if (d > dist[a] || d > cap) continue;
     for (let k = deg[a]; k < deg[a + 1]; k++) {
       const b = adj[k], nd = d + elen[k];
-      if (member[b] === member[a] && nd < dist[b]) { dist[b] = nd; push(nd, b); }
+      if (same(a, b) && nd < dist[b] - 1e-12) { dist[b] = nd; push(nd, b); }
     }
   }
+  return dist;
+}
+
+function regionWeights(member) {
+  // smoothstep of the signed edge distance to the region border (inside +), capped
+  const dist = new Float64Array(nV).fill(1e9);
+  for (let a = 0; a < nV; a++) for (let k = deg[a]; k < deg[a + 1]; k++) {
+    if (member[a] !== member[adj[k]]) dist[a] = Math.min(dist[a], 0.5 * elen[k]);
+  }
+  spread(dist, Math.max(GLOW_OUT, RAMP_IN) * 1.5, (a, b) => member[a] === member[b]);
   const w = new Float32Array(nV);
   for (let v = 0; v < nV; v++) {
     const sd = member[v] ? Math.min(dist[v], 1) : -Math.min(dist[v], 1);
@@ -244,6 +300,20 @@ function regionWeights(member) {
     w[v] = x * x * (3 - 2 * x);
   }
   return w;
+}
+
+// the map's border distance: on a cut surface its texture coordinate u (cut_borders.py, exact); otherwise from
+// every border between two labels (at least one of them a muscle), within each label, starting at half an edge
+if (lj.cut) {
+  const uv = geom.attributes.uv.array;
+  for (let v = 0; v < nV; v++) bdist[v] = Math.min(uv[2 * v], BD_CAP);
+} else {
+  const bare = L.map((l) => !labelChart[l.i]), d = new Float64Array(nV).fill(BD_CAP);
+  for (let a = 0; a < nV; a++) for (let k = deg[a]; k < deg[a + 1]; k++) {
+    const b = adj[k];
+    if (lab[a] !== lab[b] && !(bare[lab[a]] && bare[lab[b]])) d[a] = Math.min(d[a], 0.5 * elen[k]);
+  }
+  bdist.set(spread(d, BD_CAP, (a, b) => lab[a] === lab[b]));
 }
 
 // roles: { primary: [label indices], secondary: [...], stabilizer: [...] }; deepRoles: the same with deep mesh ids
@@ -260,6 +330,7 @@ function paint(roles, deepRoles = {}) {
     anyDeep = true;
   }
   xray(anyDeep);
+  if (mode === 'map') { paintMap(roles, deepRoles, anyDeep); return; }
   for (let v = 0; v < nV; v++) {
     colors[3 * v] = CLAY.r; colors[3 * v + 1] = CLAY.g; colors[3 * v + 2] = CLAY.b;
     emis[3 * v] = emis[3 * v + 1] = emis[3 * v + 2] = 0;
@@ -287,6 +358,26 @@ function paint(roles, deepRoles = {}) {
   if (all.length) faceSelection(new Set(all));
   else if (anyDeep) faceDeep(Object.values(deepRoles).flat());
 }
+// the map: every muscle (or group) in its chart colour; with a selection, the rest fades toward the clay
+function paintMap(roles, deepRoles, anyDeep) {
+  const all = Object.values(roles).flat();
+  const focus = all.length ? new Set(all) : null;
+  const cols = mapBy === 'group' ? groupCol : muscleCol;
+  for (let v = 0; v < nV; v++) {
+    const i = lab[v], c = cols[i] || CLAY;
+    const f = focus && !focus.has(i) ? MAP_FADE : 0;
+    lineW[v] = f ? 0.22 : 1;
+    colors[3 * v] = c.r + (CLAY.r - c.r) * f; colors[3 * v + 1] = c.g + (CLAY.g - c.g) * f; colors[3 * v + 2] = c.b + (CLAY.b - c.b) * f;
+    const e = focus && !f ? 0.12 : 0;
+    emis[3 * v] = c.r * e; emis[3 * v + 1] = c.g * e; emis[3 * v + 2] = c.b * e;
+  }
+  geom.attributes.color.needsUpdate = true;
+  geom.attributes.hle.needsUpdate = true;
+  geom.attributes.lw.needsUpdate = true;
+  if (focus) faceSelection(focus);
+  else if (anyDeep) faceDeep(Object.values(deepRoles).flat());
+}
+
 // a deep-only selection: look at it from the side of the body it lies nearest
 function faceDeep(ids) {
   const box = new THREE.Box3();
@@ -340,7 +431,7 @@ function stepTween(dt) {
 }
 
 // ---------------------------------------------------------------- UI
-let mode = 'muscles', current = null;
+let mode = 'muscles', current = null, mapBy = params.get('by') === 'group' ? 'group' : 'muscle';
 const groupsPresent = GROUPS.filter(([g]) => [...muscles.values()].some((m) => m.group === g));
 const nDeep = [...muscles.values()].filter((m) => !m.labels.length).length;
 $('count').textContent = nDeep ? `BODYX · ${muscles.size - nDeep} ON THE SURFACE · ${nDeep} DEEP` : `BODYX · ${muscles.size} MUSCLES ON THE SURFACE`;
@@ -477,7 +568,18 @@ $('card').addEventListener('click', (e) => {
 function renderChips() {
   const el = $('chips');
   el.innerHTML = '';
-  el.style.display = mode === 'muscles' ? 'flex' : 'none';
+  el.style.display = mode === 'exercises' ? 'none' : 'flex';
+  if (mode === 'map') {
+    // the map's colouring: each muscle, or each training group
+    for (const [by, name] of [['muscle', 'Each muscle'], ['group', 'Muscle groups']]) {
+      const b = document.createElement('button');
+      b.textContent = name;
+      b.setAttribute('aria-pressed', String(mapBy === by));
+      b.onclick = () => { if (mapBy !== by) { mapBy = by; clearSelection(); } };
+      el.appendChild(b);
+    }
+    return;
+  }
   for (const [g, name] of groupsPresent) {
     const b = document.createElement('button');
     b.textContent = name;
@@ -489,13 +591,14 @@ function renderChips() {
 function renderList() {
   const el = $('list'), q = $('q').value.trim().toLowerCase();
   el.innerHTML = '';
-  if (mode === 'muscles') {
+  if (mode !== 'exercises') {
     const items = [...muscles.values()].filter((m) => !q || m.name.toLowerCase().includes(q) || (m.anatomical || '').toLowerCase().includes(q) ||
       groupName(m.group).toLowerCase().includes(q))
       .sort((a, b) => groupName(a.group).localeCompare(groupName(b.group)) || a.name.localeCompare(b.name));
     for (const m of items) {
       const b = document.createElement('button');
-      b.innerHTML = `${esc(m.name)}<small>${esc(groupName(m.group))}${m.labels.length ? '' : ' · deep'}</small>`;
+      const sw = mode === 'map' && m.labels.length ? hexOf(m, mapBy) : null;
+      b.innerHTML = `${sw ? `<i class="sw" style="background:${esc(sw)}"></i>` : ''}${esc(m.name)}<small>${esc(groupName(m.group))}${m.labels.length ? '' : ' · deep'}</small>`;
       b.title = m.anatomical || '';
       b.setAttribute('aria-pressed', String(current?.kind === 'muscle' && current.key === m.name));
       b.onclick = () => selectMuscle(m);
@@ -514,14 +617,17 @@ function renderList() {
 }
 function setMode(m) {
   mode = m;
-  $('m-muscles').setAttribute('aria-pressed', String(m === 'muscles'));
-  $('m-exercises').setAttribute('aria-pressed', String(m === 'exercises'));
-  $('q').placeholder = m === 'muscles' ? 'Search muscles' : 'Search exercises';
+  for (const k of ['muscles', 'exercises', 'map']) $('m-' + k).setAttribute('aria-pressed', String(m === k));
+  $('q').placeholder = m === 'exercises' ? 'Search exercises' : 'Search muscles';
   $('q').value = '';
+  mapU.uMap.value = m === 'map' ? 1 : 0;
   clearSelection();
+  if (m === 'map') card('<h2>Muscle map</h2><p>Every muscle in its own colour, like an anatomy chart. Tap one to see what it does, or colour the body by muscle group.</p>');
 }
 $('m-muscles').onclick = () => setMode('muscles');
 $('m-exercises').onclick = () => setMode('exercises');
+$('m-map').onclick = () => setMode('map');
+$('m-map').hidden = !hasMap;
 $('q').oninput = renderList;
 
 // tap a muscle: the label of the nearest corner of the hit triangle (a drag rotates instead)
@@ -534,21 +640,25 @@ renderer.domElement.addEventListener('pointerup', (e) => {
   ray.setFromCamera(ndc, camera);
   const lit = [...deep.values()].filter((m3) => m3.visible);
   const dh = mat.transparent && lit.length ? ray.intersectObjects(lit, false)[0] : null;
-  if (dh) { const dm = muscleOfDeep.get(dh.object.userData.id); if (dm) { if (mode !== 'muscles') setMode('muscles'); selectMuscle(dm); } return; }
+  if (dh) { const dm = muscleOfDeep.get(dh.object.userData.id); if (dm) { if (mode === 'exercises') setMode('muscles'); selectMuscle(dm); } return; }
   const hit = ray.intersectObject(mesh, false)[0];
   if (!hit) return;
   const f = hit.face, p = hit.point;
   const best = [f.a, f.b, f.c].map((v) => [v, Math.hypot(pos[3 * v] - p.x, pos[3 * v + 1] - p.y, pos[3 * v + 2] - p.z)]).sort((a, b) => a[1] - b[1])[0][0];
   const m = muscleOfLabel.get(lab[best]);
   if (!m) return;
-  if (mode !== 'muscles') setMode('muscles');
-  selectMuscle(m);
+  if (mode === 'exercises') setMode('muscles');
+  // the map by group: a tap picks the muscle's whole group
+  if (mode === 'map' && mapBy === 'group') selectGroup(m.group); else selectMuscle(m);
 });
 
+const pxScale = () => { mapU.uPx.value = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) / innerHeight; };
+pxScale();
 addEventListener('resize', () => {
   camera.aspect = innerWidth / innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(innerWidth, innerHeight);
+  pxScale();
 });
 
 renderChips(); renderList();
@@ -556,7 +666,8 @@ const start = params.get('group') || params.get('exercise') || params.get('muscl
 if (params.get('muscle')) { const m = [...muscles.values()].find((x) => x.base === params.get('muscle') || x.name === params.get('muscle')); if (m) selectMuscle(m); }
 else if (params.get('group')) selectGroup(params.get('group'));
 else if (params.get('exercise') && content) { const ex = content.exercises.find((e) => e.id === params.get('exercise')); if (ex) { setMode('exercises'); selectExercise(ex); } }
-if (!start) card('<h2>Tap a muscle</h2><p>Or pick a group or an exercise: the worked muscles glow.</p>');
+if (params.get('view') === 'map' && hasMap && !start) setMode('map');
+else if (!start) card('<h2>Tap a muscle</h2><p>Or pick a group or an exercise: the worked muscles glow.</p>');
 $('status').remove();
 const clock = new THREE.Clock();
 renderer.domElement.addEventListener('pointerdown', () => { tween = null; });

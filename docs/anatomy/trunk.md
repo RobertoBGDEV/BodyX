@@ -19,7 +19,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Flexes the shoulder and draws the arm across the body; turns the arm in. The upper chest of incline pressing
 - **Nerve**: Lateral pectoral nerve (C5–C7)
 - **On the body**: The upper chest under the collarbone, from the sternum out to the deltoid
-- **Highlight**: skin, 706 vertices per side
+- **Highlight**: skin, 628 vertices per side
 - **Target**: Upper chest (`pec_upper`)
 - **Primary in**: Close-Grip Bench Press; Dumbbell Bench Press; Front Raise; Incline Dumbbell Press; Low-to-High Cable Fly
 - **Secondary in**: Barbell Bench Press; Cable Fly; Machine Chest Press; Overhead Press; Seated Dumbbell Shoulder Press
@@ -31,11 +31,11 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Draws the arm across the body and down to the side, and turns it in: pressing, flyes, dips
 - **Nerve**: Medial and lateral pectoral nerves (C6–T1)
 - **On the body**: The bulk of the chest, beside the sternum down to the sixth rib
-- **Highlight**: skin, 2591 vertices per side
+- **Highlight**: skin, 2567 vertices per side
 - **Target**: Middle & lower chest (`pec_mid`)
 - **Primary in**: Barbell Bench Press; Cable Fly; Chest Dip; Close-Grip Bench Press; Dumbbell Bench Press; Machine Chest Press; Push-Up
-- **Secondary in**: Chin-Up; Incline Dumbbell Press; Knee Push-Up Plus [castelein-2016]; Low-to-High Cable Fly; Pull-Up
-- **Steadies**: Lat Pulldown; Seated Dumbbell Shoulder Press
+- **Secondary in**: Ab Wheel Rollout; Chin-Up; Incline Dumbbell Press; Knee Push-Up Plus [castelein-2016]; Low-to-High Cable Fly; Pull-Up
+- **Steadies**: Lat Pulldown; Seated Dumbbell Shoulder Press; Straight-Arm Pulldown
 
 ### Abdominal part of pectoralis major
 
@@ -44,11 +44,11 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Draws the arm down and forward: dips, decline pressing, high-to-low cable flyes
 - **Nerve**: Medial pectoral nerve (C8–T1)
 - **On the body**: The lower edge of the chest, just above the upper abdominals
-- **Highlight**: skin, 870 vertices per side
+- **Highlight**: skin, 886 vertices per side
 - **Target**: Middle & lower chest (`pec_mid`)
 - **Primary in**: Barbell Bench Press; Cable Fly; Chest Dip; Close-Grip Bench Press; Dumbbell Bench Press; Machine Chest Press; Push-Up
-- **Secondary in**: Chin-Up; Incline Dumbbell Press; Knee Push-Up Plus [castelein-2016]; Low-to-High Cable Fly; Pull-Up
-- **Steadies**: Lat Pulldown; Seated Dumbbell Shoulder Press
+- **Secondary in**: Ab Wheel Rollout; Chin-Up; Incline Dumbbell Press; Knee Push-Up Plus [castelein-2016]; Low-to-High Cable Fly; Pull-Up
+- **Steadies**: Lat Pulldown; Seated Dumbbell Shoulder Press; Straight-Arm Pulldown
 
 ### Pectoralis minor muscle
 
@@ -79,7 +79,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Pulls the shoulder blade forward around the ribs and turns it upward to raise the arm overhead; holds it flat against the ribs (no winging)
 - **Nerve**: Long thoracic nerve (C5–C7)
 - **On the body**: The saw-tooth slips on the side of the ribs, below the armpit between pectoralis major and latissimus dorsi
-- **Highlight**: skin, 1018 vertices per side
+- **Highlight**: skin, 1067 vertices per side
 - **Target**: Side of the ribs (`serratus`)
 - **Primary in**: Knee Push-Up Plus [castelein-2016]; Serratus Punch [castelein-2016]
 - **Secondary in**: Prone Y-Raise
@@ -94,11 +94,11 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Flexes the trunk (curls the ribcage toward the pelvis), tilts the pelvis back, braces the abdominal wall
 - **Nerve**: Thoracoabdominal nerves (T7–T11) and subcostal nerve (T12)
 - **On the body**: The "six-pack" either side of the midline; its tendinous intersections make the cross grooves
-- **Highlight**: skin, 4392 vertices per side
+- **Highlight**: skin, 3419 vertices per side
 - **Target**: Abs (`rectus_abdominis`)
-- **Primary in**: Ab Wheel Rollout; Cable Crunch; Hanging Leg Raise [andersson-1997]; Plank
-- **Secondary in**: Dead Bug; Expiratory Muscle Training [tsukamoto-2024]; Hanging Knee Raise [andersson-1997]; Pallof Press
-- **Steadies**: Back Squat; Conventional Deadlift; Front Squat; Kettlebell Swing; Lying Leg Raise [andersson-1997]; Overhead Cable Extension; Overhead Press; Pull-Up; Push-Up
+- **Primary in**: Ab Wheel Rollout; Cable Crunch; Hanging Knee Raise [andersson-1997]; Hanging Leg Raise [andersson-1997]; Plank
+- **Secondary in**: Dead Bug; Expiratory Muscle Training [tsukamoto-2024]; Pallof Press
+- **Steadies**: Back Squat; Bird Dog [ekstrom-2008]; Conventional Deadlift; Front Squat; Kettlebell Swing; Lying Leg Raise [andersson-1997]; Overhead Cable Extension; Overhead Press; Pelvic Floor Contraction [dumoulin-2018]; Pull-Up; Push-Up; Side Plank; Straight-Arm Pulldown
 
 ### Pyramidalis muscle
 
@@ -109,9 +109,9 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **On the body**: Deep: a small triangle low in the rectus sheath; absent in some people
 - **Highlight**: x-ray (deep mesh)
 - **Target**: Abs (`rectus_abdominis`)
-- **Primary in**: Ab Wheel Rollout; Cable Crunch; Hanging Leg Raise [andersson-1997]; Plank
-- **Secondary in**: Dead Bug; Expiratory Muscle Training [tsukamoto-2024]; Hanging Knee Raise [andersson-1997]; Pallof Press
-- **Steadies**: Back Squat; Conventional Deadlift; Front Squat; Kettlebell Swing; Lying Leg Raise [andersson-1997]; Overhead Cable Extension; Overhead Press; Pull-Up; Push-Up
+- **Primary in**: Ab Wheel Rollout; Cable Crunch; Hanging Knee Raise [andersson-1997]; Hanging Leg Raise [andersson-1997]; Plank
+- **Secondary in**: Dead Bug; Expiratory Muscle Training [tsukamoto-2024]; Pallof Press
+- **Steadies**: Back Squat; Bird Dog [ekstrom-2008]; Conventional Deadlift; Front Squat; Kettlebell Swing; Lying Leg Raise [andersson-1997]; Overhead Cable Extension; Overhead Press; Pelvic Floor Contraction [dumoulin-2018]; Pull-Up; Push-Up; Side Plank; Straight-Arm Pulldown
 
 ### External abdominal oblique muscle
 
@@ -120,11 +120,11 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Flexes the trunk and turns it to the opposite side; bends it to the same side; compresses the abdomen
 - **Nerve**: Thoracoabdominal nerves (T7–T11) and subcostal nerve (T12)
 - **On the body**: The flank, from the lower ribs down to the hip bone
-- **Highlight**: skin, 4040 vertices per side
+- **Highlight**: skin, 4325 vertices per side
 - **Target**: Obliques (`obliques`)
-- **Primary in**: Pallof Press; Side Plank
-- **Secondary in**: Ab Wheel Rollout; Cable Crunch; Expiratory Muscle Training [tsukamoto-2024]; Farmer's Carry; Hanging Leg Raise [andersson-1997]; Side Plank Hip Abduction [boren-2011]
-- **Steadies**: Bird Dog [ekstrom-2008]; Chin-Up; Copenhagen Adduction [serner-2014, haroy-2019]; Lying Leg Raise [andersson-1997]; Plank; Pull-Up
+- **Primary in**: Ab Wheel Rollout; Hanging Knee Raise [andersson-1997]; Pallof Press; Side Plank
+- **Secondary in**: Cable Crunch; Copenhagen Adduction [serner-2014, haroy-2019]; Dead Bug; Expiratory Muscle Training [tsukamoto-2024]; Farmer's Carry; Hanging Leg Raise [andersson-1997]; Side Plank Hip Abduction [boren-2011]
+- **Steadies**: Bird Dog [ekstrom-2008]; Chin-Up; Lying Leg Raise [andersson-1997]; Plank; Pull-Up; Side-Lying Hip Abduction [distefano-2009, kim-2026, moore-2020]; Single-Arm Dumbbell Row
 
 ### Internal abdominal oblique muscle
 
@@ -135,9 +135,9 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **On the body**: Deep: under the external oblique
 - **Highlight**: x-ray (deep mesh)
 - **Target**: Obliques (`obliques`)
-- **Primary in**: Pallof Press; Side Plank
-- **Secondary in**: Ab Wheel Rollout; Cable Crunch; Expiratory Muscle Training [tsukamoto-2024]; Farmer's Carry; Hanging Leg Raise [andersson-1997]; Side Plank Hip Abduction [boren-2011]
-- **Steadies**: Bird Dog [ekstrom-2008]; Chin-Up; Copenhagen Adduction [serner-2014, haroy-2019]; Lying Leg Raise [andersson-1997]; Plank; Pull-Up
+- **Primary in**: Ab Wheel Rollout; Hanging Knee Raise [andersson-1997]; Pallof Press; Side Plank
+- **Secondary in**: Cable Crunch; Copenhagen Adduction [serner-2014, haroy-2019]; Dead Bug; Expiratory Muscle Training [tsukamoto-2024]; Farmer's Carry; Hanging Leg Raise [andersson-1997]; Side Plank Hip Abduction [boren-2011]
+- **Steadies**: Bird Dog [ekstrom-2008]; Chin-Up; Lying Leg Raise [andersson-1997]; Plank; Pull-Up; Side-Lying Hip Abduction [distefano-2009, kim-2026, moore-2020]; Single-Arm Dumbbell Row
 
 ### Transversus abdominis muscle
 
@@ -174,7 +174,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Lifts the shoulder blade and turns it upward; both sides extend the head and neck; turns the face to the other side
 - **Nerve**: Accessory nerve (CN XI), with proprioceptive fibres from C3–C4
 - **On the body**: The slope from the neck to the shoulder ("upper traps")
-- **Highlight**: skin, 2033 vertices per side
+- **Highlight**: skin, 2049 vertices per side
 - **Target**: Upper traps (`traps_upper`)
 - **Primary in**: Barbell Shrug; Farmer's Carry; Wide-Grip Upright Row
 - **Secondary in**: Cable Lateral Raise; Prone Neck Extension; Prone Y-Raise; Seated Dumbbell Shoulder Press
@@ -200,7 +200,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Draws the shoulder blade down and turns it upward for reaching overhead; helps retract it
 - **Nerve**: Accessory nerve (CN XI)
 - **On the body**: The lower triangle down the middle of the back to T12 ("lower traps")
-- **Highlight**: skin, 2393 vertices per side
+- **Highlight**: skin, 2360 vertices per side
 - **Target**: Lower traps (`traps_lower`)
 - **Primary in**: Prone Y-Raise
 - **Secondary in**: Chin-Up; Face Pull; Lat Pulldown; Pull-Up
@@ -250,11 +250,11 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Pulls the arm down and back and turns it in (pull-ups, rows, pulldowns); draws the shoulder girdle down; helps forced breathing out
 - **Nerve**: Thoracodorsal nerve (C6–C8)
 - **On the body**: The broad "wings" from the back of the armpit down the side of the back to the waist
-- **Highlight**: skin, 3164 vertices per side
+- **Highlight**: skin, 3197 vertices per side
 - **Target**: Lats (`lats`)
 - **Primary in**: Barbell Row; Chest-Supported Row; Chin-Up; Lat Pulldown; Pull-Up; Seated Cable Row; Single-Arm Dumbbell Row; Straight-Arm Pulldown
 - **Secondary in**: Ab Wheel Rollout
-- **Steadies**: Barbell Bench Press; Chest Dip; Close-Grip Bench Press; Conventional Deadlift; Hanging Leg Raise [andersson-1997]; Romanian Deadlift; Rope Pushdown
+- **Steadies**: Barbell Bench Press; Chest Dip; Close-Grip Bench Press; Conventional Deadlift; Hanging Knee Raise [andersson-1997]; Hanging Leg Raise [andersson-1997]; Romanian Deadlift; Rope Pushdown
 
 ### Teres major muscle
 
@@ -263,7 +263,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Pulls the arm down and back and turns it in, with the latissimus
 - **Nerve**: Lower subscapular nerve (C5–C7)
 - **On the body**: The bulge at the outer lower edge of the shoulder blade, at the back of the armpit
-- **Highlight**: skin, 318 vertices per side
+- **Highlight**: skin, 703 vertices per side
 - **Target**: Lat helper (`teres_major`)
 - **Secondary in**: Chin-Up; Lat Pulldown; Pull-Up; Straight-Arm Pulldown
 
@@ -298,11 +298,11 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Extends the spine and bends it to the same side; with the other side holds the trunk upright in hinging
 - **Nerve**: Dorsal rami of the lower thoracic and lumbar spinal nerves
 - **On the body**: The outer erector column of the lower back, under the thoracolumbar fascia
-- **Highlight**: skin, 511 vertices per side
+- **Highlight**: skin, 504 vertices per side
 - **Target**: Back muscles along the spine (`erectors`)
 - **Primary in**: Back Extension [bourne-2017, ekstrom-2008]; Conventional Deadlift; Good Morning
-- **Secondary in**: Bird Dog [ekstrom-2008]; Romanian Deadlift; Single-Leg Romanian Deadlift [distefano-2009]
-- **Steadies**: Back Squat; Barbell Hip Thrust; Barbell Row; Bulgarian Split Squat; Chin-Up; Front Squat; Kettlebell Swing; Pull-Up; Seated Cable Row
+- **Secondary in**: Bird Dog [ekstrom-2008]; Romanian Deadlift; Side Plank
+- **Steadies**: Ab Wheel Rollout; Back Squat; Barbell Hip Thrust; Barbell Row; Bulgarian Split Squat; Chest-Supported Row; Chin-Up; Dead Bug; Front Squat; Kettlebell Swing; Pull-Up; Seated Cable Row; Single-Arm Dumbbell Row; Single-Leg Romanian Deadlift [distefano-2009]
 
 ### Iliocostalis thoracis muscle
 
@@ -314,8 +314,8 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Highlight**: x-ray (deep mesh)
 - **Target**: Back muscles along the spine (`erectors`)
 - **Primary in**: Back Extension [bourne-2017, ekstrom-2008]; Conventional Deadlift; Good Morning
-- **Secondary in**: Bird Dog [ekstrom-2008]; Romanian Deadlift; Single-Leg Romanian Deadlift [distefano-2009]
-- **Steadies**: Back Squat; Barbell Hip Thrust; Barbell Row; Bulgarian Split Squat; Chin-Up; Front Squat; Kettlebell Swing; Pull-Up; Seated Cable Row
+- **Secondary in**: Bird Dog [ekstrom-2008]; Romanian Deadlift; Side Plank
+- **Steadies**: Ab Wheel Rollout; Back Squat; Barbell Hip Thrust; Barbell Row; Bulgarian Split Squat; Chest-Supported Row; Chin-Up; Dead Bug; Front Squat; Kettlebell Swing; Pull-Up; Seated Cable Row; Single-Arm Dumbbell Row; Single-Leg Romanian Deadlift [distefano-2009]
 
 ### Iliocostalis colli muscle
 
@@ -335,11 +335,11 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Extends the spine and bends it to the same side; the main lumbar extensor in deadlifts and hinges
 - **Nerve**: Dorsal rami of the thoracic and lumbar spinal nerves
 - **On the body**: The thick inner erector column beside the spine in the lower back
-- **Highlight**: skin, 650 vertices per side
+- **Highlight**: skin, 620 vertices per side
 - **Target**: Back muscles along the spine (`erectors`)
 - **Primary in**: Back Extension [bourne-2017, ekstrom-2008]; Conventional Deadlift; Good Morning
-- **Secondary in**: Bird Dog [ekstrom-2008]; Romanian Deadlift; Single-Leg Romanian Deadlift [distefano-2009]
-- **Steadies**: Back Squat; Barbell Hip Thrust; Barbell Row; Bulgarian Split Squat; Chin-Up; Front Squat; Kettlebell Swing; Pull-Up; Seated Cable Row
+- **Secondary in**: Bird Dog [ekstrom-2008]; Romanian Deadlift; Side Plank
+- **Steadies**: Ab Wheel Rollout; Back Squat; Barbell Hip Thrust; Barbell Row; Bulgarian Split Squat; Chest-Supported Row; Chin-Up; Dead Bug; Front Squat; Kettlebell Swing; Pull-Up; Seated Cable Row; Single-Arm Dumbbell Row; Single-Leg Romanian Deadlift [distefano-2009]
 
 ### Longissimus colli muscle
 
@@ -373,8 +373,8 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Highlight**: x-ray (deep mesh)
 - **Target**: Back muscles along the spine (`erectors`)
 - **Primary in**: Back Extension [bourne-2017, ekstrom-2008]; Conventional Deadlift; Good Morning
-- **Secondary in**: Bird Dog [ekstrom-2008]; Romanian Deadlift; Single-Leg Romanian Deadlift [distefano-2009]
-- **Steadies**: Back Squat; Barbell Hip Thrust; Barbell Row; Bulgarian Split Squat; Chin-Up; Front Squat; Kettlebell Swing; Pull-Up; Seated Cable Row
+- **Secondary in**: Bird Dog [ekstrom-2008]; Romanian Deadlift; Side Plank
+- **Steadies**: Ab Wheel Rollout; Back Squat; Barbell Hip Thrust; Barbell Row; Bulgarian Split Squat; Chest-Supported Row; Chin-Up; Dead Bug; Front Squat; Kettlebell Swing; Pull-Up; Seated Cable Row; Single-Arm Dumbbell Row; Single-Leg Romanian Deadlift [distefano-2009]
 
 ### Spinalis colli muscle
 
@@ -531,10 +531,11 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: One side tilts the head to the same side and turns the face to the other; both flex the neck and push the head forward; lift the sternum in forced breathing in
 - **Nerve**: Accessory nerve (CN XI), with sensory fibres from C2–C3
 - **On the body**: The strap from behind the ear down to the top of the sternum
-- **Highlight**: skin, 528 vertices per side
+- **Highlight**: skin, 506 vertices per side
 - **Target**: Front of the neck (`neck_flexors`)
 - **Primary in**: Plate Neck Curl
 - **Secondary in**: Inspiratory Muscle Training [enright-2006, hajghanbari-2013]
+- **Steadies**: Chin Tuck [falla-2003]
 
 ### Platysma
 
@@ -553,7 +554,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Extends the head and neck; turns and tilts the head to the same side
 - **Nerve**: Dorsal rami of the middle cervical spinal nerves
 - **On the body**: The back of the neck between the trapezius and the sternocleidomastoid
-- **Highlight**: skin, 188 vertices per side
+- **Highlight**: skin, 189 vertices per side
 - **Target**: Back of the neck (`neck_extensors`)
 - **Primary in**: Prone Neck Extension
 
@@ -579,6 +580,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Target**: Front of the neck (`neck_flexors`)
 - **Primary in**: Plate Neck Curl
 - **Secondary in**: Inspiratory Muscle Training [enright-2006, hajghanbari-2013]
+- **Steadies**: Chin Tuck [falla-2003]
 
 ### Scalenus medius muscle
 
@@ -587,10 +589,11 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Lifts the first rib in breathing in; bends the neck to the same side
 - **Nerve**: Anterior rami of C3–C8
 - **On the body**: The floor of the hollow above the collarbone, between the sternocleidomastoid and the trapezius
-- **Highlight**: skin, 210 vertices per side
+- **Highlight**: skin, 204 vertices per side
 - **Target**: Front of the neck (`neck_flexors`)
 - **Primary in**: Plate Neck Curl
 - **Secondary in**: Inspiratory Muscle Training [enright-2006, hajghanbari-2013]
+- **Steadies**: Chin Tuck [falla-2003]
 
 ### Scalenus posterior muscle
 
@@ -603,6 +606,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Target**: Front of the neck (`neck_flexors`)
 - **Primary in**: Plate Neck Curl
 - **Secondary in**: Inspiratory Muscle Training [enright-2006, hajghanbari-2013]
+- **Steadies**: Chin Tuck [falla-2003]
 
 ### Longus colli muscle
 
@@ -614,7 +618,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Highlight**: x-ray (deep mesh)
 - **Target**: Deep front of the neck (`deep_neck_flexors`)
 - **Primary in**: Chin Tuck [falla-2003]
-- **Secondary in**: Chin Tuck Against Resistance [yoon-2014]
+- **Secondary in**: Chin Tuck Against Resistance [yoon-2014]; Plate Neck Curl
 
 ### Longus capitis muscle
 
@@ -626,7 +630,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Highlight**: x-ray (deep mesh)
 - **Target**: Deep front of the neck (`deep_neck_flexors`)
 - **Primary in**: Chin Tuck [falla-2003]
-- **Secondary in**: Chin Tuck Against Resistance [yoon-2014]
+- **Secondary in**: Chin Tuck Against Resistance [yoon-2014]; Plate Neck Curl
 
 ### Rectus capitis anterior
 
@@ -638,7 +642,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Highlight**: x-ray (deep mesh)
 - **Target**: Deep front of the neck (`deep_neck_flexors`)
 - **Primary in**: Chin Tuck [falla-2003]
-- **Secondary in**: Chin Tuck Against Resistance [yoon-2014]
+- **Secondary in**: Chin Tuck Against Resistance [yoon-2014]; Plate Neck Curl
 
 ### Rectus capitis lateralis
 
@@ -650,7 +654,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Highlight**: x-ray (deep mesh)
 - **Target**: Deep front of the neck (`deep_neck_flexors`)
 - **Primary in**: Chin Tuck [falla-2003]
-- **Secondary in**: Chin Tuck Against Resistance [yoon-2014]
+- **Secondary in**: Chin Tuck Against Resistance [yoon-2014]; Plate Neck Curl
 
 ### Rectus capitis posterior major
 
@@ -763,7 +767,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Lowers and steadies the hyoid after swallowing and in speech
 - **Nerve**: Ansa cervicalis (C1–C3)
 - **On the body**: Thin: its lower belly crosses the hollow above the collarbone
-- **Highlight**: skin, 214 vertices per side
+- **Highlight**: skin, 231 vertices per side
 - **Target**: Throat muscles (`hyoid`)
 - **Primary in**: Chin Tuck Against Resistance [yoon-2014]
 - **Secondary in**: Chin Tuck [falla-2003]
@@ -775,7 +779,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **Action**: Lowers the hyoid after swallowing
 - **Nerve**: Ansa cervicalis (C1–C3)
 - **On the body**: A thin strap beside the midline of the front of the neck
-- **Highlight**: skin, 385 vertices per side
+- **Highlight**: skin, 358 vertices per side
 - **Target**: Throat muscles (`hyoid`)
 - **Primary in**: Chin Tuck Against Resistance [yoon-2014]
 - **Secondary in**: Chin Tuck [falla-2003]
@@ -896,6 +900,7 @@ Standard anatomy (origin, insertion, action, innervation as in the major anatomy
 - **falla-2003**: Falla D, Jull G, Dall'Alba P, Rainoldi A, Merletti R (2003). An electromyographic analysis of the deep cervical flexor muscles in performance of craniocervical flexion. *Physical Therapy*. Deep neck flexor activity rose in a straight line with each of the five stages of the chin-nod test.
 - **hajghanbari-2013**: HajGhanbari B, Yamabayashi C, Buna TR, et al. (2013). Effects of respiratory muscle training on performance in athletes: a systematic review with meta-analyses. *Journal of Strength and Conditioning Research*. Respiratory muscle training improved time trials, endurance time and Yo-Yo test repetitions, and mostly raised inspiratory muscle strength and endurance.
 - **haroy-2019**: Harøy J, Clarsen B, Wiger EG, et al. (2019). The Adductor Strengthening Programme prevents groin problems among male football players: a cluster-randomised controlled trial. *British Journal of Sports Medicine*. A programme built on the Copenhagen adduction lowered the risk of groin problems by 41% over a season.
+- **kim-2026**: Kim S, Burland JP, Morgan KD, DiStefano LJ, Boling MC, Glaviano NR (2026). Superficial and Deep Gluteal Muscle Activation During Common Therapeutic Exercises: A Muscle Functional Magnetic Resonance Imaging Analysis. *Sports Health*. Side-lying abduction with external rotation activated TFL, glute minimus and piriformis most; the clamshell gave the largest obturator internus response.
 - **moore-2020**: Moore D, Semciw AI, Pizzari T (2020). A systematic review and meta-analysis of common therapeutic exercises that generate highest muscle activity in the gluteus medius and gluteus minimus segments. *International Journal of Sports Physical Therapy*. Hip hitch / pelvic drop variations reached high activity in every glute medius and minimus segment; standing hip abduction and side-lying abduction also targeted glute minimus.
 - **serner-2014**: Serner A, Jakobsen MD, Andersen LL, Hölmich P, Sundstrup E, Thorborg K (2014). EMG evaluation of hip adduction exercises for soccer players: implications for exercise selection in prevention and treatment of groin injuries. *British Journal of Sports Medicine*. Adductor longus activity ranged from 14% to 108% MVC; the Copenhagen adduction and elastic-band adduction were the high-intensity dynamic options.
 - **tsukamoto-2024**: Tsukamoto T, Maruyama H (2024). Effect of expiratory muscle training on respiratory muscle fatigue in healthy adults: a randomized controlled trial. *Journal of Physical Therapy Science*. After training, the sternocleidomastoid, rectus abdominis and obliques no longer showed EMG signs of fatigue under an inspiratory load.

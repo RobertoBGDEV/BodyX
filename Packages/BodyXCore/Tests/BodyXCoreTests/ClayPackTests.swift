@@ -15,6 +15,8 @@ import Foundation
 /// - the training groups the app paints (chest, lats, quads, ...) all have muscles on the clay body
 /// - taps: rays at the chest, the mid-back and the thigh pick the expected muscles with the app's filter;
 ///   a ray at the face is blocked by the unlabelled skin
+/// - the muscle map: every surface muscle has chart colours, a muscle's two sides share them, and two muscles
+///   (or two groups) whose meshes touch never share one
 final class ClayPackTests: XCTestCase {
     static let repo: URL = URL(fileURLWithPath: #filePath)
         .deletingLastPathComponent().deletingLastPathComponent()
@@ -56,6 +58,39 @@ final class ClayPackTests: XCTestCase {
             XCTAssertEqual(m.indices.count / 3, byId[m.id]?.triangles, m.id)
             XCTAssertEqual(m.submeshes.map(\.material), ["clay"], m.id)
         }
+    }
+
+    func testMuscleMapColours() throws {
+        let (catalog, pack, _) = try load()
+        let surface = catalog.structures.filter { $0.tissue == .muscle && $0.layer == 0 }
+        let byId = Dictionary(uniqueKeysWithValues: surface.map { ($0.id, $0) })
+        for s in surface {
+            XCTAssertNotNil(Structure.hexValue(s.mapColor), "\(s.id): no muscle colour")
+            XCTAssertNotNil(Structure.hexValue(s.groupColor), "\(s.id): no group colour")
+            if s.id.hasSuffix("_l"), let r = byId[String(s.id.dropLast(2)) + "_r"] {
+                XCTAssertEqual(s.mapColor, r.mapColor, "\(s.id): the two sides differ")
+            }
+        }
+        // touching: two meshes share a point (clay_pack.py doubles the points on a border, one copy per muscle)
+        var owners: [SIMD3<Int32>: Set<String>] = [:]
+        for m in pack.meshes where byId[m.id] != nil {
+            for p in m.positions {
+                owners[SIMD3(Int32((p.x * 1e5).rounded()), Int32((p.y * 1e5).rounded()), Int32((p.z * 1e5).rounded())), default: []].insert(m.id)
+            }
+        }
+        var pairs = Set<String>(), clashes: [String] = []
+        for ids in owners.values where ids.count > 1 {
+            let sorted = ids.sorted()
+            for i in 0..<sorted.count { for j in (i + 1)..<sorted.count { pairs.insert(sorted[i] + "|" + sorted[j]) } }
+        }
+        for pair in pairs {
+            let ab = pair.split(separator: "|").map(String.init)
+            guard let a = byId[ab[0]], let b = byId[ab[1]] else { continue }
+            if a.base != b.base && a.mapColor == b.mapColor { clashes.append("\(a.id) / \(b.id) (muscle)") }
+            if a.group != b.group && a.groupColor == b.groupColor { clashes.append("\(a.id) / \(b.id) (group)") }
+        }
+        XCTAssertGreaterThan(pairs.count, 200, "the muscles should touch along their borders")
+        XCTAssertEqual(clashes, [], "touching muscles share a map colour")
     }
 
     func testMusclesMatchTheAnatomyCatalog() throws {

@@ -227,6 +227,21 @@ struct AtlasView: View {
                     app.atlasMode = .hero
                 }
             }
+            if app.hasMuscleMap && sculpture.presentation != .exercise {
+                // the muscle map: every muscle (or group) in its own colour, like an anatomy chart
+                Menu {
+                    Picker("Muscle map", selection: $app.muscleMap) {
+                        Text("No colours").tag(AppModel.MuscleMap.off)
+                        Text("Each muscle").tag(AppModel.MuscleMap.muscles)
+                        Text("Muscle groups").tag(AppModel.MuscleMap.groups)
+                    }
+                } label: {
+                    Image(systemName: app.muscleMap == .off ? "paintpalette" : "paintpalette.fill")
+                        .font(.system(size: 17, weight: .semibold))
+                        .frame(width: 44, height: 44)
+                }
+                .accessibilityLabel("Muscle map: \(app.muscleMap == .off ? "off" : app.muscleMap == .muscles ? "each muscle" : "muscle groups")")
+            }
             ToolButton(icon: sculpture.isShowingBack ? "person.fill.turn.left" : "person.fill.turn.right",
                        label: sculpture.isShowingBack ? "Show front" : "Show back") {
                 sculpture.isShowingBack ? sculpture.showFront() : sculpture.showBack()

@@ -42,6 +42,9 @@ The trunk pass differs where the atlas and the living body differ:
   - the neck (up to y 1.50 in front and 1.555 behind) is the clay neck, 2-4 cm outside the atlas muscles: gaps
     and hits on throat or head muscles are filled from neighbours; only skull and jaw hits keep 'head'
   - arm, leg and head meshes stay in the scene as blockers; their skin keeps its labels
+  - the ribs, the costal cartilages and the scapula's lower part never name the skin (`covered`): the muscles over
+    them on a living body fill it
+  - no skin below the pubic crest carries the rectus abdominis or the pyramidalis (`below_pubis`): they end there
   - muscles left with under 60 skin vertices a side (scaleni, spinalis) are removed and drawn in x-ray only
 The arms pass:
   - the upper arm and the forearm are labelled from cylinder charts (limb_charts): each skin point takes the
@@ -142,13 +145,28 @@ DEEP_ARM = ('subscapularis', 'supraspinatus', 'coracobrachialis', 'deep_head_of_
             'flexor_digiti_minimi', 'lumbrical', 'palmar_interossei')
 REGIONS = {
     # skin to relabel: below the iliac crest (y in the pack frame) or already labelled with a leg group
-    'lower': dict(y_max=1.02, groups=LEG_GROUPS, max_layer=1, deep=DEEP, sheets=SEE_THROUGH),
+    'lower': dict(y_max=1.02, groups=LEG_GROUPS, max_layer=1, deep=DEEP, sheets=SEE_THROUGH,
+                  # the rectus abdominis and the pyramidalis end at the pubic crest (the top of the pubic
+                  # symphysis; on the sculpt, the crease where the belly meets the bulge between the thighs): skin
+                  # below it that carries one of them (the bulge, labelled from the abdomen above before any pass)
+                  # has no muscle under it and is bare
+                  below_pubis=('rectus_abdominis', 'pyramidalis')),
     # skin labelled with a trunk group, bare skin over the trunk's bones, and the neck (the head label reaches
     # down to the collarbones on the clay and studio bodies): below a line from the chin (y 1.50, the mandible's
     # lower border) to the base of the skull (y 1.555, the occipital bone's lowest point). The arms and legs keep
     # their labels: a ray that reaches one of their muscles leaves the skin as it was.
     'trunk': dict(y_min=1.02, groups=TRUNK_GROUPS, max_layer=2, deep=DEEP_TRUNK, sheets=SEE_THROUGH + ('platysma',),
                   neck=(1.50, 1.555), keep_others=True, axis=True, min_skin=60,
+                  # bones that lie under muscle on a living body: the ribs and their cartilages (under the
+                  # pectoralis major, rectus abdominis, external oblique, serratus and latissimus) and the lower
+                  # 45% of the scapula (the latissimus and teres major wrap its lower angle, the infraspinatus
+                  # fills its blade; only its spine and the acromion lie under the skin). The studio's lean waist
+                  # and back bring the atlas's 8th-9th cartilages and the scapula's lower angle 5-14 mm under the
+                  # skin, which left a bare notch in the oblique. A ray that finds one of them, or skin whose
+                  # nearest bone is one, is never bare: over a rib the muscles around fill it ('fill'); over the
+                  # scapula the skin keeps its label ('keep'), so the arms pass still shares it among the cuff
+                  # muscles. (name, fraction of the bone's height from below, mode)
+                  covered=(('_rib_', 1.0, 'fill'), ('scapula', 0.45, 'keep')),
                   # the atlas draws the external oblique's aponeurosis over the whole rectus abdominis (the front
                   # of the rectus sheath) and the latissimus' over the lumbar erector spinae (the thoracolumbar
                   # fascia), as thick as their muscle: the muscle under them names the skin; for the latissimus
@@ -157,7 +175,9 @@ REGIONS = {
                         ('latissimus_dorsi', ('iliocostalis', 'longissimus', 'spinalis'), 1.15)),
                   # the parts of pectoralis major keep the atlas's front-view proportions (atlas_split)
                   split=((('clavicular_head_of_pectoralis_major_muscle', 'sternocostal_head_of_pectoralis_major_muscle',
-                           'abdominal_part_of_pectoralis_major_muscle'), (0, 0, -1)),)),
+                           'abdominal_part_of_pectoralis_major_muscle'), (0, 0, -1)),),
+                  # as in the lower pass: this pass relabels all trunk-labelled skin, the groin's included
+                  below_pubis=('rectus_abdominis', 'pyramidalis')),
     # skin labelled with an arm group, and bare skin whose nearest bone is an arm bone (elbow, wrist, knuckles).
     # Rays aim at the humerus and the radius-ulna pair (arm_directions); the fingers carry tendons only; the
     # trunk keeps its labels (a ray that reaches a trunk muscle leaves the skin as it was)
@@ -1056,7 +1076,18 @@ def main():
     seg_trees = {b: (cKDTree(Q[np.isin(L0, ix)]), L0[np.isin(L0, ix)]) for b, ix in seg_trees.items()}
     L = L0.copy()
     none_ix, bone_ix = label_of('none'), label_of('bone')
+
+    def covered(k, y):
+        # region['covered']: the mode of the entry that covers bone k at height y, else None
+        for name, frac, mode in region.get('covered', ()):
+            if name in k:
+                if k not in pbones:
+                    return mode
+                lo, hi = pbones[k][:, 1].min(), pbones[k][:, 1].max()
+                return mode if y < lo + frac * (hi - lo) else None
+        return None
     gap = np.zeros(len(Q), bool)
+    cov = np.zeros(len(Q), bool)
     keep = np.zeros(len(Q), bool)
     for a, v in enumerate(idx):
         h = hit[a]
@@ -1085,8 +1116,14 @@ def main():
             # skin over a bone or tendon; a sheet in front of it (iliotibial tract) keeps the sheet
             if sheet_hit[a] >= 0 and 'iliotibial' in meshes[sheet_hit[a]][0] and sheet_d[a] < first[a]:
                 L[v] = label_of(meshes[sheet_hit[a]][0])
-            elif d_bone[a] < SUBCUTANEOUS or 'tendon' in k:
+            elif (d_bone[a] < SUBCUTANEOUS and not covered(bone_keys[bone_of[j_bone[a]]], O[v, 1])) or 'tendon' in k:
                 L[v] = bone_ix
+            elif d_bone[a] < SUBCUTANEOUS or covered(k, O[v, 1]):
+                mode = covered(bone_keys[bone_of[j_bone[a]]], O[v, 1]) if d_bone[a] < SUBCUTANEOUS else covered(k, O[v, 1])
+                if mode == 'keep':
+                    keep[v] = True                        # over the scapula's blade: the label it had
+                else:
+                    gap[v] = cov[v] = True                # over a rib: the muscles around take it
             else:
                 gap[v] = True
             continue
@@ -1131,6 +1168,12 @@ def main():
     gap &= lgroup(L0) | neckm
     L = fill(L, A, gap)
     log('gaps between muscles filled from their neighbours: %d skin points' % gap.sum())
+    cov &= gap
+    if cov.any():
+        # skin over a rib takes the nearest muscle, never the bare skin of a bone beside it
+        bare_l = np.array([n.split('#')[0] in ('none', 'bone') for n in new_names])
+        L = np.where(cov, fill(L, A, cov | bare_l[L]), L)
+        log('skin over the ribs given to the muscles around: %d skin points' % cov.sum())
     L = majority(L, A, ~sel, rounds=3)
     L, ch = drop_islands(L, A, sel)
     L = majority(L, A, ~sel, rounds=2)
@@ -1167,6 +1210,22 @@ def main():
         L = fill(L, A, todo)
         log('specks given to their neighbours (drawn in the x-ray view instead): %s'
             % ', '.join('%s %d' % (new_names[i], cnt[i]) for i in tiny if new_names[i].endswith('_l')))
+
+    if region.get('below_pubis'):
+        # the sculpt's own pubic line: the crease where the belly meets the bulge between the thighs, i.e. the
+        # deepest dip of the front midline profile within 12 cm above the atlas's pubic crest (the registration
+        # puts the atlas's pelvis a few centimetres low here: the clay figure has no bulge to match)
+        hb = np.vstack([pbones[k] for k in pbones if k.startswith('hip_bone')])
+        crest = hb[np.abs(hb[:, 0] - MIRROR_X) < 0.02, 1].max()
+        mid = (np.abs(Q[:, 0] - MIRROR_X) < 0.02) & (Q[:, 2] > 0)
+        ys = np.arange(crest, crest + 0.12, 0.005)
+        front = np.array([Q[mid & (np.abs(Q[:, 1] - y) < 0.0025), 2].max(initial=-1.0) for y in ys])
+        crease = ys[np.argmin(np.where(front > -1.0, front, 9.0))]
+        ends = np.array([any(m in n for m in region['below_pubis']) for n in new_names])
+        low = ends[L] & (Q[:, 1] < crease) & (Q[:, 2] > 0)
+        L[low] = none_ix
+        log('below the pubic line (the crease at y %.3f; the atlas crest at %.3f): %d skin points of the rectus '
+            'abdominis or pyramidalis made bare' % (crease, crest, low.sum()))
 
     # write
     _, MS = bxm_py.read(os.path.join(STUDIO, 'surface.bxm'))
