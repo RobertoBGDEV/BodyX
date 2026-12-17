@@ -647,3 +647,77 @@ clean the borders with mesh segmentation methods:
   - all 32 Swift tests pass;
   - web: the Map, Muscles and Exercises modes were checked in headless Chromium. A selection costs about
     60 ms of script.
+
+### Fit man and fit woman (December 17)
+
+The muscular studio body is a bodybuilder. Two more clay bodies now sit beside it, with the same work done on
+each: every atlas muscle on the skin or as an x-ray mesh, group outlines, smooth cut borders, the muscle map
+and the exercises.
+
+**The bodies.**
+- **Generation**: 3D AI Studio, a concept image (`gpt-image-2.5-flare`, 2:3) and then image-to-3D
+  (`prism-3.1`), both under the paid plan (see the licence note above). The prompts ask for a smooth matte
+  white clay store mannequin: a faceless egg head, a smooth doll-like groin, no clothing, subtle natural
+  definition and no veins. The pose is the studio body's: relaxed and symmetrical, feet a little apart and
+  turned out, arms away from the body, palms toward the thighs.
+  - **Fit man**: "a natural everyday athletic build, like a recreational swimmer or someone who trains a few
+    times a week, NOT a bodybuilder".
+  - **Fit woman**: the same build "like a recreational runner", with "a smooth rounded modest bust with a
+    perfectly smooth surface and no nipples (like a fiberglass store mannequin)".
+- **Fit to the clay reference**: `build_body.sh` runs `ai_surface.py` on each model, then the region passes.
+  Registration onto the posed clay reference is 1.0 mm median for both bodies (95%: 2.4 mm man, 2.2 mm woman).
+
+**What changed.**
+- **Symmetry (`ai_surface.py --symmetric`)**: all the labels assume a body whose right side mirrors its left
+  about x = 0.001. The studio body is close to that; the new models are not (mirror gap 95%: 15 mm man,
+  36 mm woman). Two steps fix that:
+  - a rigid correction: the mirror image is fitted onto the body, and half its yaw, roll and sideways shift
+    is undone, until the plane of symmetry is x = 0.001;
+  - the body is registered onto its own mirror image (the same non-rigid registration), and every point
+    moves halfway to its match.
+
+  The mirror gap is now 0.02 mm median and 0.1 mm at 95% on both bodies. An earlier version pulled each point
+  along its normal; it cracked the fingers, whose poses differ between the hands.
+- **Pubic crease (lower pass)**: the crease is the deepest dip of the front midline above the atlas crest.
+  The woman's front has no dip there, so the rule falls back to the sharpest bend (the profile against the
+  mean of the points 3 cm above and below). Her crease is at y 0.914, and the mons is bare clay.
+- **Twin specks (all passes)**: a skin patch too small to show goes to the x-ray view. Both sides now go
+  together. Before, the fit man's left scalenus anterior (59 points) went to x-ray and the right stayed on the
+  skin, then the border mirror erased the right.
+- **Hidden muscles (lower pass)**: the external anal sphincter never names the skin (`hidden`). Its points go
+  to the neighbours, and it is drawn in the x-ray view as on the other bodies. The rays reached it between
+  the woman's buttocks; after the borders it held about 300 points per side.
+- **One muscle map for every body (`clay_pack.py --shared`)**: the chart colours are chosen once over the
+  muscles that touch on any body. So a muscle, or a group, has the same colour on all three, and no two that
+  touch on any body share one. `build_clay.sh` re-packs every body this way at the end.
+- **Per-body file names**: the iOS bundle is flat, so each body's pack has its own name:
+  - `Assets/ClayStudio/body_clay.bxm` and `catalog_clay.json` (muscular);
+  - `Assets/ClayFit/body_clay_fit.bxm` and `catalog_clay_fit.json` (fit man);
+  - `Assets/ClayFitWoman/body_clay_woman.bxm` and `catalog_clay_woman.json` (fit woman).
+
+  Each folder also holds the web viewer's files: `surface.bxm`, `surface_labels.*`, `deep.*` and
+  `studio_muscles.json`.
+- **`tools/muscle/build_body.sh`** runs the whole chain for one body, from the model to the installed files.
+  `build_clay.sh` calls it for the muscular body and, when given, the fit man and the fit woman.
+- **Web**: `web/clay.html` has a body switch (Muscular, Fit, Fit woman, Anatomical). It shows the bodies that
+  are installed, and `?body=fit` or `?body=woman` opens one directly.
+- **iOS**: the Atlas variant menu lists Muscular, Fit and Fit woman. Each loads its own pack, and every mode
+  (muscles, groups, map, exercises) works the same on all three. The iOS code is parse-checked only (no Xcode
+  here).
+
+**Result.**
+- On the skin / in the x-ray view: muscular 86 / 99, fit man 85 / 100, fit woman 86 / 99. Every muscle has
+  both sides on every body. The small differences follow the build: the teres major shows on the muscular
+  body and the fit man, the teres minor on the muscular body and the woman, and the scalenus anterior only on
+  the woman.
+- After the cut the surfaces have 316,716 points (fit man) and 316,647 (woman); the muscular body has 320,148.
+  Their app packs are 15.7 MB and 15.6 MB; each folder is about 34 MB.
+- One colouring covers the 87 muscles that reach the skin on any of the three bodies, and no colour differs
+  between bodies. On the
+  muscular body only the catalog's colours changed; its meshes are byte-identical.
+- **Checks**:
+  - the Swift tests run every pack test on all three bodies, and `testEveryBodyIsInstalled` checks each is
+    there; all 33 pass;
+  - web, in headless Chromium: each body loads in 2.3–3.0 s, the switch moves between them, the back squat
+    lights the woman's thighs, and the Chest group highlights on every body. The only console messages are the
+    software renderer's ReadPixels warnings.

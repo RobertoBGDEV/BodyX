@@ -77,8 +77,8 @@
     0.14801
    ],
    "triangles": 2075,
-   "mapColor": "#e5533d",
-   "groupColor": "#2fa36b"
+   "mapColor": "#3a9ad9",
+   "groupColor": "#f08c2e"
   },
   {
    "id": "abdominal_part_of_pectoralis_major_muscle_r",
@@ -108,8 +108,8 @@
     0.14747
    ],
    "triangles": 2080,
-   "mapColor": "#e5533d",
-   "groupColor": "#2fa36b"
+   "mapColor": "#3a9ad9",
+   "groupColor": "#f08c2e"
   },
   {
    "id": "abductor_digiti_minimi_of_foot_l",
@@ -140,7 +140,7 @@
    ],
    "triangles": 961,
    "mapColor": "#f08c2e",
-   "groupColor": "#9bc53d"
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "abductor_digiti_minimi_of_foot_r",
@@ -171,7 +171,7 @@
    ],
    "triangles": 988,
    "mapColor": "#f08c2e",
-   "groupColor": "#9bc53d"
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "abductor_digiti_minimi_of_hand_l",
@@ -264,7 +264,7 @@
    ],
    "triangles": 1301,
    "mapColor": "#f4a6a0",
-   "groupColor": "#9bc53d"
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "abductor_hallucis_r",
@@ -295,7 +295,7 @@
    ],
    "triangles": 1152,
    "mapColor": "#f4a6a0",
-   "groupColor": "#9bc53d"
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "abductor_pollicis_brevis_l",
@@ -387,8 +387,8 @@
     0.07056
    ],
    "triangles": 1227,
-   "mapColor": "#f08c2e",
-   "groupColor": "#8a5cc7"
+   "mapColor": "#8c2f39",
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "abductor_pollicis_longus_r",
@@ -418,8 +418,8 @@
     0.07061
    ],
    "triangles": 1301,
-   "mapColor": "#f08c2e",
-   "groupColor": "#8a5cc7"
+   "mapColor": "#8c2f39",
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "acromial_part_of_deltoid_muscle_l",
@@ -449,8 +449,8 @@
     0.07712
    ],
    "triangles": 5540,
-   "mapColor": "#f08c2e",
-   "groupColor": "#f4c430"
+   "mapColor": "#1fb5ad",
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "acromial_part_of_deltoid_muscle_r",
@@ -480,8 +480,8 @@
     0.0767
    ],
    "triangles": 5485,
-   "mapColor": "#f08c2e",
-   "groupColor": "#f4c430"
+   "mapColor": "#1fb5ad",
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "adductor_longus_l",
@@ -512,7 +512,7 @@
    ],
    "triangles": 1123,
    "mapColor": "#1fb5ad",
-   "groupColor": "#f08c2e"
+   "groupColor": "#9bc53d"
   },
   {
    "id": "adductor_longus_r",
@@ -543,7 +543,7 @@
    ],
    "triangles": 1135,
    "mapColor": "#1fb5ad",
-   "groupColor": "#f08c2e"
+   "groupColor": "#9bc53d"
   },
   {
    "id": "adductor_magnus_l",
@@ -573,8 +573,8 @@
     0.04799
    ],
    "triangles": 905,
-   "mapColor": "#f08c2e",
-   "groupColor": "#f08c2e"
+   "mapColor": "#9bc53d",
+   "groupColor": "#9bc53d"
   },
   {
    "id": "adductor_magnus_r",
@@ -604,8 +604,8 @@
     0.04637
    ],
    "triangles": 946,
-   "mapColor": "#f08c2e",
-   "groupColor": "#f08c2e"
+   "mapColor": "#9bc53d",
+   "groupColor": "#9bc53d"
   },
   {
    "id": "anconeus_muscle_l",
@@ -636,7 +636,7 @@
    ],
    "triangles": 1199,
    "mapColor": "#2fa36b",
-   "groupColor": "#2fa36b"
+   "groupColor": "#3a9ad9"
   },
   {
    "id": "anconeus_muscle_r",
@@ -667,7 +667,7 @@
    ],
    "triangles": 1103,
    "mapColor": "#2fa36b",
-   "groupColor": "#2fa36b"
+   "groupColor": "#3a9ad9"
   },
   {
    "id": "ascending_part_of_trapezius_muscle_l",
@@ -697,8 +697,8 @@
     -0.07607
    ],
    "triangles": 5264,
-   "mapColor": "#b08a5a",
-   "groupColor": "#1fb5ad"
+   "mapColor": "#f08c2e",
+   "groupColor": "#3a9ad9"
   },
   {
    "id": "ascending_part_of_trapezius_muscle_r",
@@ -728,8 +728,8 @@
     -0.07601
    ],
    "triangles": 5511,
-   "mapColor": "#b08a5a",
-   "groupColor": "#1fb5ad"
+   "mapColor": "#f08c2e",
+   "groupColor": "#3a9ad9"
   },
   {
    "id": "brachialis_muscle_l",
@@ -760,7 +760,7 @@
    ],
    "triangles": 4175,
    "mapColor": "#9bc53d",
-   "groupColor": "#3a9ad9"
+   "groupColor": "#9bc53d"
   },
   {
    "id": "brachialis_muscle_r",
@@ -791,7 +791,7 @@
    ],
    "triangles": 4699,
    "mapColor": "#9bc53d",
-   "groupColor": "#3a9ad9"
+   "groupColor": "#9bc53d"
   },
   {
    "id": "brachioradialis_muscle_l",
@@ -821,8 +821,8 @@
     0.06543
    ],
    "triangles": 4522,
-   "mapColor": "#1fb5ad",
-   "groupColor": "#8a5cc7"
+   "mapColor": "#3a9ad9",
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "brachioradialis_muscle_r",
@@ -852,8 +852,8 @@
     0.06572
    ],
    "triangles": 4291,
-   "mapColor": "#1fb5ad",
-   "groupColor": "#8a5cc7"
+   "mapColor": "#3a9ad9",
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "clavicular_head_of_pectoralis_major_muscle_l",
@@ -883,8 +883,8 @@
     0.09039
    ],
    "triangles": 1516,
-   "mapColor": "#f08c2e",
-   "groupColor": "#2fa36b"
+   "mapColor": "#9bc53d",
+   "groupColor": "#f08c2e"
   },
   {
    "id": "clavicular_head_of_pectoralis_major_muscle_r",
@@ -914,8 +914,8 @@
     0.09004
    ],
    "triangles": 1886,
-   "mapColor": "#f08c2e",
-   "groupColor": "#2fa36b"
+   "mapColor": "#9bc53d",
+   "groupColor": "#f08c2e"
   },
   {
    "id": "clavicular_part_of_deltoid_muscle_l",
@@ -945,8 +945,8 @@
     0.0829
    ],
    "triangles": 3993,
-   "mapColor": "#1fb5ad",
-   "groupColor": "#f4c430"
+   "mapColor": "#f4a6a0",
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "clavicular_part_of_deltoid_muscle_r",
@@ -976,8 +976,8 @@
     0.08269
    ],
    "triangles": 4123,
-   "mapColor": "#1fb5ad",
-   "groupColor": "#f4c430"
+   "mapColor": "#f4a6a0",
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "descending_part_of_trapezius_muscle_l",
@@ -1008,7 +1008,7 @@
    ],
    "triangles": 4521,
    "mapColor": "#9bc53d",
-   "groupColor": "#1fb5ad"
+   "groupColor": "#3a9ad9"
   },
   {
    "id": "descending_part_of_trapezius_muscle_r",
@@ -1039,7 +1039,7 @@
    ],
    "triangles": 4593,
    "mapColor": "#9bc53d",
-   "groupColor": "#1fb5ad"
+   "groupColor": "#3a9ad9"
   },
   {
    "id": "dorsal_interossei_muscles_of_foot_l",
@@ -1069,8 +1069,8 @@
     0.10322
    ],
    "triangles": 1195,
-   "mapColor": "#6a4c93",
-   "groupColor": "#9bc53d"
+   "mapColor": "#e5533d",
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "dorsal_interossei_muscles_of_foot_r",
@@ -1100,8 +1100,8 @@
     0.10311
    ],
    "triangles": 1244,
-   "mapColor": "#6a4c93",
-   "groupColor": "#9bc53d"
+   "mapColor": "#e5533d",
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "extensor_carpi_radialis_brevis_l",
@@ -1131,8 +1131,8 @@
     0.02636
    ],
    "triangles": 990,
-   "mapColor": "#8a5cc7",
-   "groupColor": "#8a5cc7"
+   "mapColor": "#9bc53d",
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "extensor_carpi_radialis_brevis_r",
@@ -1162,8 +1162,8 @@
     0.02602
    ],
    "triangles": 1028,
-   "mapColor": "#8a5cc7",
-   "groupColor": "#8a5cc7"
+   "mapColor": "#9bc53d",
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "extensor_carpi_radialis_longus_l",
@@ -1193,8 +1193,8 @@
     -0.00356
    ],
    "triangles": 1850,
-   "mapColor": "#e5533d",
-   "groupColor": "#8a5cc7"
+   "mapColor": "#f08c2e",
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "extensor_carpi_radialis_longus_r",
@@ -1224,8 +1224,8 @@
     -0.00424
    ],
    "triangles": 2012,
-   "mapColor": "#e5533d",
-   "groupColor": "#8a5cc7"
+   "mapColor": "#f08c2e",
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "extensor_digiti_minimi_l",
@@ -1255,8 +1255,8 @@
     0.04577
    ],
    "triangles": 954,
-   "mapColor": "#9bc53d",
-   "groupColor": "#8a5cc7"
+   "mapColor": "#8c2f39",
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "extensor_digiti_minimi_r",
@@ -1286,8 +1286,8 @@
     0.04532
    ],
    "triangles": 973,
-   "mapColor": "#9bc53d",
-   "groupColor": "#8a5cc7"
+   "mapColor": "#8c2f39",
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "extensor_digitorum_brevis_l",
@@ -1317,8 +1317,8 @@
     0.11821
    ],
    "triangles": 1628,
-   "mapColor": "#1fb5ad",
-   "groupColor": "#9bc53d"
+   "mapColor": "#3a9ad9",
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "extensor_digitorum_brevis_r",
@@ -1348,8 +1348,8 @@
     0.11812
    ],
    "triangles": 1646,
-   "mapColor": "#1fb5ad",
-   "groupColor": "#9bc53d"
+   "mapColor": "#3a9ad9",
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "extensor_digitorum_l",
@@ -1380,7 +1380,7 @@
    ],
    "triangles": 3135,
    "mapColor": "#3a9ad9",
-   "groupColor": "#8a5cc7"
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "extensor_digitorum_longus_l",
@@ -1410,8 +1410,8 @@
     0.03665
    ],
    "triangles": 1374,
-   "mapColor": "#3a9ad9",
-   "groupColor": "#f08c2e"
+   "mapColor": "#1fb5ad",
+   "groupColor": "#9bc53d"
   },
   {
    "id": "extensor_digitorum_longus_r",
@@ -1441,8 +1441,8 @@
     0.03672
    ],
    "triangles": 1398,
-   "mapColor": "#3a9ad9",
-   "groupColor": "#f08c2e"
+   "mapColor": "#1fb5ad",
+   "groupColor": "#9bc53d"
   },
   {
    "id": "extensor_digitorum_r",
@@ -1473,7 +1473,7 @@
    ],
    "triangles": 3433,
    "mapColor": "#3a9ad9",
-   "groupColor": "#8a5cc7"
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "extensor_hallucis_brevis_l",
@@ -1503,8 +1503,8 @@
     0.03352
    ],
    "triangles": 88,
-   "mapColor": "#3a9ad9",
-   "groupColor": "#9bc53d"
+   "mapColor": "#2fa36b",
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "extensor_hallucis_brevis_r",
@@ -1534,8 +1534,8 @@
     0.03124
    ],
    "triangles": 86,
-   "mapColor": "#3a9ad9",
-   "groupColor": "#9bc53d"
+   "mapColor": "#2fa36b",
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "extensor_hallucis_longus_l",
@@ -1565,8 +1565,8 @@
     0.03708
    ],
    "triangles": 567,
-   "mapColor": "#f08c2e",
-   "groupColor": "#f08c2e"
+   "mapColor": "#b08a5a",
+   "groupColor": "#9bc53d"
   },
   {
    "id": "extensor_hallucis_longus_r",
@@ -1596,8 +1596,8 @@
     0.03678
    ],
    "triangles": 585,
-   "mapColor": "#f08c2e",
-   "groupColor": "#f08c2e"
+   "mapColor": "#b08a5a",
+   "groupColor": "#9bc53d"
   },
   {
    "id": "extensor_pollicis_brevis_l",
@@ -1628,7 +1628,7 @@
    ],
    "triangles": 433,
    "mapColor": "#9bc53d",
-   "groupColor": "#8a5cc7"
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "extensor_pollicis_brevis_r",
@@ -1659,7 +1659,7 @@
    ],
    "triangles": 453,
    "mapColor": "#9bc53d",
-   "groupColor": "#8a5cc7"
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "extensor_pollicis_longus_l",
@@ -1689,8 +1689,8 @@
     0.04452
    ],
    "triangles": 624,
-   "mapColor": "#f4a6a0",
-   "groupColor": "#8a5cc7"
+   "mapColor": "#f08c2e",
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "extensor_pollicis_longus_r",
@@ -1720,8 +1720,8 @@
     0.04447
    ],
    "triangles": 626,
-   "mapColor": "#f4a6a0",
-   "groupColor": "#8a5cc7"
+   "mapColor": "#f08c2e",
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "external_abdominal_oblique_muscle_l",
@@ -1751,8 +1751,8 @@
     0.14033
    ],
    "triangles": 9467,
-   "mapColor": "#f4c430",
-   "groupColor": "#3a9ad9"
+   "mapColor": "#9bc53d",
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "external_abdominal_oblique_muscle_r",
@@ -1782,8 +1782,8 @@
     0.1398
    ],
    "triangles": 9526,
-   "mapColor": "#f4c430",
-   "groupColor": "#3a9ad9"
+   "mapColor": "#9bc53d",
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "fibularis_brevis_muscle_l",
@@ -1814,7 +1814,7 @@
    ],
    "triangles": 420,
    "mapColor": "#f08c2e",
-   "groupColor": "#f08c2e"
+   "groupColor": "#9bc53d"
   },
   {
    "id": "fibularis_brevis_muscle_r",
@@ -1845,7 +1845,7 @@
    ],
    "triangles": 427,
    "mapColor": "#f08c2e",
-   "groupColor": "#f08c2e"
+   "groupColor": "#9bc53d"
   },
   {
    "id": "fibularis_longus_muscle_l",
@@ -1876,7 +1876,7 @@
    ],
    "triangles": 1942,
    "mapColor": "#8c2f39",
-   "groupColor": "#f08c2e"
+   "groupColor": "#9bc53d"
   },
   {
    "id": "fibularis_longus_muscle_r",
@@ -1907,7 +1907,7 @@
    ],
    "triangles": 2021,
    "mapColor": "#8c2f39",
-   "groupColor": "#f08c2e"
+   "groupColor": "#9bc53d"
   },
   {
    "id": "fibularis_tertius_muscle_l",
@@ -1938,7 +1938,7 @@
    ],
    "triangles": 92,
    "mapColor": "#8a5cc7",
-   "groupColor": "#f08c2e"
+   "groupColor": "#9bc53d"
   },
   {
    "id": "fibularis_tertius_muscle_r",
@@ -1969,7 +1969,7 @@
    ],
    "triangles": 98,
    "mapColor": "#8a5cc7",
-   "groupColor": "#f08c2e"
+   "groupColor": "#9bc53d"
   },
   {
    "id": "flexor_carpi_radialis_l",
@@ -1999,8 +1999,8 @@
     0.10533
    ],
    "triangles": 2850,
-   "mapColor": "#9bc53d",
-   "groupColor": "#8a5cc7"
+   "mapColor": "#3a9ad9",
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "flexor_carpi_radialis_r",
@@ -2030,8 +2030,8 @@
     0.10616
    ],
    "triangles": 2530,
-   "mapColor": "#9bc53d",
-   "groupColor": "#8a5cc7"
+   "mapColor": "#3a9ad9",
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "flexor_digiti_minimi_of_foot_l",
@@ -2061,8 +2061,8 @@
     0.02646
    ],
    "triangles": 147,
-   "mapColor": "#3a9ad9",
-   "groupColor": "#9bc53d"
+   "mapColor": "#8a5cc7",
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "flexor_digiti_minimi_of_foot_r",
@@ -2092,8 +2092,8 @@
     0.02825
    ],
    "triangles": 143,
-   "mapColor": "#3a9ad9",
-   "groupColor": "#9bc53d"
+   "mapColor": "#8a5cc7",
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "flexor_digitorum_brevis_l",
@@ -2123,8 +2123,8 @@
     0.06344
    ],
    "triangles": 3747,
-   "mapColor": "#1fb5ad",
-   "groupColor": "#9bc53d"
+   "mapColor": "#3a9ad9",
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "flexor_digitorum_brevis_r",
@@ -2154,8 +2154,8 @@
     0.06364
    ],
    "triangles": 3422,
-   "mapColor": "#1fb5ad",
-   "groupColor": "#9bc53d"
+   "mapColor": "#3a9ad9",
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "flexor_digitorum_longus_l",
@@ -2185,8 +2185,8 @@
     0.06965
    ],
    "triangles": 1486,
-   "mapColor": "#f4c430",
-   "groupColor": "#f4a6a0"
+   "mapColor": "#1fb5ad",
+   "groupColor": "#f08c2e"
   },
   {
    "id": "flexor_digitorum_longus_r",
@@ -2216,8 +2216,8 @@
     0.06957
    ],
    "triangles": 1561,
-   "mapColor": "#f4c430",
-   "groupColor": "#f4a6a0"
+   "mapColor": "#1fb5ad",
+   "groupColor": "#f08c2e"
   },
   {
    "id": "flexor_hallucis_longus_l",
@@ -2248,7 +2248,7 @@
    ],
    "triangles": 702,
    "mapColor": "#f4a6a0",
-   "groupColor": "#f4a6a0"
+   "groupColor": "#f08c2e"
   },
   {
    "id": "flexor_hallucis_longus_r",
@@ -2279,7 +2279,7 @@
    ],
    "triangles": 772,
    "mapColor": "#f4a6a0",
-   "groupColor": "#f4a6a0"
+   "groupColor": "#f08c2e"
   },
   {
    "id": "gluteus_maximus_muscle_l",
@@ -2309,7 +2309,7 @@
     0.00377
    ],
    "triangles": 9094,
-   "mapColor": "#e5533d",
+   "mapColor": "#f08c2e",
    "groupColor": "#8c2f39"
   },
   {
@@ -2340,7 +2340,7 @@
     0.00389
    ],
    "triangles": 9300,
-   "mapColor": "#e5533d",
+   "mapColor": "#f08c2e",
    "groupColor": "#8c2f39"
   },
   {
@@ -2371,7 +2371,7 @@
     0.0869
    ],
    "triangles": 3067,
-   "mapColor": "#2fa36b",
+   "mapColor": "#1fb5ad",
    "groupColor": "#8c2f39"
   },
   {
@@ -2402,7 +2402,7 @@
     0.08361
    ],
    "triangles": 3101,
-   "mapColor": "#2fa36b",
+   "mapColor": "#1fb5ad",
    "groupColor": "#8c2f39"
   },
   {
@@ -2434,7 +2434,7 @@
    ],
    "triangles": 2939,
    "mapColor": "#8a5cc7",
-   "groupColor": "#f08c2e"
+   "groupColor": "#9bc53d"
   },
   {
    "id": "gracilis_muscle_r",
@@ -2465,7 +2465,7 @@
    ],
    "triangles": 3098,
    "mapColor": "#8a5cc7",
-   "groupColor": "#f08c2e"
+   "groupColor": "#9bc53d"
   },
   {
    "id": "humeral_head_of_extensor_carpi_ulnaris_l",
@@ -2496,7 +2496,7 @@
    ],
    "triangles": 1457,
    "mapColor": "#8a5cc7",
-   "groupColor": "#8a5cc7"
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "humeral_head_of_extensor_carpi_ulnaris_r",
@@ -2527,7 +2527,7 @@
    ],
    "triangles": 1479,
    "mapColor": "#8a5cc7",
-   "groupColor": "#8a5cc7"
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "humeral_head_of_flexor_carpi_ulnaris_l",
@@ -2557,8 +2557,8 @@
     0.09143
    ],
    "triangles": 2292,
-   "mapColor": "#9bc53d",
-   "groupColor": "#8a5cc7"
+   "mapColor": "#f4a6a0",
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "humeral_head_of_flexor_carpi_ulnaris_r",
@@ -2588,8 +2588,8 @@
     0.09101
    ],
    "triangles": 2355,
-   "mapColor": "#9bc53d",
-   "groupColor": "#8a5cc7"
+   "mapColor": "#f4a6a0",
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "humero_ulnar_head_of_flexor_digitorum_superficialis_l",
@@ -2619,8 +2619,8 @@
     0.09001
    ],
    "triangles": 1304,
-   "mapColor": "#f08c2e",
-   "groupColor": "#8a5cc7"
+   "mapColor": "#9bc53d",
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "humero_ulnar_head_of_flexor_digitorum_superficialis_r",
@@ -2650,8 +2650,8 @@
     0.09072
    ],
    "triangles": 1318,
-   "mapColor": "#f08c2e",
-   "groupColor": "#8a5cc7"
+   "mapColor": "#9bc53d",
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "iliacus_muscle_l",
@@ -2681,7 +2681,7 @@
     0.14608
    ],
    "triangles": 1690,
-   "mapColor": "#2fa36b",
+   "mapColor": "#f08c2e",
    "groupColor": "#8a5cc7"
   },
   {
@@ -2712,7 +2712,7 @@
     0.14593
    ],
    "triangles": 1951,
-   "mapColor": "#2fa36b",
+   "mapColor": "#f08c2e",
    "groupColor": "#8a5cc7"
   },
   {
@@ -2743,8 +2743,8 @@
     -0.04246
    ],
    "triangles": 1225,
-   "mapColor": "#b08a5a",
-   "groupColor": "#6a4c93"
+   "mapColor": "#d45ba8",
+   "groupColor": "#9bc53d"
   },
   {
    "id": "iliocostalis_lumborum_muscle_r",
@@ -2774,8 +2774,8 @@
     -0.0423
    ],
    "triangles": 1241,
-   "mapColor": "#b08a5a",
-   "groupColor": "#6a4c93"
+   "mapColor": "#d45ba8",
+   "groupColor": "#9bc53d"
   },
   {
    "id": "iliotibial_tract_l",
@@ -2867,7 +2867,7 @@
     -0.13518
    ],
    "triangles": 1406,
-   "mapColor": "#e5533d",
+   "mapColor": "#9bc53d",
    "groupColor": "#8c2f39"
   },
   {
@@ -2898,7 +2898,7 @@
     -0.1348
    ],
    "triangles": 1570,
-   "mapColor": "#e5533d",
+   "mapColor": "#9bc53d",
    "groupColor": "#8c2f39"
   },
   {
@@ -2930,7 +2930,7 @@
    ],
    "triangles": 6146,
    "mapColor": "#f08c2e",
-   "groupColor": "#f4a6a0"
+   "groupColor": "#f08c2e"
   },
   {
    "id": "lateral_head_of_gastrocnemius_r",
@@ -2961,7 +2961,7 @@
    ],
    "triangles": 5985,
    "mapColor": "#f08c2e",
-   "groupColor": "#f4a6a0"
+   "groupColor": "#f08c2e"
   },
   {
    "id": "lateral_head_of_triceps_brachii_l",
@@ -2991,8 +2991,8 @@
     -0.04411
    ],
    "triangles": 5186,
-   "mapColor": "#e5533d",
-   "groupColor": "#2fa36b"
+   "mapColor": "#f4a6a0",
+   "groupColor": "#3a9ad9"
   },
   {
    "id": "lateral_head_of_triceps_brachii_r",
@@ -3022,8 +3022,8 @@
     -0.04381
    ],
    "triangles": 5058,
-   "mapColor": "#e5533d",
-   "groupColor": "#2fa36b"
+   "mapColor": "#f4a6a0",
+   "groupColor": "#3a9ad9"
   },
   {
    "id": "latissimus_dorsi_muscle_l",
@@ -3053,7 +3053,7 @@
     -0.01684
    ],
    "triangles": 7263,
-   "mapColor": "#6a4c93",
+   "mapColor": "#f4a6a0",
    "groupColor": "#f08c2e"
   },
   {
@@ -3084,7 +3084,7 @@
     -0.01751
    ],
    "triangles": 7467,
-   "mapColor": "#6a4c93",
+   "mapColor": "#f4a6a0",
    "groupColor": "#f08c2e"
   },
   {
@@ -3116,7 +3116,7 @@
    ],
    "triangles": 380,
    "mapColor": "#3f5fbf",
-   "groupColor": "#1fb5ad"
+   "groupColor": "#3a9ad9"
   },
   {
    "id": "levator_scapulae_r",
@@ -3147,7 +3147,7 @@
    ],
    "triangles": 372,
    "mapColor": "#3f5fbf",
-   "groupColor": "#1fb5ad"
+   "groupColor": "#3a9ad9"
   },
   {
    "id": "long_head_of_biceps_brachii_l",
@@ -3177,8 +3177,8 @@
     0.06026
    ],
    "triangles": 3413,
-   "mapColor": "#f4a6a0",
-   "groupColor": "#3a9ad9"
+   "mapColor": "#6a4c93",
+   "groupColor": "#9bc53d"
   },
   {
    "id": "long_head_of_biceps_brachii_r",
@@ -3208,8 +3208,8 @@
     0.06159
    ],
    "triangles": 3358,
-   "mapColor": "#f4a6a0",
-   "groupColor": "#3a9ad9"
+   "mapColor": "#6a4c93",
+   "groupColor": "#9bc53d"
   },
   {
    "id": "long_head_of_biceps_femoris_l",
@@ -3301,8 +3301,8 @@
     -0.05367
    ],
    "triangles": 4261,
-   "mapColor": "#2fa36b",
-   "groupColor": "#2fa36b"
+   "mapColor": "#f08c2e",
+   "groupColor": "#3a9ad9"
   },
   {
    "id": "long_head_of_triceps_brachii_r",
@@ -3332,8 +3332,8 @@
     -0.05268
    ],
    "triangles": 4301,
-   "mapColor": "#2fa36b",
-   "groupColor": "#2fa36b"
+   "mapColor": "#f08c2e",
+   "groupColor": "#3a9ad9"
   },
   {
    "id": "longissimus_thoracis_muscle_l",
@@ -3363,8 +3363,8 @@
     -0.04512
    ],
    "triangles": 1487,
-   "mapColor": "#f4c430",
-   "groupColor": "#6a4c93"
+   "mapColor": "#3f5fbf",
+   "groupColor": "#9bc53d"
   },
   {
    "id": "longissimus_thoracis_muscle_r",
@@ -3394,8 +3394,8 @@
     -0.04479
    ],
    "triangles": 1732,
-   "mapColor": "#f4c430",
-   "groupColor": "#6a4c93"
+   "mapColor": "#3f5fbf",
+   "groupColor": "#9bc53d"
   },
   {
    "id": "medial_head_of_flexor_hallucis_brevis_l",
@@ -3425,8 +3425,8 @@
     0.06599
    ],
    "triangles": 644,
-   "mapColor": "#8c2f39",
-   "groupColor": "#9bc53d"
+   "mapColor": "#e5533d",
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "medial_head_of_flexor_hallucis_brevis_r",
@@ -3456,8 +3456,8 @@
     0.06587
    ],
    "triangles": 659,
-   "mapColor": "#8c2f39",
-   "groupColor": "#9bc53d"
+   "mapColor": "#e5533d",
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "medial_head_of_gastrocnemius_l",
@@ -3488,7 +3488,7 @@
    ],
    "triangles": 7298,
    "mapColor": "#9bc53d",
-   "groupColor": "#f4a6a0"
+   "groupColor": "#f08c2e"
   },
   {
    "id": "medial_head_of_gastrocnemius_r",
@@ -3519,7 +3519,7 @@
    ],
    "triangles": 7533,
    "mapColor": "#9bc53d",
-   "groupColor": "#f4a6a0"
+   "groupColor": "#f08c2e"
   },
   {
    "id": "medial_head_of_triceps_brachii_l",
@@ -3549,8 +3549,8 @@
     -0.01477
    ],
    "triangles": 1896,
-   "mapColor": "#b08a5a",
-   "groupColor": "#2fa36b"
+   "mapColor": "#6a4c93",
+   "groupColor": "#3a9ad9"
   },
   {
    "id": "medial_head_of_triceps_brachii_r",
@@ -3580,8 +3580,8 @@
     -0.01402
    ],
    "triangles": 1949,
-   "mapColor": "#b08a5a",
-   "groupColor": "#2fa36b"
+   "mapColor": "#6a4c93",
+   "groupColor": "#3a9ad9"
   },
   {
    "id": "omohyoid_muscle_l",
@@ -3611,8 +3611,8 @@
     0.07007
    ],
    "triangles": 626,
-   "mapColor": "#f4a6a0",
-   "groupColor": "#e5533d"
+   "mapColor": "#6a4c93",
+   "groupColor": "#9bc53d"
   },
   {
    "id": "omohyoid_muscle_r",
@@ -3642,8 +3642,8 @@
     0.07075
    ],
    "triangles": 723,
-   "mapColor": "#f4a6a0",
-   "groupColor": "#e5533d"
+   "mapColor": "#6a4c93",
+   "groupColor": "#9bc53d"
   },
   {
    "id": "palmaris_longus_muscle_l",
@@ -3673,8 +3673,8 @@
     0.03545
    ],
    "triangles": 1407,
-   "mapColor": "#1fb5ad",
-   "groupColor": "#8a5cc7"
+   "mapColor": "#8c2f39",
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "palmaris_longus_muscle_r",
@@ -3704,8 +3704,8 @@
     0.03739
    ],
    "triangles": 1473,
-   "mapColor": "#1fb5ad",
-   "groupColor": "#8a5cc7"
+   "mapColor": "#8c2f39",
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "pectineus_muscle_l",
@@ -3736,7 +3736,7 @@
    ],
    "triangles": 602,
    "mapColor": "#8a5cc7",
-   "groupColor": "#f08c2e"
+   "groupColor": "#9bc53d"
   },
   {
    "id": "pectineus_muscle_r",
@@ -3767,7 +3767,7 @@
    ],
    "triangles": 607,
    "mapColor": "#8a5cc7",
-   "groupColor": "#f08c2e"
+   "groupColor": "#9bc53d"
   },
   {
    "id": "radial_head_of_flexor_digitorum_superficialis_l",
@@ -3797,8 +3797,8 @@
     0.08582
    ],
    "triangles": 2030,
-   "mapColor": "#8a5cc7",
-   "groupColor": "#8a5cc7"
+   "mapColor": "#f08c2e",
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "radial_head_of_flexor_digitorum_superficialis_r",
@@ -3828,8 +3828,8 @@
     0.08439
    ],
    "triangles": 2104,
-   "mapColor": "#8a5cc7",
-   "groupColor": "#8a5cc7"
+   "mapColor": "#f08c2e",
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "rectus_abdominis_muscle_l",
@@ -3859,8 +3859,8 @@
     0.16359
    ],
    "triangles": 7924,
-   "mapColor": "#f4a6a0",
-   "groupColor": "#b08a5a"
+   "mapColor": "#8a5cc7",
+   "groupColor": "#8c2f39"
   },
   {
    "id": "rectus_abdominis_muscle_r",
@@ -3890,8 +3890,8 @@
     0.16377
    ],
    "triangles": 8229,
-   "mapColor": "#f4a6a0",
-   "groupColor": "#b08a5a"
+   "mapColor": "#8a5cc7",
+   "groupColor": "#8c2f39"
   },
   {
    "id": "rectus_femoris_muscle_l",
@@ -4046,7 +4046,7 @@
    ],
    "triangles": 559,
    "mapColor": "#1fb5ad",
-   "groupColor": "#e5533d"
+   "groupColor": "#9bc53d"
   },
   {
    "id": "scalenus_medius_muscle_r",
@@ -4077,7 +4077,7 @@
    ],
    "triangles": 560,
    "mapColor": "#1fb5ad",
-   "groupColor": "#e5533d"
+   "groupColor": "#9bc53d"
   },
   {
    "id": "scapular_spinal_part_of_deltoid_muscle_l",
@@ -4108,7 +4108,7 @@
    ],
    "triangles": 5912,
    "mapColor": "#d45ba8",
-   "groupColor": "#f4c430"
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "scapular_spinal_part_of_deltoid_muscle_r",
@@ -4139,7 +4139,7 @@
    ],
    "triangles": 5951,
    "mapColor": "#d45ba8",
-   "groupColor": "#f4c430"
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "semimembranosus_muscle_l",
@@ -4293,7 +4293,7 @@
     0.07353
    ],
    "triangles": 2598,
-   "mapColor": "#2fa36b",
+   "mapColor": "#1fb5ad",
    "groupColor": "#f4a6a0"
   },
   {
@@ -4324,7 +4324,7 @@
     0.07339
    ],
    "triangles": 2600,
-   "mapColor": "#2fa36b",
+   "mapColor": "#1fb5ad",
    "groupColor": "#f4a6a0"
   },
   {
@@ -4355,8 +4355,8 @@
     0.06135
    ],
    "triangles": 3881,
-   "mapColor": "#3a9ad9",
-   "groupColor": "#3a9ad9"
+   "mapColor": "#f08c2e",
+   "groupColor": "#9bc53d"
   },
   {
    "id": "short_head_of_biceps_brachii_r",
@@ -4386,8 +4386,8 @@
     0.06378
    ],
    "triangles": 4147,
-   "mapColor": "#3a9ad9",
-   "groupColor": "#3a9ad9"
+   "mapColor": "#f08c2e",
+   "groupColor": "#9bc53d"
   },
   {
    "id": "short_head_of_biceps_femoris_l",
@@ -4417,7 +4417,7 @@
     0.01626
    ],
    "triangles": 1368,
-   "mapColor": "#1fb5ad",
+   "mapColor": "#3a9ad9",
    "groupColor": "#8a5cc7"
   },
   {
@@ -4448,7 +4448,7 @@
     0.01769
    ],
    "triangles": 1310,
-   "mapColor": "#1fb5ad",
+   "mapColor": "#3a9ad9",
    "groupColor": "#8a5cc7"
   },
   {
@@ -4480,7 +4480,7 @@
    ],
    "triangles": 1778,
    "mapColor": "#6a4c93",
-   "groupColor": "#f4a6a0"
+   "groupColor": "#f08c2e"
   },
   {
    "id": "soleus_muscle_r",
@@ -4511,7 +4511,7 @@
    ],
    "triangles": 1842,
    "mapColor": "#6a4c93",
-   "groupColor": "#f4a6a0"
+   "groupColor": "#f08c2e"
   },
   {
    "id": "splenius_capitis_muscle_l",
@@ -4542,7 +4542,7 @@
    ],
    "triangles": 514,
    "mapColor": "#e5533d",
-   "groupColor": "#e5533d"
+   "groupColor": "#9bc53d"
   },
   {
    "id": "splenius_capitis_muscle_r",
@@ -4573,7 +4573,7 @@
    ],
    "triangles": 547,
    "mapColor": "#e5533d",
-   "groupColor": "#e5533d"
+   "groupColor": "#9bc53d"
   },
   {
    "id": "sternocleidomastoid_muscle_l",
@@ -4603,8 +4603,8 @@
     0.06388
    ],
    "triangles": 1267,
-   "mapColor": "#6a4c93",
-   "groupColor": "#e5533d"
+   "mapColor": "#f08c2e",
+   "groupColor": "#9bc53d"
   },
   {
    "id": "sternocleidomastoid_muscle_r",
@@ -4634,8 +4634,8 @@
     0.06369
    ],
    "triangles": 1413,
-   "mapColor": "#6a4c93",
-   "groupColor": "#e5533d"
+   "mapColor": "#f08c2e",
+   "groupColor": "#9bc53d"
   },
   {
    "id": "sternocostal_head_of_pectoralis_major_muscle_l",
@@ -4665,8 +4665,8 @@
     0.17062
    ],
    "triangles": 5642,
-   "mapColor": "#6a4c93",
-   "groupColor": "#2fa36b"
+   "mapColor": "#8c2f39",
+   "groupColor": "#f08c2e"
   },
   {
    "id": "sternocostal_head_of_pectoralis_major_muscle_r",
@@ -4696,8 +4696,8 @@
     0.17091
    ],
    "triangles": 5831,
-   "mapColor": "#6a4c93",
-   "groupColor": "#2fa36b"
+   "mapColor": "#8c2f39",
+   "groupColor": "#f08c2e"
   },
   {
    "id": "sternohyoid_muscle_l",
@@ -4728,7 +4728,7 @@
    ],
    "triangles": 942,
    "mapColor": "#1fb5ad",
-   "groupColor": "#e5533d"
+   "groupColor": "#9bc53d"
   },
   {
    "id": "sternohyoid_muscle_r",
@@ -4759,7 +4759,7 @@
    ],
    "triangles": 1122,
    "mapColor": "#1fb5ad",
-   "groupColor": "#e5533d"
+   "groupColor": "#9bc53d"
   },
   {
    "id": "superficial_head_of_flexor_pollicis_brevis_l",
@@ -4789,7 +4789,7 @@
     0.06553
    ],
    "triangles": 497,
-   "mapColor": "#b08a5a",
+   "mapColor": "#f08c2e",
    "groupColor": "#f4a6a0"
   },
   {
@@ -4820,7 +4820,7 @@
     0.06477
    ],
    "triangles": 583,
-   "mapColor": "#b08a5a",
+   "mapColor": "#f08c2e",
    "groupColor": "#f4a6a0"
   },
   {
@@ -4851,8 +4851,8 @@
     0.0685
    ],
    "triangles": 2061,
-   "mapColor": "#3a9ad9",
-   "groupColor": "#8a5cc7"
+   "mapColor": "#1fb5ad",
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "superficial_head_of_pronator_teres_r",
@@ -4882,8 +4882,8 @@
     0.06926
    ],
    "triangles": 2151,
-   "mapColor": "#3a9ad9",
-   "groupColor": "#8a5cc7"
+   "mapColor": "#1fb5ad",
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "tensor_fasciae_latae_l",
@@ -4975,8 +4975,8 @@
     -0.10482
    ],
    "triangles": 1712,
-   "mapColor": "#f4c430",
-   "groupColor": "#3a9ad9"
+   "mapColor": "#1fb5ad",
+   "groupColor": "#8a5cc7"
   },
   {
    "id": "teres_major_muscle_r",
@@ -5006,8 +5006,8 @@
     -0.10493
    ],
    "triangles": 1815,
-   "mapColor": "#f4c430",
-   "groupColor": "#3a9ad9"
+   "mapColor": "#1fb5ad",
+   "groupColor": "#8a5cc7"
   },
   {
    "id": "teres_minor_muscle_l",
@@ -5037,7 +5037,7 @@
     -0.14476
    ],
    "triangles": 228,
-   "mapColor": "#2fa36b",
+   "mapColor": "#3a9ad9",
    "groupColor": "#8c2f39"
   },
   {
@@ -5068,7 +5068,7 @@
     -0.14446
    ],
    "triangles": 270,
-   "mapColor": "#2fa36b",
+   "mapColor": "#3a9ad9",
    "groupColor": "#8c2f39"
   },
   {
@@ -5099,8 +5099,8 @@
     0.05796
    ],
    "triangles": 2309,
-   "mapColor": "#f4a6a0",
-   "groupColor": "#f08c2e"
+   "mapColor": "#3a9ad9",
+   "groupColor": "#9bc53d"
   },
   {
    "id": "tibialis_anterior_muscle_r",
@@ -5130,8 +5130,8 @@
     0.05766
    ],
    "triangles": 2283,
-   "mapColor": "#f4a6a0",
-   "groupColor": "#f08c2e"
+   "mapColor": "#3a9ad9",
+   "groupColor": "#9bc53d"
   },
   {
    "id": "transverse_part_of_trapezius_muscle_l",
@@ -5161,8 +5161,8 @@
     -0.08885
    ],
    "triangles": 2832,
-   "mapColor": "#e5533d",
-   "groupColor": "#1fb5ad"
+   "mapColor": "#1fb5ad",
+   "groupColor": "#3a9ad9"
   },
   {
    "id": "transverse_part_of_trapezius_muscle_r",
@@ -5192,8 +5192,8 @@
     -0.08148
    ],
    "triangles": 2976,
-   "mapColor": "#e5533d",
-   "groupColor": "#1fb5ad"
+   "mapColor": "#1fb5ad",
+   "groupColor": "#3a9ad9"
   },
   {
    "id": "ulnar_head_of_flexor_carpi_ulnaris_l",
@@ -5223,8 +5223,8 @@
     -0.0138
    ],
    "triangles": 1224,
-   "mapColor": "#3a9ad9",
-   "groupColor": "#8a5cc7"
+   "mapColor": "#f08c2e",
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "ulnar_head_of_flexor_carpi_ulnaris_r",
@@ -5254,8 +5254,8 @@
     -0.01283
    ],
    "triangles": 1157,
-   "mapColor": "#3a9ad9",
-   "groupColor": "#8a5cc7"
+   "mapColor": "#f08c2e",
+   "groupColor": "#1fb5ad"
   },
   {
    "id": "vastus_lateralis_muscle_l",

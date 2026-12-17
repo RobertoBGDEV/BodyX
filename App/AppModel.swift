@@ -77,12 +77,13 @@ final class AppModel: ObservableObject {
 
     enum AppTab: Hashable { case atlas, library, train, progress, ask }
 
-    /// Which sculpture is shown: the sculpted athlete (default) or the full anatomical écorché, or the clay
-    /// athlete when its pack is bundled (tools/muscle/clay_pack.py into Assets/ClayStudio).
+    /// Which sculpture is shown: the sculpted athlete (default) or the full anatomical écorché, or one of the clay
+    /// bodies when its pack is bundled (tools/muscle/clay_pack.py): a muscular man (Assets/ClayStudio), a fit man
+    /// (Assets/ClayFit) and a fit woman (Assets/ClayFitWoman), all with the same muscles, map and exercises.
     enum ModelVariant: String, CaseIterable, Identifiable {
-        case clay, obsidian, muscleStudy, obsidianV2, obsidianV1, athlete, anatomical
+        case clay, clayFit, clayWoman, obsidian, muscleStudy, obsidianV2, obsidianV1, athlete, anatomical
         var isObsidian: Bool { self == .obsidian || self == .muscleStudy || self == .obsidianV2 || self == .obsidianV1 }
-        var isClay: Bool { self == .clay }
+        var isClay: Bool { self == .clay || self == .clayFit || self == .clayWoman }
         var id: String { rawValue }
         var archiveDirectory: String? {
             switch self {
@@ -94,7 +95,9 @@ final class AppModel: ObservableObject {
         }
         var title: String {
             switch self {
-            case .clay: return "Clay athlete"
+            case .clay: return "Muscular"
+            case .clayFit: return "Fit"
+            case .clayWoman: return "Fit woman"
             case .obsidian: return "Obsidian Athletic Upper Body"
             case .muscleStudy: return "Obsidian Muscle Study"
             case .obsidianV2: return "Obsidian V2"
@@ -104,11 +107,16 @@ final class AppModel: ObservableObject {
             }
         }
         var subtitle: String {
-            isClay ? "Sculpted clay body, every surface muscle" : isObsidian ? "Graphite sculpture with anatomical inlays"
+            self == .clay ? "Clay body with big muscles, every surface muscle"
+                : self == .clayFit ? "Clay body with an everyday athletic build"
+                : self == .clayWoman ? "Clay body of an athletic woman"
+                : isObsidian ? "Graphite sculpture with anatomical inlays"
                 : self == .athlete ? "Scan-based portrait and skin" : "Every structure, skull and face muscles"
         }
-        var bxm: String { isClay ? "body_clay" : isObsidian ? "body_obsidian" : self == .athlete ? "body_athlete" : "body" }
-        var catalogName: String { isClay ? "catalog_clay" : isObsidian ? "catalog_obsidian" : self == .athlete ? "catalog_athlete" : "catalog" }
+        /// The clay packs' file suffix: each body's files have their own names, so all can sit in the bundle.
+        private var claySuffix: String { self == .clayFit ? "_fit" : self == .clayWoman ? "_woman" : "" }
+        var bxm: String { isClay ? "body_clay" + claySuffix : isObsidian ? "body_obsidian" : self == .athlete ? "body_athlete" : "body" }
+        var catalogName: String { isClay ? "catalog_clay" + claySuffix : isObsidian ? "catalog_obsidian" : self == .athlete ? "catalog_athlete" : "catalog" }
         /// The variant's pack and catalog are in the app bundle.
         var isBundled: Bool {
             Bundle.main.url(forResource: bxm, withExtension: "bxm", subdirectory: archiveDirectory) != nil
@@ -116,7 +124,7 @@ final class AppModel: ObservableObject {
         }
         /// The variants this build can show (the clay athlete only when its pack is bundled).
         static var available: [ModelVariant] { allCases.filter { !$0.isClay || $0.isBundled } }
-        /// The clay athlete when bundled, else the obsidian sculpture.
+        /// The muscular clay body when bundled, else the obsidian sculpture.
         static var preferred: ModelVariant { ModelVariant.clay.isBundled ? .clay : .obsidian }
     }
 

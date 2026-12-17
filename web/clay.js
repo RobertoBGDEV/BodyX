@@ -2,9 +2,10 @@
 // clay-mannequin references. Tap a muscle, pick a group, or pick an exercise: the worked muscles glow
 // (primary ember, secondary amber, stabiliser pale), feathered across their borders.
 //
-// Two bodies can carry the same muscle labels: the anatomical build (Assets/Clay, grown from the atlas by
-// tools/muscle) and a studio-sculpted body (Assets/ClayStudio, an external model labelled by
-// tools/muscle/ai_surface.py). The studio body is used when it is installed; the switch shows when both are.
+// Several bodies carry the same muscle labels: the anatomical build (Assets/Clay, grown from the atlas by
+// tools/muscle) and the studio-sculpted bodies, external models labelled by tools/muscle/ai_surface.py and
+// studio_muscles.py: a muscular man (Assets/ClayStudio), a fit man (Assets/ClayFit) and a fit woman
+// (Assets/ClayFitWoman). The muscular body is used by default; the switch lists every body installed.
 //
 // Deep muscles (deep.bxm next to the surface, tools/muscle/studio_muscles.py --deep) never reach the skin:
 // selecting one, or an exercise that works one, turns the clay translucent (an x-ray) and lights the muscle
@@ -17,7 +18,7 @@
 // are cut into the mesh (tools/muscle/cut_borders.py), so colours change on a smooth line, not across a triangle,
 // and its texture coordinate u holds each point's exact distance to that line.
 //
-// Query parameters: body (studio | anatomical), assets (folder with surface.bxm, surface_labels.json/.bin;
+// Query parameters: body (studio | fit | woman | anatomical), assets (folder with surface.bxm, surface_labels.json/.bin;
 // overrides body), catalog, content, muscle (a catalog base name to select on load), view=map (open the map),
 // by=group (the map by training group).
 import * as THREE from 'three';
@@ -26,15 +27,25 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { parseBXM } from './bxm.js';
 
 const params = new URLSearchParams(location.search);
-const BODIES = { studio: '../Assets/ClayStudio/', anatomical: '../Assets/Clay/' };
-const studioHere = !params.get('assets') &&
-  await fetch(BODIES.studio + 'surface_labels.json', { method: 'HEAD' }).then((r) => r.ok).catch(() => false);
-const BODY = params.get('body') === 'anatomical' || !studioHere ? 'anatomical' : 'studio';
+// the sculpted bodies (each a full pack from tools/muscle, labelled the same way); the switch lists those installed
+const BODIES = { studio: '../Assets/ClayStudio/', fit: '../Assets/ClayFit/', woman: '../Assets/ClayFitWoman/',
+  anatomical: '../Assets/Clay/' };
+const here = { anatomical: true };
+if (!params.get('assets')) {
+  await Promise.all(Object.keys(BODIES).filter((k) => k !== 'anatomical').map(async (k) => {
+    here[k] = await fetch(BODIES[k] + 'surface_labels.json', { method: 'HEAD' }).then((r) => r.ok).catch(() => false);
+  }));
+}
+const BODY = here[params.get('body')] ? params.get('body') : ['studio', 'fit', 'woman'].find((k) => here[k]) || 'anatomical';
 const ASSETS = params.get('assets') || BODIES[BODY];
-if (studioHere) {
+// each body's app pack has its own file names (so the iOS bundle can hold all of them)
+const CLAY_CATALOG = params.get('assets') ? 'catalog_clay.json'
+  : { fit: 'catalog_clay_fit.json', woman: 'catalog_clay_woman.json' }[BODY] || 'catalog_clay.json';
+if (Object.values(here).filter(Boolean).length > 1) {
   const sw = document.getElementById('bodies');
   sw.hidden = false;
   for (const b of sw.querySelectorAll('button')) {
+    b.hidden = !here[b.dataset.body];
     b.setAttribute('aria-pressed', String(b.dataset.body === BODY));
     b.addEventListener('click', () => {
       if (b.dataset.body === BODY) return;
@@ -108,7 +119,7 @@ const [sbuf, lj, lbuf, catalog, content, dbuf, clayCat] = await Promise.all([
   fetch(CONTENT).then((r) => r.json()).catch(() => null),
   fetch(ASSETS + 'deep.bxm').then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null),
   // the app pack's catalog (clay_pack.py): curated muscle actions (tools/muscle/data) replace the atlas's categories
-  fetch(ASSETS + 'catalog_clay.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+  fetch(ASSETS + CLAY_CATALOG).then((r) => (r.ok ? r.json() : null)).catch(() => null),
 ]);
 const surf = parseBXM(sbuf).meshes[0];
 const geom = surf.geometry;

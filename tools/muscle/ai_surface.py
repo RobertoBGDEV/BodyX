@@ -14,12 +14,17 @@ surface, with this project's muscle labels carried over so tap-to-highlight keep
                reference's own mesh graph (so an arm never drags the flank beside it), coarse to fine.
   4. labels    every new vertex takes the label of the nearest registered reference vertex that faces
                the same way, then a few rounds of majority vote remove speckle.
+  2b. symmetric (optional, --symmetric) the body is turned so its own plane of symmetry is x = 0.001, then
+               drawn onto its own mirror image (the registration of step 3) and every vertex moved halfway: the
+               surface becomes symmetric, as the labelling tools need (they label the left side and mirror it).
+               For bodies generated from a front image, whose sides differ by a few millimetres to a few
+               centimetres (an arm or a hand posed a little differently).
   5. snap      (optional, --snap) label borders move within a narrow band onto the new mesh's own
                grooves, by a marker-controlled watershed on concavity, then a majority vote smooths
                them. On the December 2026 studio body it left flecks at the upper chest and front delt,
                so plain transfer is the default.
 
-  python ai_surface.py -- <model.glb> <reference dir> <out dir> [--vertices 252000] [--snap]
+  python ai_surface.py -- <model.glb> <reference dir> <out dir> [--vertices 252000] [--symmetric] [--snap]
         [--band 0.008]
 
 <reference dir> holds surface.bxm + surface_labels.{json,bin} (e.g. the posed clay build); <out dir> gets
@@ -165,6 +170,62 @@ def fit_to(P, R):
     for k in (0, 2):
         P[:, k] += 0.5 * (R[:, k].max() + R[:, k].min()) - 0.5 * (P[:, k].max() + P[:, k].min())
     return P, s
+
+
+MIRROR_X = 0.001     # the plane of symmetry the labelling tools expect (studio_muscles.MIRROR_X)
+
+
+def mirror(P):
+    return P * np.array([-1.0, 1, 1]) + np.array([2 * MIRROR_X, 0, 0])
+
+
+def mirror_gap(P, T):
+    """How far the mirror image of each vertex lies from the surface (point to tangent plane), in mm."""
+    N = normals(P, T)
+    M = mirror(P)
+    _, j = cKDTree(P).query(M)
+    g = np.abs(np.einsum('ij,ij->i', M - P[j], N[j])) * 1e3
+    return float(np.median(g)), float(np.percentile(g, 95))
+
+
+def symmetrize(P, T):
+    """Make the body left-right symmetric about x = MIRROR_X, as the labelling tools expect (they label the
+    left side and mirror it):
+      1. turn and shift it so its own plane of symmetry is that plane: the mirror image is fitted onto the body
+         (nearest points facing the same way, rigid), and half of that fit's yaw, roll and sideways shift is
+         undone, until the fit is the identity
+      2. draw the body onto its own mirror image with the registration below (coarse to fine, every move smoothed
+         over the mesh), then move every vertex halfway along its move. Each point meets its twin from the other
+         side halfway, so the surface becomes symmetric; parts posed a little differently on the two sides (an arm,
+         the fingers) are averaged smoothly instead of crumpled, and the vertices keep their places along the skin
+    Returns P and the mirror gap (median, 95th percentile, mm) before and after."""
+    from scipy.spatial.transform import Rotation
+    before = mirror_gap(P, T)
+    P = P.copy()
+    for _ in range(12):
+        N = normals(P, T)
+        M, NM = mirror(P), normals(P, T) * np.array([-1.0, 1, 1])
+        d, j = cKDTree(P).query(M)
+        ok = (d < 0.02) & (np.einsum('ij,ij->i', NM, N[j]) > 0.5)
+        A, B = M[ok], P[j[ok]]
+        ca, cb = A.mean(0), B.mean(0)
+        U, _, Vt = np.linalg.svd((A - ca).T @ (B - cb))
+        Rm = Vt.T @ np.diag([1.0, 1.0, np.sign(np.linalg.det(Vt.T @ U.T))]) @ U.T
+        rv = Rotation.from_matrix(Rm).as_rotvec()
+        rv[0] = 0.0                                  # a turn about the left-right axis commutes with the mirror
+        t = cb - Rm @ ca
+        c = P.mean(0)
+        P = Rotation.from_rotvec(-rv / 2).apply(P - c) + c
+        P[:, 0] -= t[0] / 2
+        if np.abs(rv).max() < 2e-4 and abs(t[0]) < 2e-4:
+            break
+    log('symmetry plane: rigid gap median %.2f mm, 95%% %.2f mm' % mirror_gap(P, T))
+    X, _ = register(P, T, mirror(P), T[:, ::-1])     # mirrored triangles, reversed, still face outward
+    P = 0.5 * (P + X)
+    after = mirror_gap(P, T)
+    log('symmetric about x = %.3f: mirror gap median %.2f mm, 95%% %.2f mm (was %.2f, %.2f)'
+        % (MIRROR_X, after[0], after[1], before[0], before[1]))
+    return P, before, after
 
 
 # ---- 3: non-rigid registration ---------------------------------------------------------------------------
@@ -315,6 +376,11 @@ def main():
     Y = orient(Y)
     Y, scale = fit_to(Y, R)
     log('fitted: scale %.4f, bounds %s .. %s' % (scale, Y.min(0).round(3), Y.max(0).round(3)))
+    sym = None
+    if '--symmetric' in argv:
+        Y, before, after = symmetrize(Y, TY)
+        Y[:, 1] += R[:, 1].min() - Y[:, 1].min()          # feet back on the floor after the turn
+        sym = dict(mirror_gap_mm_before=[round(v, 2) for v in before], mirror_gap_mm_after=[round(v, 2) for v in after])
     X, stats = register(R, TR, Y, TY)
     L, facing = transfer_labels(X, TR, lab, Y, TY, len(names))
     if '--snap' in argv:
@@ -324,7 +390,7 @@ def main():
     write_surface(out, Y, TY, lj, L)
     write_surface(os.path.join(out, 'registered'), X, TR, lj, lab)
     json.dump(dict(model=os.path.basename(model), reference=os.path.abspath(ref), scale=scale,
-                   vertices=len(Y), triangles=len(TY), registration=stats, facing_match=round(facing, 4)),
+                   vertices=len(Y), triangles=len(TY), registration=stats, facing_match=round(facing, 4), symmetry=sym),
               open(os.path.join(out, 'ai_surface.json'), 'w'), indent=1)
     log('wrote', out)
 

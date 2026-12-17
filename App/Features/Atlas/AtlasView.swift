@@ -268,7 +268,7 @@ struct AtlasView: View {
                     Button {
                         Task { await app.switchModel(to: v) }
                     } label: {
-                        Label("\(v.title) — \(v.subtitle)", systemImage: app.variant == v ? "checkmark" : (v == .athlete ? "figure.strengthtraining.traditional" : "figure.stand"))
+                        Label("\(v.title) — \(v.subtitle)", systemImage: app.variant == v ? "checkmark" : (v == .athlete || v == .clay ? "figure.strengthtraining.traditional" : v == .clayWoman ? "figure.stand.dress" : "figure.stand"))
                     }
                 }
             } label: {

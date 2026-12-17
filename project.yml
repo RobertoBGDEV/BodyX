@@ -50,6 +50,19 @@ targets:
       - path: Assets/ClayStudio/catalog_clay.json
         optional: true
         buildPhase: resources
+      # the fit man and the fit woman (same muscles; their files carry their own names)
+      - path: Assets/ClayFit/body_clay_fit.bxm
+        optional: true
+        buildPhase: resources
+      - path: Assets/ClayFit/catalog_clay_fit.json
+        optional: true
+        buildPhase: resources
+      - path: Assets/ClayFitWoman/body_clay_woman.bxm
+        optional: true
+        buildPhase: resources
+      - path: Assets/ClayFitWoman/catalog_clay_woman.json
+        optional: true
+        buildPhase: resources
       - path: Content
         buildPhase: resources
     dependencies:

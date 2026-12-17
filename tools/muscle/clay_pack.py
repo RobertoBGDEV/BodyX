@@ -3,7 +3,7 @@ The clay athlete as an app pack: the labelled clay surface (skin.py + pose.py, o
 one mesh per muscle, with a catalog in the anatomy catalog's format, so the iOS sculpture view loads,
 picks, tints and frames it like any other model variant (tap a muscle, a group, an exercise, heat maps).
 
-  python clay_pack.py -- <surface dir> <anatomy catalog.json> <out dir> [--name clay]
+  python clay_pack.py -- <surface dir> <anatomy catalog.json> <out dir> [--name clay] [--shared <dir>,<dir>...]
 
 <surface dir> holds surface.bxm + surface_labels.{json,bin}. Writes <out dir>/body_<name>.bxm and
 <out dir>/catalog_<name>.json.
@@ -27,7 +27,9 @@ picks, tints and frames it like any other model variant (tap a muscle, a group, 
 - Chart colours for the muscle map (the colour-coded anatomy chart view): every surface muscle gets `mapColor`
   and `groupColor` (hex), so that two muscles (or two training groups) whose skin touches never share a colour,
   while a muscle's two sides and its segments do. Touching is read on the surface, by edge and by position (a
-  cut border, cut_borders.py, doubles its points).
+  cut border, cut_borders.py, doubles its points). With --shared (the labelled surface dirs of the other bodies),
+  the colouring runs over all of them: no two muscles (or groups) that touch on any body share a colour, and every
+  body packed with the same list gets the same colours, so switching bodies keeps them.
 """
 import sys
 import os
@@ -56,10 +58,9 @@ def lab(hexes):
     return np.stack([116 * f[:, 1] - 16, 500 * (f[:, 0] - f[:, 1]), 200 * (f[:, 1] - f[:, 2])], 1)
 
 
-def chart_colours(P, T, vkey, keys):
-    """key -> hex colour: greedy graph colouring, most-connected key first, so two keys whose skin touches never
-    share a colour; of the free colours, the one most unlike the neighbours' (CIELAB distance, enough at 45), a
-    stable hash choosing among equals. vkey: each vertex's key index (-1: none)."""
+def touching(P, T, vkey, nkeys):
+    """For each key index, the set of key indices whose skin touches it: by a shared edge, or by position (a cut
+    border, cut_borders.py, doubles its points). vkey: each vertex's key index (-1: none)."""
     e = np.vstack([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]])
     _, weld = np.unique(np.round(P, 6), axis=0, return_inverse=True)
     weld = weld.ravel()
@@ -68,10 +69,17 @@ def chart_colours(P, T, vkey, keys):
     a = np.concatenate([vkey[e[:, 0]], vkey[o[:-1][twin]]])
     b = np.concatenate([vkey[e[:, 1]], vkey[o[1:][twin]]])
     m = (a != b) & (a >= 0) & (b >= 0)
-    nb = {i: set() for i in range(len(keys))}
+    nb = {i: set() for i in range(nkeys)}
     for x, y in set(zip(a[m].tolist(), b[m].tolist())):
         nb[x].add(y)
         nb[y].add(x)
+    return nb
+
+
+def colour_graph(nb, keys):
+    """key -> hex colour: greedy graph colouring, most-connected key first, so two keys that touch never share a
+    colour; of the free colours, the one most unlike the neighbours' (CIELAB distance, enough at 45), a stable hash
+    choosing among equals."""
     h = lambda k: hashlib.md5(k.encode()).hexdigest()
     col = {}
     lab_of = dict(zip(PALETTE, lab(PALETTE)))
@@ -85,6 +93,49 @@ def chart_colours(P, T, vkey, keys):
             return (-min(d, 45.0), r)
         col[i] = PALETTE[(start + min(range(len(PALETTE)), key=score)) % len(PALETTE)]
     return {keys[i]: c for i, c in col.items()}
+
+
+def read_labelled(src):
+    """A labelled surface dir (surface.bxm + surface_labels.{json,bin}): positions, normals, uvs, triangles, label
+    names and each vertex's label."""
+    _, m = bxm_py.read(os.path.join(src, 'surface.bxm'))
+    s = m['body_surface']
+    P = s['positions'].astype(np.float64)
+    T = s['indices'].reshape(-1, 3).astype(np.int64)
+    names = json.load(open(os.path.join(src, 'surface_labels.json')))['labels']
+    lab = np.fromfile(os.path.join(src, 'surface_labels.bin'), np.uint16).astype(np.int64)
+    if len(lab) != len(P):
+        raise SystemExit('labels (%d) do not match the surface (%d vertices) in %s' % (len(lab), len(P), src))
+    return P, s['normals'].astype(np.float64), s['uvs'].astype(np.float64), T, names, lab
+
+
+def structure_ids(names, by_id):
+    """label -> structure id (muscles the catalog knows; everything else is the shell)."""
+    sid = []
+    for nm in names:
+        base = nm.split('#')[0]
+        e = by_id.get(base)
+        sid.append(base if e is not None and e.get('tissue') == 'muscle' else SHELL)
+    return np.array(sid, dtype=object)
+
+
+def chart_colours(bodies, by_id):
+    """Chart colours by muscle (both sides and all segments share the catalog's base) and by training group, over
+    one or more labelled surfaces [(P, T, structure id per label, labels)]: two keys that touch on any of them never
+    share a colour, and every body packed with the same surfaces gets the same colours.
+    Returns {field: (catalog key, {key: hex})}."""
+    out = {}
+    for field, of in (('mapColor', 'base'), ('groupColor', 'group')):
+        per = [[by_id[x][of] if x != SHELL else None for x in sid] for _, _, sid, _ in bodies]
+        keys = sorted({k for lk in per for k in lk if k})
+        kid = {k: i for i, k in enumerate(keys)}
+        nb = {i: set() for i in range(len(keys))}
+        for (P, T, _, lab), lk in zip(bodies, per):
+            vkey = np.array([kid[k] if k else -1 for k in lk], np.int64)[lab]
+            for i, js in touching(P, T, vkey, len(keys)).items():
+                nb[i] |= js
+        out[field] = (of, colour_graph(nb, keys))
+    return out
 
 
 def actions():
@@ -104,16 +155,7 @@ def main():
         raise SystemExit(__doc__)
     src, cat_path, out = argv[:3]
     name = argv[argv.index('--name') + 1] if '--name' in argv else 'clay'
-    _, m = bxm_py.read(os.path.join(src, 'surface.bxm'))
-    s = m['body_surface']
-    P = s['positions'].astype(np.float64)
-    N = s['normals'].astype(np.float64)
-    UV0 = s['uvs'].astype(np.float64)                        # cut_borders.py: u = metres to the nearest muscle border
-    T = s['indices'].reshape(-1, 3).astype(np.int64)
-    names = json.load(open(os.path.join(src, 'surface_labels.json')))['labels']
-    lab = np.fromfile(os.path.join(src, 'surface_labels.bin'), np.uint16).astype(np.int64)
-    if len(lab) != len(P):
-        raise SystemExit('labels (%d) do not match the surface (%d vertices)' % (len(lab), len(P)))
+    P, N, UV0, T, names, lab = read_labelled(src)       # UV0: cut_borders.py's u = metres to the nearest border
     cat = json.load(open(cat_path))
     by_id = {x['id']: x for x in cat['structures']}
     act = actions()
@@ -121,22 +163,17 @@ def main():
         if x.get('tissue') == 'muscle' and x.get('base') in act:
             x['function'] = act[x['base']]
 
-    # label -> structure id (muscles the catalog knows; everything else is the shell)
-    sid = []
-    for nm in names:
-        base = nm.split('#')[0]
-        e = by_id.get(base)
-        sid.append(base if e is not None and e.get('tissue') == 'muscle' else SHELL)
-    sid = np.array(sid, dtype=object)
+    sid = structure_ids(names, by_id)
 
-    # chart colours: by muscle (both sides, all segments) and by training group
-    colours = {}
-    for field, of in (('mapColor', 'base'), ('groupColor', 'group')):
-        lk = [by_id[x][of] if x != SHELL else None for x in sid]
-        keys = sorted({k for k in lk if k})
-        kid = {k: i for i, k in enumerate(keys)}
-        vkey = np.array([kid[k] if k else -1 for k in lk], np.int64)[lab]
-        colours[field] = (of, chart_colours(P, T, vkey, keys))
+    # chart colours: by muscle (both sides, all segments) and by training group; with --shared, over this body and the
+    # other bodies listed, so that all of them get the same colours
+    bodies = [(P, T, sid, lab)]
+    if '--shared' in argv:
+        for d in argv[argv.index('--shared') + 1].split(','):
+            if d and os.path.abspath(d) != os.path.abspath(src):
+                P2, _, _, T2, names2, lab2 = read_labelled(d)
+                bodies.append((P2, T2, structure_ids(names2, by_id), lab2))
+    colours = chart_colours(bodies, by_id)
 
     a, b, c = lab[T[:, 0]], lab[T[:, 1]], lab[T[:, 2]]
     tl = np.where((b == c) & (a != b), b, a)                 # majority of the three corners, else the first

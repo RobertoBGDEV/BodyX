@@ -32,6 +32,10 @@ by the muscle that lies under it:
 Regions run one after the other, each starting from the last one's output (studio dir) and keeping its deep
 meshes: --region lower (hips to toes), then --region trunk (chest, abdomen, back and neck, above y 1.02), then
 --region arms (shoulders, arms and hands).
+The lower pass ends the rectus abdominis at the pubic crest (`below_pubis`: the crease where the belly meets the
+bulge between the thighs, or on a body with no bulge where the front profile bends inward most), and gives the skin
+of the external anal sphincter (between the buttocks, where the rays reach on some bodies) to its neighbours
+(`hidden`).
 The trunk pass differs where the atlas and the living body differ:
   - rays go level, toward the spine and ribs at the point's height (axis rays); skin facing up keeps its normal
   - the external oblique's aponeurosis over the rectus abdominis, and the latissimus dorsi's (the thoracolumbar
@@ -150,7 +154,11 @@ REGIONS = {
                   # symphysis; on the sculpt, the crease where the belly meets the bulge between the thighs): skin
                   # below it that carries one of them (the bulge, labelled from the abdomen above before any pass)
                   # has no muscle under it and is bare
-                  below_pubis=('rectus_abdominis', 'pyramidalis')),
+                  below_pubis=('rectus_abdominis', 'pyramidalis'),
+                  # the external anal sphincter lies between the buttocks; on a body whose crotch the rays reach (the
+                  # woman's) it takes the skin there, which no chart colours: that skin goes to its neighbours, and
+                  # the sphincter is drawn in the x-ray view as on the other bodies
+                  hidden=('external_anal_sphincter',)),
     # skin labelled with a trunk group, bare skin over the trunk's bones, and the neck (the head label reaches
     # down to the collarbones on the clay and studio bodies): below a line from the chin (y 1.50, the mandible's
     # lower border) to the base of the skull (y 1.555, the occipital bone's lowest point). The arms and legs keep
@@ -1206,26 +1214,46 @@ def main():
         cnt = np.bincount(L, minlength=len(new_names))
         tiny = [i for i, n in enumerate(new_names) if 0 < cnt[i] < region['min_skin'] and
                 group.get(n.split('#')[0]) in region['groups']]
+        # the two sides go together: a muscle kept on one side only would lose that region to the mirror later
+        # (borders.py), and be left with neither a region nor an x-ray mesh there
+        tiny = sorted(set(tiny) | {label_of(swap_side(new_names[i])) for i in tiny})
         todo = np.isin(L, tiny)
         L = fill(L, A, todo)
         log('specks given to their neighbours (drawn in the x-ray view instead): %s'
             % ', '.join('%s %d' % (new_names[i], cnt[i]) for i in tiny if new_names[i].endswith('_l')))
 
+    if region.get('hidden'):
+        hid = [i for i, n in enumerate(new_names) if any(h in n for h in region['hidden'])]
+        todo = np.isin(L, hid)
+        if todo.any():
+            L = fill(L, A, todo)
+        log('skin of the muscles kept off it given to their neighbours: %d skin points (%s)' % (todo.sum(), ', '.join(region['hidden'])))
+
     if region.get('below_pubis'):
         # the sculpt's own pubic line: the crease where the belly meets the bulge between the thighs, i.e. the
         # deepest dip of the front midline profile within 12 cm above the atlas's pubic crest (the registration
-        # puts the atlas's pelvis a few centimetres low here: the clay figure has no bulge to match)
+        # puts the atlas's pelvis a few centimetres low here: the clay figure has no bulge to match). A body with
+        # no bulge (the woman's) has no dip: its profile only recedes toward the crotch, and the crease is where
+        # it bends inward most over 3 cm either side (the top of the mons pubis)
         hb = np.vstack([pbones[k] for k in pbones if k.startswith('hip_bone')])
         crest = hb[np.abs(hb[:, 0] - MIRROR_X) < 0.02, 1].max()
         mid = (np.abs(Q[:, 0] - MIRROR_X) < 0.02) & (Q[:, 2] > 0)
+
+        def front_at(y):
+            return Q[mid & (np.abs(Q[:, 1] - y) < 0.0025), 2].max(initial=-1.0)
         ys = np.arange(crest, crest + 0.12, 0.005)
-        front = np.array([Q[mid & (np.abs(Q[:, 1] - y) < 0.0025), 2].max(initial=-1.0) for y in ys])
-        crease = ys[np.argmin(np.where(front > -1.0, front, 9.0))]
+        front = np.array([front_at(y) for y in ys])
+        i, how = int(np.argmin(np.where(front > -1.0, front, 9.0))), 'dip'
+        if i in (0, len(ys) - 1):
+            near = np.array([[front_at(y - 0.03), front_at(y + 0.03)] for y in ys])
+            bend = np.where((front > -1.0) & (near.min(1) > -1.0), front - near.mean(1), 9.0)
+            i, how = int(np.argmin(bend)), 'bend'
+        crease = ys[i]
         ends = np.array([any(m in n for m in region['below_pubis']) for n in new_names])
         low = ends[L] & (Q[:, 1] < crease) & (Q[:, 2] > 0)
         L[low] = none_ix
-        log('below the pubic line (the crease at y %.3f; the atlas crest at %.3f): %d skin points of the rectus '
-            'abdominis or pyramidalis made bare' % (crease, crest, low.sum()))
+        log('below the pubic line (the crease at y %.3f, by its %s; the atlas crest at %.3f): %d skin points of the '
+            'rectus abdominis or pyramidalis made bare' % (crease, how, crest, low.sum()))
 
     # write
     _, MS = bxm_py.read(os.path.join(STUDIO, 'surface.bxm'))
