@@ -48,6 +48,10 @@ struct AtlasView: View {
                 }
             }
 
+            if app.exploring && heroAssets == nil {
+                ExploreOverlay(sculpture: sculpture)
+                    .environment(\.colorScheme, .dark)
+            } else {
             VStack(spacing: 0) {
                 topBar
                 if heroAssets == nil && sculpture.isLoaded {
@@ -68,6 +72,7 @@ struct AtlasView: View {
                 }
             }
             .environment(\.colorScheme, showingObsidian ? .dark : .light)
+            }
         }
         .sheet(isPresented: sheetBinding) {
             if let id = app.selectedId {
@@ -116,6 +121,10 @@ struct AtlasView: View {
         }
         .sheet(isPresented: $showAbout) {
             AboutView().environmentObject(app)
+        }
+        .onDisappear {
+            // other screens share the sculpture: leave explore when the atlas goes
+            if app.exploring { app.exploring = false }
         }
         .onChange(of: app.selectedId) { _, newValue in
             sculpture.verticalBias = newValue == nil ? 0 : 0.2
@@ -241,6 +250,12 @@ struct AtlasView: View {
                         .frame(width: 44, height: 44)
                 }
                 .accessibilityLabel("Muscle map: \(app.muscleMap == .off ? "off" : app.muscleMap == .muscles ? "each muscle" : "muscle groups")")
+            }
+            if app.variant.isClay && sculpture.canExplore && sculpture.presentation != .exercise {
+                // explore: walk round the body close up; only the muscles in the circle light up
+                ToolButton(icon: "scope", label: "Explore: walk round the body, the muscles in the circle light up") {
+                    app.exploring = true
+                }
             }
             ToolButton(icon: sculpture.isShowingBack ? "person.fill.turn.left" : "person.fill.turn.right",
                        label: sculpture.isShowingBack ? "Show front" : "Show back") {

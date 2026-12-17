@@ -133,6 +133,8 @@ final class AppModel: ObservableObject {
 
     func switchModel(to v: ModelVariant) async {
         guard v != variant else { return }
+        let wasExploring = exploring && v.isClay
+        if exploring { exploring = false }
         variant = v
         UserDefaults.standard.set(v.rawValue, forKey: "modelVariant")
         selectedId = nil
@@ -140,6 +142,7 @@ final class AppModel: ObservableObject {
         catalog = nil
         await load()
         sculpture.resetView()
+        if wasExploring && v.isClay { exploring = true }
     }
 
     func load() async {
@@ -227,11 +230,103 @@ final class AppModel: ObservableObject {
         return map
     }
 
+    // MARK: - Explore
+
+    /// Explore (clay bodies): the camera comes close and walks round the body, and only the muscles in the circle
+    /// in the middle of the view light up, each in its own colour with its fibres; the rest is grey stone.
+    @Published var exploring = false {
+        didSet {
+            guard exploring != oldValue else { return }
+            if exploring { startExplore() } else { stopExplore() }
+        }
+    }
+    /// The muscles in the circle, the biggest first: one row a muscle, both sides together.
+    struct ExploreItem: Identifiable, Equatable {
+        let id: String
+        let name: String
+        let does: String?
+        let color: UIColor
+        let ids: [String]
+    }
+    @Published private(set) var exploreLegend: [ExploreItem] = []
+    private var exploreColours = ExploreColours()
+    static let exploreStone = UIColor(hex: 0x83868B)
+
+    private func startExplore() {
+        guard variant.isClay, sculpture.canExplore else { exploring = false; return }
+        selectedId = nil
+        selectedExercise = nil
+        if sculpture.presentation == .exercise { sculpture.presentation = .body }
+        exploreColours.reset()
+        exploreLegend = []
+        sculpture.onExploreFocus = { [weak self] ids, scores in self?.exploreFocusChanged(ids, scores: scores) }
+        sculpture.onExploreMove = { [weak self] in
+            // on a phone the muscle's sheet covers the legend: walking on closes it
+            if UIDevice.current.userInterfaceIdiom == .phone, self?.selectedId != nil { self?.selectedId = nil }
+        }
+        sculpture.reveal(selected: nil)
+        sculpture.setXray([])
+        paintExplore()
+        sculpture.beginExplore()
+    }
+
+    private func stopExplore() {
+        sculpture.onExploreFocus = nil
+        sculpture.onExploreMove = nil
+        sculpture.endExplore()
+        exploreLegend = []
+        selectedId = nil
+        paintSelection()
+    }
+
+    private struct ExploreRow {
+        var name: String
+        var does: String?
+        var pref: UInt32
+        var top: Float = -1
+        var score: Float = 0
+        var ids: [String] = []
+    }
+
+    private func exploreFocusChanged(_ ids: Set<String>, scores: [String: Float]) {
+        var rows: [String: ExploreRow] = [:]
+        for id in ids {
+            guard let s = structure(id) else { continue }
+            let info = library?.muscle(forBase: s.base)
+            let name = info?.name ?? s.name, sc = scores[id] ?? 0
+            var r = rows[name] ?? ExploreRow(name: name, does: info?.does ?? s.function, pref: Structure.hexValue(s.mapColor) ?? 0xA2C83A)
+            if sc > r.top { r.top = sc; r.pref = Structure.hexValue(s.mapColor) ?? r.pref }
+            r.score += sc
+            r.ids.append(id)
+            rows[name] = r
+        }
+        let sorted = rows.values.sorted { $0.score > $1.score || ($0.score == $1.score && $0.name < $1.name) }
+        let colours = exploreColours.assign(sorted.map { (key: $0.name, preferred: $0.pref) })
+        exploreLegend = sorted.map { r in
+            ExploreItem(id: r.name, name: r.name, does: r.does, color: UIColor(hex: colours[r.name] ?? r.pref), ids: r.ids.sorted())
+        }
+        paintExplore()
+    }
+
+    /// Stone everywhere with fibres on every surface muscle; the muscles in the circle in their colours.
+    private func paintExplore() {
+        guard let catalog else { return }
+        var map: [String: UIColor] = [:]
+        var fibres: Set<String> = []
+        for s in catalog.structures where s.layer == 0 {
+            map[s.id] = Self.exploreStone
+            if s.tissue == .muscle { fibres.insert(s.id) }
+        }
+        for item in exploreLegend { for id in item.ids { map[id] = item.color } }
+        sculpture.setTints(map, fibres: fibres)
+    }
+
     // MARK: - Painting
 
     /// Ember on the selected structure, a softer Ember on its mirror twin; on the muscle map, the selection keeps
     /// its colour and the rest fades.
     func paintSelection() {
+        if exploring { paintExplore(); return }
         if mapOn, let s = structure(selectedId) {
             var focus: Set<String> = [s.id]
             if muscleMap == .groups { focus.formUnion(structureIds(forGroup: s.group)) }
@@ -338,6 +433,12 @@ final class AppModel: ObservableObject {
     // MARK: - Selection
 
     func select(_ id: String?, normal: SIMD3<Float>? = nil, fly: Bool = true) {
+        if exploring {
+            // explore: the tapped muscle comes to the middle of the circle (the sculpture moves the camera) and its
+            // sheet opens; the colours stay the circle's
+            selectedId = id
+            return
+        }
         if id != nil && selectedExercise != nil {
             // tapping a muscle leaves the exercise for that muscle
             selectedExercise = nil

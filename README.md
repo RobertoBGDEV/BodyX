@@ -11,6 +11,7 @@ Native iPhone app (SwiftUI + RealityKit), with a web version of the same experie
 | **Body · Anatomy · Exercise** | Select the surface, open anatomical layers and cutaways, or inspect exercise activation by role. |
 | **Links** | Muscle → its training target → ranked exercises; exercise → its targets → the actual muscles (both sides). 43 training targets, 70 exercises, 7 Exercise Labs, 13 cited studies. |
 | **Phones** | The default sculpture draws 272,731 triangles in 74 calls in the web viewer. A shared activation palette updates all exterior patches. |
+| **Explore** | On the clay bodies: walk round the body close up. Only the muscles inside a fixed circle in the middle of the view light up, each in its own colour with its fibres, with a legend, like a colour-coded anatomy chart. See the Explore section of [docs/muscle-rework-plan.md](docs/muscle-rework-plan.md). |
 | **Studio view** | A pre-rendered 36-angle turntable of the statue (Military Press board style), with a pixel-exact muscle map under every frame. See [docs/HERO_PIPELINE.md](docs/HERO_PIPELINE.md). |
 | **App** | Atlas · Library · Train (SwiftData log, rest timer, Live Activity) · Progress (weekly volume / recovery painted on the body) · Ask (on-device Apple Intelligence where available) · AR placement · widget |
 

@@ -50,6 +50,28 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
     /// Called on tap with the picked structure id (nil = tapped empty space).
     var onPick: (@MainActor (String?, MeshPicker.Hit?) -> Void)?
 
+    /// Explore (clay bodies): the camera comes close and walks round the body; a fixed circle in the middle of the
+    /// view lights the muscles inside it (BodyXCore/Explore.swift, as in the web viewer). One finger turns round the
+    /// body and moves along it, a pinch comes closer, two fingers shift the view, a tap brings a muscle to the
+    /// middle of the circle, a double tap goes back to the middle of the body.
+    @Published private(set) var exploring = false
+    /// The muscles in the circle changed (ids, each one's share of the circle).
+    var onExploreFocus: (@MainActor (Set<String>, [String: Float]) -> Void)?
+    /// The camera started moving in explore (a phone closes the muscle's sheet so the legend shows again).
+    var onExploreMove: (@MainActor () -> Void)?
+    private var exploreRig: ExploreRig?
+    /// the clay pack's meshes (the picker shares their buffers), for the explore rig and probe
+    private var packMeshes: [BXMMesh]?
+    private var exploreSamples: ExploreSamples?
+    private var exCur = ExploreState(yaw: 0, y: 1.3, distance: 1.2, pivot: .zero)
+    private var exGoal = ExploreState(yaw: 0, y: 1.3, distance: 1.2, pivot: .zero)
+    private var exAuto = true
+    private var exLeg = 1
+    private var exFocus = ExploreFocus()
+    private var exDirty = false
+    private var exProbing = false
+    private var exProbeClock: Float = 0
+
     private let world = AnchorEntity(world: .zero)
     private let bodyRoot = Entity()
     private let camera = PerspectiveCamera()
@@ -218,6 +240,7 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
         picker = await pickerTask.value
         hasSculptedHead = structures.contains { $0?.tissue == .skin }
         isClayPack = indexById["clay_body"] != nil
+        packMeshes = isClayPack ? meshes : nil
         // deep muscles open their training target's patch, as on the web (ContentLibrary.cutawayTarget)
         if let library {
             planner = CutawayPlanner(structures: catalog.structures, targetOf: { library.cutawayTarget(for: $0) })
@@ -244,6 +267,10 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
         submeshKinds = []
         hasSculptedHead = false
         isClayPack = false
+        if exploring { exploring = false; arView.environment.background = .color(Theme.uiBackground) }
+        exploreRig = nil
+        exploreSamples = nil
+        packMeshes = nil
         fibreIds = []
         xrayIds = []
         xrayOn = false
@@ -354,6 +381,8 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
                     return lib.material(kind: "mineral", tint: UIColor(hex: neutral))
                 }
                 if isBodySkin {
+                    // the clay athlete's bare skin takes a tint too (explore: stone, like the muscles outside the circle)
+                    if isClayPack && kind == "clay", let tint { return lib.material(kind: kind, tint: tint) }
                     if greyBody && (kind == "skin" || kind == "lips" || kind == "face") { return lib.material(kind: kind, tint: Theme.uiSkinGrey) }
                     return lib.material(kind: kind)
                 }
@@ -517,6 +546,7 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
     }
 
     private func tick(_ dt: Float) {
+        if exploring { tickExplore(dt); return }
         if var a = animation {
             a.t += dt / a.duration
             if a.t >= 1 {
@@ -531,6 +561,7 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
     }
 
     private func applyCamera() {
+        if exploring { applyExploreCamera(); return }
         let eye = orbit.eye
         // shift framing so the subject sits above any sheet covering the bottom of the screen
         let forward = vnormalize(orbit.target - eye)
@@ -541,11 +572,133 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
         lightRig.orientation = simd_quatf(angle: orbit.yaw, axis: SIMD3<Float>(0, 1, 0))
     }
 
+    // MARK: - Explore
+
+    /// The circle's radius as a fraction of half the view's height (ExploreOverlay draws the same circle): about a
+    /// fifth of the height, narrower on a phone held upright.
+    var exploreCircle: Float {
+        let w = Float(max(arView.bounds.width, 1)), h = Float(max(arView.bounds.height, 1))
+        return min(0.18 * h, 0.34 * w) / (h / 2)
+    }
+
+    /// Metres on the body per screen point at the explore camera's distance (dragging keeps the body under the finger).
+    private var exploreMetresPerPoint: Float {
+        2 * tan(fieldOfView * .pi / 360) * exCur.distance / Float(max(arView.bounds.height, 1))
+    }
+
+    var canExplore: Bool { isClayPack && isLoaded }
+
+    func beginExplore() {
+        guard canExplore, !exploring else { return }
+        if exploreRig == nil, let meshes = packMeshes {
+            let index = catalog
+            exploreRig = ExploreRig(meshes: meshes, structure: { index?[$0] })
+        }
+        guard let rig = exploreRig else { return }
+        if exploreSamples == nil, let meshes = packMeshes, let index = catalog {
+            // the probe's points, once a body (a tenth of a second): surface muscles count, the bare skin hides
+            Task.detached(priority: .userInitiated) {
+                let smp = ExploreSamples(meshes: meshes) { id in
+                    guard let s = index[id], s.layer == 0 else { return nil }
+                    return s.tissue == .muscle
+                }
+                await MainActor.run { [weak self] in
+                    guard let self, self.exploreRig != nil else { return }
+                    self.exploreSamples = smp
+                    self.exDirty = true
+                }
+            }
+        }
+        animation = nil
+        let off = orbit.eye - orbit.target
+        let yaw = atan2(off.x, off.z)
+        exCur = ExploreState(yaw: yaw, y: orbit.target.y, distance: max((off.x * off.x + off.z * off.z).squareRoot(), 0.6),
+                             pivot: SIMD2(orbit.target.x, orbit.target.z))
+        exGoal = rig.start(yaw: yaw, circle: exploreCircle, fovDegrees: fieldOfView)
+        exAuto = true
+        exLeg = sin(yaw) < 0 ? -1 : 1
+        exFocus.reset()
+        exDirty = true
+        exploring = true
+        xrayIds = []
+        applyVisibility()
+        arView.environment.background = .color(UIColor(hex: 0x17191C))
+        applyExploreCamera()
+    }
+
+    /// Leaving: the camera glides back out to the whole body from the side it is on.
+    func endExplore() {
+        guard exploring else { return }
+        exploring = false
+        arView.environment.background = .color(mineralFinish ? UIColor(hex: 0x121619) : Theme.uiBackground)
+        if let rig = exploreRig {
+            let cam = rig.camera(exCur)
+            let off = cam.eye - cam.target
+            orbit = OrbitState(target: cam.target, yaw: exCur.yaw, pitch: asin(clampf(off.y / max(vlength(off), 1e-3), -0.9, 0.9)),
+                               distance: vlength(off)).clamped()
+        }
+        animate(to: OrbitState(target: OrbitState.fullBody.target, yaw: exCur.yaw, pitch: OrbitState.fullBody.pitch,
+                               distance: OrbitState.fullBody.distance))
+        applyCamera()
+    }
+
+    /// Back to the middle of the body, at the usual distance.
+    func recentreExplore() {
+        guard let rig = exploreRig else { return }
+        exGoal.pivot = rig.axis
+        exGoal.distance = rig.defaultDistance(circle: exploreCircle, fovDegrees: fieldOfView)
+        exAuto = true
+    }
+
+    private func tickExplore(_ dt: Float) {
+        guard let rig = exploreRig else { return }
+        exLeg = ExploreRig.legSide(yaw: exCur.yaw, current: exLeg)
+        var goal = exGoal
+        goal.pivot = rig.pivot(for: ExploreState(yaw: exCur.yaw, y: exCur.y, distance: exCur.distance, pivot: exGoal.pivot), auto: exAuto, leg: exLeg)
+        let next = ExploreRig.step(exCur, toward: goal, dt: dt)
+        let moved = abs(next.yaw - exCur.yaw) + abs(next.y - exCur.y) + abs(next.distance - exCur.distance)
+            + abs(next.pivot.x - exCur.pivot.x) + abs(next.pivot.y - exCur.pivot.y) > 1e-5
+        exCur = next
+        if moved { exDirty = true; applyExploreCamera() }
+        // look again at what is in the circle, about ten times a second while the camera moves (off the main thread)
+        exProbeClock += dt
+        guard exDirty, !exProbing, exProbeClock > 0.1, let samples = exploreSamples else { return }
+        exDirty = false
+        exProbing = true
+        exProbeClock = 0
+        let cam = rig.camera(exCur), circle = exploreCircle, fov = fieldOfView
+        Task.detached(priority: .userInitiated) {
+            let r = samples.probe(eye: cam.eye, target: cam.target, fovDegrees: fov, circle: circle)
+            await MainActor.run { [weak self] in self?.finishProbe(r.hits, r.rays) }
+        }
+    }
+
+    private func finishProbe(_ hits: [String?], _ rays: [ExploreProbe.Ray]) {
+        exProbing = false
+        guard exploring else { return }
+        if exFocus.update(hits: hits, rays: rays) { onExploreFocus?(exFocus.ids, exFocus.scores) }
+    }
+
+    private func applyExploreCamera() {
+        guard let rig = exploreRig else { return }
+        let cam = rig.camera(exCur)
+        camera.look(at: cam.target, from: cam.eye, relativeTo: nil)
+        lightRig.orientation = simd_quatf(angle: exCur.yaw, axis: SIMD3<Float>(0, 1, 0))
+    }
+
     // MARK: - Gestures
 
     @objc private func handlePan(_ g: UIPanGestureRecognizer) {
         let d = g.translation(in: arView)
         g.setTranslation(.zero, in: arView)
+        if exploring {
+            // turn round the body and move along it, with the body under the finger
+            if g.state == .began { onExploreMove?() }
+            exGoal.yaw -= Float(d.x) * 2 * .pi * 0.8 / Float(max(arView.bounds.height, 1))
+            exGoal.y += Float(d.y) * exploreMetresPerPoint
+            if let rig = exploreRig { exGoal = rig.clamped(exGoal) }
+            return
+        }
         animation = nil
         orbit.yaw -= Float(d.x) * 0.0065
         orbit.pitch = clampf(orbit.pitch + Float(d.y) * 0.005, -1.1, 1.1)
@@ -557,6 +710,14 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
     @objc private func handlePan2(_ g: UIPanGestureRecognizer) {
         let d = g.translation(in: arView)
         g.setTranslation(.zero, in: arView)
+        if exploring {
+            // shift the view sideways and up and down
+            let m = exploreMetresPerPoint, yaw = exGoal.yaw
+            exGoal.pivot -= SIMD2<Float>(cos(yaw), -sin(yaw)) * (Float(d.x) * m)
+            exGoal.y += Float(d.y) * m
+            if let rig = exploreRig { exGoal = rig.clamped(exGoal) }
+            return
+        }
         animation = nil
         let right = SIMD3<Float>(cos(orbit.yaw), 0, -sin(orbit.yaw))
         let k = orbit.distance * 0.0016
@@ -567,6 +728,12 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
 
     @objc private func handlePinch(_ g: UIPinchGestureRecognizer) {
         guard g.scale > 0 else { return }
+        if exploring {
+            exGoal.distance /= Float(g.scale)
+            g.scale = 1
+            if let rig = exploreRig { exGoal = rig.clamped(exGoal) }
+            return
+        }
         animation = nil
         orbit.distance = clampf(orbit.distance / Float(g.scale), 0.18, 7.5)
         g.scale = 1
@@ -574,6 +741,7 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
     }
 
     @objc private func handleDoubleTap(_ g: UITapGestureRecognizer) {
+        if exploring { recentreExplore(); return }
         resetView()
     }
 
@@ -629,6 +797,13 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
         if let h = hit, structs[h.meshIndex]?.tissue == .bone { hit = nil }
         if let h = hit, let hd = head, hd.distance < h.distance { hit = nil }
         if hit != nil { Haptics.select() }
+        // explore: the tapped muscle comes to the middle of the circle
+        if exploring, let h = hit, let rig = exploreRig {
+            let (goal, auto) = rig.centre(on: h.point, normal: h.normal, group: structs[h.meshIndex]?.group, from: exGoal, currentYaw: exCur.yaw)
+            exGoal = goal
+            exAuto = auto
+            if auto && h.point.y < rig.hipY { exLeg = h.point.x >= rig.axis.x ? 1 : -1 }
+        }
         onPick?(hit?.id, hit)
     }
 }

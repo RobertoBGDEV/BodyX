@@ -818,3 +818,90 @@ skin and for the x-ray muscles, in the web viewer and the iOS app.
     - every muscle has a fibre sentence.
   - Web, headless Chromium: the three bodies, the x-ray muscles and the map view load and zoom with no console
     errors.
+
+### Explore: walk round the body and watch the muscles in the circle light up (December 17)
+
+Asked for: a zoomed-in view where you move 360° round the body and up and down it, with a fixed area in the
+middle of the screen. Only the muscles inside that area are coloured, like a colour-coded anatomy chart (the
+"Overhead Press" chart the request came with: grey stone with fibres, the worked muscles each in its own colour,
+and a legend). As the camera moves, muscles come into the area and light up, and the ones that leave fade back
+to grey. This replaces the x-ray and peel ideas from the view portfolio, which were not wanted.
+
+**What you see** (web: the "Explore" mode button; iOS: the scope button in the tool column, clay bodies only).
+- The camera comes in close, at the chest, from the side it was on. The circle holds about 20 cm of the body.
+- The whole body turns grey stone with faint fibres. The muscles in the circle take their colour with full
+  fibres, a thin outline and a soft glow; on the web they fade in and out over a quarter of a second.
+- A legend lists the muscles in the circle, the biggest first: colour, everyday name and what it does. Both
+  sides of a muscle are one row and one colour, as on a chart. Tapping a row opens the muscle's card.
+- **Moving**:
+  - drag sideways: walk all the way round the body;
+  - drag up and down: move along the body, which stays under the finger;
+  - pinch or scroll: come closer or step back;
+  - two fingers, the right mouse button or shift-drag: shift the view;
+  - arrow keys and +/- on the web.
+- **Tap a muscle**: it comes to the middle of the circle, seen square on, and its card opens.
+  - An arm or a leg becomes the line the camera turns round, so you can walk round the limb.
+  - On the trunk the line stays inside the body, behind the tapped point.
+  - "Back to the middle" (iOS: the scope button, or a double tap) returns to the middle of the body.
+- **Below the hips** the camera turns round one leg, the one on its side, instead of the gap between the legs.
+  It changes leg once it is well round on the other side. The hips are the top of the inner-thigh muscles
+  (51% of the height on all three bodies).
+- Leaving Explore glides the camera back out to the whole body.
+
+**What is in the circle.**
+- A muscle comes in when it covers 4.5% of the circle, or 1% when most of what shows of it near the circle is
+  inside (a small muscle). It stays until it drops below 2.5% (0.6% for a small one), so muscles at the edge
+  do not flicker. At most 8 are lit, the biggest first.
+- **Web** (`web/clay.js`): an ID pass. The surface is drawn again from the same camera into a small picture
+  (about 40,000 pixels) with each muscle's label number as its colour, and read back about ten times a second
+  while the camera moves. Only visible pixels count, so the far side of the body never lights. The weights live
+  in a one-row texture (one texel per label) that the shader reads.
+- **iOS** (`BodyXCore/Explore.swift`, `ExploreSamples`): points every 1.2 cm over the surface muscles and the
+  bare skin (12,000–17,000 per body). They are projected into a grid round the circle, and each cell keeps the
+  nearest point (a small depth buffer). Points facing away are skipped, and each point also fills the cells
+  round it so the near surface has no holes. It runs off the main thread in 1–2 ms (debug build), against
+  about half a second for the same grid of exact rays through the mesh picker.
+- **Colours**: each muscle keeps its map colour unless a muscle already in the circle has one like it. The map
+  only keeps touching muscles apart, and here an arm can sit in front of the trunk (the brachialis and the outer
+  oblique share a green). Otherwise it takes the chart colour furthest from those in use. A muscle keeps its
+  colour while it stays in the circle.
+
+**Code.**
+- **Web**:
+  - `web/clay.js`: the explore section (the ID pass, focus, legend, camera, gestures), and shader changes (the
+    `lid` attribute, `uFocus`, `uStone`, `vFCol`);
+  - `web/clay.html`: the mode button, the circle, the legend, and the phone layout. On a phone the card opens
+    over the legend and closes as you walk on; the title now has its own row, so four mode buttons fit.
+- **Shared** (`Packages/BodyXCore/Sources/BodyXCore/Explore.swift`):
+  - `ExploreRig`: the body's height, trunk middle, hips and leg middles; the camera; clamping; the glide;
+    centring on a tapped point;
+  - `ExploreProbe` and `ExploreSamples`: the grid round the circle;
+  - `ExploreFocus`: what is in the circle, with the in/out thresholds;
+  - `ExploreColours`: colours told apart.
+- **iOS**:
+  - `SculptureController`: explore camera, gestures, probe and a dark background;
+  - `AppModel.exploring`: the legend rows by everyday name, stone tints with fibres on every surface muscle,
+    and the bare skin tinted stone too;
+  - `ExploreOverlay`: the circle, the darker surround, the header and the legend;
+  - `AtlasView`: the tool button. Explore ends when the atlas screen goes, because other screens share the
+    sculpture.
+
+**Checks.**
+- **Swift**: 39 tests pass. The new `ExploreTests` run on all three bodies:
+  - the trunk middle, the hips (40–60% of the height) and each leg's middle on its own side;
+  - the circle from the front lights the chest and no back muscle; from behind it lights the lats or traps and
+    no front muscle; from the left it lights the left side deltoid and no right shoulder or back muscle; behind
+    the left calf it lights the calf;
+  - the fast probe agrees with exact rays on the chest;
+  - the thresholds (in at 4.5%, stays at 3%, out below 2.5%, a small muscle in at 1%, at most 8);
+  - colours: two muscles with the same map colour get colours more than 95 apart (RGB), and a muscle keeps its
+    colour;
+  - a tap on the biceps turns the camera round the arm, and a tap on the chest keeps the trunk.
+- **Web, headless Chromium** (no console errors besides the GPU's read-back notice):
+  - eight places on each body (chest, front and side shoulder, back, abs, thigh, back of the calf, traps from
+    above) light the expected muscles;
+  - a mouse drag round to the side, a tap on the shoulder (front, side and rear deltoid with the traps, as on
+    the chart), the scroll wheel, the legend, and switching to Muscles and Map and back all work;
+  - phone size (390×844) works with a touch drag, a two-finger pinch and a tap, with no sideways scrolling.
+- **iOS** is parse-checked only (no Xcode here). RealityKit swaps materials at once, so on iOS muscles switch
+  colour without the web's fade.

@@ -24,9 +24,17 @@
 // fan muscles converge, feather-shaped muscles slant onto their tendons). Groups, exercises and the map show the
 // fibres of the muscles they light, and deep muscles show them in the x-ray.
 //
+// Explore: the camera comes close and walks round the body (drag sideways for all the way round, up and down to move
+// along it, pinch or scroll to come closer). A fixed circle sits in the middle of the view: the muscles inside it
+// light up in their chart colours with their fibres, like a colour-coded anatomy chart, and the rest of the body
+// stays grey stone with faint fibres. As the camera moves, muscles come into the circle and light up, and the ones
+// that leave it fade back to stone; a legend lists the muscles in the circle. What is in the circle comes from a
+// small picture of label numbers drawn from the same camera (an ID pass), so only the muscles you can see count.
+// Tapping a muscle brings it to the middle of the circle and shows its card.
+//
 // Query parameters: body (studio | fit | woman | anatomical), assets (folder with surface.bxm, surface_labels.json/.bin;
 // overrides body), catalog, content, muscle (a catalog base name to select on load), view=map (open the map),
-// by=group (the map by training group).
+// by=group (the map by training group), view=explore (open the explore view).
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -71,6 +79,7 @@ const GLOW_OUT = 0.008, RAMP_IN = 0.005;                    // metres: falloff o
 const LINE = new THREE.Color(0x1d1f23);                      // the map's outline
 const BD_CAP = 0.03;                                         // metres: border distances are only needed near borders
 const MAP_FADE = 0.72;                                       // map with a selection: the rest fades this far to clay
+const STONE = new THREE.Color(0x83868b);                     // explore: the muscles outside the circle
 const GROUPS = [
   ['chest', 'Chest'], ['shoulders', 'Shoulders'], ['rotator_cuff', 'Rotator cuff'], ['biceps', 'Biceps'], ['triceps', 'Triceps'],
   ['forearms', 'Forearms'], ['hands', 'Hands'],
@@ -229,36 +238,53 @@ if (fbuf && fbuf.byteLength === nV * 4) {
 geom.setAttribute('fib', new THREE.BufferAttribute(fibUV, 2));
 const fibW = new Float32Array(nV);
 geom.setAttribute('fw', new THREE.BufferAttribute(fibW, 1));
+// explore: each point's label number, and each label's weight in the circle (0 stone .. 1 lit) and its colour there
+// (sRGB), one texel a label
+const lidA = new Float32Array(nV);
+for (let v = 0; v < nV; v++) lidA[v] = lab[v];
+geom.setAttribute('lid', new THREE.BufferAttribute(lidA, 1));
+const focusData = new Uint8Array(lj.labels.length * 4);
+const focusTex = new THREE.DataTexture(focusData, lj.labels.length, 1, THREE.RGBAFormat);
+focusTex.needsUpdate = true;
 const mapU = { uMap: { value: 0 }, uLine: { value: LINE }, uPx: { value: 1e-3 },
-  uFibA: { value: FIB_A }, uFibN: { value: FIB_N }, uFibShade: { value: 0.5 }, uFibBump: { value: 0.9 } };
+  uFibA: { value: FIB_A }, uFibN: { value: FIB_N }, uFibShade: { value: 0.5 }, uFibBump: { value: 0.9 },
+  uExplore: { value: 0 }, uFocus: { value: focusTex }, uStone: { value: STONE } };
 const mat = new THREE.MeshStandardMaterial({ color: 0xffffff, vertexColors: true, roughness: 0.55, metalness: 0 });
 mat.onBeforeCompile = (sh) => {
   Object.assign(sh.uniforms, mapU);
-  sh.vertexShader = 'attribute vec3 hle;\nattribute float bd;\nattribute float lw;\nattribute vec2 fib;\nattribute float fw;\n' +
-    'varying vec3 vHle;\nvarying float vBd;\nvarying float vLw;\nvarying float vDepth;\nvarying vec2 vFib;\nvarying float vFw;\n' +
-    sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vHle = hle;\n vBd = bd;\n vLw = lw;\n vFib = fib;\n vFw = fw;')
+  sh.vertexShader = 'attribute vec3 hle;\nattribute float bd;\nattribute float lw;\nattribute vec2 fib;\nattribute float fw;\nattribute float lid;\n' +
+    'uniform sampler2D uFocus;\nuniform float uExplore;\n' +
+    'varying vec3 vHle;\nvarying float vBd;\nvarying float vLw;\nvarying float vDepth;\nvarying vec2 vFib;\nvarying float vFw;\nvarying float vFocus;\nvarying vec3 vFCol;\n' +
+    sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vHle = hle;\n vBd = bd;\n vLw = lw;\n vFib = fib;\n vFw = fw;\n' +
+      ' vFocus = 1.0; vFCol = vec3(0.0);\n' +
+      ' if (uExplore > 0.5) { vec4 ft = texelFetch(uFocus, ivec2(int(lid + 0.5), 0), 0); vFocus = ft.r; vFCol = pow(ft.gba, vec3(2.2)); }')
       .replace('#include <project_vertex>', '#include <project_vertex>\n vDepth = -mvPosition.z;');
   // fibres: the texture's grooves darken the colour (and the glow) and bend the normal; the tangent frame comes from
   // the screen-space derivatives of the fibre coordinates (no tangents needed)
   // the map's outline: points within half a line width of a border, the width about two screen pixels at the
   // point's depth (uPx: metres per pixel at one metre) and at least a millimetre, the edge antialiased
-  sh.fragmentShader = 'varying vec3 vHle;\nvarying float vBd;\nvarying float vLw;\nvarying float vDepth;\nvarying vec2 vFib;\nvarying float vFw;\n' +
-    'uniform float uMap;\nuniform vec3 uLine;\nuniform float uPx;\nuniform sampler2D uFibA;\nuniform sampler2D uFibN;\nuniform float uFibShade;\nuniform float uFibBump;\n' + sh.fragmentShader
-    .replace('#include <color_fragment>', '#include <color_fragment>\n float fibShade = 1.0;\n' +
-      ' if (vFw > 0.001) { float fa = texture2D(uFibA, vFib).r;' +
-      ' fibShade = mix(1.0, mix(1.0 - uFibShade, 1.0 + 0.2 * uFibShade, smoothstep(0.69, 1.0, fa)), vFw);' +
+  // explore: a label's weight in the circle (vFocus) takes it from stone with faint fibres to its colour in the circle
+  // (vFCol) with full fibres, a soft glow and its outline
+  sh.fragmentShader = 'varying vec3 vHle;\nvarying float vBd;\nvarying float vLw;\nvarying float vDepth;\nvarying vec2 vFib;\nvarying float vFw;\nvarying float vFocus;\nvarying vec3 vFCol;\n' +
+    'uniform float uMap;\nuniform vec3 uLine;\nuniform float uPx;\nuniform sampler2D uFibA;\nuniform sampler2D uFibN;\nuniform float uFibShade;\nuniform float uFibBump;\n' +
+    'uniform float uExplore;\nuniform vec3 uStone;\n' + sh.fragmentShader
+    .replace('#include <color_fragment>', '#include <color_fragment>\n float fwE = vFw;\n' +
+      ' if (uExplore > 0.5) { diffuseColor.rgb = mix(uStone, vFCol, vFocus); fwE *= mix(0.6, 1.0, vFocus); }\n' +
+      ' float fibShade = 1.0;\n' +
+      ' if (fwE > 0.001) { float fa = texture2D(uFibA, vFib).r;' +
+      ' fibShade = mix(1.0, mix(1.0 - uFibShade, 1.0 + 0.2 * uFibShade, smoothstep(0.69, 1.0, fa)), fwE);' +
       ' diffuseColor.rgb *= fibShade; }\n' +
-      ' if (uMap > 0.5) { float hw = max(0.0005, 0.9 * uPx * vDepth);' +
+      ' if (uMap > 0.5 || uExplore > 0.5) { float hw = max(0.0005, 0.9 * uPx * vDepth);' +
       ' float aa = max(fwidth(vBd), 1e-6) * 0.7; float k = 1.0 - smoothstep(hw - aa, hw + aa, vBd);' +
-      ' diffuseColor.rgb = mix(diffuseColor.rgb, uLine, k * vLw); }')
+      ' diffuseColor.rgb = mix(diffuseColor.rgb, uLine, k * (uExplore > 0.5 ? 0.75 * vFocus : vLw)); }')
     .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' +
-      ' if (vFw > 0.001) { vec3 q0 = dFdx(-vViewPosition), q1 = dFdy(-vViewPosition);' +
+      ' if (fwE > 0.001) { vec3 q0 = dFdx(-vViewPosition), q1 = dFdy(-vViewPosition);' +
       ' vec2 st0 = dFdx(vFib), st1 = dFdy(vFib); vec3 q1p = cross(q1, normal), q0p = cross(normal, q0);' +
       ' vec3 ft = q1p * st0.x + q0p * st1.x, fb = q1p * st0.y + q0p * st1.y;' +
       ' float det = max(dot(ft, ft), dot(fb, fb));' +
       ' if (det > 0.0) { float sc = inversesqrt(det); vec3 mn = texture2D(uFibN, vFib).xyz * 2.0 - 1.0;' +
-      ' mn.xy *= uFibBump * vFw; normal = normalize(mat3(ft * sc, fb * sc, normal) * mn); } }')
-    .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += vHle * fibShade;');
+      ' mn.xy *= uFibBump * fwE; normal = normalize(mat3(ft * sc, fb * sc, normal) * mn); } }')
+    .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += (uExplore > 0.5 ? vFCol * 0.1 * vFocus : vHle) * fibShade;');
 };
 const mesh = new THREE.Mesh(geom, mat);
 mesh.castShadow = mesh.receiveShadow = true;
@@ -395,6 +421,7 @@ function paint(roles, deepRoles = {}, view = null) {
     anyDeep = true;
   }
   xray(anyDeep);
+  if (mode === 'explore') { paintExplore(); return; }
   if (mode === 'map') { paintMap(roles, deepRoles, anyDeep, view); return; }
   for (let v = 0; v < nV; v++) {
     colors[3 * v] = CLAY.r; colors[3 * v + 1] = CLAY.g; colors[3 * v + 2] = CLAY.b;
@@ -443,6 +470,12 @@ function paintMap(roles, deepRoles, anyDeep, view) {
   showFibres(focus);
   if (focus) faceSelection(focus, view);
   else if (anyDeep) faceDeep(Object.values(deepRoles).flat(), view);
+}
+
+// explore: stone with fibres everywhere; the shader colours the muscles in the circle (the focus texture below)
+function paintExplore() {
+  for (let v = 0; v < nV; v++) fibW[v] = hasFib[v];
+  geom.attributes.fw.needsUpdate = true;
 }
 
 // a deep-only selection: look at it from the side of the body it lies nearest
@@ -577,13 +610,16 @@ function card(html) { $('card').innerHTML = html; $('card').style.display = html
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const groupName = (g) => (GROUPS.find(([k]) => k === g) || [g, g])[1];
 
-function selectMuscle(m, at = null) {
-  current = { kind: 'muscle', key: m.name };
-  paint({ primary: m.labels }, { primary: m.deep || [] }, { zoom: true, at });
+function muscleCard(m) {
   const depth = m.labels.length ? '' : ' · deep inside, shown see-through';
   card(`<h2>${esc(m.name)}</h2>${m.anatomical ? `<p class="anat">${esc(m.anatomical)}</p>` : ''}` +
        `${m.fn ? `<p class="does">${esc(m.fn)}</p>` : ''}${m.fibres ? `<p class="fib"><b>Fibres</b> ${esc(m.fibres)}</p>` : ''}` +
        `<p>${esc(groupName(m.group))}${depth}</p>${exercisesFor(m)}`);
+}
+function selectMuscle(m, at = null) {
+  current = { kind: 'muscle', key: m.name };
+  paint({ primary: m.labels }, { primary: m.deep || [] }, { zoom: true, at });
+  muscleCard(m);
   renderList();
 }
 function selectGroup(g) {
@@ -754,19 +790,359 @@ function renderList() {
   }
 }
 function setMode(m) {
+  const was = mode;
   mode = m;
-  for (const k of ['muscles', 'exercises', 'map']) $('m-' + k).setAttribute('aria-pressed', String(m === k));
+  for (const k of ['muscles', 'exercises', 'map', 'explore']) $('m-' + k).setAttribute('aria-pressed', String(m === k));
   $('q').placeholder = m === 'exercises' ? 'Search exercises' : 'Search muscles';
   $('q').value = '';
   mapU.uMap.value = m === 'map' ? 1 : 0;
+  mapU.uExplore.value = m === 'explore' ? 1 : 0;
+  document.body.classList.toggle('explore', m === 'explore');
+  $('legend').hidden = $('lens').hidden = m !== 'explore';
+  if (was === 'explore' && m !== 'explore') leaveExplore();
   clearSelection();
+  if (m === 'explore' && was !== 'explore') enterExplore();
   if (m === 'map') card('<h2>Muscle map</h2><p>Every muscle in its own colour, like an anatomy chart. Tap one to see what it does, or colour the body by muscle group.</p>');
 }
 $('m-muscles').onclick = () => setMode('muscles');
 $('m-exercises').onclick = () => setMode('exercises');
 $('m-map').onclick = () => setMode('map');
 $('m-map').hidden = !hasMap;
+$('m-explore').onclick = () => setMode('explore');
+$('m-explore').hidden = !hasMap;
 $('q').oninput = renderList;
+
+// ---------------------------------------------------------------- explore
+// muscles in the circle: each muscle side by side (the pieces of a segmented muscle light together)
+const fgOf = new Int32Array(L.length).fill(-1), fgs = [];
+{
+  const at = new Map();
+  for (const l of L) {
+    const m = muscleOfLabel.get(l.i);
+    if (!m || !muscleCol[l.i]) continue;
+    const k = m.name + '|' + labelSide[l.i];
+    if (!at.has(k)) { at.set(k, fgs.length); fgs.push({ m, side: labelSide[l.i], labels: [], col: labelChart[l.i].mapColor }); }
+    fgOf[l.i] = at.get(k);
+    fgs[at.get(k)].labels.push(l.i);
+  }
+}
+const MAX_FOCUS = 8;
+// the ID pass: the surface drawn from the camera with each label's number as its colour (number + 1, 0 is nothing)
+const idScene = new THREE.Scene();
+idScene.add(new THREE.Mesh(geom, new THREE.ShaderMaterial({
+  vertexShader: 'attribute float lid;\nflat varying float vId;\nvoid main() { vId = lid; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+  fragmentShader: 'flat varying float vId;\nvoid main() { float k = floor(vId + 0.5) + 1.0; gl_FragColor = vec4(mod(k, 256.0), floor(k / 256.0), 0.0, 255.0) / 255.0; }',
+})));
+const idRT = new THREE.WebGLRenderTarget(64, 64, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
+let idBuf = new Uint8Array(0);
+// about 40 000 pixels whatever the screen: enough to tell a thumb-sized muscle, cheap to read back
+function sizeId() {
+  const k = Math.sqrt(40000 / (innerWidth * innerHeight));
+  idRT.setSize(Math.max(64, Math.round(innerWidth * k)), Math.max(64, Math.round(innerHeight * k)));
+  idBuf = new Uint8Array(idRT.width * idRT.height * 4);
+}
+sizeId();
+// the circle: about a fifth of the screen's height, narrower on a phone held upright
+const lensR = () => Math.min(0.18 * innerHeight, 0.34 * innerWidth);
+function sizeLens() {
+  const R = lensR();
+  $('ring').style.width = $('ring').style.height = `${2 * R}px`;
+  $('lens').style.background = `radial-gradient(circle at 50% 50%, rgba(8,9,11,0) ${R + 2}px, rgba(8,9,11,0.42) ${R + 110}px)`;
+}
+// what is in the circle: a muscle comes in when it covers 4.5% of it, or when most of what shows of it is inside
+// (a small muscle); it stays until it drops below about half of that, so muscles do not flicker at the edge
+const inC = new Float32Array(fgs.length), tot = new Float32Array(fgs.length);
+let focusSet = new Set(), focusScore = new Map();
+const fTgt = new Float32Array(L.length), fCur = new Float32Array(L.length);
+function focusPass() {
+  renderer.setRenderTarget(idRT);
+  renderer.render(idScene, camera);
+  renderer.setRenderTarget(null);
+  const W = idRT.width, H = idRT.height;
+  renderer.readRenderTargetPixels(idRT, 0, 0, W, H, idBuf);
+  inC.fill(0); tot.fill(0);
+  const cx = W / 2, cy = H / 2, R = lensR() * H / innerHeight, R2 = R * R;
+  for (let y = 0; y < H; y++) {
+    const dy = y + 0.5 - cy;
+    for (let x = 0, o = 4 * y * W; x < W; x++, o += 4) {
+      const id = idBuf[o] + 256 * idBuf[o + 1] - 1;
+      if (id < 0) continue;
+      const g = fgOf[id];
+      if (g < 0) continue;
+      tot[g]++;
+      const dx = x + 0.5 - cx;
+      if (dx * dx + dy * dy <= R2) inC[g]++;
+    }
+  }
+  const A = Math.PI * R2, cand = [];
+  for (let g = 0; g < fgs.length; g++) {
+    if (!inC[g]) continue;
+    const s = inC[g] / A, share = inC[g] / tot[g];
+    const ok = focusSet.has(g) ? s >= 0.025 || (s >= 0.006 && share >= 0.45) : s >= 0.045 || (s >= 0.01 && share >= 0.6);
+    if (ok) cand.push([s, g]);
+  }
+  cand.sort((a, b) => b[0] - a[0]);
+  const next = new Set(cand.slice(0, MAX_FOCUS).map(([, g]) => g));
+  focusScore = new Map(cand.map(([sc, g]) => [g, sc]));
+  if (next.size === focusSet.size && [...next].every((g) => focusSet.has(g))) return;
+  focusSet = next;
+  fTgt.fill(0);
+  for (const g of focusSet) for (const i of fgs[g].labels) fTgt[i] = 1;
+  renderLegend();
+}
+// colours in the circle: one a muscle (both sides alike, as on a chart), its map colour unless a muscle already in
+// the circle has one like it (the map only keeps touching muscles apart; here an arm can sit in front of the
+// trunk), else the chart colour furthest from those in use; a muscle keeps its colour while it stays in the circle
+const PALETTE = ['#d8473d', '#f0913a', '#3b7dd8', '#55ad4b', '#8d5bc9', '#e9c440', '#22aea8', '#e0669f', '#a2c83a',
+  '#5cc1ec', '#c06d3c', '#7769ef'].map((h) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16)));
+const rgbOf = (h) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16));
+const cdist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+let exCol = new Map();
+function colourFocus(items) {
+  const next = new Map(), used = [];
+  for (const e of items) if (exCol.has(e.m.name)) { next.set(e.m.name, exCol.get(e.m.name)); used.push(exCol.get(e.m.name)); }
+  for (const e of items) {
+    if (next.has(e.m.name)) continue;
+    let c = rgbOf(e.pref);
+    if (used.some((u) => cdist(u, c) < 95)) {
+      c = PALETTE.map((p) => [Math.min(...used.map((u) => cdist(u, p))), p]).sort((a, b) => b[0] - a[0])[0][1];
+    }
+    next.set(e.m.name, c); used.push(c);
+  }
+  exCol = next;
+  for (const g of focusSet) {
+    const c = exCol.get(fgs[g].m.name);
+    for (const i of fgs[g].labels) { focusData[4 * i + 1] = c[0]; focusData[4 * i + 2] = c[1]; focusData[4 * i + 3] = c[2]; }
+  }
+  focusTex.needsUpdate = true;
+}
+// a muscle fades in or out over about a quarter of a second
+function stepFocus(dt) {
+  const k = dt / 0.25;
+  let ch = false;
+  for (let i = 0; i < fCur.length; i++) {
+    const t = fTgt[i], c = fCur[i];
+    if (c === t) continue;
+    fCur[i] = t > c ? Math.min(t, c + k) : Math.max(t, c - k);
+    focusData[4 * i] = Math.round(255 * fCur[i]);
+    ch = true;
+  }
+  if (ch) focusTex.needsUpdate = true;
+}
+// the legend: the muscles in the circle, the biggest first, both sides of a muscle together
+function renderLegend() {
+  const by = new Map();
+  for (const g of focusSet) {
+    const f = fgs[g], sc = focusScore.get(g) || 0, e = by.get(f.m.name) || { m: f.m, pref: f.col, top: -1, s: 0 };
+    if (sc > e.top) { e.top = sc; e.pref = f.col; }
+    e.s += sc;
+    by.set(f.m.name, e);
+  }
+  const items = [...by.values()].sort((a, b) => b.s - a.s);
+  colourFocus(items);
+  const sw = (m) => `rgb(${exCol.get(m.name).join(',')})`;
+  $('lg').innerHTML = items.length ? items.map((e) =>
+    `<li><button data-m="${esc(e.m.name)}"><i class="sw" style="background:${sw(e.m)}"></i><b>${esc(e.m.name)}</b>` +
+    `<small>${esc(e.m.fn || groupName(e.m.group))}</small></button></li>`).join('')
+    : '<li class="none">No muscle in the circle. Move along the body.</li>';
+}
+$('lg').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-m]');
+  const m = b && muscles.get(b.dataset.m);
+  if (m) muscleCard(m);
+});
+
+// the explore camera: it turns round a vertical line (the body's middle, or a limb you tapped) at a height, from
+// a distance; dragging sideways turns it all the way round, dragging up and down moves it along the body
+geom.computeBoundingBox();
+const bb = geom.boundingBox, Y0 = bb.min.y, HT = bb.max.y - bb.min.y;
+const axis = (() => {
+  let sz = 0, k = 0;
+  for (let v = 0; v < nV; v += 5) {
+    const y = pos[3 * v + 1];
+    if (y > Y0 + 0.6 * HT && y < Y0 + 0.75 * HT && Math.abs(pos[3 * v]) < 0.12) { sz += pos[3 * v + 2]; k++; }
+  }
+  return new THREE.Vector2(0.5 * (bb.min.x + bb.max.x), k ? sz / k : 0);
+})();
+const EX = { yMin: Y0 + 0.05 * HT, yMax: Y0 + 0.87 * HT, dMin: 0.55, dMax: 2.2 };
+// below the hips the camera turns round one leg (the one on its side), not the gap between the legs: each leg's
+// middle every 2 cm of height, from its muscles; the hips are the top of the inner-thigh muscles
+const LEG_GROUPS = new Set(['quads', 'hamstrings', 'adductors', 'calves', 'shins', 'feet']);
+const LEG_STEP = 0.02, nLeg = Math.ceil(HT / LEG_STEP) + 1;
+const legMid = { 1: new Float32Array(2 * nLeg).fill(NaN), [-1]: new Float32Array(2 * nLeg).fill(NaN) };
+let hipY = Y0 + 0.47 * HT;
+{
+  const acc = { 1: new Float64Array(3 * nLeg), [-1]: new Float64Array(3 * nLeg) }, addY = [];
+  for (let v = 0; v < nV; v += 2) {
+    const g = L[lab[v]].s?.group;
+    if (!LEG_GROUPS.has(g)) continue;
+    const x = pos[3 * v], y = pos[3 * v + 1], s = x >= axis.x ? 1 : -1, b = Math.round((y - Y0) / LEG_STEP), a = acc[s];
+    a[3 * b] += x; a[3 * b + 1] += pos[3 * v + 2]; a[3 * b + 2]++;
+    if (g === 'adductors') addY.push(y);
+  }
+  if (addY.length) { addY.sort((p, q) => p - q); hipY = addY[Math.floor(0.98 * (addY.length - 1))]; }
+  for (const s of [1, -1]) {
+    const a = acc[s], m = legMid[s];
+    for (let b = 0; b < nLeg; b++) if (a[3 * b + 2] >= 8) { m[2 * b] = a[3 * b] / a[3 * b + 2]; m[2 * b + 1] = a[3 * b + 1] / a[3 * b + 2]; }
+    // fill the gaps (the knee) from the nearest heights on each side
+    for (let b = 0; b < nLeg; b++) {
+      if (!Number.isNaN(m[2 * b])) continue;
+      let lo = b - 1, hi = b + 1;
+      while (lo >= 0 && Number.isNaN(m[2 * lo])) lo--;
+      while (hi < nLeg && Number.isNaN(m[2 * hi])) hi++;
+      const ok = (k) => k >= 0 && k < nLeg;
+      if (!ok(lo) && !ok(hi)) continue;
+      const t = ok(lo) && ok(hi) ? (b - lo) / (hi - lo) : 0, a0 = ok(lo) ? lo : hi, a1 = ok(hi) ? hi : lo;
+      m[2 * b] = m[2 * a0] + (m[2 * a1] - m[2 * a0]) * t; m[2 * b + 1] = m[2 * a0 + 1] + (m[2 * a1 + 1] - m[2 * a0 + 1]) * t;
+    }
+  }
+}
+const legAt = (s, y) => {
+  const m = legMid[s], b = THREE.MathUtils.clamp(Math.round((y - Y0) / LEG_STEP), 0, nLeg - 1);
+  return Number.isNaN(m[2 * b]) ? null : [m[2 * b], m[2 * b + 1]];
+};
+// tgt.x, z: the line the camera turns round when it is above the hips (auto) or wherever it is (a tapped limb)
+const ex = { cur: { az: 0, y: 1.3, d: 1.2, x: 0, z: 0 }, tgt: { az: 0, y: 1.3, d: 1.2, x: 0, z: 0 }, auto: true, leg: 1 };
+const exLook = new THREE.Vector3(), exPrev = new THREE.Vector3();
+let exDirty = true, exClock = 0;
+// near enough that the circle holds about 20 cm of the body
+const exDefaultD = () => 0.1 / ((lensR() / (innerHeight / 2)) * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) + 0.13;
+const clampEx = () => {
+  const t = ex.tgt;
+  t.y = THREE.MathUtils.clamp(t.y, EX.yMin, EX.yMax);
+  t.d = THREE.MathUtils.clamp(t.d, EX.dMin, EX.dMax);
+  const ox = t.x - axis.x, oz = t.z - axis.y, r = Math.hypot(ox, oz);
+  if (r > 0.45) { t.x = axis.x + (ox * 0.45) / r; t.z = axis.y + (oz * 0.45) / r; }
+};
+function placeExplore() {
+  const { az, y, d, x, z } = ex.cur;
+  // over the shoulders the camera rises and looks down a little, onto the traps
+  const up = THREE.MathUtils.smoothstep(y, Y0 + 0.76 * HT, Y0 + 0.86 * HT);
+  exLook.set(x, y, z);
+  camera.position.set(x + Math.sin(az) * d, y + d * (0.05 + 0.35 * up), z + Math.cos(az) * d);
+  camera.lookAt(exLook);
+  controls.target.copy(exLook);
+}
+function stepExplore(dt) {
+  const k = 1 - Math.exp(-dt * 9);
+  for (const p of ['az', 'y', 'd']) ex.cur[p] += (ex.tgt[p] - ex.cur[p]) * k;
+  // below the hips (auto): the leg on the camera's side, kept until the camera is well round on the other side
+  let gx = ex.tgt.x, gz = ex.tgt.z;
+  if (ex.auto) {
+    const sa = Math.sin(ex.cur.az);
+    if (Math.abs(sa) > 0.25) ex.leg = sa > 0 ? 1 : -1;
+    const w = 1 - THREE.MathUtils.smoothstep(ex.cur.y, hipY - 0.12, hipY - 0.02), lg = w > 0 && legAt(ex.leg, ex.cur.y);
+    if (lg) { gx += (lg[0] - gx) * w; gz += (lg[1] - gz) * w; }
+  }
+  ex.cur.x += (gx - ex.cur.x) * k; ex.cur.z += (gz - ex.cur.z) * k;
+  placeExplore();
+  if (camera.position.distanceToSquared(exPrev) > 1e-10) exDirty = true;
+  exPrev.copy(camera.position);
+}
+function enterExplore() {
+  tween = null;
+  controls.enabled = false;
+  const off = camera.position.clone().sub(controls.target);
+  const az = Math.atan2(off.x, off.z);
+  Object.assign(ex.cur, { az, y: controls.target.y, d: Math.hypot(off.x, off.z), x: controls.target.x, z: controls.target.z });
+  Object.assign(ex.tgt, { az, y: Y0 + 0.74 * HT, d: exDefaultD(), x: axis.x, z: axis.y });
+  ex.auto = true;
+  focusSet = new Set(); exCol = new Map(); fTgt.fill(0); fCur.fill(0); focusData.fill(0); focusTex.needsUpdate = true;
+  exDirty = true;
+  sizeLens();
+  renderLegend();
+}
+// leaving: the camera glides back out to the whole body, from the side it is on
+function leaveExplore() {
+  controls.enabled = true;
+  controls.target.copy(exLook);
+  const toT = new THREE.Vector3(0, 0.95, 0), dir = camera.position.clone().sub(exLook).setY(0);
+  if (dir.lengthSq() < 1e-6) dir.set(0, 0, 1);
+  const toP = toT.clone().addScaledVector(dir.normalize(), 3.6).setY(1.25);
+  tween = { t: 0, fromP: camera.position.clone(), fromT: exLook.clone(), toP, toT };
+}
+// a tapped point comes to the middle of the circle, seen square on: an arm or a leg becomes the line the camera
+// turns round; on the trunk the line stays inside the body, behind the point
+const LIMB = new Set(['biceps', 'triceps', 'forearms', 'hands', 'quads', 'hamstrings', 'adductors', 'calves', 'shins', 'feet']);
+const wrapPi = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+function centreOn(p, n, label) {
+  const g = L[label]?.s?.group, nh = Math.hypot(n.x, n.z);
+  let px = axis.x, pz = axis.y;
+  if (LIMB.has(g)) {
+    const r = ['quads', 'hamstrings', 'adductors'].includes(g) ? 0.13 : 0.09, side = Math.sign(p.x - axis.x);
+    let sx = 0, sz = 0, k = 0;
+    for (let v = 0; v < nV; v++) {
+      if (Math.abs(pos[3 * v + 1] - p.y) > 0.012 || Math.sign(pos[3 * v] - axis.x) !== side) continue;
+      const dx = pos[3 * v] - p.x, dz = pos[3 * v + 2] - p.z;
+      if (dx * dx + dz * dz > r * r) continue;
+      sx += pos[3 * v]; sz += pos[3 * v + 2]; k++;
+    }
+    if (k) { px = sx / k; pz = sz / k; } else { px = p.x; pz = p.z; }
+  } else if (nh > 0.2) {
+    const ux = n.x / nh, uz = n.z / nh;
+    const t = THREE.MathUtils.clamp((p.x - axis.x) * ux + (p.z - axis.y) * uz, 0.03, 0.22);
+    px = p.x - ux * t; pz = p.z - uz * t;
+  }
+  if (nh > 0.35) ex.tgt.az = ex.cur.az + wrapPi(Math.atan2(n.x, n.z) - ex.cur.az);
+  Object.assign(ex.tgt, { x: px, z: pz, y: p.y });
+  ex.auto = !LIMB.has(g);
+  if (ex.auto && p.y < hipY) ex.leg = p.x >= axis.x ? 1 : -1;
+  clampEx();
+}
+$('recentre').onclick = () => { Object.assign(ex.tgt, { x: axis.x, z: axis.y, d: exDefaultD() }); ex.auto = true; };
+// gestures: one finger (or the mouse) turns round and moves along the body, with the body under the finger;
+// two fingers pinch to come closer and slide to shift the view; the right mouse button or shift shifts it too
+const exPtr = new Map(), narrow = matchMedia('(max-width: 720px)');
+const exMpp = () => (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * ex.cur.d) / innerHeight;
+function exShift(dx, dy) {
+  const m = exMpp(), az = ex.tgt.az;
+  ex.tgt.x -= Math.cos(az) * dx * m; ex.tgt.z += Math.sin(az) * dx * m;
+  ex.tgt.y += dy * m;
+  clampEx();
+}
+renderer.domElement.addEventListener('pointerdown', (e) => {
+  if (mode !== 'explore') return;
+  renderer.domElement.setPointerCapture(e.pointerId);
+  exPtr.set(e.pointerId, [e.clientX, e.clientY]);
+});
+renderer.domElement.addEventListener('pointermove', (e) => {
+  if (mode !== 'explore' || !exPtr.has(e.pointerId)) return;
+  const [ox, oy] = exPtr.get(e.pointerId);
+  // on a phone the card covers the legend: walking on closes it
+  if (narrow.matches && $('card').style.display === 'block' && down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) card('');
+  if (exPtr.size === 1) {
+    const dx = e.clientX - ox, dy = e.clientY - oy;
+    if (e.shiftKey || e.buttons & 2) exShift(dx, dy);
+    else {
+      ex.tgt.az -= (dx * 2 * Math.PI * 0.8) / innerHeight;
+      ex.tgt.y += dy * exMpp();
+      clampEx();
+    }
+  } else if (exPtr.size === 2) {
+    const [a, b] = [...exPtr.entries()];
+    const other = a[0] === e.pointerId ? b[1] : a[1];
+    const d0 = Math.hypot(ox - other[0], oy - other[1]), d1 = Math.hypot(e.clientX - other[0], e.clientY - other[1]);
+    if (d0 > 10 && d1 > 10) { ex.tgt.d *= d0 / d1; clampEx(); }
+    exShift((e.clientX - ox) / 2, (e.clientY - oy) / 2);
+  }
+  exPtr.set(e.pointerId, [e.clientX, e.clientY]);
+});
+for (const t of ['pointerup', 'pointercancel']) renderer.domElement.addEventListener(t, (e) => exPtr.delete(e.pointerId));
+renderer.domElement.addEventListener('contextmenu', (e) => { if (mode === 'explore') e.preventDefault(); });
+renderer.domElement.addEventListener('wheel', (e) => {
+  if (mode !== 'explore') return;
+  e.preventDefault();
+  ex.tgt.d *= Math.exp(e.deltaY * 0.0012);
+  clampEx();
+}, { passive: false });
+addEventListener('keydown', (e) => {
+  if (mode !== 'explore' || e.target.closest?.('input')) return;
+  const step = { ArrowLeft: ['az', 0.26], ArrowRight: ['az', -0.26], ArrowUp: ['y', 0.05], ArrowDown: ['y', -0.05], '+': ['d', -0.12], '=': ['d', -0.12], '-': ['d', 0.12] }[e.key];
+  if (!step) return;
+  e.preventDefault();
+  ex.tgt[step[0]] += step[1];
+  clampEx();
+});
 
 // tap a muscle: the label of the nearest corner of the hit triangle (a drag rotates instead)
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
@@ -776,6 +1152,16 @@ renderer.domElement.addEventListener('pointerup', (e) => {
   if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
   ndc.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
   ray.setFromCamera(ndc, camera);
+  if (mode === 'explore') {
+    // explore: bring the tapped point to the middle of the circle and show its muscle's card
+    const h = ray.intersectObject(mesh, false)[0];
+    if (!h) return;
+    const near = [h.face.a, h.face.b, h.face.c].map((v) => [v, Math.hypot(pos[3 * v] - h.point.x, pos[3 * v + 1] - h.point.y, pos[3 * v + 2] - h.point.z)]).sort((a, b) => a[1] - b[1])[0][0];
+    centreOn(h.point, h.face.normal, lab[near]);
+    const em = muscleOfLabel.get(lab[near]);
+    if (em) muscleCard(em);
+    return;
+  }
   const lit = [...deep.values()].filter((m3) => m3.visible);
   const dh = mat.transparent && lit.length ? ray.intersectObjects(lit, false)[0] : null;
   if (dh) { const dm = muscleOfDeep.get(dh.object.userData.id); if (dm) { if (mode === 'exercises') setMode('muscles'); selectMuscle(dm, dh.point); } return; }
@@ -797,6 +1183,8 @@ addEventListener('resize', () => {
   camera.updateProjectionMatrix();
   renderer.setSize(innerWidth, innerHeight);
   pxScale();
+  sizeId(); sizeLens();
+  exDirty = true;
 });
 
 renderChips(); renderList();
@@ -805,14 +1193,27 @@ if (params.get('muscle')) { const m = [...muscles.values()].find((x) => x.base =
 else if (params.get('group')) selectGroup(params.get('group'));
 else if (params.get('exercise') && content) { const ex = content.exercises.find((e) => e.id === params.get('exercise')); if (ex) { setMode('exercises'); selectExercise(ex); } }
 if (params.get('view') === 'map' && hasMap && !start) setMode('map');
+else if (params.get('view') === 'explore' && hasMap && !start) setMode('explore');
 else if (!start) card('<h2>Tap a muscle</h2><p>Or pick a group or an exercise: the worked muscles glow.</p>');
 $('status').remove();
 const clock = new THREE.Clock();
 renderer.domElement.addEventListener('pointerdown', () => { tween = null; });
 renderer.setAnimationLoop(() => {
-  stepTween(clock.getDelta());
-  controls.update();
+  const dt = Math.min(clock.getDelta(), 0.1);
+  if (mode === 'explore') { stepExplore(dt); stepFocus(dt); } else { stepTween(dt); controls.update(); }
   keyTarget.position.copy(controls.target);
   renderer.render(scene, camera);
+  // explore: look again at what is in the circle, about ten times a second while the camera moves
+  exClock += dt;
+  if (mode === 'explore' && exDirty && exClock > 0.09) { exClock = 0; exDirty = false; focusPass(); }
 });
-window.__clay = { ready: true };
+window.__clay = { ready: true,
+  // for checks: open the explore view at a place ({ az, y, d, x, z }) without the glide, and read what is lit
+  explore(o = {}) {
+    if (mode !== 'explore') setMode('explore');
+    Object.assign(ex.tgt, o); clampEx(); Object.assign(ex.cur, ex.tgt);
+    for (let i = 0; i < 40; i++) stepExplore(0.1);
+    exDirty = true;
+  },
+  inFocus: () => [...focusSet].map((g) => `${fgs[g].m.name}${fgs[g].side > 0 ? ' (left)' : fgs[g].side < 0 ? ' (right)' : ''}`),
+  body: { y0: Y0, height: HT, axis: [axis.x, axis.y], hip: hipY } };
