@@ -1,0 +1,209 @@
+{
+ "exercise_id": "cable-crunch",
+ "name": "Cable Crunch",
+ "in_library": true,
+ "variant_notes": "Kneeling crunch pulling a rope from a high cable. No study of the cable crunch itself was found; values come from a loaded crunch with elastic resistance on a Swiss ball and a seated crunch machine (Sundstrup 2012, 42 untrained adults, 10RM) and from body-weight crunches (Escamilla 2006).",
+ "rom": [
+  {
+   "joint": "spine",
+   "motion": "flexion",
+   "from_deg": 0,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Ribs curl toward the hips; range not measured in the studies found."
+  }
+ ],
+ "phases": [
+  {
+   "id": "curl",
+   "label": "Curl",
+   "range": "trunk rounding down",
+   "description": "Abdominals shorten to curl the ribs toward the hips against the cable."
+  },
+  {
+   "id": "return",
+   "label": "Return",
+   "range": "trunk unrolling",
+   "description": "Abdominals lengthen to control the cable back up."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "rectus abdominis",
+   "target": "rectus_abdominis",
+   "role": "primary",
+   "action": "trunk flexion",
+   "how": "Main mover; the most active of 13 muscles in a loaded crunch.",
+   "by_phase": {
+    "curl": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "return": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 104,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "sundstrup-2012",
+    "note": "Swiss ball crunch with elastic resistance at 10RM (SD 3.8); 84% on a seated crunch machine. Not a cable crunch."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "external and internal oblique",
+   "target": "obliques",
+   "role": "secondary",
+   "action": "trunk flexion",
+   "how": "Second most active muscle in a loaded crunch.",
+   "by_phase": {
+    "curl": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "return": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "sundstrup-2012",
+    "note": "External oblique second highest of 13 muscles after rectus abdominis; value not in the abstract."
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "rectus femoris / hip flexors",
+   "target": "hip_flexors",
+   "role": "stabilizer",
+   "action": "hip flexion",
+   "how": "Low when the trunk curls without the hips moving; high on a seated crunch machine.",
+   "by_phase": {
+    "curl": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "return": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": 27,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "sundstrup-2012",
+    "note": "Elastic-resisted crunch; 65% on the seated crunch machine."
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "No study of the kneeling cable crunch was found. In the closest loaded crunch (Swiss ball with elastic resistance, 10RM), rectus abdominis reached 104% MVIC versus 84% on a seated crunch machine, while rectus femoris was 27% versus 65% [sundstrup-2012].",
+  "Rectus abdominis and external oblique were the most active of 13 muscles recorded during loaded crunches [sundstrup-2012].",
+  "The body-weight crunch was among the exercises with the highest upper and lower rectus abdominis and oblique activity, while rectus femoris activity was highest in the bent-knee sit-up and several abdominal machines [escamilla-2006]."
+ ],
+ "variations": [
+  {
+   "change": "seated crunch machine",
+   "effect": "Less rectus abdominis and much more hip flexor activity",
+   "source": "sundstrup-2012"
+  },
+  {
+   "change": "body-weight crunch",
+   "effect": "Similar abdominal muscles, no added load",
+   "source": "escamilla-2006"
+  },
+  {
+   "change": "ab wheel or hanging knee raise",
+   "effect": "Higher abdominal activity than the crunch, but more hip flexor work",
+   "source": "escamilla-2006b"
+  }
+ ],
+ "studies": [
+  "sundstrup-2012",
+  "escamilla-2006",
+  "escamilla-2006b"
+ ],
+ "confidence": "low",
+ "gaps": "No study measured the cable crunch itself; the values come from an elastic-resisted Swiss ball crunch and body-weight crunches. Oblique values and the effect of kneeling and arm position were not available.",
+ "plain": {
+  "summary": "Kneeling under a cable and curling your ribs down towards your hips. It works the six-pack muscle, with the side of the waist helping, and you can add weight.",
+  "phases": {
+   "curl": "Curling down",
+   "return": "Coming back up"
+  },
+  "rom": [
+   {
+    "joint": "Spine",
+    "text": "Back rounds down, then straightens again"
+   }
+  ],
+  "findings": [
+   {
+    "text": "No study tested this exact exercise. In a similar weighted crunch, the six-pack muscle worked very hard.",
+    "studies": [
+     "sundstrup-2012"
+    ]
+   },
+   {
+    "text": "A weighted crunch kept the hip muscles quiet; a sit-down crunch machine made them work more than twice as hard.",
+    "studies": [
+     "sundstrup-2012"
+    ]
+   },
+   {
+    "text": "The plain floor crunch is also among the best common exercises for the six-pack and side of the waist.",
+    "studies": [
+     "escamilla-2006"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Seated crunch machine instead",
+    "effect": "Your abs work less and your hip muscles much more.",
+    "studies": [
+     "sundstrup-2012"
+    ]
+   },
+   {
+    "change": "Ab wheel or hanging knee raise",
+    "effect": "Your abs work even harder, with more hip muscle help.",
+    "studies": [
+     "escamilla-2006b"
+    ]
+   }
+  ],
+  "evidence": "Thin: no study of the cable crunch itself; findings come from similar weighted and floor crunches."
+ }
+}

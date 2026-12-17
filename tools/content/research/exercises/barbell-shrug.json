@@ -1,0 +1,184 @@
+{
+ "exercise_id": "barbell-shrug",
+ "name": "Barbell Shrug",
+ "in_library": true,
+ "variant_notes": "Standing with a barbell at arm's length and lifting the shoulders straight up toward the ears. Two surface EMG studies: a one-arm shrug in 30 healthy adults (Ekstrom 2003) and a dumbbell shrug at 20-30 kg in 12 women with chronic neck pain (Andersen 2008).",
+ "rom": [
+  {
+   "joint": "shoulder girdle",
+   "motion": "elevation",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Shoulders rise toward the ears and lower again; not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "up",
+   "label": "Shrug",
+   "range": "shoulders rise",
+   "description": "Upper trapezius and levator scapulae lift the shoulder blades."
+  },
+  {
+   "id": "down",
+   "label": "Lower",
+   "range": "shoulders drop",
+   "description": "The same muscles lengthen to control the bar down."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "upper trapezius",
+   "target": "traps_upper",
+   "role": "primary",
+   "action": "elevate the shoulder blades",
+   "how": "Main mover; the shrug gave the highest trapezius activity in both studies found.",
+   "by_phase": {
+    "up": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "down": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 102,
+    "unit": "%MVC",
+    "evidence": "measured",
+    "source": "andersen-2008",
+    "note": "Dumbbell shrug, 20-30 kg, women with chronic neck pain (SD 11). Ekstrom 2003: one-arm shrug greatest of ten exercises."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "levator scapulae",
+   "target": "traps_upper",
+   "role": "secondary",
+   "action": "elevate the shoulder blades",
+   "how": "Assists the upper trapezius (anatomy; not measured).",
+   "by_phase": {
+    "up": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "down": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "forearm flexors",
+   "target": "forearm_flexors",
+   "role": "secondary",
+   "action": "grip the bar",
+   "how": "Hold the bar (anatomy; not measured).",
+   "by_phase": {
+    "up": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "down": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 3
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "The one-arm shoulder shrug produced the greatest upper trapezius activity of ten high-intensity shoulder exercises [ekstrom-2003].",
+  "In women with chronic neck pain, the shrug gave the highest trapezius activity (102% MVC) of five exercises, ahead of the lateral raise (97%) and upright row (85%) [andersen-2008].",
+  "The lateral raise and upright row reached similar trapezius activity with much lighter loads (3-10 kg vs 20-30 kg for the shrug) [andersen-2008]."
+ ],
+ "variations": [
+  {
+   "change": "lateral raise or upright row",
+   "effect": "Nearly as much trapezius activity with much lighter weights",
+   "source": "andersen-2008"
+  }
+ ],
+ "studies": [
+  "ekstrom-2003",
+  "andersen-2008"
+ ],
+ "confidence": "moderate",
+ "gaps": "Neither study used a barbell; one tested women with neck pain. Grip, levator scapulae and the effect of load or arm position were not measured.",
+ "plain": {
+  "summary": "Holding a barbell with straight arms and lifting your shoulders straight up towards your ears. It works the top of your upper back, the part that runs into your neck.",
+  "phases": {
+   "up": "Shoulders up",
+   "down": "Shoulders down"
+  },
+  "rom": [
+   {
+    "joint": "Shoulders",
+    "text": "Rise up towards your ears, then drop down"
+   }
+  ],
+  "findings": [
+   {
+    "text": "In two studies, the shrug worked the top of the upper back harder than any other shoulder exercise tested.",
+    "studies": [
+     "ekstrom-2003",
+     "andersen-2008"
+    ]
+   },
+   {
+    "text": "Side raises and upright rows worked it nearly as hard, with much lighter weights.",
+    "studies": [
+     "andersen-2008"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Side raise or upright row",
+    "effect": "Nearly as much work for the upper back, with lighter weights.",
+    "studies": [
+     "andersen-2008"
+    ]
+   }
+  ],
+  "evidence": "Moderate: two studies agree, but both used dumbbells or one arm, and one tested women with neck pain."
+ }
+}

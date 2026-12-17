@@ -231,6 +231,7 @@
  ],
  "sticking_point": null,
  "takeaways": [
+  "A third study ranked the single-limb squat third of 18 glute exercises for gluteus medius (82% peak MVIC) and among the few above 70% for gluteus maximus (71%) [boren-2011].",
   "The single-leg squat produced more gluteus medius activity (82% MVIC) than the rear-foot-elevated split squat (55%) and the split squat (46%), with similar gluteus maximus and vastus lateralis activity [mausehund-2019].",
   "With body weight, the single-limb squat activated gluteus medius (64% MVIC) and gluteus maximus (59%); with the single-limb deadlift it gave the greatest gluteus maximus activity of 12 exercises [distefano-2009].",
   "The single-leg squat produced more activity than the forward lunge and lateral step-up in every muscle measured except rectus femoris; all muscles were more active standing up than lowering [muyor-2020]."
@@ -250,7 +251,8 @@
  "studies": [
   "mausehund-2019",
   "distefano-2009",
-  "muyor-2020"
+  "muyor-2020",
+  "boren-2011"
  ],
  "confidence": "moderate",
  "gaps": "No study used a box; box height (depth) effects are unknown. Muyor 2020 units are ambiguous, so only ranks are used.",

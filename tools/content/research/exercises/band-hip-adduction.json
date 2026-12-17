@@ -1,0 +1,167 @@
+{
+ "exercise_id": "band-hip-adduction",
+ "name": "Band Hip Adduction",
+ "in_library": true,
+ "variant_notes": "Standing side-on to an anchored elastic band looped round the ankle and pulling the leg in across the body. Studied in football players (Serner 2014 EMG; Jensen 2014 training trial).",
+ "rom": [
+  {
+   "joint": "hip",
+   "motion": "adduction",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Leg moves from out to the side to across the standing leg; not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "pull",
+   "label": "Pull in",
+   "range": "leg sweeps in",
+   "description": "Adductors pull the leg in against the band, which is hardest near the end where the band is most stretched."
+  },
+  {
+   "id": "return",
+   "label": "Return",
+   "range": "leg goes back out",
+   "description": "The adductors lengthen to control the band back out."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "adductor longus and the other adductors",
+   "target": "adductors",
+   "role": "primary",
+   "action": "hip adduction",
+   "how": "Main mover; one of the two high-intensity dynamic adduction exercises of eight tested.",
+   "by_phase": {
+    "pull": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "return": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "serner-2014",
+    "note": "Peaks across the eight exercises 14-108% of MVC; exact value for this exercise not in the abstract."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "gluteus medius (standing leg)",
+   "target": "glute_med",
+   "role": "stabilizer",
+   "action": "hold the pelvis level",
+   "how": "Relatively low.",
+   "by_phase": {
+    "pull": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "return": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "serner-2014",
+    "note": "Gluteal and abdominal peaks 5-48% of MVC across exercises."
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "Elastic-band hip adduction and the Copenhagen adduction were the high-intensity dynamic options of eight hip adduction exercises for adductor longus [serner-2014].",
+  "Eight weeks of progressive elastic-band hip adduction (3 x 15RM down to 3 x 8RM) raised eccentric adduction strength by 30%, versus 17% in controls [jensen-2014].",
+  "Partner-resisted dynamic hip adduction reached 87% of MVC in adductor longus, a strength-training level [krommes-2017]."
+ ],
+ "variations": [
+  {
+   "change": "Copenhagen adduction",
+   "effect": "The other high-intensity dynamic option; also cut groin problems in a large trial",
+   "source": "serner-2014; haroy-2019"
+  },
+  {
+   "change": "partner-resisted adduction",
+   "effect": "Similar strength-level adductor activity (87% of MVC)",
+   "source": "krommes-2017"
+  }
+ ],
+ "studies": [
+  "serner-2014",
+  "jensen-2014",
+  "krommes-2017",
+  "haroy-2019"
+ ],
+ "confidence": "moderate",
+ "gaps": "Exact EMG values per exercise are in a closed full text. All studies tested male football players; range of motion and the band tension curve were not measured.",
+ "plain": {
+  "summary": "Standing side-on to an anchored band looped round your ankle and pulling your leg in across your body. It works the inner thigh.",
+  "phases": {
+   "pull": "Pulling in",
+   "return": "Letting out"
+  },
+  "rom": [
+   {
+    "joint": "Hip",
+    "text": "Leg sweeps from out to the side to across your body"
+   }
+  ],
+  "findings": [
+   {
+    "text": "It was one of the two hardest moving exercises for the inner thigh out of eight tested.",
+    "studies": [
+     "serner-2014"
+    ]
+   },
+   {
+    "text": "Eight weeks of band training made football players clearly stronger in the inner thigh than players who did not train it.",
+    "studies": [
+     "jensen-2014"
+    ]
+   },
+   {
+    "text": "A partner pushing against your leg works the inner thigh about as hard.",
+    "studies": [
+     "krommes-2017"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Leg-on-bench side plank",
+    "effect": "Also very hard work, and shown to cut groin problems.",
+    "studies": [
+     "serner-2014",
+     "haroy-2019"
+    ]
+   }
+  ],
+  "evidence": "Moderate: an activity study and a training trial agree; both tested male football players."
+ }
+}

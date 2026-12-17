@@ -1,0 +1,244 @@
+{
+ "exercise_id": "arnold-press",
+ "name": "Arnold Press",
+ "in_library": true,
+ "variant_notes": "Seated dumbbell press that starts with the dumbbells in front of the shoulders, palms facing you, and turns the palms forward while pressing overhead. No study of the Arnold press was found; values come from ordinary dumbbell shoulder presses.",
+ "rom": [
+  {
+   "joint": "shoulder",
+   "motion": "flexion / abduction with external rotation",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Upper arms move from in front of the body, turning outward, to overhead; not measured."
+  },
+  {
+   "joint": "elbow",
+   "motion": "flexion-extension",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "From fully bent to straight overhead; not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "press",
+   "label": "Press",
+   "range": "turn and press up",
+   "description": "Front and side deltoids lift the arms while the upper arms turn out; triceps straighten the elbows."
+  },
+  {
+   "id": "lower",
+   "label": "Lower",
+   "range": "lower and turn back",
+   "description": "The same muscles lengthen to lower the dumbbells and turn the palms back toward you."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "anterior deltoid",
+   "target": "delt_front",
+   "role": "primary",
+   "action": "shoulder flexion",
+   "how": "Main mover in dumbbell shoulder presses; the start position in front of the body adds shoulder flexion (anatomy).",
+   "by_phase": {
+    "press": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "lower": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": 33.3,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "campos-2020",
+    "note": "Dumbbell shoulder press at 60% 1RM; Arnold press not measured. Dumbbells gave about 11-15% more front-delt EMG than a barbell (Saeterbakken 2013)."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "lateral deltoid",
+   "target": "delt_side",
+   "role": "secondary",
+   "action": "shoulder abduction",
+   "how": "Works almost as hard as the front deltoid in shoulder presses.",
+   "by_phase": {
+    "press": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "lower": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": 27.9,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "campos-2020",
+    "note": "Dumbbell shoulder press at 60% 1RM; Arnold press not measured."
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "triceps brachii (lateral and medial heads)",
+   "target": "triceps_short",
+   "role": "secondary",
+   "action": "elbow extension",
+   "how": "Straightens the elbows; less active with dumbbells than with a standing barbell.",
+   "by_phase": {
+    "press": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "lower": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "saeterbakken-2013",
+    "note": "Standing barbell press gave about 39% more triceps EMG than dumbbells."
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "posterior deltoid",
+   "target": "delt_rear",
+   "role": "stabilizer",
+   "action": "steady the shoulder",
+   "how": "Low in shoulder presses.",
+   "by_phase": {
+    "press": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "lower": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": 11.4,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "campos-2020",
+    "note": "Dumbbell shoulder press at 60% 1RM."
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "No study of the Arnold press itself was found. In the dumbbell shoulder press at 60% 1RM, the anterior (33% MVIC) and lateral (28%) deltoids worked far harder than the rear deltoid (11%) [campos-2020].",
+  "Dumbbells gave more front-deltoid activity than a barbell, while a standing barbell press drove the triceps harder [saeterbakken-2013].",
+  "Pressing seated rather than standing lowered lateral and rear deltoid activity but allowed heavier loads [saeterbakken-2013].",
+  "In a one-arm overhead press, a dumbbell produced more front-deltoid activity than a kettlebell (63% vs 58% MVIC) [dicus-2018]."
+ ],
+ "variations": [
+  {
+   "change": "standard dumbbell shoulder press",
+   "effect": "Same main muscles; the measured version",
+   "source": "campos-2020"
+  },
+  {
+   "change": "standing instead of seated",
+   "effect": "More lateral and rear deltoid activity, lighter maximum load",
+   "source": "saeterbakken-2013"
+  }
+ ],
+ "studies": [
+  "campos-2020",
+  "saeterbakken-2013",
+  "dicus-2018"
+ ],
+ "confidence": "low",
+ "gaps": "No study measured the Arnold press, so the effect of the turning motion on the front deltoid is unknown. All values come from ordinary dumbbell shoulder presses.",
+ "plain": {
+  "summary": "A seated dumbbell press that starts with your palms facing you and turns them forward as you press overhead. It works the front and side of your shoulders, with the back of your arms helping.",
+  "phases": {
+   "press": "Turn and press",
+   "lower": "Lower and turn"
+  },
+  "rom": [
+   {
+    "joint": "Shoulder",
+    "text": "Arms turn out and rise from in front to overhead"
+   },
+   {
+    "joint": "Elbow",
+    "text": "From fully bent to straight"
+   }
+  ],
+  "findings": [
+   {
+    "text": "No study has tested this exact press. In normal dumbbell presses, the front and side of the shoulder do most of the work.",
+    "studies": [
+     "campos-2020"
+    ]
+   },
+   {
+    "text": "Dumbbells work the front of the shoulder more than a barbell does.",
+    "studies": [
+     "saeterbakken-2013",
+     "dicus-2018"
+    ]
+   },
+   {
+    "text": "The back of the shoulder does very little in overhead presses.",
+    "studies": [
+     "campos-2020"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Press standing up",
+    "effect": "The side and back of the shoulders work more.",
+    "studies": [
+     "saeterbakken-2013"
+    ]
+   }
+  ],
+  "evidence": "Thin: no study of the Arnold press itself; findings come from ordinary dumbbell shoulder presses."
+ }
+}

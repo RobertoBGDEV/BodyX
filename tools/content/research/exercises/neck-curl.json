@@ -1,0 +1,158 @@
+{
+ "exercise_id": "neck-curl",
+ "name": "Neck Curl",
+ "in_library": true,
+ "variant_notes": "Lying face up with the head over the end of a bench and a light plate on the forehead, curling the chin toward the chest. One MRI study of loaded head flexion (Conley 1995, 7 adults) and a neck muscle model (Vasavada 1998).",
+ "rom": [
+  {
+   "joint": "neck",
+   "motion": "flexion",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "From the head level or slightly back to the chin near the chest; not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "curl",
+   "label": "Curl",
+   "range": "head lifts forward",
+   "description": "Neck flexors lift the head and plate."
+  },
+  {
+   "id": "lower",
+   "label": "Lower",
+   "range": "head returns",
+   "description": "The same muscles lengthen to lower the head slowly."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "sternocleidomastoid",
+   "target": "neck_flexors",
+   "role": "primary",
+   "action": "neck flexion",
+   "how": "Extensively used in loaded head flexion; largest flexion moment capacity of the neck muscles.",
+   "by_phase": {
+    "curl": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "lower": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "conley-1995",
+    "note": "MRI T2 shift; values not in the abstract. Largest flexion moment arm and capacity in a model (Vasavada 1998)."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "longus capitis and longus colli",
+   "target": "deep_neck_flexors",
+   "role": "secondary",
+   "action": "neck and upper-neck flexion",
+   "how": "Also extensively used in loaded head flexion.",
+   "by_phase": {
+    "curl": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "lower": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "conley-1995",
+    "note": "MRI T2 shift; values not in the abstract."
+   },
+   "rank": 2
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "In loaded head flexion, sternocleidomastoid and longus capitis and colli were the muscles extensively used, and MRI signal and the muscle area used both rose with heavier loads [conley-1995].",
+  "With the head upright, sternocleidomastoid has the largest moment arm and moment capacity for flexion of all neck muscles [vasavada-1998]."
+ ],
+ "variations": [
+  {
+   "change": "heavier plate",
+   "effect": "More of each muscle used",
+   "source": "conley-1995"
+  }
+ ],
+ "studies": [
+  "conley-1995",
+  "vasavada-1998"
+ ],
+ "confidence": "moderate",
+ "gaps": "One small MRI study (7 adults) with values in a closed full text, plus a model. Range, safe loading and training effects of neck flexion were not covered.",
+ "plain": {
+  "summary": "Lying face up with your head off the end of a bench and a light weight on your forehead, lifting your chin towards your chest. It works the muscles at the front of your neck.",
+  "phases": {
+   "curl": "Head up",
+   "lower": "Head down"
+  },
+  "rom": [
+   {
+    "joint": "Neck",
+    "text": "Head moves from level to chin near your chest"
+   }
+  ],
+  "findings": [
+   {
+    "text": "A scan study found the big muscles at the side and front of the neck did the work, plus deep ones near the spine.",
+    "studies": [
+     "conley-1995"
+    ]
+   },
+   {
+    "text": "A heavier weight made more of each muscle work.",
+    "studies": [
+     "conley-1995"
+    ]
+   },
+   {
+    "text": "A computer model shows the big muscle at the side of the neck has the most pulling power for this move.",
+    "studies": [
+     "vasavada-1998"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Add a little weight",
+    "effect": "More of each neck muscle joins in.",
+    "studies": [
+     "conley-1995"
+    ]
+   }
+  ],
+  "evidence": "Moderate: one small scan study plus a computer model."
+ }
+}

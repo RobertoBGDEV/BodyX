@@ -1,0 +1,332 @@
+{
+ "exercise_id": "hanging-leg-raise",
+ "name": "Hanging Leg Raise",
+ "in_library": true,
+ "variant_notes": "Hanging from a bar and lifting straight legs in front. No study of the straight-leg hanging raise was found; values come from the bent-knee hanging knee-up with arm straps (Escamilla 2006b) and from lying leg lifts (Andersson 1997, fine-wire iliacus; Juan 2024 review).",
+ "rom": [
+  {
+   "joint": "hip",
+   "motion": "flexion",
+   "from_deg": 0,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Straight legs lift from hanging to at least level with the hips; not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "raise",
+   "label": "Raise",
+   "range": "legs lift",
+   "description": "Hip flexors lift the straight legs; abdominals hold the pelvis and curl it up near the top."
+  },
+  {
+   "id": "lower",
+   "label": "Lower",
+   "range": "legs return",
+   "description": "The same muscles lengthen to control the legs down without swinging."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "rectus abdominis",
+   "target": "rectus_abdominis",
+   "role": "primary",
+   "action": "hold and curl the pelvis",
+   "how": "Among the highest of all abdominal exercises in the bent-knee hanging version.",
+   "by_phase": {
+    "raise": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "lower": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "escamilla-2006b",
+    "note": "Hanging knee-up with arm straps; the straight-leg version was not measured."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "iliopsoas",
+   "target": "hip_flexors",
+   "role": "primary",
+   "action": "hip flexion",
+   "how": "Main leg lifter; highest in the middle of the lift.",
+   "by_phase": {
+    "raise": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "lower": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "juan-2024",
+    "note": "Above 60% MVIC in lying straight-leg raises around 60 deg of hip flexion; hanging version not measured."
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "external and internal oblique",
+   "target": "obliques",
+   "role": "secondary",
+   "action": "trunk flexion and stability",
+   "how": "Among the highest in the bent-knee hanging version.",
+   "by_phase": {
+    "raise": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "lower": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "escamilla-2006b",
+    "note": "Hanging knee-up with arm straps."
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "sartorius",
+   "target": "sartorius",
+   "role": "secondary",
+   "action": "hip flexion",
+   "how": "Highly active in leg lifts, more than in sit-ups.",
+   "by_phase": {
+    "raise": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "lower": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "andersson-1997",
+    "note": "Lying bilateral leg lifts."
+   },
+   "rank": 4
+  },
+  {
+   "muscle": "rectus femoris",
+   "target": "rectus_femoris",
+   "role": "secondary",
+   "action": "hip flexion",
+   "how": "Active in leg lifts, though less than in hip-flexion sit-ups.",
+   "by_phase": {
+    "raise": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "lower": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "andersson-1997",
+    "note": "Lying bilateral leg lifts."
+   },
+   "rank": 5
+  },
+  {
+   "muscle": "latissimus dorsi",
+   "target": "lats",
+   "role": "stabilizer",
+   "action": "hold the body up and still",
+   "how": "Among the highest latissimus activity of the abdominal exercises in the bent-knee hanging version.",
+   "by_phase": {
+    "raise": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "lower": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "escamilla-2006b",
+    "note": "Hanging knee-up with arm straps."
+   },
+   "rank": null
+  },
+  {
+   "muscle": "forearm flexors",
+   "target": "forearm_flexors",
+   "role": "stabilizer",
+   "action": "grip the bar",
+   "how": "Not measured (straps used in the study).",
+   "by_phase": {
+    "raise": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "lower": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "No study measured the straight-leg hanging raise. The bent-knee hanging knee-up with arm straps was among the most effective of many abdominal exercises for upper and lower rectus abdominis, both obliques and latissimus dorsi [escamilla-2006b].",
+  "Hip flexors were highly activated only in exercises that lift the legs or the upper body by bending at the hip; lifting both legs gave more iliacus and sartorius activity than hip-flexion sit-ups, while rectus femoris was higher in sit-ups [andersson-1997].",
+  "Lifting both legs, but not one, required abdominal activity [andersson-1997].",
+  "In a review of fine-wire studies, iliopsoas activity exceeded 60% MVIC in straight-leg raises around 60 deg of hip flexion [juan-2024]."
+ ],
+ "variations": [
+  {
+   "change": "bent knees (hanging knee raise)",
+   "effect": "Shorter lever; measured among the best abdominal exercises",
+   "source": "escamilla-2006b"
+  },
+  {
+   "change": "one leg at a time",
+   "effect": "Little abdominal work (lying version)",
+   "source": "andersson-1997"
+  }
+ ],
+ "studies": [
+  "escamilla-2006b",
+  "andersson-1997",
+  "juan-2024"
+ ],
+ "confidence": "low",
+ "gaps": "No study of the straight-leg hanging raise itself was found while the search service was down; values come from the bent-knee hanging version with straps and from lying leg lifts. Grip demand and the effect of the longer lever were not measured.",
+ "plain": {
+  "summary": "Hanging from a bar and lifting your straight legs up in front of you. It works the muscles at the front of your hips and your abs, while your grip and back hold you still.",
+  "phases": {
+   "raise": "Legs up",
+   "lower": "Legs down"
+  },
+  "rom": [
+   {
+    "joint": "Hips",
+    "text": "Straight legs swing up in front, then back down"
+   }
+  ],
+  "findings": [
+   {
+    "text": "No study has tested the straight-leg version. With bent knees, it was one of the best ab exercises tested.",
+    "studies": [
+     "escamilla-2006b"
+    ]
+   },
+   {
+    "text": "Lifting both legs works the hip muscles hard and makes your abs work too.",
+    "studies": [
+     "andersson-1997"
+    ]
+   },
+   {
+    "text": "The deep hip muscle works hardest when your legs are part of the way up.",
+    "studies": [
+     "juan-2024"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Bend your knees",
+    "effect": "Easier, and still one of the best ab exercises.",
+    "studies": [
+     "escamilla-2006b"
+    ]
+   },
+   {
+    "change": "One leg at a time",
+    "effect": "Your abs do much less.",
+    "studies": [
+     "andersson-1997"
+    ]
+   }
+  ],
+  "evidence": "Thin: no study of this exact exercise; findings come from the bent-knee version and lying leg lifts."
+ }
+}

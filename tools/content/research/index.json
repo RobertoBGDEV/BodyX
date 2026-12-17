@@ -2,10 +2,10 @@
  "generated": "2026-12-14",
  "summary": {
   "library_exercises": 100,
-  "done": 39,
-  "partial": 13,
-  "todo": 48,
-  "verified_studies": 133,
+  "done": 64,
+  "partial": 36,
+  "todo": 0,
+  "verified_studies": 204,
   "status_rule": "done = exercise file built with moderate or high confidence; partial = file built but low confidence (thin or indirect evidence); todo = no file yet (studies_already_verified lists verified papers that cover it)"
  },
  "exercises": [
@@ -37,21 +37,17 @@
    "exercise_id": "cable-fly",
    "name": "Cable Fly",
    "in_library": true,
-   "status": "todo",
-   "n_studies": 2,
-   "confidence": null,
-   "studies_already_verified": [
-    "campos-2020",
-    "schutz-2022"
-   ]
+   "status": "done",
+   "n_studies": 4,
+   "confidence": "moderate"
   },
   {
    "exercise_id": "low-to-high-cable-fly",
    "name": "Low-to-High Cable Fly",
    "in_library": true,
-   "status": "todo",
-   "n_studies": 0,
-   "confidence": null
+   "status": "partial",
+   "n_studies": 3,
+   "confidence": "low"
   },
   {
    "exercise_id": "push-up",
@@ -97,9 +93,9 @@
    "exercise_id": "arnold-press",
    "name": "Arnold Press",
    "in_library": true,
-   "status": "todo",
-   "n_studies": 0,
-   "confidence": null
+   "status": "partial",
+   "n_studies": 3,
+   "confidence": "low"
   },
   {
    "exercise_id": "cable-lateral-raise",
@@ -137,12 +133,9 @@
    "exercise_id": "reverse-pec-deck",
    "name": "Reverse Pec Deck",
    "in_library": true,
-   "status": "todo",
-   "n_studies": 1,
-   "confidence": null,
-   "studies_already_verified": [
-    "zhu-2025"
-   ]
+   "status": "done",
+   "n_studies": 4,
+   "confidence": "moderate"
   },
   {
    "exercise_id": "face-pull",
@@ -188,12 +181,9 @@
    "exercise_id": "straight-arm-pulldown",
    "name": "Straight-Arm Pulldown",
    "in_library": true,
-   "status": "todo",
-   "n_studies": 1,
-   "confidence": null,
-   "studies_already_verified": [
-    "di-fonza-2026"
-   ]
+   "status": "partial",
+   "n_studies": 3,
+   "confidence": "low"
   },
   {
    "exercise_id": "barbell-row",
@@ -207,12 +197,9 @@
    "exercise_id": "chest-supported-row",
    "name": "Chest-Supported Row",
    "in_library": true,
-   "status": "todo",
-   "n_studies": 1,
-   "confidence": null,
-   "studies_already_verified": [
-    "fischer-2025b"
-   ]
+   "status": "partial",
+   "n_studies": 2,
+   "confidence": "low"
   },
   {
    "exercise_id": "seated-cable-row",
@@ -226,20 +213,17 @@
    "exercise_id": "single-arm-dumbbell-row",
    "name": "Single-Arm Dumbbell Row",
    "in_library": true,
-   "status": "todo",
-   "n_studies": 1,
-   "confidence": null,
-   "studies_already_verified": [
-    "fenwick-2009"
-   ]
+   "status": "partial",
+   "n_studies": 2,
+   "confidence": "low"
   },
   {
    "exercise_id": "barbell-shrug",
    "name": "Barbell Shrug",
    "in_library": true,
-   "status": "todo",
-   "n_studies": 0,
-   "confidence": null
+   "status": "done",
+   "n_studies": 2,
+   "confidence": "moderate"
   },
   {
    "exercise_id": "prone-y-raise",
@@ -326,7 +310,7 @@
    "name": "Wrist Curl",
    "in_library": true,
    "status": "partial",
-   "n_studies": 0,
+   "n_studies": 2,
    "confidence": "low"
   },
   {
@@ -334,76 +318,72 @@
    "name": "Reverse Wrist Curl",
    "in_library": true,
    "status": "partial",
-   "n_studies": 0,
+   "n_studies": 2,
    "confidence": "low"
   },
   {
    "exercise_id": "farmers-carry",
    "name": "Farmer's Carry",
    "in_library": true,
-   "status": "todo",
-   "n_studies": 0,
-   "confidence": null
+   "status": "partial",
+   "n_studies": 1,
+   "confidence": "low"
   },
   {
    "exercise_id": "dumbbell-pronation-supination",
    "name": "Dumbbell Pronation & Supination",
    "in_library": true,
-   "status": "todo",
-   "n_studies": 0,
-   "confidence": null
+   "status": "done",
+   "n_studies": 5,
+   "confidence": "moderate"
   },
   {
    "exercise_id": "plate-pinch",
    "name": "Plate Pinch Hold",
    "in_library": true,
-   "status": "todo",
-   "n_studies": 0,
-   "confidence": null
+   "status": "partial",
+   "n_studies": 2,
+   "confidence": "low"
   },
   {
    "exercise_id": "band-finger-extension",
    "name": "Band Finger Extension",
    "in_library": true,
-   "status": "todo",
-   "n_studies": 0,
-   "confidence": null
+   "status": "partial",
+   "n_studies": 3,
+   "confidence": "low"
   },
   {
    "exercise_id": "band-finger-spread",
    "name": "Finger Spread & Squeeze",
    "in_library": true,
-   "status": "todo",
+   "status": "partial",
    "n_studies": 0,
-   "confidence": null
+   "confidence": "low"
   },
   {
    "exercise_id": "hand-gripper",
    "name": "Hand Gripper Squeeze",
    "in_library": true,
-   "status": "todo",
-   "n_studies": 0,
-   "confidence": null
+   "status": "done",
+   "n_studies": 6,
+   "confidence": "moderate"
   },
   {
    "exercise_id": "cable-crunch",
    "name": "Cable Crunch",
    "in_library": true,
-   "status": "todo",
-   "n_studies": 0,
-   "confidence": null
+   "status": "partial",
+   "n_studies": 3,
+   "confidence": "low"
   },
   {
    "exercise_id": "hanging-leg-raise",
    "name": "Hanging Leg Raise",
    "in_library": true,
-   "status": "todo",
-   "n_studies": 2,
-   "confidence": null,
-   "studies_already_verified": [
-    "juan-2024",
-    "mandroukas-2022"
-   ]
+   "status": "partial",
+   "n_studies": 3,
+   "confidence": "low"
   },
   {
    "exercise_id": "plank",
@@ -417,33 +397,33 @@
    "exercise_id": "side-plank",
    "name": "Side Plank",
    "in_library": true,
-   "status": "todo",
-   "n_studies": 0,
-   "confidence": null
+   "status": "done",
+   "n_studies": 6,
+   "confidence": "high"
   },
   {
    "exercise_id": "pallof-press",
    "name": "Pallof Press",
    "in_library": true,
-   "status": "todo",
-   "n_studies": 0,
-   "confidence": null
+   "status": "partial",
+   "n_studies": 1,
+   "confidence": "low"
   },
   {
    "exercise_id": "ab-wheel-rollout",
    "name": "Ab Wheel Rollout",
    "in_library": true,
-   "status": "todo",
-   "n_studies": 0,
-   "confidence": null
+   "status": "done",
+   "n_studies": 3,
+   "confidence": "moderate"
   },
   {
    "exercise_id": "dead-bug",
    "name": "Dead Bug",
    "in_library": true,
-   "status": "todo",
-   "n_studies": 0,
-   "confidence": null
+   "status": "partial",
+   "n_studies": 2,
+   "confidence": "low"
   },
   {
    "exercise_id": "back-squat",
@@ -569,17 +549,17 @@
    "exercise_id": "cable-hip-abduction",
    "name": "Cable Hip Abduction",
    "in_library": true,
-   "status": "todo",
-   "n_studies": 0,
-   "confidence": null
+   "status": "partial",
+   "n_studies": 2,
+   "confidence": "low"
   },
   {
    "exercise_id": "hip-adduction-machine",
    "name": "Hip Adduction Machine",
    "in_library": true,
-   "status": "todo",
-   "n_studies": 0,
-   "confidence": null
+   "status": "partial",
+   "n_studies": 2,
+   "confidence": "low"
   },
   {
    "exercise_id": "standing-calf-raise",
@@ -601,103 +581,97 @@
    "exercise_id": "tibialis-raise",
    "name": "Tibialis Raise",
    "in_library": true,
-   "status": "todo",
+   "status": "partial",
    "n_studies": 0,
-   "confidence": null
+   "confidence": "low"
   },
   {
    "exercise_id": "neck-curl",
    "name": "Plate Neck Curl",
    "in_library": true,
-   "status": "todo",
-   "n_studies": 0,
-   "confidence": null
+   "status": "done",
+   "n_studies": 2,
+   "confidence": "moderate"
   },
   {
    "exercise_id": "neck-extension",
    "name": "Prone Neck Extension",
    "in_library": true,
-   "status": "todo",
-   "n_studies": 0,
-   "confidence": null
+   "status": "done",
+   "n_studies": 3,
+   "confidence": "moderate"
   },
   {
    "exercise_id": "hanging-knee-raise",
    "name": "Hanging Knee Raise",
    "in_library": true,
-   "status": "todo",
-   "n_studies": 1,
-   "confidence": null,
-   "studies_already_verified": [
-    "juan-2024"
-   ]
+   "status": "done",
+   "n_studies": 3,
+   "confidence": "moderate"
   },
   {
    "exercise_id": "side-lying-hip-abduction",
    "name": "Side-Lying Hip Abduction",
    "in_library": true,
-   "status": "todo",
-   "n_studies": 0,
-   "confidence": null
+   "status": "done",
+   "n_studies": 6,
+   "confidence": "high"
   },
   {
    "exercise_id": "clamshell",
    "name": "Clamshell",
    "in_library": true,
-   "status": "todo",
-   "n_studies": 0,
-   "confidence": null
+   "status": "done",
+   "n_studies": 5,
+   "confidence": "high"
   },
   {
    "exercise_id": "lateral-band-walk",
    "name": "Lateral Band Walk",
    "in_library": true,
-   "status": "todo",
-   "n_studies": 0,
-   "confidence": null
+   "status": "done",
+   "n_studies": 4,
+   "confidence": "moderate"
   },
   {
    "exercise_id": "side-plank-hip-abduction",
    "name": "Side Plank Hip Abduction",
    "in_library": true,
-   "status": "todo",
-   "n_studies": 0,
-   "confidence": null
+   "status": "done",
+   "n_studies": 3,
+   "confidence": "moderate"
   },
   {
    "exercise_id": "hip-hitch",
    "name": "Hip Hitch",
    "in_library": true,
-   "status": "todo",
-   "n_studies": 0,
-   "confidence": null
+   "status": "done",
+   "n_studies": 3,
+   "confidence": "moderate"
   },
   {
    "exercise_id": "single-leg-rdl",
    "name": "Single-Leg Romanian Deadlift",
    "in_library": true,
-   "status": "todo",
-   "n_studies": 0,
-   "confidence": null
+   "status": "partial",
+   "n_studies": 1,
+   "confidence": "low"
   },
   {
    "exercise_id": "single-leg-box-squat",
    "name": "Single-Leg Box Squat",
    "in_library": true,
-   "status": "todo",
-   "n_studies": 1,
-   "confidence": null,
-   "studies_already_verified": [
-    "mausehund-2019"
-   ]
+   "status": "done",
+   "n_studies": 4,
+   "confidence": "moderate"
   },
   {
    "exercise_id": "seated-hip-external-rotation",
    "name": "Seated Hip External Rotation",
    "in_library": true,
-   "status": "todo",
-   "n_studies": 0,
-   "confidence": null
+   "status": "partial",
+   "n_studies": 2,
+   "confidence": "low"
   },
   {
    "exercise_id": "lying-leg-raise",
@@ -711,76 +685,73 @@
    "exercise_id": "cable-hip-flexion",
    "name": "Standing Cable Hip Flexion",
    "in_library": true,
-   "status": "todo",
+   "status": "partial",
    "n_studies": 1,
-   "confidence": null,
-   "studies_already_verified": [
-    "juan-2024"
-   ]
+   "confidence": "low"
   },
   {
    "exercise_id": "copenhagen-adduction",
    "name": "Copenhagen Adduction",
    "in_library": true,
-   "status": "todo",
-   "n_studies": 0,
-   "confidence": null
+   "status": "done",
+   "n_studies": 4,
+   "confidence": "high"
   },
   {
    "exercise_id": "band-hip-adduction",
    "name": "Band Hip Adduction",
    "in_library": true,
-   "status": "todo",
-   "n_studies": 0,
-   "confidence": null
+   "status": "done",
+   "n_studies": 4,
+   "confidence": "moderate"
   },
   {
    "exercise_id": "resisted-foot-adduction",
    "name": "Resisted Foot Adduction",
    "in_library": true,
-   "status": "todo",
-   "n_studies": 0,
-   "confidence": null
+   "status": "done",
+   "n_studies": 1,
+   "confidence": "moderate"
   },
   {
    "exercise_id": "band-foot-eversion",
    "name": "Band Foot Eversion",
    "in_library": true,
-   "status": "todo",
-   "n_studies": 0,
-   "confidence": null
+   "status": "partial",
+   "n_studies": 1,
+   "confidence": "low"
   },
   {
    "exercise_id": "short-foot",
    "name": "Short Foot",
    "in_library": true,
-   "status": "todo",
-   "n_studies": 0,
-   "confidence": null
+   "status": "done",
+   "n_studies": 4,
+   "confidence": "moderate"
   },
   {
    "exercise_id": "toe-spread",
    "name": "Toe Spread-Out",
    "in_library": true,
-   "status": "todo",
-   "n_studies": 0,
-   "confidence": null
+   "status": "done",
+   "n_studies": 4,
+   "confidence": "moderate"
   },
   {
    "exercise_id": "towel-toe-curl",
    "name": "Towel Toe Curl",
    "in_library": true,
-   "status": "todo",
-   "n_studies": 0,
-   "confidence": null
+   "status": "partial",
+   "n_studies": 1,
+   "confidence": "low"
   },
   {
    "exercise_id": "pelvic-floor-contraction",
    "name": "Pelvic Floor Contraction",
    "in_library": true,
-   "status": "todo",
-   "n_studies": 0,
-   "confidence": null
+   "status": "done",
+   "n_studies": 3,
+   "confidence": "high"
   },
   {
    "exercise_id": "push-up-plus",
@@ -802,41 +773,41 @@
    "exercise_id": "bird-dog",
    "name": "Bird Dog",
    "in_library": true,
-   "status": "todo",
-   "n_studies": 0,
-   "confidence": null
+   "status": "done",
+   "n_studies": 5,
+   "confidence": "moderate"
   },
   {
    "exercise_id": "chin-tuck",
    "name": "Chin Tuck",
    "in_library": true,
-   "status": "todo",
-   "n_studies": 0,
-   "confidence": null
+   "status": "done",
+   "n_studies": 2,
+   "confidence": "moderate"
   },
   {
    "exercise_id": "chin-tuck-against-resistance",
    "name": "Chin Tuck Against Resistance",
    "in_library": true,
-   "status": "todo",
-   "n_studies": 0,
-   "confidence": null
+   "status": "partial",
+   "n_studies": 2,
+   "confidence": "low"
   },
   {
    "exercise_id": "inspiratory-muscle-training",
    "name": "Inspiratory Muscle Training",
    "in_library": true,
-   "status": "todo",
-   "n_studies": 0,
-   "confidence": null
+   "status": "done",
+   "n_studies": 4,
+   "confidence": "moderate"
   },
   {
    "exercise_id": "expiratory-muscle-training",
    "name": "Expiratory Muscle Training",
    "in_library": true,
-   "status": "todo",
-   "n_studies": 0,
-   "confidence": null
+   "status": "partial",
+   "n_studies": 2,
+   "confidence": "low"
   }
  ],
  "candidates": [

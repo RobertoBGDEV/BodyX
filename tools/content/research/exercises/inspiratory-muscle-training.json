@@ -1,0 +1,146 @@
+{
+ "exercise_id": "inspiratory-muscle-training",
+ "name": "Inspiratory Muscle Training",
+ "in_library": true,
+ "variant_notes": "Breathing in hard against a loaded valve (about 30 breaths a session). Evidence: one randomised trial in healthy adults with ultrasound of the diaphragm (Enright 2006), a sham-controlled trial of a commercial trainer (Hart 2001) and a review of trials in athletes (HajGhanbari 2013).",
+ "rom": [],
+ "phases": [
+  {
+   "id": "inhale",
+   "label": "Breathe in",
+   "range": "fast, forceful breath in",
+   "description": "Diaphragm and the muscles that lift the ribs work against the valve load."
+  },
+  {
+   "id": "exhale",
+   "label": "Breathe out",
+   "range": "slow breath out",
+   "description": "Breathing muscles relax; little load."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "diaphragm",
+   "target": "diaphragm",
+   "role": "primary",
+   "action": "breathing in",
+   "how": "Main target; high-load training thickened it during contraction.",
+   "by_phase": {
+    "inhale": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "exhale": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "enright-2006",
+    "note": "8 weeks at 80% of maximal effort increased contracted diaphragm thickness and inspiratory pressure; values not in the abstract."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "sternocleidomastoid and scalenes",
+   "target": "neck_flexors",
+   "role": "secondary",
+   "action": "lift the upper ribs in hard breaths",
+   "how": "Accessory breathing muscles (anatomy; not measured in the studies found).",
+   "by_phase": {
+    "inhale": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "exhale": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 2
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "Eight weeks of inspiratory training at 80% of maximal effort increased maximal and sustained inspiratory pressure, contracted diaphragm thickness, lung volumes and exercise capacity in healthy adults, with no change in controls [enright-2006].",
+  "In athletes, respiratory muscle training improved time trials, endurance time and Yo-Yo test repetitions in meta-analyses, and inspiratory strength and endurance in most studies [hajghanbari-2013].",
+  "In club rowers, 4 weeks of inspiratory training at about 50% of peak pressure raised inspiratory strength by 26% and 6-minute all-out rowing power by 2.7% [griffiths-2007].",
+  "A 6-week trial of a commercial trainer raised maximal inspiratory mouth pressure versus sham (by 14.5 cmH2O) but not diaphragm twitch strength or exercise results [hart-2001]."
+ ],
+ "variations": [
+  {
+   "change": "commercial trainer for 6 weeks",
+   "effect": "Raised inspiratory mouth pressure only; no change in diaphragm twitch strength or exercise results",
+   "source": "hart-2001"
+  }
+ ],
+ "studies": [
+  "enright-2006",
+  "hajghanbari-2013",
+  "hart-2001",
+  "griffiths-2007"
+ ],
+ "confidence": "moderate",
+ "gaps": "Trials are small and use different loads and devices. Accessory muscle activity during the breaths was not measured.",
+ "plain": {
+  "summary": "Breathing in hard through a hand-held trainer that resists your breath, then breathing out slowly. It trains your main breathing muscle under the lungs.",
+  "phases": {
+   "inhale": "Breathe in hard",
+   "exhale": "Breathe out slowly"
+  },
+  "rom": [],
+  "findings": [
+   {
+    "text": "Eight weeks of hard training made the main breathing muscle thicker and stronger in healthy adults, and improved fitness.",
+    "studies": [
+     "enright-2006"
+    ]
+   },
+   {
+    "text": "In athletes, breathing muscle training improved timed races and endurance.",
+    "studies": [
+     "hajghanbari-2013"
+    ]
+   },
+   {
+    "text": "One small six-week trial of a shop-bought trainer found only a small strength gain and no fitness change.",
+    "studies": [
+     "hart-2001"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Train at a high load",
+    "effect": "The trial that worked used close to your maximum effort.",
+    "studies": [
+     "enright-2006"
+    ]
+   }
+  ],
+  "evidence": "Moderate: small trials and one review agree on strength gains; results vary between devices."
+ }
+}

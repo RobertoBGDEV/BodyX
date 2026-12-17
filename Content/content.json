@@ -3151,6 +3151,10 @@
     {
      "target": "delt_front",
      "role": "secondary"
+    },
+    {
+     "target": "biceps",
+     "role": "stabilizer"
     }
    ],
    "cues": [
@@ -3159,7 +3163,218 @@
    ],
    "summary": "Constant tension through the whole arc, including the stretched position.",
    "lab": null,
-   "studies": []
+   "studies": [],
+   "research": {
+    "confidence": "moderate",
+    "summary": "Standing between two cables and hugging your arms together in front of your chest, elbows slightly bent. It works your chest, with the front of the shoulders helping.",
+    "rom": [
+     {
+      "joint": "Shoulder",
+      "text": "Arms sweep wide open, then together in front",
+      "studies": [
+       "schutz-2022"
+      ]
+     },
+     {
+      "joint": "Elbow",
+      "text": "Stays slightly bent and barely moves",
+      "studies": [
+       "schutz-2022"
+      ]
+     }
+    ],
+    "phases": [
+     {
+      "id": "close",
+      "name": "Arms together"
+     },
+     {
+      "id": "open",
+      "name": "Arms apart"
+     }
+    ],
+    "muscles": [
+     {
+      "name": "Middle chest",
+      "anatomical": "pectoralis major (sternal, middle fibres)",
+      "target": "pec_mid",
+      "role": "primary",
+      "phases": [
+       {
+        "level": "high",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "close",
+        "unit": null
+       },
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "open",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "high",
+       "value": null,
+       "evidence": "measured",
+       "studies": [
+        "welsch-2005"
+       ],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Upper chest",
+      "anatomical": "pectoralis major (clavicular, upper fibres)",
+      "target": "pec_upper",
+      "role": "secondary",
+      "phases": [
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "close",
+        "unit": null
+       },
+       {
+        "level": "low",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "open",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "moderate",
+       "value": null,
+       "evidence": "expert",
+       "studies": [],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Front shoulder",
+      "anatomical": "anterior deltoid",
+      "target": "delt_front",
+      "role": "secondary",
+      "phases": [
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "close",
+        "unit": null
+       },
+       {
+        "level": "low",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "open",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "low",
+       "value": 18.8,
+       "evidence": "measured",
+       "studies": [
+        "campos-2020"
+       ],
+       "phase": null,
+       "unit": "% of max effort"
+      }
+     },
+     {
+      "name": "Biceps",
+      "anatomical": "biceps brachii",
+      "target": "biceps",
+      "role": "stabilizer",
+      "phases": [
+       {
+        "level": null,
+        "value": null,
+        "evidence": "none",
+        "studies": [],
+        "phase": "close",
+        "unit": null
+       },
+       {
+        "level": null,
+        "value": null,
+        "evidence": "none",
+        "studies": [],
+        "phase": "open",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "low",
+       "value": null,
+       "evidence": "measured",
+       "studies": [
+        "solstad-2020"
+       ],
+       "phase": null,
+       "unit": null
+      }
+     }
+    ],
+    "hardest": null,
+    "findings": [
+     {
+      "text": "The cable version puts more load on the shoulder than the bench press, while the elbows hardly move.",
+      "studies": [
+       "schutz-2022"
+      ]
+     },
+     {
+      "text": "With dumbbells, one study found the chest worked as hard as in a bench press; another found it worked less.",
+      "studies": [
+       "welsch-2005",
+       "solstad-2020"
+      ]
+     },
+     {
+      "text": "The front of the shoulder helps a little; the side and back of the shoulder barely work.",
+      "studies": [
+       "campos-2020"
+      ]
+     }
+    ],
+    "tips": [
+     {
+      "change": "Bench press instead",
+      "effect": "Your chest, shoulders and arms work harder.",
+      "studies": [
+       "solstad-2020"
+      ]
+     },
+     {
+      "change": "Control the arms out",
+      "effect": "The shoulder moves a long way, so keep it steady.",
+      "studies": [
+       "schutz-2022"
+      ]
+     }
+    ],
+    "evidence": "Moderate: three studies of the same arm movement with dumbbells and one movement study of the cable version.",
+    "studies": [
+     "schutz-2022",
+     "welsch-2005",
+     "solstad-2020",
+     "campos-2020"
+    ]
+   }
   },
   {
    "id": "low-to-high-cable-fly",
@@ -3184,6 +3399,10 @@
     {
      "target": "pec_mid",
      "role": "secondary"
+    },
+    {
+     "target": "biceps",
+     "role": "stabilizer"
     }
    ],
    "cues": [
@@ -3191,7 +3410,196 @@
    ],
    "summary": "Line of pull matches the upward-running upper chest fibres.",
    "lab": null,
-   "studies": []
+   "studies": [],
+   "research": {
+    "confidence": "low",
+    "summary": "Sweeping your hands up and together from low cables, ending in front of your upper chest. It is meant to work the upper part of your chest and the front of your shoulders.",
+    "rom": [
+     {
+      "joint": "Shoulder",
+      "text": "Arms sweep from low at your sides up to chest height",
+      "studies": []
+     }
+    ],
+    "phases": [
+     {
+      "id": "raise",
+      "name": "Sweep up"
+     },
+     {
+      "id": "lower",
+      "name": "Lower down"
+     }
+    ],
+    "muscles": [
+     {
+      "name": "Upper chest",
+      "anatomical": "pectoralis major (clavicular, upper fibres)",
+      "target": "pec_upper",
+      "role": "primary",
+      "phases": [
+       {
+        "level": "high",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "raise",
+        "unit": null
+       },
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "lower",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "high",
+       "value": null,
+       "evidence": "expert",
+       "studies": [],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Front shoulder",
+      "anatomical": "anterior deltoid",
+      "target": "delt_front",
+      "role": "secondary",
+      "phases": [
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "raise",
+        "unit": null
+       },
+       {
+        "level": "low",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "lower",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "moderate",
+       "value": null,
+       "evidence": "expert",
+       "studies": [],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Middle chest",
+      "anatomical": "pectoralis major (sternal, middle fibres)",
+      "target": "pec_mid",
+      "role": "secondary",
+      "phases": [
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "raise",
+        "unit": null
+       },
+       {
+        "level": "low",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "lower",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "moderate",
+       "value": null,
+       "evidence": "expert",
+       "studies": [],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Biceps",
+      "anatomical": "biceps brachii",
+      "target": "biceps",
+      "role": "stabilizer",
+      "phases": [
+       {
+        "level": null,
+        "value": null,
+        "evidence": "none",
+        "studies": [],
+        "phase": "raise",
+        "unit": null
+       },
+       {
+        "level": null,
+        "value": null,
+        "evidence": "none",
+        "studies": [],
+        "phase": "lower",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "low",
+       "value": null,
+       "evidence": "measured",
+       "studies": [
+        "solstad-2020"
+       ],
+       "phase": null,
+       "unit": null
+      }
+     }
+    ],
+    "hardest": null,
+    "findings": [
+     {
+      "text": "No study has tested this exercise. Pressing studies suggest that pushing upward at a gentle slope works the upper chest most.",
+      "studies": [
+       "rodriguez-ridao-2020"
+      ]
+     },
+     {
+      "text": "In fly movements, the front of the shoulder helps a little; the side and back barely work.",
+      "studies": [
+       "campos-2020"
+      ]
+     },
+     {
+      "text": "In flys, the biceps works more than in presses, to keep the elbow bent.",
+      "studies": [
+       "solstad-2020"
+      ]
+     }
+    ],
+    "tips": [
+     {
+      "change": "Gentle incline press instead",
+      "effect": "Measured to work the upper chest well.",
+      "studies": [
+       "rodriguez-ridao-2020"
+      ]
+     }
+    ],
+    "evidence": "Very thin: no study of this exercise; the upper chest focus is based on anatomy and pressing studies.",
+    "studies": [
+     "rodriguez-ridao-2020",
+     "solstad-2020",
+     "campos-2020"
+    ]
+   }
   },
   {
    "id": "push-up",
@@ -5519,6 +5927,10 @@
     {
      "target": "triceps_short",
      "role": "secondary"
+    },
+    {
+     "target": "delt_rear",
+     "role": "stabilizer"
     }
    ],
    "cues": [
@@ -5526,7 +5938,208 @@
    ],
    "summary": "A shoulder press that starts with the palms facing you, so the front of the shoulders works through a longer path.",
    "lab": null,
-   "studies": []
+   "studies": [],
+   "research": {
+    "confidence": "low",
+    "summary": "A seated dumbbell press that starts with your palms facing you and turns them forward as you press overhead. It works the front and side of your shoulders, with the back of your arms helping.",
+    "rom": [
+     {
+      "joint": "Shoulder",
+      "text": "Arms turn out and rise from in front to overhead",
+      "studies": []
+     },
+     {
+      "joint": "Elbow",
+      "text": "From fully bent to straight",
+      "studies": []
+     }
+    ],
+    "phases": [
+     {
+      "id": "press",
+      "name": "Turn and press"
+     },
+     {
+      "id": "lower",
+      "name": "Lower and turn"
+     }
+    ],
+    "muscles": [
+     {
+      "name": "Front shoulder",
+      "anatomical": "anterior deltoid",
+      "target": "delt_front",
+      "role": "primary",
+      "phases": [
+       {
+        "level": "high",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "press",
+        "unit": null
+       },
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "lower",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "moderate",
+       "value": 33.3,
+       "evidence": "measured",
+       "studies": [
+        "campos-2020"
+       ],
+       "phase": null,
+       "unit": "% of max effort"
+      }
+     },
+     {
+      "name": "Side shoulder",
+      "anatomical": "lateral deltoid",
+      "target": "delt_side",
+      "role": "secondary",
+      "phases": [
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "press",
+        "unit": null
+       },
+       {
+        "level": "low",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "lower",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "moderate",
+       "value": 27.9,
+       "evidence": "measured",
+       "studies": [
+        "campos-2020"
+       ],
+       "phase": null,
+       "unit": "% of max effort"
+      }
+     },
+     {
+      "name": "Triceps (outer & deep parts)",
+      "anatomical": "triceps brachii (lateral and medial heads)",
+      "target": "triceps_short",
+      "role": "secondary",
+      "phases": [
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "press",
+        "unit": null
+       },
+       {
+        "level": "low",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "lower",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "moderate",
+       "value": null,
+       "evidence": "measured",
+       "studies": [
+        "saeterbakken-2013"
+       ],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Rear shoulder",
+      "anatomical": "posterior deltoid",
+      "target": "delt_rear",
+      "role": "stabilizer",
+      "phases": [
+       {
+        "level": null,
+        "value": null,
+        "evidence": "none",
+        "studies": [],
+        "phase": "press",
+        "unit": null
+       },
+       {
+        "level": null,
+        "value": null,
+        "evidence": "none",
+        "studies": [],
+        "phase": "lower",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "low",
+       "value": 11.4,
+       "evidence": "measured",
+       "studies": [
+        "campos-2020"
+       ],
+       "phase": null,
+       "unit": "% of max effort"
+      }
+     }
+    ],
+    "hardest": null,
+    "findings": [
+     {
+      "text": "No study has tested this exact press. In normal dumbbell presses, the front and side of the shoulder do most of the work.",
+      "studies": [
+       "campos-2020"
+      ]
+     },
+     {
+      "text": "Dumbbells work the front of the shoulder more than a barbell does.",
+      "studies": [
+       "saeterbakken-2013",
+       "dicus-2018"
+      ]
+     },
+     {
+      "text": "The back of the shoulder does very little in overhead presses.",
+      "studies": [
+       "campos-2020"
+      ]
+     }
+    ],
+    "tips": [
+     {
+      "change": "Press standing up",
+      "effect": "The side and back of the shoulders work more.",
+      "studies": [
+       "saeterbakken-2013"
+      ]
+     }
+    ],
+    "evidence": "Thin: no study of the Arnold press itself; findings come from ordinary dumbbell shoulder presses.",
+    "studies": [
+     "campos-2020",
+     "saeterbakken-2013",
+     "dicus-2018"
+    ]
+   }
   },
   {
    "id": "cable-lateral-raise",
@@ -6868,6 +7481,10 @@
     {
      "target": "rotator_cuff",
      "role": "secondary"
+    },
+    {
+     "target": "delt_side",
+     "role": "secondary"
     }
    ],
    "cues": [
@@ -6876,7 +7493,249 @@
    ],
    "summary": "The most direct exercise for the rear of the shoulders.",
    "lab": null,
-   "studies": []
+   "studies": [],
+   "research": {
+    "confidence": "moderate",
+    "summary": "Sitting facing the machine and pulling the handles back and out at shoulder height. It works the back of your shoulders and the muscles between your shoulder blades.",
+    "rom": [
+     {
+      "joint": "Shoulder",
+      "text": "Arms open from in front of you to out to the sides",
+      "studies": []
+     }
+    ],
+    "phases": [
+     {
+      "id": "open",
+      "name": "Arms back"
+     },
+     {
+      "id": "return",
+      "name": "Arms forward"
+     }
+    ],
+    "muscles": [
+     {
+      "name": "Rear shoulder",
+      "anatomical": "posterior deltoid",
+      "target": "delt_rear",
+      "role": "primary",
+      "phases": [
+       {
+        "level": "high",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "open",
+        "unit": null
+       },
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "return",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "high",
+       "value": 88,
+       "evidence": "measured",
+       "studies": [
+        "reinold-2004"
+       ],
+       "phase": null,
+       "unit": "% of max effort"
+      }
+     },
+     {
+      "name": "Middle traps",
+      "anatomical": "middle trapezius",
+      "target": "traps_mid",
+      "role": "secondary",
+      "phases": [
+       {
+        "level": "high",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "open",
+        "unit": null
+       },
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "return",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "high",
+       "value": null,
+       "evidence": "measured",
+       "studies": [
+        "ekstrom-2003"
+       ],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Between the shoulder blades",
+      "anatomical": "rhomboids",
+      "target": "rhomboids",
+      "role": "secondary",
+      "phases": [
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "open",
+        "unit": null
+       },
+       {
+        "level": "low",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "return",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "moderate",
+       "value": null,
+       "evidence": "expert",
+       "studies": [],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Rotator cuff",
+      "anatomical": "rotator cuff (supraspinatus, infraspinatus, teres minor)",
+      "target": "rotator_cuff",
+      "role": "secondary",
+      "phases": [
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "open",
+        "unit": null
+       },
+       {
+        "level": "low",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "return",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "high",
+       "value": 82,
+       "evidence": "measured",
+       "studies": [
+        "reinold-2004"
+       ],
+       "phase": null,
+       "unit": "% of max effort"
+      }
+     },
+     {
+      "name": "Side shoulder",
+      "anatomical": "middle deltoid",
+      "target": "delt_side",
+      "role": "secondary",
+      "phases": [
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "open",
+        "unit": null
+       },
+       {
+        "level": "low",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "return",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "high",
+       "value": 87,
+       "evidence": "measured",
+       "studies": [
+        "reinold-2004"
+       ],
+       "phase": null,
+       "unit": "% of max effort"
+      }
+     }
+    ],
+    "hardest": null,
+    "findings": [
+     {
+      "text": "Done lying face down, this arm movement was the best of seven shoulder exercises for the back of the shoulder.",
+      "studies": [
+       "reinold-2004"
+      ]
+     },
+     {
+      "text": "It also works the side of the shoulder and the small muscles that steady the joint.",
+      "studies": [
+       "reinold-2004",
+       "townsend-1991"
+      ]
+     },
+     {
+      "text": "It is one of the best exercises for the middle of the upper back.",
+      "studies": [
+       "ekstrom-2003"
+      ]
+     },
+     {
+      "text": "A computer model found a bent-over dumbbell version works the back of the shoulder as much as the face pull.",
+      "studies": [
+       "zhu-2025"
+      ]
+     }
+    ],
+    "tips": [
+     {
+      "change": "Thumbs pointing up",
+      "effect": "The version tested; works the shoulder muscles very hard.",
+      "studies": [
+       "reinold-2004"
+      ]
+     },
+     {
+      "change": "Bent-over dumbbell raise instead",
+      "effect": "Similar work for the back of the shoulder.",
+      "studies": [
+       "zhu-2025"
+      ]
+     }
+    ],
+    "evidence": "Moderate: several studies of the same arm movement done lying down, but none on the machine itself.",
+    "studies": [
+     "reinold-2004",
+     "townsend-1991",
+     "ekstrom-2003",
+     "zhu-2025"
+    ]
+   }
   },
   {
    "id": "face-pull",
@@ -11112,7 +11971,7 @@
     },
     {
      "target": "forearm_flexors",
-     "role": "stabilizer"
+     "role": "secondary"
     }
    ],
    "cues": [
@@ -11121,7 +11980,158 @@
    ],
    "summary": "Direct upper-trap work.",
    "lab": null,
-   "studies": []
+   "studies": [],
+   "research": {
+    "confidence": "moderate",
+    "summary": "Holding a barbell with straight arms and lifting your shoulders straight up towards your ears. It works the top of your upper back, the part that runs into your neck.",
+    "rom": [
+     {
+      "joint": "Shoulders",
+      "text": "Rise up towards your ears, then drop down",
+      "studies": []
+     }
+    ],
+    "phases": [
+     {
+      "id": "up",
+      "name": "Shoulders up"
+     },
+     {
+      "id": "down",
+      "name": "Shoulders down"
+     }
+    ],
+    "muscles": [
+     {
+      "name": "Upper traps",
+      "anatomical": "upper trapezius",
+      "target": "traps_upper",
+      "role": "primary",
+      "phases": [
+       {
+        "level": "high",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "up",
+        "unit": null
+       },
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "down",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "high",
+       "value": 102,
+       "evidence": "measured",
+       "studies": [
+        "andersen-2008"
+       ],
+       "phase": null,
+       "unit": "%MVC"
+      }
+     },
+     {
+      "name": "Shoulder-blade lifter (side of the neck)",
+      "anatomical": "levator scapulae",
+      "target": "traps_upper",
+      "role": "secondary",
+      "phases": [
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "up",
+        "unit": null
+       },
+       {
+        "level": "low",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "down",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "moderate",
+       "value": null,
+       "evidence": "expert",
+       "studies": [],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Grip muscles",
+      "anatomical": "forearm flexors",
+      "target": "forearm_flexors",
+      "role": "secondary",
+      "phases": [
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "up",
+        "unit": null
+       },
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "down",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "moderate",
+       "value": null,
+       "evidence": "expert",
+       "studies": [],
+       "phase": null,
+       "unit": null
+      }
+     }
+    ],
+    "hardest": null,
+    "findings": [
+     {
+      "text": "In two studies, the shrug worked the top of the upper back harder than any other shoulder exercise tested.",
+      "studies": [
+       "ekstrom-2003",
+       "andersen-2008"
+      ]
+     },
+     {
+      "text": "Side raises and upright rows worked it nearly as hard, with much lighter weights.",
+      "studies": [
+       "andersen-2008"
+      ]
+     }
+    ],
+    "tips": [
+     {
+      "change": "Side raise or upright row",
+      "effect": "Nearly as much work for the upper back, with lighter weights.",
+      "studies": [
+       "andersen-2008"
+      ]
+     }
+    ],
+    "evidence": "Moderate: two studies agree, but both used dumbbells or one arm, and one tested women with neck pain.",
+    "studies": [
+     "ekstrom-2003",
+     "andersen-2008"
+    ]
+   }
   },
   {
    "id": "prone-y-raise",
@@ -13784,7 +14794,7 @@
    "studies": [],
    "research": {
     "confidence": "low",
-    "summary": "Resting your forearms on your thighs, palms up, and curling a weight using only your wrists. It works the muscles on the inside of your forearm.",
+    "summary": "Resting your forearms on your thighs, palms up, and curling a weight using only your wrists. By anatomy, it works the muscles on the inside of your forearm.",
     "rom": [
      {
       "joint": "Wrist",
@@ -13871,17 +14881,38 @@
     "hardest": null,
     "findings": [
      {
-      "text": "No study has measured this exercise yet. By anatomy, the muscles on the palm side of your forearm do the lifting.",
-      "studies": []
+      "text": "Young players who added wrist exercises to their normal training got stronger at this lift than those who did normal training alone.",
+      "studies": [
+       "szymanski-2004"
+      ]
      },
      {
-      "text": "Your finger muscles probably help, especially if you let the weight roll into your fingers.",
-      "studies": []
+      "text": "The extra wrist work did not improve their grip any more than normal training did.",
+      "studies": [
+       "szymanski-2004"
+      ]
+     },
+     {
+      "text": "In one small eight-week program, players more than doubled the weight they used; their forearms grew a little, but the untrained arm grew too.",
+      "studies": [
+       "lopez-2025"
+      ]
      }
     ],
-    "tips": [],
-    "evidence": "None: no published study has measured the wrist curl, so everything here is based on anatomy.",
-    "studies": []
+    "tips": [
+     {
+      "change": "Skip the wrist work",
+      "effect": "Your wrists still get stronger from other lifts, just less.",
+      "studies": [
+       "szymanski-2004"
+      ]
+     }
+    ],
+    "evidence": "Thin: no study has measured the muscles in this exercise; two training studies used it as part of forearm programs.",
+    "studies": [
+     "szymanski-2004",
+     "lopez-2025"
+    ]
    }
   },
   {
@@ -13913,7 +14944,7 @@
    "studies": [],
    "research": {
     "confidence": "low",
-    "summary": "Resting your forearms on your thighs, palms down, and lifting a weight using only your wrists. It works the muscles on the back of your forearm.",
+    "summary": "Resting your forearms on your thighs, palms down, and lifting a weight using only your wrists. By anatomy, it works the muscles on the back of your forearm.",
     "rom": [
      {
       "joint": "Wrist",
@@ -14032,17 +15063,38 @@
     "hardest": null,
     "findings": [
      {
-      "text": "No study has measured this exercise yet. By anatomy, the muscles on the back of your forearm do the lifting.",
-      "studies": []
+      "text": "Young players who added wrist exercises to their normal training got stronger at this lift than those who did normal training alone.",
+      "studies": [
+       "szymanski-2004"
+      ]
      },
      {
-      "text": "The forearm muscle near your elbow probably helps keep your forearm steady.",
-      "studies": []
+      "text": "The extra wrist work did not improve their grip any more than normal training did.",
+      "studies": [
+       "szymanski-2004"
+      ]
+     },
+     {
+      "text": "In one small eight-week program, players nearly doubled the weight they used; their forearms grew a little, but the untrained arm grew too.",
+      "studies": [
+       "lopez-2025"
+      ]
      }
     ],
-    "tips": [],
-    "evidence": "None: no published study has measured the reverse wrist curl, so everything here is based on anatomy.",
-    "studies": []
+    "tips": [
+     {
+      "change": "Skip the wrist work",
+      "effect": "Your wrists still get stronger from other lifts, just less.",
+      "studies": [
+       "szymanski-2004"
+      ]
+     }
+    ],
+    "evidence": "Thin: no study has measured the muscles in this exercise; two training studies used it as part of forearm programs.",
+    "studies": [
+     "szymanski-2004",
+     "lopez-2025"
+    ]
    }
   },
   {
@@ -14077,7 +15129,7 @@
     },
     {
      "target": "glute_med",
-     "role": "stabilizer"
+     "role": "secondary"
     },
     {
      "target": "transversus",
@@ -14089,7 +15141,192 @@
    ],
    "summary": "Grip, traps and trunk stability in one.",
    "lab": null,
-   "studies": []
+   "studies": [],
+   "research": {
+    "confidence": "low",
+    "summary": "Walking with a heavy weight in each hand. It works your grip and upper back, while your trunk and hips keep you upright and steady.",
+    "rom": [],
+    "phases": [
+     {
+      "id": "carry",
+      "name": "Walking"
+     }
+    ],
+    "muscles": [
+     {
+      "name": "Grip muscles",
+      "anatomical": "finger and wrist flexors",
+      "target": "forearm_flexors",
+      "role": "primary",
+      "phases": [
+       {
+        "level": "high",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "carry",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "high",
+       "value": null,
+       "evidence": "expert",
+       "studies": [],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Upper traps",
+      "anatomical": "upper trapezius",
+      "target": "traps_upper",
+      "role": "primary",
+      "phases": [
+       {
+        "level": "high",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "carry",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "high",
+       "value": null,
+       "evidence": "expert",
+       "studies": [],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Deep lower back",
+      "anatomical": "quadratus lumborum",
+      "target": "quadratus_lumborum",
+      "role": "secondary",
+      "phases": [
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "carry",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "moderate",
+       "value": null,
+       "evidence": "expert",
+       "studies": [],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Obliques",
+      "anatomical": "external and internal oblique",
+      "target": "obliques",
+      "role": "secondary",
+      "phases": [
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "carry",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "moderate",
+       "value": null,
+       "evidence": "expert",
+       "studies": [],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Side glute",
+      "anatomical": "gluteus medius",
+      "target": "glute_med",
+      "role": "secondary",
+      "phases": [
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "carry",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "moderate",
+       "value": null,
+       "evidence": "expert",
+       "studies": [],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Deep core",
+      "anatomical": "transversus abdominis",
+      "target": "transversus",
+      "role": "stabilizer",
+      "phases": [
+       {
+        "level": null,
+        "value": null,
+        "evidence": "none",
+        "studies": [],
+        "phase": "carry",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "low",
+       "value": null,
+       "evidence": "expert",
+       "studies": [],
+       "phase": null,
+       "unit": null
+      }
+     }
+    ],
+    "hardest": null,
+    "findings": [
+     {
+      "text": "Carrying heavy things challenges the body differently from lifting, so it can add something to a normal lifting routine.",
+      "studies": [
+       "mcgill-2009"
+      ]
+     },
+     {
+      "text": "In heavy carries, the trunk muscles tighten together to keep the spine stiff and the hips level.",
+      "studies": [
+       "mcgill-2009"
+      ]
+     }
+    ],
+    "tips": [
+     {
+      "change": "Weight on the shoulders",
+      "effect": "Puts the most load on your spine of the carries tested.",
+      "studies": [
+       "mcgill-2009"
+      ]
+     }
+    ],
+    "evidence": "Thin: one study of strongman events; it gave no numbers for this carry, so the muscle list is based on anatomy.",
+    "studies": [
+     "mcgill-2009"
+    ]
+   }
   },
   {
    "id": "dumbbell-pronation-supination",
@@ -14142,7 +15379,281 @@
     "gordon-2004",
     "basmajian-travill-1961",
     "travill-basmajian-1961"
-   ]
+   ],
+   "research": {
+    "confidence": "moderate",
+    "summary": "Resting your forearm on a bench and slowly turning a weight held at one end, palm down then palm up. It trains the small muscles that twist your forearm.",
+    "rom": [
+     {
+      "joint": "Forearm",
+      "text": "Turns from palm up to palm down and back",
+      "studies": []
+     }
+    ],
+    "phases": [
+     {
+      "id": "palm_down",
+      "name": "Turn palm down"
+     },
+     {
+      "id": "palm_up",
+      "name": "Turn palm up"
+     }
+    ],
+    "muscles": [
+     {
+      "name": "Palm-down turners",
+      "anatomical": "pronator teres and pronator quadratus",
+      "target": "forearm_rotators",
+      "role": "primary",
+      "phases": [
+       {
+        "level": "low",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "palm_down",
+        "unit": null
+       },
+       {
+        "level": "high",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "palm_up",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "high",
+       "value": null,
+       "evidence": "measured",
+       "studies": [
+        "gordon-2004"
+       ],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Palm-up turner",
+      "anatomical": "supinator",
+      "target": "forearm_rotators",
+      "role": "primary",
+      "phases": [
+       {
+        "level": "high",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "palm_down",
+        "unit": null
+       },
+       {
+        "level": "low",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "palm_up",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "high",
+       "value": null,
+       "evidence": "measured",
+       "studies": [
+        "gordon-2004"
+       ],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Biceps",
+      "anatomical": "biceps brachii",
+      "target": "biceps",
+      "role": "secondary",
+      "phases": [
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "palm_down",
+        "unit": null
+       },
+       {
+        "level": "low",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "palm_up",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "moderate",
+       "value": null,
+       "evidence": "measured",
+       "studies": [
+        "haugstvedt-2001"
+       ],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Top of the forearm",
+      "anatomical": "brachioradialis",
+      "target": "brachioradialis",
+      "role": "secondary",
+      "phases": [
+       {
+        "level": null,
+        "value": null,
+        "evidence": "none",
+        "studies": [],
+        "phase": "palm_down",
+        "unit": null
+       },
+       {
+        "level": null,
+        "value": null,
+        "evidence": "none",
+        "studies": [],
+        "phase": "palm_up",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "low",
+       "value": null,
+       "evidence": "expert",
+       "studies": [],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Wrist lifter (back of the forearm)",
+      "anatomical": "extensor carpi radialis brevis",
+      "target": "forearm_extensors",
+      "role": "stabilizer",
+      "phases": [
+       {
+        "level": null,
+        "value": null,
+        "evidence": "none",
+        "studies": [],
+        "phase": "palm_down",
+        "unit": null
+       },
+       {
+        "level": null,
+        "value": null,
+        "evidence": "none",
+        "studies": [],
+        "phase": "palm_up",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "moderate",
+       "value": null,
+       "evidence": "measured",
+       "studies": [
+        "osullivan-2002"
+       ],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Grip muscles",
+      "anatomical": "wrist and finger flexors",
+      "target": "forearm_flexors",
+      "role": "stabilizer",
+      "phases": [
+       {
+        "level": null,
+        "value": null,
+        "evidence": "none",
+        "studies": [],
+        "phase": "palm_down",
+        "unit": null
+       },
+       {
+        "level": null,
+        "value": null,
+        "evidence": "none",
+        "studies": [],
+        "phase": "palm_up",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "moderate",
+       "value": null,
+       "evidence": "expert",
+       "studies": [],
+       "phase": null,
+       "unit": null
+      }
+     }
+    ],
+    "hardest": null,
+    "findings": [
+     {
+      "text": "Two small muscles near the elbow and wrist turn the palm down; a muscle near the elbow and the biceps turn it up.",
+      "studies": [
+       "gordon-2004"
+      ]
+     },
+     {
+      "text": "The biceps helps much more when the palm starts facing down.",
+      "studies": [
+       "haugstvedt-2001"
+      ]
+     },
+     {
+      "text": "The muscles on the back of the forearm also work hard to keep the wrist steady.",
+      "studies": [
+       "osullivan-2002"
+      ]
+     },
+     {
+      "text": "Young players who added this kind of forearm work got stronger at twisting than those who only did normal training.",
+      "studies": [
+       "szymanski-2004"
+      ]
+     }
+    ],
+    "tips": [
+     {
+      "change": "Hold further from the weight",
+      "effect": "Harder, because the weight is further from your hand.",
+      "studies": [
+       "lopez-2025"
+      ]
+     },
+     {
+      "change": "Skip the forearm work",
+      "effect": "Turning the palm up may not get any stronger.",
+      "studies": [
+       "szymanski-2004"
+      ]
+     }
+    ],
+    "evidence": "Moderate: lab studies show which muscles twist the forearm, but none tested this exact exercise.",
+    "studies": [
+     "gordon-2004",
+     "haugstvedt-2001",
+     "osullivan-2002",
+     "szymanski-2004",
+     "lopez-2025"
+    ]
+   }
   },
   {
    "id": "plate-pinch",
@@ -14188,7 +15699,145 @@
    "studies": [
     "cooney-1985",
     "date-2024"
-   ]
+   ],
+   "research": {
+    "confidence": "low",
+    "summary": "Pinching two smooth weight plates together between flat fingers and thumb and holding them at your side. It trains your thumb and finger squeeze.",
+    "rom": [],
+    "phases": [
+     {
+      "id": "hold",
+      "name": "Pinch and hold"
+     }
+    ],
+    "muscles": [
+     {
+      "name": "Thumb pad",
+      "anatomical": "adductor pollicis and thenar muscles",
+      "target": "thenar",
+      "role": "primary",
+      "phases": [
+       {
+        "level": "high",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "hold",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "high",
+       "value": null,
+       "evidence": "measured",
+       "studies": [
+        "cooney-1985"
+       ],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Finger and thumb curlers",
+      "anatomical": "flexor pollicis longus and finger flexors",
+      "target": "forearm_flexors",
+      "role": "primary",
+      "phases": [
+       {
+        "level": "high",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "hold",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "high",
+       "value": null,
+       "evidence": "measured",
+       "studies": [
+        "cooney-1985"
+       ],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Muscle between thumb and index finger",
+      "anatomical": "first dorsal interosseous",
+      "target": "hand_intrinsics",
+      "role": "secondary",
+      "phases": [
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "hold",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "moderate",
+       "value": null,
+       "evidence": "measured",
+       "studies": [
+        "cooney-1985"
+       ],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Wrist lifters",
+      "anatomical": "wrist extensors",
+      "target": "forearm_extensors",
+      "role": "stabilizer",
+      "phases": [
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "hold",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "moderate",
+       "value": null,
+       "evidence": "measured",
+       "studies": [
+        "snijders-1987"
+       ],
+       "phase": null,
+       "unit": null
+      }
+     }
+    ],
+    "hardest": null,
+    "findings": [
+     {
+      "text": "A thumb muscle in the palm and a long thumb muscle from the forearm share the pinching about equally.",
+      "studies": [
+       "cooney-1985"
+      ]
+     },
+     {
+      "text": "Pinching tips the wrist forward, so the back of the forearm works to hold it straight.",
+      "studies": [
+       "snijders-1987"
+      ]
+     }
+    ],
+    "tips": [],
+    "evidence": "Thin: studies of pinching in general; none used plates or a wide pinch.",
+    "studies": [
+     "cooney-1985",
+     "snijders-1987"
+    ]
+   }
   },
   {
    "id": "band-finger-extension",
@@ -14229,7 +15878,151 @@
     "cooney-1985",
     "hagg-1997",
     "van-elk-2004"
-   ]
+   ],
+   "research": {
+    "confidence": "low",
+    "summary": "Opening your hand wide against a rubber band around your fingertips and thumb, then closing slowly. It works the muscles that straighten your fingers and thumb.",
+    "rom": [
+     {
+      "joint": "Fingers",
+      "text": "From tips together to hand wide open",
+      "studies": []
+     }
+    ],
+    "phases": [
+     {
+      "id": "open",
+      "name": "Open wide"
+     },
+     {
+      "id": "close",
+      "name": "Close slowly"
+     }
+    ],
+    "muscles": [
+     {
+      "name": "Finger straightener",
+      "anatomical": "extensor digitorum",
+      "target": "forearm_extensors",
+      "role": "primary",
+      "phases": [
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "open",
+        "unit": null
+       },
+       {
+        "level": "low",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "close",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "moderate",
+       "value": null,
+       "evidence": "expert",
+       "studies": [],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Thumb straighteners",
+      "anatomical": "extensor pollicis longus and abductor pollicis longus",
+      "target": "thumb_extensors",
+      "role": "primary",
+      "phases": [
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "open",
+        "unit": null
+       },
+       {
+        "level": "low",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "close",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "moderate",
+       "value": null,
+       "evidence": "measured",
+       "studies": [
+        "cooney-1985"
+       ],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Small hand muscles",
+      "anatomical": "interossei and lumbricals",
+      "target": "hand_intrinsics",
+      "role": "secondary",
+      "phases": [
+       {
+        "level": "low",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "open",
+        "unit": null
+       },
+       {
+        "level": "low",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "close",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "low",
+       "value": null,
+       "evidence": "expert",
+       "studies": [],
+       "phase": null,
+       "unit": null
+      }
+     }
+    ],
+    "hardest": null,
+    "findings": [
+     {
+      "text": "Two muscles running down to the thumb do most of the work of straightening it.",
+      "studies": [
+       "cooney-1985"
+      ]
+     },
+     {
+      "text": "The muscles that open the hand already work, and tire early, every time you grip.",
+      "studies": [
+       "hagg-1997",
+       "van-elk-2004"
+      ]
+     }
+    ],
+    "tips": [],
+    "evidence": "Thin: no study of this exercise; studies only show which muscles open the hand and that they work during gripping.",
+    "studies": [
+     "cooney-1985",
+     "hagg-1997",
+     "van-elk-2004"
+    ]
+   }
   },
   {
    "id": "band-finger-spread",
@@ -14263,7 +16056,108 @@
    ],
    "summary": "Spreading the fingers against a band works the small muscles between them; squeezing a towel works the ones that close them.",
    "lab": null,
-   "studies": []
+   "studies": [],
+   "research": {
+    "confidence": "low",
+    "summary": "Spreading your straight fingers apart against a band, then squeezing a folded towel between them. It works the small muscles between the bones of your hand.",
+    "rom": [
+     {
+      "joint": "Fingers",
+      "text": "Spread apart, then squeeze together",
+      "studies": []
+     }
+    ],
+    "phases": [
+     {
+      "id": "spread",
+      "name": "Spread apart"
+     },
+     {
+      "id": "squeeze",
+      "name": "Squeeze together"
+     }
+    ],
+    "muscles": [
+     {
+      "name": "Small muscles between the finger bones",
+      "anatomical": "dorsal and palmar interossei",
+      "target": "hand_intrinsics",
+      "role": "primary",
+      "phases": [
+       {
+        "level": "high",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "spread",
+        "unit": null
+       },
+       {
+        "level": "high",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "squeeze",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "high",
+       "value": null,
+       "evidence": "expert",
+       "studies": [],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Thumb pad",
+      "anatomical": "abductor pollicis brevis and other thumb muscles",
+      "target": "thenar",
+      "role": "secondary",
+      "phases": [
+       {
+        "level": "low",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "spread",
+        "unit": null
+       },
+       {
+        "level": "low",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "squeeze",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "low",
+       "value": null,
+       "evidence": "expert",
+       "studies": [],
+       "phase": null,
+       "unit": null
+      }
+     }
+    ],
+    "hardest": null,
+    "findings": [
+     {
+      "text": "No study of this exercise was found. By anatomy, small muscles between the hand bones spread and close the fingers.",
+      "studies": []
+     },
+     {
+      "text": "Thumb muscles help only if the thumb is in the band.",
+      "studies": []
+     }
+    ],
+    "tips": [],
+    "evidence": "None: no published study of this exercise was found, so everything here is based on anatomy.",
+    "studies": []
+   }
   },
   {
    "id": "hand-gripper",
@@ -14307,7 +16201,215 @@
    "lab": null,
    "studies": [
     "hagg-1997"
-   ]
+   ],
+   "research": {
+    "confidence": "moderate",
+    "summary": "Squeezing a spring gripper closed, then letting it open slowly. It works the finger muscles in your forearm, while the back of the forearm holds your wrist steady.",
+    "rom": [
+     {
+      "joint": "Fingers",
+      "text": "Close from open to fully shut",
+      "studies": []
+     },
+     {
+      "joint": "Wrist",
+      "text": "Stays bent slightly back",
+      "studies": [
+       "odriscoll-1992"
+      ]
+     }
+    ],
+    "phases": [
+     {
+      "id": "close",
+      "name": "Squeeze"
+     },
+     {
+      "id": "open",
+      "name": "Open slowly"
+     }
+    ],
+    "muscles": [
+     {
+      "name": "Finger curlers",
+      "anatomical": "finger flexors (flexor digitorum superficialis and profundus)",
+      "target": "forearm_flexors",
+      "role": "primary",
+      "phases": [
+       {
+        "level": "high",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "close",
+        "unit": null
+       },
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "open",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "high",
+       "value": null,
+       "evidence": "expert",
+       "studies": [],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Thumb squeezers",
+      "anatomical": "adductor pollicis and flexor pollicis longus",
+      "target": "thenar",
+      "role": "secondary",
+      "phases": [
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "close",
+        "unit": null
+       },
+       {
+        "level": "low",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "open",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "moderate",
+       "value": null,
+       "evidence": "measured",
+       "studies": [
+        "cooney-1985"
+       ],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Small hand muscles",
+      "anatomical": "interossei and lumbricals",
+      "target": "hand_intrinsics",
+      "role": "secondary",
+      "phases": [
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "close",
+        "unit": null
+       },
+       {
+        "level": "low",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "open",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "moderate",
+       "value": null,
+       "evidence": "expert",
+       "studies": [],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Back of the forearm",
+      "anatomical": "wrist and finger extensors (ECRB, extensor digitorum)",
+      "target": "forearm_extensors",
+      "role": "stabilizer",
+      "phases": [
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "close",
+        "unit": null
+       },
+       {
+        "level": "low",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "open",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "moderate",
+       "value": null,
+       "evidence": "measured",
+       "studies": [
+        "hagg-1997"
+       ],
+       "phase": null,
+       "unit": null
+      }
+     }
+    ],
+    "hardest": null,
+    "findings": [
+     {
+      "text": "Squeezing always tips the wrist forward, so the muscles on the back of the forearm must work to hold it.",
+      "studies": [
+       "snijders-1987",
+       "van-elk-2004"
+      ]
+     },
+     {
+      "text": "In repeated squeezing, those back-of-forearm muscles tired sooner than the gripping muscles.",
+      "studies": [
+       "hagg-1997"
+      ]
+     },
+     {
+      "text": "Your middle finger gives the most force and your little finger the least.",
+      "studies": [
+       "talsania-1998"
+      ]
+     },
+     {
+      "text": "Grip is strongest with the wrist bent slightly back.",
+      "studies": [
+       "odriscoll-1992"
+      ]
+     }
+    ],
+    "tips": [
+     {
+      "change": "Keep the wrist slightly back",
+      "effect": "A straight or bent-forward wrist makes your grip clearly weaker.",
+      "studies": [
+       "odriscoll-1992"
+      ]
+     }
+    ],
+    "evidence": "Moderate: several lab studies of gripping agree, but none used a spring gripper.",
+    "studies": [
+     "snijders-1987",
+     "hagg-1997",
+     "van-elk-2004",
+     "odriscoll-1992",
+     "talsania-1998",
+     "cooney-1985"
+    ]
+   }
   },
   {
    "id": "cable-crunch",
@@ -14329,6 +16431,10 @@
     {
      "target": "obliques",
      "role": "secondary"
+    },
+    {
+     "target": "hip_flexors",
+     "role": "stabilizer"
     }
    ],
    "cues": [
@@ -14336,7 +16442,175 @@
    ],
    "summary": "An ab curl you can add weight to.",
    "lab": null,
-   "studies": []
+   "studies": [],
+   "research": {
+    "confidence": "low",
+    "summary": "Kneeling under a cable and curling your ribs down towards your hips. It works the six-pack muscle, with the side of the waist helping, and you can add weight.",
+    "rom": [
+     {
+      "joint": "Spine",
+      "text": "Back rounds down, then straightens again",
+      "studies": []
+     }
+    ],
+    "phases": [
+     {
+      "id": "curl",
+      "name": "Curling down"
+     },
+     {
+      "id": "return",
+      "name": "Coming back up"
+     }
+    ],
+    "muscles": [
+     {
+      "name": "Abs",
+      "anatomical": "rectus abdominis",
+      "target": "rectus_abdominis",
+      "role": "primary",
+      "phases": [
+       {
+        "level": "high",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "curl",
+        "unit": null
+       },
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "return",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "high",
+       "value": 104,
+       "evidence": "measured",
+       "studies": [
+        "sundstrup-2012"
+       ],
+       "phase": null,
+       "unit": "% of max effort"
+      }
+     },
+     {
+      "name": "Obliques",
+      "anatomical": "external and internal oblique",
+      "target": "obliques",
+      "role": "secondary",
+      "phases": [
+       {
+        "level": null,
+        "value": null,
+        "evidence": "none",
+        "studies": [],
+        "phase": "curl",
+        "unit": null
+       },
+       {
+        "level": null,
+        "value": null,
+        "evidence": "none",
+        "studies": [],
+        "phase": "return",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "moderate",
+       "value": null,
+       "evidence": "measured",
+       "studies": [
+        "sundstrup-2012"
+       ],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Front-of-hip quad and hip flexors",
+      "anatomical": "rectus femoris / hip flexors",
+      "target": "hip_flexors",
+      "role": "stabilizer",
+      "phases": [
+       {
+        "level": null,
+        "value": null,
+        "evidence": "none",
+        "studies": [],
+        "phase": "curl",
+        "unit": null
+       },
+       {
+        "level": null,
+        "value": null,
+        "evidence": "none",
+        "studies": [],
+        "phase": "return",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "low",
+       "value": 27,
+       "evidence": "measured",
+       "studies": [
+        "sundstrup-2012"
+       ],
+       "phase": null,
+       "unit": "% of max effort"
+      }
+     }
+    ],
+    "hardest": null,
+    "findings": [
+     {
+      "text": "No study tested this exact exercise. In a similar weighted crunch, the six-pack muscle worked very hard.",
+      "studies": [
+       "sundstrup-2012"
+      ]
+     },
+     {
+      "text": "A weighted crunch kept the hip muscles quiet; a sit-down crunch machine made them work more than twice as hard.",
+      "studies": [
+       "sundstrup-2012"
+      ]
+     },
+     {
+      "text": "The plain floor crunch is also among the best common exercises for the six-pack and side of the waist.",
+      "studies": [
+       "escamilla-2006"
+      ]
+     }
+    ],
+    "tips": [
+     {
+      "change": "Seated crunch machine instead",
+      "effect": "Your abs work less and your hip muscles much more.",
+      "studies": [
+       "sundstrup-2012"
+      ]
+     },
+     {
+      "change": "Ab wheel or hanging knee raise",
+      "effect": "Your abs work even harder, with more hip muscle help.",
+      "studies": [
+       "escamilla-2006b"
+      ]
+     }
+    ],
+    "evidence": "Thin: no study of the cable crunch itself; findings come from similar weighted and floor crunches.",
+    "studies": [
+     "sundstrup-2012",
+     "escamilla-2006",
+     "escamilla-2006b"
+    ]
+   }
   },
   {
    "id": "hanging-leg-raise",
@@ -14386,7 +16660,309 @@
    "lab": null,
    "studies": [
     "andersson-1997"
-   ]
+   ],
+   "research": {
+    "confidence": "low",
+    "summary": "Hanging from a bar and lifting your straight legs up in front of you. It works the muscles at the front of your hips and your abs, while your grip and back hold you still.",
+    "rom": [
+     {
+      "joint": "Hips",
+      "text": "Straight legs swing up in front, then back down",
+      "studies": []
+     }
+    ],
+    "phases": [
+     {
+      "id": "raise",
+      "name": "Legs up"
+     },
+     {
+      "id": "lower",
+      "name": "Legs down"
+     }
+    ],
+    "muscles": [
+     {
+      "name": "Abs",
+      "anatomical": "rectus abdominis",
+      "target": "rectus_abdominis",
+      "role": "primary",
+      "phases": [
+       {
+        "level": "high",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "raise",
+        "unit": null
+       },
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "lower",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "high",
+       "value": null,
+       "evidence": "measured",
+       "studies": [
+        "escamilla-2006b"
+       ],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Hip flexors",
+      "anatomical": "iliopsoas",
+      "target": "hip_flexors",
+      "role": "primary",
+      "phases": [
+       {
+        "level": "high",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "raise",
+        "unit": null
+       },
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "lower",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "high",
+       "value": null,
+       "evidence": "measured",
+       "studies": [
+        "juan-2024"
+       ],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Obliques",
+      "anatomical": "external and internal oblique",
+      "target": "obliques",
+      "role": "secondary",
+      "phases": [
+       {
+        "level": "high",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "raise",
+        "unit": null
+       },
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "lower",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "high",
+       "value": null,
+       "evidence": "measured",
+       "studies": [
+        "escamilla-2006b"
+       ],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Tailor's muscle",
+      "anatomical": "sartorius",
+      "target": "sartorius",
+      "role": "secondary",
+      "phases": [
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "raise",
+        "unit": null
+       },
+       {
+        "level": "low",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "lower",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "high",
+       "value": null,
+       "evidence": "measured",
+       "studies": [
+        "andersson-1997"
+       ],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Middle quad",
+      "anatomical": "rectus femoris",
+      "target": "rectus_femoris",
+      "role": "secondary",
+      "phases": [
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "raise",
+        "unit": null
+       },
+       {
+        "level": "low",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "lower",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "moderate",
+       "value": null,
+       "evidence": "measured",
+       "studies": [
+        "andersson-1997"
+       ],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Lats",
+      "anatomical": "latissimus dorsi",
+      "target": "lats",
+      "role": "stabilizer",
+      "phases": [
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "raise",
+        "unit": null
+       },
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "lower",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "high",
+       "value": null,
+       "evidence": "measured",
+       "studies": [
+        "escamilla-2006b"
+       ],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Grip muscles",
+      "anatomical": "forearm flexors",
+      "target": "forearm_flexors",
+      "role": "stabilizer",
+      "phases": [
+       {
+        "level": null,
+        "value": null,
+        "evidence": "none",
+        "studies": [],
+        "phase": "raise",
+        "unit": null
+       },
+       {
+        "level": null,
+        "value": null,
+        "evidence": "none",
+        "studies": [],
+        "phase": "lower",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "moderate",
+       "value": null,
+       "evidence": "expert",
+       "studies": [],
+       "phase": null,
+       "unit": null
+      }
+     }
+    ],
+    "hardest": null,
+    "findings": [
+     {
+      "text": "No study has tested the straight-leg version. With bent knees, it was one of the best ab exercises tested.",
+      "studies": [
+       "escamilla-2006b"
+      ]
+     },
+     {
+      "text": "Lifting both legs works the hip muscles hard and makes your abs work too.",
+      "studies": [
+       "andersson-1997"
+      ]
+     },
+     {
+      "text": "The deep hip muscle works hardest when your legs are part of the way up.",
+      "studies": [
+       "juan-2024"
+      ]
+     }
+    ],
+    "tips": [
+     {
+      "change": "Bend your knees",
+      "effect": "Easier, and still one of the best ab exercises.",
+      "studies": [
+       "escamilla-2006b"
+      ]
+     },
+     {
+      "change": "One leg at a time",
+      "effect": "Your abs do much less.",
+      "studies": [
+       "andersson-1997"
+      ]
+     }
+    ],
+    "evidence": "Thin: no study of this exact exercise; findings come from the bent-knee version and lying leg lifts.",
+    "studies": [
+     "escamilla-2006b",
+     "andersson-1997",
+     "juan-2024"
+    ]
+   }
   },
   {
    "id": "plank",
@@ -14882,7 +17458,180 @@
    ],
    "summary": "Core work where you stop a band from twisting you.",
    "lab": null,
-   "studies": []
+   "studies": [],
+   "research": {
+    "confidence": "low",
+    "summary": "Standing side-on to a cable or band, pressing the handle straight out from your chest and holding it while you stop it twisting you. It works the sides of your waist and deep stomach muscles.",
+    "rom": [
+     {
+      "joint": "Arms",
+      "text": "Press straight out from the chest and back",
+      "studies": []
+     }
+    ],
+    "phases": [
+     {
+      "id": "press",
+      "name": "Press and hold"
+     },
+     {
+      "id": "return",
+      "name": "Bring back"
+     }
+    ],
+    "muscles": [
+     {
+      "name": "Obliques",
+      "anatomical": "internal and external oblique",
+      "target": "obliques",
+      "role": "primary",
+      "phases": [
+       {
+        "level": "high",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "press",
+        "unit": null
+       },
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "return",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "moderate",
+       "value": null,
+       "evidence": "measured",
+       "studies": [
+        "garcia-vaquero-2012"
+       ],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Deep core",
+      "anatomical": "transversus abdominis",
+      "target": "transversus",
+      "role": "primary",
+      "phases": [
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "press",
+        "unit": null
+       },
+       {
+        "level": "low",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "return",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "moderate",
+       "value": null,
+       "evidence": "expert",
+       "studies": [],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Abs",
+      "anatomical": "rectus abdominis",
+      "target": "rectus_abdominis",
+      "role": "secondary",
+      "phases": [
+       {
+        "level": "low",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "press",
+        "unit": null
+       },
+       {
+        "level": "low",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "return",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "low",
+       "value": null,
+       "evidence": "expert",
+       "studies": [],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Deep lower back",
+      "anatomical": "quadratus lumborum",
+      "target": "quadratus_lumborum",
+      "role": "secondary",
+      "phases": [
+       {
+        "level": "low",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "press",
+        "unit": null
+       },
+       {
+        "level": "low",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "return",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "low",
+       "value": null,
+       "evidence": "expert",
+       "studies": [],
+       "phase": null,
+       "unit": null
+      }
+     }
+    ],
+    "hardest": null,
+    "findings": [
+     {
+      "text": "No study has tested this exercise. In other exercises, resisting a twist made the side waist muscles work harder.",
+      "studies": [
+       "garcia-vaquero-2012"
+      ]
+     },
+     {
+      "text": "The deeper side waist muscle rose the most when a twist had to be resisted.",
+      "studies": [
+       "garcia-vaquero-2012"
+      ]
+     }
+    ],
+    "tips": [],
+    "evidence": "Very thin: no study of this exercise; one study shows that resisting a twist works the side waist muscles.",
+    "studies": [
+     "garcia-vaquero-2012"
+    ]
+   }
   },
   {
    "id": "ab-wheel-rollout",
@@ -15269,6 +18018,14 @@
     {
      "target": "hip_flexors",
      "role": "secondary"
+    },
+    {
+     "target": "obliques",
+     "role": "secondary"
+    },
+    {
+     "target": "erectors",
+     "role": "stabilizer"
     }
    ],
    "cues": [
@@ -15276,7 +18033,233 @@
    ],
    "summary": "Motor-control drill for the deep core.",
    "lab": null,
-   "studies": []
+   "studies": [],
+   "research": {
+    "confidence": "low",
+    "summary": "Lying on your back, arms up and knees over your hips, slowly reaching one arm and the opposite leg away while your lower back stays down. It trains your deep stomach muscles.",
+    "rom": [
+     {
+      "joint": "Hip",
+      "text": "Leg reaches from bent over the hip towards straight",
+      "studies": []
+     }
+    ],
+    "phases": [
+     {
+      "id": "reach",
+      "name": "Reach out"
+     },
+     {
+      "id": "return",
+      "name": "Come back"
+     }
+    ],
+    "muscles": [
+     {
+      "name": "Deep core",
+      "anatomical": "transversus abdominis",
+      "target": "transversus",
+      "role": "primary",
+      "phases": [
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "reach",
+        "unit": null
+       },
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "return",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "moderate",
+       "value": null,
+       "evidence": "expert",
+       "studies": [],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Abs",
+      "anatomical": "rectus abdominis",
+      "target": "rectus_abdominis",
+      "role": "secondary",
+      "phases": [
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "reach",
+        "unit": null
+       },
+       {
+        "level": "low",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "return",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "low",
+       "value": 22.9,
+       "evidence": "measured",
+       "studies": [
+        "andersen-2026"
+       ],
+       "phase": null,
+       "unit": "%MIVC"
+      }
+     },
+     {
+      "name": "Obliques",
+      "anatomical": "external oblique",
+      "target": "obliques",
+      "role": "secondary",
+      "phases": [
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "reach",
+        "unit": null
+       },
+       {
+        "level": "low",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "return",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "moderate",
+       "value": 36.9,
+       "evidence": "measured",
+       "studies": [
+        "andersen-2026"
+       ],
+       "phase": null,
+       "unit": "%MIVC"
+      }
+     },
+     {
+      "name": "Hip flexors",
+      "anatomical": "iliopsoas",
+      "target": "hip_flexors",
+      "role": "secondary",
+      "phases": [
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "reach",
+        "unit": null
+       },
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "return",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "moderate",
+       "value": null,
+       "evidence": "measured",
+       "studies": [
+        "juan-2024"
+       ],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Lower back",
+      "anatomical": "erector spinae",
+      "target": "erectors",
+      "role": "stabilizer",
+      "phases": [
+       {
+        "level": null,
+        "value": null,
+        "evidence": "none",
+        "studies": [],
+        "phase": "reach",
+        "unit": null
+       },
+       {
+        "level": null,
+        "value": null,
+        "evidence": "none",
+        "studies": [],
+        "phase": "return",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "low",
+       "value": 16.3,
+       "evidence": "measured",
+       "studies": [
+        "andersen-2026"
+       ],
+       "phase": null,
+       "unit": "%MIVC"
+      }
+     }
+    ],
+    "hardest": null,
+    "findings": [
+     {
+      "text": "No study has tested this exact exercise. In a similar hold, lifting both legs made the stomach muscles work about three times harder than feet on the floor.",
+      "studies": [
+       "andersen-2026"
+      ]
+     },
+     {
+      "text": "Lifting one leg gave less than half that extra work.",
+      "studies": [
+       "andersen-2026"
+      ]
+     },
+     {
+      "text": "The hip muscles that lift the leg work hardest part of the way down.",
+      "studies": [
+       "juan-2024"
+      ]
+     }
+    ],
+    "tips": [
+     {
+      "change": "Keep one foot down",
+      "effect": "Easier: your stomach muscles work less.",
+      "studies": [
+       "andersen-2026"
+      ]
+     }
+    ],
+    "evidence": "Thin: no study of the moving exercise; findings come from a similar hold on wobbly cushions.",
+    "studies": [
+     "andersen-2026",
+     "juan-2024"
+    ]
+   }
   },
   {
    "id": "back-squat",
@@ -20907,7 +23890,93 @@
    ],
    "summary": "Works the inner thighs directly.",
    "lab": null,
-   "studies": []
+   "studies": [],
+   "research": {
+    "confidence": "low",
+    "summary": "Sitting in the machine with your legs wide and squeezing the pads together. It works the muscles on the inside of your thighs.",
+    "rom": [
+     {
+      "joint": "Hips",
+      "text": "Legs move from wide apart to together",
+      "studies": []
+     }
+    ],
+    "phases": [
+     {
+      "id": "squeeze",
+      "name": "Squeeze in"
+     },
+     {
+      "id": "open",
+      "name": "Let out"
+     }
+    ],
+    "muscles": [
+     {
+      "name": "Inner thighs",
+      "anatomical": "adductor longus, magnus and brevis, gracilis",
+      "target": "adductors",
+      "role": "primary",
+      "phases": [
+       {
+        "level": "high",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "squeeze",
+        "unit": null
+       },
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "open",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "high",
+       "value": 87,
+       "evidence": "measured",
+       "studies": [
+        "krommes-2017"
+       ],
+       "phase": null,
+       "unit": "%MVC"
+      }
+     }
+    ],
+    "hardest": null,
+    "findings": [
+     {
+      "text": "No study has tested the machine. When a partner resisted the same movement, the inner thigh worked at strength-building levels.",
+      "studies": [
+       "krommes-2017"
+      ]
+     },
+     {
+      "text": "How hard the inner thigh works varies a lot between exercises; a band pull and a leg-on-bench side plank were the hardest moving ones tested.",
+      "studies": [
+       "serner-2014"
+      ]
+     }
+    ],
+    "tips": [
+     {
+      "change": "Band inner-thigh pull",
+      "effect": "One of the hardest moving inner-thigh exercises tested.",
+      "studies": [
+       "serner-2014"
+      ]
+     }
+    ],
+    "evidence": "Thin: no study of the machine; findings come from similar exercises in football players.",
+    "studies": [
+     "krommes-2017",
+     "serner-2014"
+    ]
+   }
   },
   {
    "id": "standing-calf-raise",
@@ -21363,7 +24432,108 @@
    ],
    "summary": "Shin strength for the ankles and knees.",
    "lab": null,
-   "studies": []
+   "studies": [],
+   "research": {
+    "confidence": "low",
+    "summary": "Leaning back against a wall with your heels down and lifting your toes towards your shins. It works the muscle at the front of your shin.",
+    "rom": [
+     {
+      "joint": "Ankle",
+      "text": "Front of the foot lifts towards the shin and lowers",
+      "studies": []
+     }
+    ],
+    "phases": [
+     {
+      "id": "lift",
+      "name": "Toes up"
+     },
+     {
+      "id": "lower",
+      "name": "Toes down"
+     }
+    ],
+    "muscles": [
+     {
+      "name": "Shin muscle",
+      "anatomical": "tibialis anterior",
+      "target": "tibialis_anterior",
+      "role": "primary",
+      "phases": [
+       {
+        "level": "high",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "lift",
+        "unit": null
+       },
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "lower",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "high",
+       "value": null,
+       "evidence": "expert",
+       "studies": [],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Toe lifters",
+      "anatomical": "toe extensors (extensor digitorum and hallucis longus)",
+      "target": "tibialis_anterior",
+      "role": "secondary",
+      "phases": [
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "lift",
+        "unit": null
+       },
+       {
+        "level": "low",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "lower",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "moderate",
+       "value": null,
+       "evidence": "expert",
+       "studies": [],
+       "phase": null,
+       "unit": null
+      }
+     }
+    ],
+    "hardest": null,
+    "findings": [
+     {
+      "text": "No study of this exercise was found. By anatomy, the muscle at the front of the shin lifts the foot.",
+      "studies": []
+     },
+     {
+      "text": "The muscles that lift your toes probably help too.",
+      "studies": []
+     }
+    ],
+    "tips": [],
+    "evidence": "None: no published study of this exercise was found, so everything here is based on anatomy.",
+    "studies": []
+   }
   },
   {
    "id": "neck-curl",
@@ -21381,6 +24551,10 @@
     {
      "target": "neck_flexors",
      "role": "primary"
+    },
+    {
+     "target": "deep_neck_flexors",
+     "role": "secondary"
     }
    ],
    "cues": [
@@ -21388,7 +24562,133 @@
    ],
    "summary": "Directly trains the muscles at the front of the neck.",
    "lab": null,
-   "studies": []
+   "studies": [],
+   "research": {
+    "confidence": "moderate",
+    "summary": "Lying face up with your head off the end of a bench and a light weight on your forehead, lifting your chin towards your chest. It works the muscles at the front of your neck.",
+    "rom": [
+     {
+      "joint": "Neck",
+      "text": "Head moves from level to chin near your chest",
+      "studies": []
+     }
+    ],
+    "phases": [
+     {
+      "id": "curl",
+      "name": "Head up"
+     },
+     {
+      "id": "lower",
+      "name": "Head down"
+     }
+    ],
+    "muscles": [
+     {
+      "name": "Front of the neck (SCM)",
+      "anatomical": "sternocleidomastoid",
+      "target": "neck_flexors",
+      "role": "primary",
+      "phases": [
+       {
+        "level": "high",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "curl",
+        "unit": null
+       },
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "lower",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "high",
+       "value": null,
+       "evidence": "measured",
+       "studies": [
+        "conley-1995"
+       ],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Deep front of the neck",
+      "anatomical": "longus capitis and longus colli",
+      "target": "deep_neck_flexors",
+      "role": "secondary",
+      "phases": [
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "curl",
+        "unit": null
+       },
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "lower",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "high",
+       "value": null,
+       "evidence": "measured",
+       "studies": [
+        "conley-1995"
+       ],
+       "phase": null,
+       "unit": null
+      }
+     }
+    ],
+    "hardest": null,
+    "findings": [
+     {
+      "text": "A scan study found the big muscles at the side and front of the neck did the work, plus deep ones near the spine.",
+      "studies": [
+       "conley-1995"
+      ]
+     },
+     {
+      "text": "A heavier weight made more of each muscle work.",
+      "studies": [
+       "conley-1995"
+      ]
+     },
+     {
+      "text": "A computer model shows the big muscle at the side of the neck has the most pulling power for this move.",
+      "studies": [
+       "vasavada-1998"
+      ]
+     }
+    ],
+    "tips": [
+     {
+      "change": "Add a little weight",
+      "effect": "More of each neck muscle joins in.",
+      "studies": [
+       "conley-1995"
+      ]
+     }
+    ],
+    "evidence": "Moderate: one small scan study plus a computer model.",
+    "studies": [
+     "conley-1995",
+     "vasavada-1998"
+    ]
+   }
   },
   {
    "id": "neck-extension",
@@ -21417,7 +24717,200 @@
    ],
    "summary": "Directly trains the muscles at the back of the neck.",
    "lab": null,
-   "studies": []
+   "studies": [],
+   "research": {
+    "confidence": "moderate",
+    "summary": "Lying face down, head off the end of a bench and a light weight on the back of your head, lifting your head up. It works the muscles at the back of your neck.",
+    "rom": [
+     {
+      "joint": "Neck",
+      "text": "Head moves from chin tucked to level",
+      "studies": []
+     }
+    ],
+    "phases": [
+     {
+      "id": "lift",
+      "name": "Head up"
+     },
+     {
+      "id": "lower",
+      "name": "Head down"
+     }
+    ],
+    "muscles": [
+     {
+      "name": "Back of the neck (deep strap)",
+      "anatomical": "semispinalis capitis and cervicis",
+      "target": "neck_extensors",
+      "role": "primary",
+      "phases": [
+       {
+        "level": "high",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "lift",
+        "unit": null
+       },
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "lower",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "high",
+       "value": null,
+       "evidence": "measured",
+       "studies": [
+        "conley-1995"
+       ],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Back of the neck (upper strap)",
+      "anatomical": "splenius capitis",
+      "target": "neck_extensors",
+      "role": "primary",
+      "phases": [
+       {
+        "level": "high",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "lift",
+        "unit": null
+       },
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "lower",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "high",
+       "value": null,
+       "evidence": "measured",
+       "studies": [
+        "conley-1995"
+       ],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Deep neck muscles",
+      "anatomical": "levator scapulae, longissimus, multifidus",
+      "target": "neck_extensors",
+      "role": "secondary",
+      "phases": [
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "lift",
+        "unit": null
+       },
+       {
+        "level": "low",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "lower",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "moderate",
+       "value": null,
+       "evidence": "measured",
+       "studies": [
+        "conley-1997"
+       ],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Upper traps",
+      "anatomical": "upper trapezius",
+      "target": "traps_upper",
+      "role": "secondary",
+      "phases": [
+       {
+        "level": null,
+        "value": null,
+        "evidence": "none",
+        "studies": [],
+        "phase": "lift",
+        "unit": null
+       },
+       {
+        "level": null,
+        "value": null,
+        "evidence": "none",
+        "studies": [],
+        "phase": "lower",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "low",
+       "value": null,
+       "evidence": "expert",
+       "studies": [],
+       "phase": null,
+       "unit": null
+      }
+     }
+    ],
+    "hardest": null,
+    "findings": [
+     {
+      "text": "A scan study found the long muscles at the back of the neck did most of the work.",
+      "studies": [
+       "conley-1995"
+      ]
+     },
+     {
+      "text": "After training with this exercise, people needed less muscle for the same lift and could use more for an all-out effort.",
+      "studies": [
+       "conley-1997"
+      ]
+     },
+     {
+      "text": "Normal gym training without neck work did not change how these muscles worked.",
+      "studies": [
+       "conley-1997"
+      ]
+     }
+    ],
+    "tips": [
+     {
+      "change": "Add direct neck work",
+      "effect": "Needed to train these neck muscles; other lifts did not.",
+      "studies": [
+       "conley-1997"
+      ]
+     }
+    ],
+    "evidence": "Moderate: small scan studies, including one training study, plus a computer model.",
+    "studies": [
+     "conley-1995",
+     "vasavada-1998",
+     "conley-1997"
+    ]
+   }
   },
   {
    "id": "hanging-knee-raise",
@@ -22650,7 +26143,240 @@
    "lab": null,
    "studies": [
     "boren-2011"
-   ]
+   ],
+   "research": {
+    "confidence": "moderate",
+    "summary": "Holding a side plank on your forearm while lifting and lowering the top leg. It works the side of the hips on both legs, plus the side of your waist.",
+    "rom": [
+     {
+      "joint": "Top hip",
+      "text": "Leg lifts out to the side and comes back down",
+      "studies": []
+     }
+    ],
+    "phases": [
+     {
+      "id": "lift",
+      "name": "Leg up"
+     },
+     {
+      "id": "lower",
+      "name": "Leg down"
+     }
+    ],
+    "muscles": [
+     {
+      "name": "Side glutes",
+      "anatomical": "gluteus medius (both legs)",
+      "target": "glute_med",
+      "role": "primary",
+      "phases": [
+       {
+        "level": "high",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "lift",
+        "unit": null
+       },
+       {
+        "level": "high",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "lower",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "high",
+       "value": 103,
+       "evidence": "measured",
+       "studies": [
+        "boren-2011"
+       ],
+       "phase": null,
+       "unit": "% of max effort"
+      }
+     },
+     {
+      "name": "Big glute",
+      "anatomical": "gluteus maximus (both legs)",
+      "target": "glute_max",
+      "role": "secondary",
+      "phases": [
+       {
+        "level": "high",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "lift",
+        "unit": null
+       },
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "lower",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "high",
+       "value": 73,
+       "evidence": "measured",
+       "studies": [
+        "boren-2011"
+       ],
+       "phase": null,
+       "unit": "% of max effort"
+      }
+     },
+     {
+      "name": "Obliques",
+      "anatomical": "external and internal oblique",
+      "target": "obliques",
+      "role": "secondary",
+      "phases": [
+       {
+        "level": null,
+        "value": null,
+        "evidence": "none",
+        "studies": [],
+        "phase": "lift",
+        "unit": null
+       },
+       {
+        "level": null,
+        "value": null,
+        "evidence": "none",
+        "studies": [],
+        "phase": "lower",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "high",
+       "value": null,
+       "evidence": "measured",
+       "studies": [
+        "garcia-vaquero-2012"
+       ],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Deep lower back",
+      "anatomical": "quadratus lumborum",
+      "target": "quadratus_lumborum",
+      "role": "secondary",
+      "phases": [
+       {
+        "level": null,
+        "value": null,
+        "evidence": "none",
+        "studies": [],
+        "phase": "lift",
+        "unit": null
+       },
+       {
+        "level": null,
+        "value": null,
+        "evidence": "none",
+        "studies": [],
+        "phase": "lower",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "moderate",
+       "value": null,
+       "evidence": "expert",
+       "studies": [],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Front of the hip",
+      "anatomical": "tensor fasciae latae",
+      "target": "tfl",
+      "role": "secondary",
+      "phases": [
+       {
+        "level": null,
+        "value": null,
+        "evidence": "none",
+        "studies": [],
+        "phase": "lift",
+        "unit": null
+       },
+       {
+        "level": null,
+        "value": null,
+        "evidence": "none",
+        "studies": [],
+        "phase": "lower",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "moderate",
+       "value": null,
+       "evidence": "expert",
+       "studies": [],
+       "phase": null,
+       "unit": null
+      }
+     }
+    ],
+    "hardest": null,
+    "findings": [
+     {
+      "text": "In one study it was the best of eighteen exercises for the side of the hip, on both the supporting and the lifting leg.",
+      "studies": [
+       "boren-2011"
+      ]
+     },
+     {
+      "text": "The main glute also worked hard, so it trains both glute muscles at once.",
+      "studies": [
+       "boren-2011"
+      ]
+     },
+     {
+      "text": "Lifting a leg in a side plank makes the side of your waist work harder than the plain side plank.",
+      "studies": [
+       "garcia-vaquero-2012"
+      ]
+     }
+    ],
+    "tips": [
+     {
+      "change": "Plain side plank",
+      "effect": "Easier; the side of the hip still works fairly hard.",
+      "studies": [
+       "garcia-vaquero-2012",
+       "ekstrom-2007"
+      ]
+     },
+     {
+      "change": "Front plank with leg lift",
+      "effect": "Works the main glute more and the side of the hip less.",
+      "studies": [
+       "boren-2011"
+      ]
+     }
+    ],
+    "evidence": "Moderate: one study measured this exact exercise, and only the glutes; two others support the waist findings.",
+    "studies": [
+     "boren-2011",
+     "garcia-vaquero-2012",
+     "ekstrom-2007"
+    ]
+   }
   },
   {
    "id": "hip-hitch",
@@ -23087,7 +26813,7 @@
       }
      },
      {
-      "name": "Foot muscles",
+      "name": "Foot and ankle muscles",
       "anatomical": "foot and ankle muscles",
       "target": "foot_intrinsics",
       "role": "stabilizer",
@@ -23485,7 +27211,8 @@
     "studies": [
      "mausehund-2019",
      "distefano-2009",
-     "muyor-2020"
+     "muyor-2020",
+     "boren-2011"
     ]
    }
   },
@@ -24263,11 +27990,11 @@
     },
     {
      "target": "obliques",
-     "role": "stabilizer"
+     "role": "secondary"
     },
     {
      "target": "glute_med",
-     "role": "stabilizer"
+     "role": "secondary"
     }
    ],
    "cues": [
@@ -24279,7 +28006,170 @@
    "studies": [
     "serner-2014",
     "haroy-2019"
-   ]
+   ],
+   "research": {
+    "confidence": "high",
+    "summary": "A side plank with your top leg resting on a bench, lifting your body and bottom leg up to the bench. It works the inner thigh hard, plus the side of your waist and hip.",
+    "rom": [
+     {
+      "joint": "Bottom hip",
+      "text": "Bottom leg drops to the floor and lifts back up",
+      "studies": []
+     }
+    ],
+    "phases": [
+     {
+      "id": "lift",
+      "name": "Lifting up"
+     },
+     {
+      "id": "lower",
+      "name": "Lowering down"
+     }
+    ],
+    "muscles": [
+     {
+      "name": "Inner thighs (top leg)",
+      "anatomical": "adductor longus and the other adductors (top leg)",
+      "target": "adductors",
+      "role": "primary",
+      "phases": [
+       {
+        "level": "high",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "lift",
+        "unit": null
+       },
+       {
+        "level": "high",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "lower",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "high",
+       "value": null,
+       "evidence": "measured",
+       "studies": [
+        "serner-2014"
+       ],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Obliques",
+      "anatomical": "external oblique",
+      "target": "obliques",
+      "role": "secondary",
+      "phases": [
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "lift",
+        "unit": null
+       },
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "lower",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "low",
+       "value": null,
+       "evidence": "measured",
+       "studies": [
+        "serner-2014"
+       ],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Side glute",
+      "anatomical": "gluteus medius",
+      "target": "glute_med",
+      "role": "secondary",
+      "phases": [
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "lift",
+        "unit": null
+       },
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "lower",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "low",
+       "value": null,
+       "evidence": "measured",
+       "studies": [
+        "serner-2014"
+       ],
+       "phase": null,
+       "unit": null
+      }
+     }
+    ],
+    "hardest": null,
+    "findings": [
+     {
+      "text": "It was one of the two hardest moving exercises for the inner thigh out of eight tested.",
+      "studies": [
+       "serner-2014"
+      ]
+     },
+     {
+      "text": "Eight weeks of training made the inner thigh about a third stronger.",
+      "studies": [
+       "ishoi-2016",
+       "haroy-2017"
+      ]
+     },
+     {
+      "text": "In a large trial, football teams doing it had about 40 out of 100 fewer groin problems.",
+      "studies": [
+       "haroy-2019"
+      ]
+     }
+    ],
+    "tips": [
+     {
+      "change": "Band inner-thigh pull instead",
+      "effect": "The other hard moving inner-thigh exercise.",
+      "studies": [
+       "serner-2014"
+      ]
+     }
+    ],
+    "evidence": "Strong: several studies, including large trials, agree; all tested male football players.",
+    "studies": [
+     "serner-2014",
+     "ishoi-2016",
+     "haroy-2017",
+     "haroy-2019"
+    ]
+   }
   },
   {
    "id": "band-hip-adduction",
@@ -24296,6 +28186,10 @@
     {
      "target": "adductors",
      "role": "primary"
+    },
+    {
+     "target": "glute_med",
+     "role": "stabilizer"
     }
    ],
    "cues": [
@@ -24306,7 +28200,136 @@
    "lab": null,
    "studies": [
     "serner-2014"
-   ]
+   ],
+   "research": {
+    "confidence": "moderate",
+    "summary": "Standing side-on to an anchored band looped round your ankle and pulling your leg in across your body. It works the inner thigh.",
+    "rom": [
+     {
+      "joint": "Hip",
+      "text": "Leg sweeps from out to the side to across your body",
+      "studies": []
+     }
+    ],
+    "phases": [
+     {
+      "id": "pull",
+      "name": "Pulling in"
+     },
+     {
+      "id": "return",
+      "name": "Letting out"
+     }
+    ],
+    "muscles": [
+     {
+      "name": "Inner thighs",
+      "anatomical": "adductor longus and the other adductors",
+      "target": "adductors",
+      "role": "primary",
+      "phases": [
+       {
+        "level": "high",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "pull",
+        "unit": null
+       },
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "return",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "high",
+       "value": null,
+       "evidence": "measured",
+       "studies": [
+        "serner-2014"
+       ],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Side glutes (standing leg)",
+      "anatomical": "gluteus medius (standing leg)",
+      "target": "glute_med",
+      "role": "stabilizer",
+      "phases": [
+       {
+        "level": null,
+        "value": null,
+        "evidence": "none",
+        "studies": [],
+        "phase": "pull",
+        "unit": null
+       },
+       {
+        "level": null,
+        "value": null,
+        "evidence": "none",
+        "studies": [],
+        "phase": "return",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "low",
+       "value": null,
+       "evidence": "measured",
+       "studies": [
+        "serner-2014"
+       ],
+       "phase": null,
+       "unit": null
+      }
+     }
+    ],
+    "hardest": null,
+    "findings": [
+     {
+      "text": "It was one of the two hardest moving exercises for the inner thigh out of eight tested.",
+      "studies": [
+       "serner-2014"
+      ]
+     },
+     {
+      "text": "Eight weeks of band training made football players clearly stronger in the inner thigh than players who did not train it.",
+      "studies": [
+       "jensen-2014"
+      ]
+     },
+     {
+      "text": "A partner pushing against your leg works the inner thigh about as hard.",
+      "studies": [
+       "krommes-2017"
+      ]
+     }
+    ],
+    "tips": [
+     {
+      "change": "Leg-on-bench side plank",
+      "effect": "Also very hard work, and shown to cut groin problems.",
+      "studies": [
+       "serner-2014",
+       "haroy-2019"
+      ]
+     }
+    ],
+    "evidence": "Moderate: an activity study and a training trial agree; both tested male football players.",
+    "studies": [
+     "serner-2014",
+     "jensen-2014",
+     "krommes-2017",
+     "haroy-2019"
+    ]
+   }
   },
   {
    "id": "resisted-foot-adduction",
@@ -24325,6 +28348,10 @@
     {
      "target": "deep_calf",
      "role": "primary"
+    },
+    {
+     "target": "tibialis_anterior",
+     "role": "stabilizer"
     }
    ],
    "cues": [
@@ -24335,7 +28362,132 @@
    "lab": null,
    "studies": [
     "kulig-2004"
-   ]
+   ],
+   "research": {
+    "confidence": "moderate",
+    "summary": "Sitting with your heel on the floor and sweeping the front of your foot inward against a band. It targets a deep calf muscle that holds up the arch of your foot.",
+    "rom": [
+     {
+      "joint": "Foot",
+      "text": "Front of the foot sweeps in, then back out",
+      "studies": []
+     }
+    ],
+    "phases": [
+     {
+      "id": "sweep",
+      "name": "Sweep in"
+     },
+     {
+      "id": "return",
+      "name": "Let back out"
+     }
+    ],
+    "muscles": [
+     {
+      "name": "Deep calf (arch support)",
+      "anatomical": "tibialis posterior",
+      "target": "deep_calf",
+      "role": "primary",
+      "phases": [
+       {
+        "level": "high",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "sweep",
+        "unit": null
+       },
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "return",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "high",
+       "value": 50,
+       "evidence": "measured",
+       "studies": [
+        "kulig-2004"
+       ],
+       "phase": null,
+       "unit": "% MRI signal increase"
+      }
+     },
+     {
+      "name": "Shin and calf muscles",
+      "anatomical": "tibialis anterior, calf muscles and peroneus longus",
+      "target": "tibialis_anterior",
+      "role": "stabilizer",
+      "phases": [
+       {
+        "level": null,
+        "value": null,
+        "evidence": "none",
+        "studies": [],
+        "phase": "sweep",
+        "unit": null
+       },
+       {
+        "level": null,
+        "value": null,
+        "evidence": "none",
+        "studies": [],
+        "phase": "return",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "low",
+       "value": 5,
+       "evidence": "measured",
+       "studies": [
+        "kulig-2004"
+       ],
+       "phase": null,
+       "unit": "% MRI signal increase"
+      }
+     }
+    ],
+    "hardest": null,
+    "findings": [
+     {
+      "text": "A scan study found this worked the deep arch muscle hard while the other lower-leg muscles stayed almost still.",
+      "studies": [
+       "kulig-2004"
+      ]
+     },
+     {
+      "text": "Calf raises worked that muscle only about half as much and mostly loaded the calf.",
+      "studies": [
+       "kulig-2004"
+      ]
+     },
+     {
+      "text": "Doing the same move with the foot in the air also worked it only about half as much.",
+      "studies": [
+       "kulig-2004"
+      ]
+     }
+    ],
+    "tips": [
+     {
+      "change": "Keep the heel on the floor",
+      "effect": "Works the deep arch muscle about twice as hard.",
+      "studies": [
+       "kulig-2004"
+      ]
+     }
+    ],
+    "evidence": "Moderate: one direct scan study, but it had only five people.",
+    "studies": [
+     "kulig-2004"
+    ]
+   }
   },
   {
    "id": "band-foot-eversion",
@@ -24364,7 +28516,90 @@
    "lab": null,
    "studies": [
     "mendez-rebolledo-2026"
-   ]
+   ],
+   "research": {
+    "confidence": "low",
+    "summary": "With a band round the front of your foot, turning the sole outward against it. It works the muscles on the outside of your shin that stop your ankle rolling.",
+    "rom": [
+     {
+      "joint": "Foot",
+      "text": "Sole turns outward and back",
+      "studies": []
+     }
+    ],
+    "phases": [
+     {
+      "id": "turn",
+      "name": "Turn out"
+     },
+     {
+      "id": "return",
+      "name": "Come back"
+     }
+    ],
+    "muscles": [
+     {
+      "name": "Outer shin",
+      "anatomical": "peroneus longus and brevis",
+      "target": "fibularis",
+      "role": "primary",
+      "phases": [
+       {
+        "level": "high",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "turn",
+        "unit": null
+       },
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "return",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "high",
+       "value": null,
+       "evidence": "expert",
+       "studies": [],
+       "phase": null,
+       "unit": null
+      }
+     }
+    ],
+    "hardest": null,
+    "findings": [
+     {
+      "text": "No checked study tested this exercise. A scan study found single-leg calf raises also work the outer shin muscle hard.",
+      "studies": [
+       "kulig-2004"
+      ]
+     },
+     {
+      "text": "Sweeping the foot inward barely used that muscle, so the direction matters.",
+      "studies": [
+       "kulig-2004"
+      ]
+     }
+    ],
+    "tips": [
+     {
+      "change": "Single-leg calf raise",
+      "effect": "Also works the outer shin muscle hard, with the calf.",
+      "studies": [
+       "kulig-2004"
+      ]
+     }
+    ],
+    "evidence": "Very thin: the main study of this exercise could not be checked; one related scan study was used.",
+    "studies": [
+     "kulig-2004"
+    ]
+   }
   },
   {
    "id": "short-foot",
@@ -24887,6 +29122,10 @@
     {
      "target": "transversus",
      "role": "stabilizer"
+    },
+    {
+     "target": "rectus_abdominis",
+     "role": "stabilizer"
     }
    ],
    "cues": [
@@ -24897,7 +29136,161 @@
    "lab": null,
    "studies": [
     "dumoulin-2018"
-   ]
+   ],
+   "research": {
+    "confidence": "high",
+    "summary": "Squeezing and lifting the muscles at the base of your pelvis, as if stopping wind and urine, then letting go fully. It trains the muscles that support your bladder and bowel.",
+    "rom": [],
+    "phases": [
+     {
+      "id": "squeeze",
+      "name": "Squeeze and hold"
+     },
+     {
+      "id": "relax",
+      "name": "Let go"
+     }
+    ],
+    "muscles": [
+     {
+      "name": "Pelvic floor",
+      "anatomical": "pelvic floor muscles (levator ani, including pubococcygeus)",
+      "target": "pelvic_floor",
+      "role": "primary",
+      "phases": [
+       {
+        "level": "high",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "squeeze",
+        "unit": null
+       },
+       {
+        "level": "low",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "relax",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "high",
+       "value": null,
+       "evidence": "expert",
+       "studies": [],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Deep core and inner obliques",
+      "anatomical": "transversus abdominis and internal oblique",
+      "target": "transversus",
+      "role": "stabilizer",
+      "phases": [
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "squeeze",
+        "unit": null
+       },
+       {
+        "level": "low",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "relax",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "moderate",
+       "value": null,
+       "evidence": "measured",
+       "studies": [
+        "neumann-2002"
+       ],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Abs and obliques",
+      "anatomical": "rectus abdominis and external oblique",
+      "target": "rectus_abdominis",
+      "role": "stabilizer",
+      "phases": [
+       {
+        "level": null,
+        "value": null,
+        "evidence": "none",
+        "studies": [],
+        "phase": "squeeze",
+        "unit": null
+       },
+       {
+        "level": null,
+        "value": null,
+        "evidence": "none",
+        "studies": [],
+        "phase": "relax",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "low",
+       "value": null,
+       "evidence": "measured",
+       "studies": [
+        "sapsford-2001"
+       ],
+       "phase": null,
+       "unit": null
+      }
+     }
+    ],
+    "hardest": null,
+    "findings": [
+     {
+      "text": "In women who leak when they cough or jump, training these muscles made being cured about eight times more likely.",
+      "studies": [
+       "dumoulin-2018"
+      ]
+     },
+     {
+      "text": "For any kind of bladder leaking, training made being cured about five times more likely.",
+      "studies": [
+       "dumoulin-2018"
+      ]
+     },
+     {
+      "text": "The deep tummy muscles always switch on with the squeeze; people could not squeeze well with them relaxed.",
+      "studies": [
+       "neumann-2002",
+       "sapsford-2001"
+      ]
+     }
+    ],
+    "tips": [
+     {
+      "change": "Don't force the tummy to relax",
+      "effect": "Letting the deep tummy muscles help may give a better squeeze.",
+      "studies": [
+       "neumann-2002"
+      ]
+     }
+    ],
+    "evidence": "Strong for women with bladder leaking, from a large review of trials; the muscle studies were very small.",
+    "studies": [
+     "dumoulin-2018",
+     "neumann-2002",
+     "sapsford-2001"
+    ]
+   }
   },
   {
    "id": "push-up-plus",
@@ -25540,7 +29933,8 @@
      "stevens-2007",
      "garcia-vaquero-2012",
      "ekstrom-2007",
-     "imai-2010"
+     "imai-2010",
+     "okubo-2010"
     ]
    }
   },
@@ -25566,6 +29960,10 @@
     {
      "target": "hyoid",
      "role": "secondary"
+    },
+    {
+     "target": "neck_flexors",
+     "role": "stabilizer"
     }
    ],
    "cues": [
@@ -25577,7 +29975,133 @@
    "lab": null,
    "studies": [
     "falla-2003"
-   ]
+   ],
+   "research": {
+    "confidence": "moderate",
+    "summary": "Lying on your back and gently nodding your chin in, as if saying yes, without lifting your head. It trains the deep muscles at the front of your neck.",
+    "rom": [
+     {
+      "joint": "Upper neck",
+      "text": "A small nod, a little deeper at each step",
+      "studies": [
+       "falla-2004"
+      ]
+     }
+    ],
+    "phases": [
+     {
+      "id": "hold",
+      "name": "Nod and hold"
+     }
+    ],
+    "muscles": [
+     {
+      "name": "Deep front of the neck",
+      "anatomical": "longus colli and longus capitis",
+      "target": "deep_neck_flexors",
+      "role": "primary",
+      "phases": [
+       {
+        "level": "high",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "hold",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "moderate",
+       "value": null,
+       "evidence": "measured",
+       "studies": [
+        "falla-2003"
+       ],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Front and side of the neck",
+      "anatomical": "sternocleidomastoid and anterior scalene",
+      "target": "neck_flexors",
+      "role": "stabilizer",
+      "phases": [
+       {
+        "level": "low",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "hold",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "low",
+       "value": null,
+       "evidence": "measured",
+       "studies": [
+        "falla-2004"
+       ],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Throat muscles",
+      "anatomical": "suprahyoid and infrahyoid muscles",
+      "target": "hyoid",
+      "role": "secondary",
+      "phases": [
+       {
+        "level": null,
+        "value": null,
+        "evidence": "none",
+        "studies": [],
+        "phase": "hold",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "low",
+       "value": null,
+       "evidence": "expert",
+       "studies": [],
+       "phase": null,
+       "unit": null
+      }
+     }
+    ],
+    "hardest": null,
+    "findings": [
+     {
+      "text": "The deep neck muscles work harder the deeper you nod.",
+      "studies": [
+       "falla-2003"
+      ]
+     },
+     {
+      "text": "People with long-term neck pain used these deep muscles less, and the bigger surface neck muscles tended to take over.",
+      "studies": [
+       "falla-2004"
+      ]
+     }
+    ],
+    "tips": [
+     {
+      "change": "Nod a little deeper",
+      "effect": "The deep neck muscles work harder.",
+      "studies": [
+       "falla-2003"
+      ]
+     }
+    ],
+    "evidence": "Moderate: two small studies from the same lab, with sensors placed right on the deep muscles.",
+    "studies": [
+     "falla-2003",
+     "falla-2004"
+    ]
+   }
   },
   {
    "id": "chin-tuck-against-resistance",
@@ -25611,7 +30135,125 @@
    "lab": null,
    "studies": [
     "yoon-2014"
-   ]
+   ],
+   "research": {
+    "confidence": "low",
+    "summary": "Sitting tall with a small ball under your chin and tucking your chin down to squeeze it. It works the muscles under your jaw used in swallowing, plus the deep front neck muscles.",
+    "rom": [
+     {
+      "joint": "Upper neck",
+      "text": "Chin tucks down onto the ball",
+      "studies": []
+     }
+    ],
+    "phases": [
+     {
+      "id": "squeeze",
+      "name": "Squeeze the ball"
+     },
+     {
+      "id": "release",
+      "name": "Let go"
+     }
+    ],
+    "muscles": [
+     {
+      "name": "Muscles under the jaw",
+      "anatomical": "suprahyoid muscles (under the jaw)",
+      "target": "hyoid",
+      "role": "primary",
+      "phases": [
+       {
+        "level": "high",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "squeeze",
+        "unit": null
+       },
+       {
+        "level": "low",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "release",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "high",
+       "value": null,
+       "evidence": "expert",
+       "studies": [],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Deep front of the neck",
+      "anatomical": "longus colli and longus capitis",
+      "target": "deep_neck_flexors",
+      "role": "secondary",
+      "phases": [
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "squeeze",
+        "unit": null
+       },
+       {
+        "level": "low",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "release",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "moderate",
+       "value": null,
+       "evidence": "measured",
+       "studies": [
+        "falla-2003"
+       ],
+       "phase": null,
+       "unit": null
+      }
+     }
+    ],
+    "hardest": null,
+    "findings": [
+     {
+      "text": "A deeper chin nod makes the deep front neck muscles work harder.",
+      "studies": [
+       "falla-2003"
+      ]
+     },
+     {
+      "text": "People with long-term neck pain tend to use these deep neck muscles less.",
+      "studies": [
+       "falla-2004"
+      ]
+     }
+    ],
+    "tips": [
+     {
+      "change": "Chin nod lying down (chin tuck)",
+      "effect": "Trains the deep neck flexors, more with a deeper nod",
+      "studies": [
+       "falla-2003"
+      ]
+     }
+    ],
+    "evidence": "Very thin: the main study of this exercise could not be checked; only a related neck study was used.",
+    "studies": [
+     "falla-2003",
+     "falla-2004"
+    ]
+   }
   },
   {
    "id": "inspiratory-muscle-training",
@@ -25647,7 +30289,127 @@
    "studies": [
     "enright-2006",
     "hajghanbari-2013"
-   ]
+   ],
+   "research": {
+    "confidence": "moderate",
+    "summary": "Breathing in hard through a hand-held trainer that resists your breath, then breathing out slowly. It trains your main breathing muscle under the lungs.",
+    "rom": [],
+    "phases": [
+     {
+      "id": "inhale",
+      "name": "Breathe in hard"
+     },
+     {
+      "id": "exhale",
+      "name": "Breathe out slowly"
+     }
+    ],
+    "muscles": [
+     {
+      "name": "Diaphragm",
+      "anatomical": "diaphragm",
+      "target": "diaphragm",
+      "role": "primary",
+      "phases": [
+       {
+        "level": "high",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "inhale",
+        "unit": null
+       },
+       {
+        "level": "low",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "exhale",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "high",
+       "value": null,
+       "evidence": "measured",
+       "studies": [
+        "enright-2006"
+       ],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Front and side of the neck",
+      "anatomical": "sternocleidomastoid and scalenes",
+      "target": "neck_flexors",
+      "role": "secondary",
+      "phases": [
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "inhale",
+        "unit": null
+       },
+       {
+        "level": "low",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "exhale",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "moderate",
+       "value": null,
+       "evidence": "expert",
+       "studies": [],
+       "phase": null,
+       "unit": null
+      }
+     }
+    ],
+    "hardest": null,
+    "findings": [
+     {
+      "text": "Eight weeks of hard training made the main breathing muscle thicker and stronger in healthy adults, and improved fitness.",
+      "studies": [
+       "enright-2006"
+      ]
+     },
+     {
+      "text": "In athletes, breathing muscle training improved timed races and endurance.",
+      "studies": [
+       "hajghanbari-2013"
+      ]
+     },
+     {
+      "text": "One small six-week trial of a shop-bought trainer found only a small strength gain and no fitness change.",
+      "studies": [
+       "hart-2001"
+      ]
+     }
+    ],
+    "tips": [
+     {
+      "change": "Train at a high load",
+      "effect": "The trial that worked used close to your maximum effort.",
+      "studies": [
+       "enright-2006"
+      ]
+     }
+    ],
+    "evidence": "Moderate: small trials and one review agree on strength gains; results vary between devices.",
+    "studies": [
+     "enright-2006",
+     "hajghanbari-2013",
+     "hart-2001",
+     "griffiths-2007"
+    ]
+   }
   },
   {
    "id": "expiratory-muscle-training",
@@ -25690,7 +30452,187 @@
    "lab": null,
    "studies": [
     "tsukamoto-2024"
-   ]
+   ],
+   "research": {
+    "confidence": "low",
+    "summary": "Breathing in fully, then blowing out hard through a hand-held trainer that resists your breath. It works your stomach muscles and the muscles between your ribs that push air out.",
+    "rom": [],
+    "phases": [
+     {
+      "id": "exhale",
+      "name": "Blow out hard"
+     },
+     {
+      "id": "inhale",
+      "name": "Breathe in"
+     }
+    ],
+    "muscles": [
+     {
+      "name": "Breathing-out muscles",
+      "anatomical": "internal intercostals and other expiratory muscles",
+      "target": "breathing_out",
+      "role": "primary",
+      "phases": [
+       {
+        "level": "high",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "exhale",
+        "unit": null
+       },
+       {
+        "level": "low",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "inhale",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "high",
+       "value": null,
+       "evidence": "expert",
+       "studies": [],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Abs",
+      "anatomical": "rectus abdominis",
+      "target": "rectus_abdominis",
+      "role": "secondary",
+      "phases": [
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "exhale",
+        "unit": null
+       },
+       {
+        "level": "low",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "inhale",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "moderate",
+       "value": null,
+       "evidence": "expert",
+       "studies": [],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Obliques",
+      "anatomical": "external and internal oblique",
+      "target": "obliques",
+      "role": "secondary",
+      "phases": [
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "exhale",
+        "unit": null
+       },
+       {
+        "level": "low",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "inhale",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "moderate",
+       "value": null,
+       "evidence": "expert",
+       "studies": [],
+       "phase": null,
+       "unit": null
+      }
+     },
+     {
+      "name": "Deep core",
+      "anatomical": "transversus abdominis",
+      "target": "transversus",
+      "role": "secondary",
+      "phases": [
+       {
+        "level": "moderate",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "exhale",
+        "unit": null
+       },
+       {
+        "level": "low",
+        "value": null,
+        "evidence": "expert",
+        "studies": [],
+        "phase": "inhale",
+        "unit": null
+       }
+      ],
+      "overall": {
+       "level": "moderate",
+       "value": null,
+       "evidence": "expert",
+       "studies": [],
+       "phase": null,
+       "unit": null
+      }
+     }
+    ],
+    "hardest": null,
+    "findings": [
+     {
+      "text": "In rowers, a few weeks of this training made breathing out about a third stronger.",
+      "studies": [
+       "griffiths-2007"
+      ]
+     },
+     {
+      "text": "It did not improve their rowing, but training the breath in did.",
+      "studies": [
+       "griffiths-2007"
+      ]
+     },
+     {
+      "text": "Across many trials, breathing muscle training helped athletes in timed races and endurance.",
+      "studies": [
+       "hajghanbari-2013"
+      ]
+     }
+    ],
+    "tips": [
+     {
+      "change": "Train the breath in",
+      "effect": "Improved rowing in the same study, unlike this one.",
+      "studies": [
+       "griffiths-2007"
+      ]
+     }
+    ],
+    "evidence": "Thin: one small training study and a broad review; no study measured the muscles during the breaths.",
+    "studies": [
+     "griffiths-2007",
+     "hajghanbari-2013"
+    ]
+   }
   }
  ],
  "labs": [
@@ -26783,7 +31725,9 @@
    "title": "Electromyographic activity and strength during maximum isometric pronation and supination efforts in healthy adults",
    "journal": "Journal of Orthopaedic Research",
    "design": "Fine-wire EMG + torque, 14 adults, 5 forearm positions",
-   "finding": "Pronator teres and both heads of pronator quadratus drove pronation; supinator and biceps drove supination. Supination was strongest from a pronated start, pronation from a supinated one."
+   "finding": "Pronator teres and both heads of pronator quadratus drove pronation; supinator and biceps drove supination. Supination was strongest from a pronated start, pronation from a supinated one.",
+   "pmid": "14656682",
+   "doi": "10.1016/s0736-0266(03)00115-3"
   },
   {
    "id": "basmajian-travill-1961",
@@ -26810,7 +31754,9 @@
    "title": "Electromyographic analysis of the thumb: a study of isometric forces in pinch and grasp",
    "journal": "The Journal of Hand Surgery",
    "design": "Integrated EMG of the thumb muscles, 8 subjects",
-   "finding": "Adductor pollicis and flexor pollicis longus shared pinch and grasp; abductor pollicis brevis and opponens led abduction; EPL and APL led extension; the first dorsal interosseous helped in pinch."
+   "finding": "Adductor pollicis and flexor pollicis longus shared pinch and grasp; abductor pollicis brevis and opponens led abduction; EPL and APL led extension; the first dorsal interosseous helped in pinch.",
+   "pmid": "3980932",
+   "doi": "10.1016/s0363-5023(85)80106-4"
   },
   {
    "id": "date-2024",
@@ -26828,7 +31774,9 @@
    "title": "Forearm extensor and flexor muscle exertion during simulated gripping work -- an electromyographic study",
    "journal": "Clinical Biomechanics",
    "design": "EMG fatigue during intermittent gripping, 9 women",
-   "finding": "The wrist and finger extensors fatigued during gripping at every work-rest regime, more than the flexors."
+   "finding": "The wrist and finger extensors fatigued during gripping at every work-rest regime, more than the flexors.",
+   "pmid": "11415670",
+   "doi": "10.1016/s0268-0033(96)00049-6"
   },
   {
    "id": "van-elk-2004",
@@ -26837,7 +31785,9 @@
    "title": "The application of an external wrist extension force reduces electromyographic activity of wrist extensor muscles during gripping",
    "journal": "Journal of Orthopaedic and Sports Physical Therapy",
    "design": "Surface EMG, gripping at 10–30% MVC",
-   "finding": "Extensor carpi radialis brevis and extensor digitorum worked in every grip; supporting the wrist cut their activity."
+   "finding": "Extensor carpi radialis brevis and extensor digitorum worked in every grip; supporting the wrist cut their activity.",
+   "pmid": "15189014",
+   "doi": "10.2519/jospt.2004.34.5.228"
   },
   {
    "id": "saeterbakken-2013",
@@ -26987,7 +31937,9 @@
    "title": "Electromyographic analysis of gluteus medius and gluteus maximus during rehabilitation exercises",
    "journal": "International Journal of Sports Physical Therapy",
    "design": "Surface EMG, 24 healthy adults, 18 exercises",
-   "finding": "Side-plank hip abduction produced the highest glute medius activity (103% MVIC); front plank with hip extension led for glute max (106% MVIC)."
+   "finding": "Side-plank hip abduction produced the highest glute medius activity (103% MVIC); front plank with hip extension led for glute max (106% MVIC).",
+   "pmid": "22034614",
+   "doi": null
   },
   {
    "id": "selkowitz-2013",
@@ -27051,7 +32003,9 @@
    "title": "EMG evaluation of hip adduction exercises for soccer players: implications for exercise selection in prevention and treatment of groin injuries",
    "journal": "British Journal of Sports Medicine",
    "design": "Surface EMG, 40 elite soccer players, 8 exercises",
-   "finding": "Adductor longus activity ranged from 14% to 108% MVC; the Copenhagen adduction and elastic-band adduction were the high-intensity dynamic options."
+   "finding": "Adductor longus activity ranged from 14% to 108% MVC; the Copenhagen adduction and elastic-band adduction were the high-intensity dynamic options.",
+   "pmid": "23511698",
+   "doi": "10.1136/bjsports-2012-091746"
   },
   {
    "id": "haroy-2019",
@@ -27060,7 +32014,9 @@
    "title": "The Adductor Strengthening Programme prevents groin problems among male football players: a cluster-randomised controlled trial",
    "journal": "British Journal of Sports Medicine",
    "design": "Cluster-randomised trial, 652 players in 35 teams",
-   "finding": "A programme built on the Copenhagen adduction lowered the risk of groin problems by 41% over a season."
+   "finding": "A programme built on the Copenhagen adduction lowered the risk of groin problems by 41% over a season.",
+   "pmid": "29891614",
+   "doi": "10.1136/bjsports-2017-098937"
   },
   {
    "id": "bourne-2017",
@@ -27080,7 +32036,9 @@
    "title": "Selective activation of tibialis posterior: evaluation by magnetic resonance imaging",
    "journal": "Medicine & Science in Sports & Exercise",
    "design": "Muscle MRI, 5 healthy adults, 3 exercises",
-   "finding": "Resisted foot adduction activated tibialis posterior selectively (+50%, others under 5%); the heel raise worked it less than the gastrocnemius, fibularis longus and soleus."
+   "finding": "Resisted foot adduction activated tibialis posterior selectively (+50%, others under 5%); the heel raise worked it less than the gastrocnemius, fibularis longus and soleus.",
+   "pmid": "15126722",
+   "doi": "10.1249/01.mss.0000126385.12402.2e"
   },
   {
    "id": "mendez-rebolledo-2026",
@@ -27120,7 +32078,9 @@
    "title": "Pelvic floor muscle training versus no treatment, or inactive control treatments, for urinary incontinence in women",
    "journal": "Cochrane Database of Systematic Reviews",
    "design": "Systematic review, 31 trials, 1817 women",
-   "finding": "Women with stress incontinence who trained the pelvic floor were about eight times more likely to report cure (56% vs 6%)."
+   "finding": "Women with stress incontinence who trained the pelvic floor were about eight times more likely to report cure (56% vs 6%).",
+   "pmid": "30288727",
+   "doi": "10.1002/14651858.cd005654.pub4"
   },
   {
    "id": "castelein-2016",
@@ -27149,7 +32109,9 @@
    "title": "An electromyographic analysis of the deep cervical flexor muscles in performance of craniocervical flexion",
    "journal": "Physical Therapy",
    "design": "EMG from electrodes on the back of the throat, 10 healthy adults",
-   "finding": "Deep neck flexor activity rose in a straight line with each of the five stages of the chin-nod test."
+   "finding": "Deep neck flexor activity rose in a straight line with each of the five stages of the chin-nod test.",
+   "pmid": "14519061",
+   "doi": "10.1093/ptj/83.10.899"
   },
   {
    "id": "yoon-2014",
@@ -27167,7 +32129,9 @@
    "title": "Effect of high-intensity inspiratory muscle training on lung volumes, diaphragm thickness, and exercise capacity in subjects who are healthy",
    "journal": "Physical Therapy",
    "design": "Randomised controlled trial, 20 healthy adults, 8 weeks at 80% of maximal effort",
-   "finding": "Training thickened the contracted diaphragm and raised inspiratory pressure, lung volumes and exercise capacity; controls did not change."
+   "finding": "Training thickened the contracted diaphragm and raised inspiratory pressure, lung volumes and exercise capacity; controls did not change.",
+   "pmid": "16506871",
+   "doi": "10.1093/ptj/86.3.345"
   },
   {
    "id": "hajghanbari-2013",
@@ -27176,7 +32140,9 @@
    "title": "Effects of respiratory muscle training on performance in athletes: a systematic review with meta-analyses",
    "journal": "Journal of Strength and Conditioning Research",
    "design": "Systematic review and meta-analysis, 21 randomised trials in athletes",
-   "finding": "Respiratory muscle training improved time trials, endurance time and Yo-Yo test repetitions, and mostly raised inspiratory muscle strength and endurance."
+   "finding": "Respiratory muscle training improved time trials, endurance time and Yo-Yo test repetitions, and mostly raised inspiratory muscle strength and endurance.",
+   "pmid": "22836606",
+   "doi": "10.1519/jsc.0b013e318269f73f"
   },
   {
    "id": "tsukamoto-2024",
@@ -27232,6 +32198,17 @@
    "doi": "10.1016/s1058-2746(00)90009-0"
   },
   {
+   "id": "andersen-2008",
+   "authors": "Andersen LL, Kjaer M, Andersen CH, Hansen PB, Zebis MK, Hansen K, Sjøgaard G",
+   "year": 2008,
+   "title": "Muscle activation during selected strength exercises in women with chronic neck muscle pain",
+   "journal": "Physical therapy",
+   "design": "Surface EMG, 12 women with chronic neck muscle pain (trapezius myalgia), 5 dumbbell exercises",
+   "finding": "In women with chronic neck pain, the shrug gave the highest trapezius activity (102% MVC) of five exercises, ahead of the lateral raise (97%) and upright row (85%).",
+   "pmid": "18339796",
+   "doi": "10.2522/ptj.20070304"
+  },
+  {
    "id": "andersen-2018",
    "authors": "Andersen V, Fimland MS, Mo DA, Iversen VM, Vederhus T, Rockland Hellebø LR, Nordaune KI, Saeterbakken AH",
    "year": 2018,
@@ -27252,6 +32229,17 @@
    "finding": "Elastic bands added (variable resistance): Little change in EMG; erector spinae slightly higher with heavy band contribution.",
    "pmid": "30668589",
    "doi": "10.1371/journal.pone.0211021"
+  },
+  {
+   "id": "andersen-2026",
+   "authors": "Andersen V, Rise K, Sandvikmoen TE, Solstad TEJ, Stien N, Bjørnsen T, Scott S, Prieske O, Saeterbakken AH",
+   "year": 2026,
+   "title": "The effect of exercise complexity on trunk muscle activation and perceived exertion during body-weight training in recreationally trained adults",
+   "journal": "Frontiers in sports and active living",
+   "design": "Crossover sEMG, 28 recreationally trained adults, 7 body-weight trunk exercises at 3-4 complexity levels, 15 s isometric holds",
+   "finding": "No study of the moving dead bug was found. In a dead-bug-like hold lying on inflatable discs, lifting both legs to the tabletop position raised external oblique from 10% to 37% MIVC and rectus abdominis from 8% to 23%, compared with feet on the floor.",
+   "pmid": "42488702",
+   "doi": "10.3389/fspor.2026.1845995"
   },
   {
    "id": "arakawa-2025",
@@ -27403,7 +32391,7 @@
    "title": "Different Shoulder Exercises Affect the Activation of Deltoid Portions in Resistance-Trained Individuals",
    "journal": "Journal of human kinetics",
    "design": "crossover sEMG, 13 resistance-trained men, 12 reps at 60% 1RM; bench press, dumbbell fly, shoulder press, lateral raise",
-   "finding": "Lateral deltoid EMG in the lateral raise (30% MVIC) matched the shoulder press (28%) at 60% 1RM, while the rear delt worked twice as hard (24% vs 11%).",
+   "finding": "No study of the Arnold press itself was found. In the dumbbell shoulder press at 60% 1RM, the anterior (33% MVIC) and lateral (28%) deltoids worked far harder than the rear deltoid (11%).",
    "pmid": "33312291",
    "doi": "10.2478/hukin-2020-0033"
   },
@@ -27428,6 +32416,28 @@
    "finding": "Narrow hand placement produced more pec and triceps EMG than wide placement; diamond push-ups gave the highest relative pec and triceps activation.",
    "pmid": "16095413",
    "doi": "10.1519/15094.1"
+  },
+  {
+   "id": "conley-1995",
+   "authors": "Conley MS, Meyer RA, Bloomberg JJ, Feeback DL, Dudley GA",
+   "year": 1995,
+   "title": "Noninvasive analysis of human neck muscle function",
+   "journal": "Spine",
+   "design": "MRI, 7 healthy adults, head extension, flexion, rotation and lateral flexion against load at two intensities",
+   "finding": "In loaded head flexion, sternocleidomastoid and longus capitis and colli were the muscles extensively used, and MRI signal and the muscle area used both rose with heavier loads.",
+   "pmid": "8610245",
+   "doi": "10.1097/00007632-199512000-00009"
+  },
+  {
+   "id": "conley-1997",
+   "authors": "Conley MS, Stone MH, Nimmons M, Dudley GA",
+   "year": 1997,
+   "title": "Resistance training and human cervical muscle recruitment plasticity",
+   "journal": "Journal of applied physiology (Bethesda, Md. : 1985)",
+   "design": "Training study, resistance training plus head-extension exercise vs resistance training only vs no training",
+   "finding": "After training that included head-extension exercise, people used about a third less neck muscle area for the same submaximal lift but 16% more for a maximal one; general resistance training alone had no such effect.",
+   "pmid": "9390988",
+   "doi": "10.1152/jappl.1997.83.6.2105"
   },
   {
    "id": "contreras-2016",
@@ -27513,7 +32523,7 @@
    "title": "Stability of Resistance Training Implement alters EMG Activity during the Overhead Press",
    "journal": "International journal of exercise science",
    "design": "sEMG, 21 trained college students, single-arm overhead press with kettlebell vs dumbbell",
-   "finding": "Kettlebell vs dumbbell (single-arm): Front delt slightly lower with the kettlebell (57.9 vs 63.3% MVIC).",
+   "finding": "In a one-arm overhead press, a dumbbell produced more front-deltoid activity than a kettlebell (63% vs 58% MVIC).",
    "pmid": "29997723",
    "doi": "10.70252/cudk5288"
   },
@@ -27538,6 +32548,17 @@
    "finding": "Compared with the lat pulldown, the chin-up gives more biceps and erector spinae activity while lifting.",
    "pmid": "24245055",
    "doi": "10.1080/14763141.2012.760204"
+  },
+  {
+   "id": "ekstrom-2003",
+   "authors": "Ekstrom RA, Donatelli RA, Soderberg GL",
+   "year": 2003,
+   "title": "Surface electromyographic analysis of exercises for the trapezius and serratus anterior muscles",
+   "journal": "The Journal of orthopaedic and sports physical therapy",
+   "design": "Surface EMG, 30 healthy adults, 10 high-intensity exercises for the trapezius and serratus anterior",
+   "finding": "The one-arm shoulder shrug produced the greatest upper trapezius activity of ten high-intensity shoulder exercises.",
+   "pmid": "12774999",
+   "doi": "10.2519/jospt.2003.33.5.247"
   },
   {
    "id": "ekstrom-2007",
@@ -27639,6 +32660,17 @@
    "doi": "10.3390/jfmk10030322"
   },
   {
+   "id": "falla-2004",
+   "authors": "Falla DL, Jull GA, Hodges PW",
+   "year": 2004,
+   "title": "Patients with neck pain demonstrate reduced electromyographic activity of the deep cervical flexor muscles during performance of the craniocervical flexion test",
+   "journal": "Spine",
+   "design": "EMG, 10 people with chronic neck pain vs 10 controls, five stages of craniocervical flexion lying on the back",
+   "finding": "People with chronic neck pain showed lower deep neck flexor activity in the deeper nod stages.",
+   "pmid": "15454700",
+   "doi": "10.1097/01.brs.0000141170.89317.0e"
+  },
+  {
    "id": "fenwick-2009",
    "authors": "Fenwick CM, Brown SH, McGill SM",
    "year": 2009,
@@ -27727,6 +32759,17 @@
    "doi": "10.70252/ijes2026403"
   },
   {
+   "id": "griffiths-2007",
+   "authors": "Griffiths LA, McConnell AK",
+   "year": 2007,
+   "title": "The influence of inspiratory and expiratory muscle training upon rowing performance",
+   "journal": "European journal of applied physiology",
+   "design": "Training study, 17 male club rowers: 4 weeks of inspiratory or expiratory muscle training at the 30-repetition maximum (about 50% of peak mouth pressure), then 6 weeks combined",
+   "finding": "In club rowers, 4 weeks of expiratory training at about 50% of peak pressure, then 6 weeks combined with inspiratory training, raised peak expiratory pressure by 31% but did not improve rowing performance, whereas inspiratory training did.",
+   "pmid": "17186299",
+   "doi": "10.1007/s00421-006-0367-6"
+  },
+  {
    "id": "gullett-2009",
    "authors": "Gullett JC, Tillman MD, Gutierrez GM, Chow JW",
    "year": 2009,
@@ -27758,6 +32801,39 @@
    "finding": "The hip extension moment (303 Nm) dwarfs the knee moment (53 Nm) off the floor, and above the knee the knee moment becomes flexor.",
    "pmid": "40497251",
    "doi": "10.3389/fbioe.2025.1597209"
+  },
+  {
+   "id": "haroy-2017",
+   "authors": "Harøy J, Thorborg K, Serner A, Bjørkheim A, Rolstad LE, Hölmich P, Bahr R, Andersen TE",
+   "year": 2017,
+   "title": "Including the Copenhagen Adduction Exercise in the FIFA 11+ Provides Missing Eccentric Hip Adduction Strength Effect in Male Soccer Players: A Randomized Controlled Trial",
+   "journal": "The American journal of sports medicine",
+   "design": "Randomised trial, 45 U-19 elite football players, FIFA 11+ with Copenhagen adduction vs standard FIFA 11+, 8 weeks",
+   "finding": "Adding the Copenhagen adduction to the FIFA 11+ warm-up raised eccentric adduction strength by 8.9% more than the standard programme, which gave no gain.",
+   "pmid": "28806100",
+   "doi": "10.1177/0363546517720194"
+  },
+  {
+   "id": "hart-2001",
+   "authors": "Hart N, Sylvester K, Ward S, Cramer D, Moxham J, Polkey MI",
+   "year": 2001,
+   "title": "Evaluation of an inspiratory muscle trainer in healthy humans",
+   "journal": "Respiratory medicine",
+   "design": "Randomised sham-controlled trial, 12 healthy adults, 6 weeks of training with a commercial inspiratory trainer",
+   "finding": "A 6-week trial of a commercial trainer raised maximal inspiratory mouth pressure versus sham (by 14.5 cmH2O) but not diaphragm twitch strength or exercise results.",
+   "pmid": "11421512",
+   "doi": "10.1053/rmed.2001.1069"
+  },
+  {
+   "id": "haugstvedt-2001",
+   "authors": "Haugstvedt JR, Berger RA, Berglund LJ",
+   "year": 2001,
+   "title": "A mechanical study of the moment-forces of the supinators and pronators of the forearm",
+   "journal": "Acta orthopaedica Scandinavica",
+   "design": "Cadaver study, 8 upper limbs, elbow at 90 degrees, forearm locked every 10 degrees from full pronation to full supination",
+   "finding": "In cadaver arms, biceps produced four times more supination torque with the forearm turned down; pronator teres and quadratus were most efficient around the thumb-up position.",
+   "pmid": "11817880",
+   "doi": "10.1080/000164701317269076"
   },
   {
    "id": "havers-2025",
@@ -27835,6 +32911,28 @@
    "finding": "Narrow hand placement produced more pec and triceps EMG than wide placement; diamond push-ups gave the highest relative pec and triceps activation.",
    "pmid": "41892990",
    "doi": "10.3390/muscles5010018"
+  },
+  {
+   "id": "ishoi-2016",
+   "authors": "Ishøi L, Sørensen CN, Kaae NM, Jørgensen LB, Hölmich P, Serner A",
+   "year": 2016,
+   "title": "Large eccentric strength increase using the Copenhagen Adduction exercise in football: A randomized controlled trial",
+   "journal": "Scandinavian journal of medicine & science in sports",
+   "design": "Randomised trial, 24 U-19 football players, 8-week progressive Copenhagen adduction programme vs usual training",
+   "finding": "Eight weeks of progressive Copenhagen adduction training raised eccentric hip adduction strength by 36% and abduction strength by 20%, with no change in the control group.",
+   "pmid": "26589483",
+   "doi": "10.1111/sms.12585"
+  },
+  {
+   "id": "jensen-2014",
+   "authors": "Jensen J, Hölmich P, Bandholm T, Zebis MK, Andersen LL, Thorborg K",
+   "year": 2014,
+   "title": "Eccentric strengthening effect of hip-adductor training with elastic bands in soccer players: a randomised controlled trial",
+   "journal": "British journal of sports medicine",
+   "design": "Randomised trial, 34 sub-elite soccer players, 8 weeks of elastic-band hip adduction (3x15RM to 3x8RM) vs control",
+   "finding": "Eight weeks of progressive elastic-band hip adduction (3 x 15RM down to 3 x 8RM) raised eccentric adduction strength by 30%, versus 17% in controls.",
+   "pmid": "22763117",
+   "doi": "10.1136/bjsports-2012-091095"
   },
   {
    "id": "juan-2024",
@@ -27980,6 +33078,17 @@
    "doi": "10.1007/s40279-016-0615-9"
   },
   {
+   "id": "krommes-2017",
+   "authors": "Krommes K, Bandholm T, Jakobsen MD, Andersen LL, Serner A, Hölmich P, Thorborg K",
+   "year": 2017,
+   "title": "DYNAMIC HIP ADDUCTION, ABDUCTION AND ABDOMINAL EXERCISES FROM THE HOLMICH GROIN-INJURY PREVENTION PROGRAM ARE INTENSE ENOUGH TO BE CONSIDERED STRENGTHENING EXERCISES - A CROSS-SECTIONAL STUDY",
+   "journal": "International journal of sports physical therapy",
+   "design": "Surface EMG, 21 male soccer players, 6 exercises from the Holmich groin programme",
+   "finding": "Partner-resisted dynamic hip adduction reached 87% of MVC in adductor longus, a strength-training level.",
+   "pmid": "28593090",
+   "doi": null
+  },
+  {
    "id": "kubo-2019",
    "authors": "Kubo K, Ikebukuro T, Yata H",
    "year": 2019,
@@ -28077,6 +33186,17 @@
    "finding": "In trained men the standard push-up produced about 49% MVIC in the front delt, 41% in the pec, 35% in the triceps and 34% in the serratus.",
    "pmid": "41673781",
    "doi": "10.1186/s13102-026-01582-3"
+  },
+  {
+   "id": "lopez-2025",
+   "authors": "Lopez RD, Perez AR, Mehta N, Imam N, Cherian C, Alberta FG, Boergers RJ, Erickson BJ",
+   "year": 2025,
+   "title": "The effect of a forearm-strengthening program on medial elbow gapping in collegiate baseball pitchers",
+   "journal": "JSES reviews, reports, and techniques",
+   "design": "Single group, 14 college baseball pitchers, 8-week forearm program in the throwing arm (supported dumbbell wrist flexion and extension curls, sledgehammer pronation/supination and deviation, 3 x 10, 22 sessions)",
+   "finding": "Hold further from the weight: Longer lever, so harder; used as the progression in an 8-week forearm program.",
+   "pmid": "41179464",
+   "doi": "10.1016/j.xrrt.2025.08.010"
   },
   {
    "id": "lu-2026",
@@ -28222,6 +33342,17 @@
    "doi": "10.4085/1062-6050-47.1.15"
   },
   {
+   "id": "mcgill-2009",
+   "authors": "McGill SM, McDermott A, Fenwick CM",
+   "year": 2009,
+   "title": "Comparison of different strongman events: trunk muscle activation and lumbar spine motion, load, and stiffness",
+   "journal": "Journal of strength and conditioning research",
+   "design": "EMG and spine model, strongman athletes, 7 events (farmer's walk, super yoke, Atlas stone, suitcase carry, keg walk, tire flip, log lift)",
+   "finding": "Loaded carries challenged the body differently from lifting events, suggesting carrying could complement lifting-based strength programs.",
+   "pmid": "19528856",
+   "doi": "10.1519/jsc.0b013e318198f8f7"
+  },
+  {
    "id": "mckenzie-2022",
    "authors": "McKenzie A, Crowley-McHattan Z, Meir R, Whitting J, Volschenk W",
    "year": 2022,
@@ -28288,6 +33419,17 @@
    "doi": null
   },
   {
+   "id": "neumann-2002",
+   "authors": "Neumann P, Gill V",
+   "year": 2002,
+   "title": "Pelvic floor and abdominal muscle interaction: EMG activity and intra-abdominal pressure",
+   "journal": "International urogynecology journal and pelvic floor dysfunction",
+   "design": "Surface and fine-wire EMG, 4 women, pelvic floor contractions supine and standing",
+   "finding": "Transversus abdominis and internal oblique were recruited in every pelvic floor contraction, and the pelvic floor could not be contracted effectively with the deep abdominals relaxed; a maximal squeeze raised abdominal pressure by about 10 mmHg lying down.",
+   "pmid": "12054180",
+   "doi": "10.1007/s001920200027"
+  },
+  {
    "id": "noteboom-2024",
    "authors": "Noteboom L, Belli I, Hoozemans MJM, Seth A, Veeger HEJ, Van Der Helm FCT",
    "year": 2024,
@@ -28299,15 +33441,37 @@
    "doi": "10.3389/fphys.2024.1393235"
   },
   {
+   "id": "odriscoll-1992",
+   "authors": "O'Driscoll SW, Horii E, Ness R, Cahalan TD, Richards RR, An KN",
+   "year": 1992,
+   "title": "The relationship between wrist position, grasp size, and grip strength",
+   "journal": "The Journal of hand surgery",
+   "design": "Laboratory study, 20 healthy adults (wrist position) and 21 adults (grasp size), maximal grip on a Jamar dynamometer",
+   "finding": "Grip was strongest with the self-chosen wrist position of about 35 deg extension; with only 15 deg of extension or neutral sideways position, grip fell to two-thirds to three-quarters.",
+   "pmid": "1538102",
+   "doi": "10.1016/0363-5023(92)90136-d"
+  },
+  {
    "id": "okubo-2010",
    "authors": "Okubo Y, Kaneoka K, Imai A, Shiina I, Tatsumura M, Izumi S, Miyakawa S",
    "year": 2010,
    "title": "Electromyographic analysis of transversus abdominis and lumbar multifidus using wire electrodes during lumbar stabilization exercises",
    "journal": "The Journal of orthopaedic and sports physical therapy",
    "design": "fine-wire EMG (transversus abdominis, multifidus) and sEMG, 9 healthy men, 11 stabilisation exercises",
-   "finding": "Method: EMG %MVC.",
+   "finding": "Of 11 fine-wire-recorded stabilisation exercises including hand-knee versions, transversus abdominis was most active in the elbow-toe plank with the opposite arm and leg lifted, and its activity often differed between sides.",
    "pmid": "21041966",
    "doi": "10.2519/jospt.2010.3192"
+  },
+  {
+   "id": "osullivan-2002",
+   "authors": "O'Sullivan LW, Gallwey TJ",
+   "year": 2002,
+   "title": "Upper-limb surface electro-myography at maximum supination and pronation torques: the effect of elbow and forearm angle",
+   "journal": "Journal of electromyography and kinesiology : official journal of the International Society of Electrophysiological Kinesiology",
+   "design": "Surface EMG, 24 men, maximal pronation and supination torques at four elbow and three forearm angles",
+   "finding": "Maximal supination (16.2 Nm) was stronger than pronation (13.1 Nm), and the wrist extensor ECRB worked at 17-55% MVE as a stabiliser.",
+   "pmid": "12121684",
+   "doi": "10.1016/s1050-6411(02)00014-7"
   },
   {
    "id": "otsuka-2021",
@@ -28464,6 +33628,17 @@
    "doi": "10.1016/j.jelekin.2012.11.008"
   },
   {
+   "id": "reinold-2004",
+   "authors": "Reinold MM, Wilk KE, Fleisig GS, Zheng N, Barrentine SW, Chmielewski T, Cody RC, Jameson GG, Andrews JR",
+   "year": 2004,
+   "title": "Electromyographic analysis of the rotator cuff and deltoid musculature during common shoulder external rotation exercises",
+   "journal": "The Journal of orthopaedic and sports physical therapy",
+   "design": "Fine-wire EMG, 10 healthy adults, 7 shoulder external rotation exercises",
+   "finding": "Lying face down, horizontal abduction at 100 deg with the arm turned out gave the highest posterior deltoid (88% peak MVIC), middle deltoid (87%) and supraspinatus (82%) activity of seven shoulder exercises (fine-wire EMG).",
+   "pmid": "15296366",
+   "doi": "10.2519/jospt.2004.34.7.385"
+  },
+  {
    "id": "riemann-2011",
    "authors": "Riemann BL, Limbaugh GK, Eitner JD, LeFavi RG",
    "year": 2011,
@@ -28530,6 +33705,17 @@
    "doi": "10.5114/jhk/203417"
   },
   {
+   "id": "sapsford-2001",
+   "authors": "Sapsford RR, Hodges PW, Richardson CA, Cooper DH, Markwell SJ, Jull GA",
+   "year": 2001,
+   "title": "Co-activation of the abdominal and pelvic floor muscles during voluntary exercises",
+   "journal": "Neurourology and urodynamics",
+   "design": "Fine-wire EMG, 7 parous women without incontinence, maximal pelvic floor contractions in three lumbar positions lying supine (plus pilot in 2)",
+   "finding": "Abdominal muscle activity rose during pelvic floor contractions in all women tested, and abdominal contractions in turn activated the pelvic floor.",
+   "pmid": "11135380",
+   "doi": "10.1002/1520-6777(2001)20:1<31::aid-nau5>3.0.co;2-p"
+  },
+  {
    "id": "schoenfeld-2015",
    "authors": "Schoenfeld BJ, Contreras B, Tiryaki-Sonmez G, Wilson JM, Kolber MJ, Peterson MD",
    "year": 2015,
@@ -28547,7 +33733,7 @@
    "title": "Chest Exercises: Movement and Loading of Shoulder, Elbow and Wrist Joints",
    "journal": "Sports (Basel, Switzerland)",
    "design": "inverse dynamics, 20 healthy adults, flat and incline bench, cable cross-over and cable press at 15% and 30% body weight",
-   "finding": "Elbow flexion-extension: 79.5 deg elbow ROM at 15% body-weight load, 76.2 deg at 30% BW.",
+   "finding": "No EMG study of the cable fly itself was found. In the cable cross-over the shoulder carried larger peak moments than in the bench press (0.65 vs 0.44 Nm/kg at 15% body weight; 1.03 vs 0.76 at 30%), while the elbow moved only 22-33 deg versus 76-84 deg.",
    "pmid": "35202059",
    "doi": "10.3390/sports10020019"
   },
@@ -28563,6 +33749,17 @@
    "doi": "10.1519/1533-4287(2002)016<0539:aceiom>2.0.co;2"
   },
   {
+   "id": "snijders-1987",
+   "authors": "Snijders CJ, Volkers AC, Mechelse K, Vleeming A",
+   "year": 1987,
+   "title": "Provocation of epicondylalgia lateralis (tennis elbow) by power grip or pinching",
+   "journal": "Medicine and science in sports and exercise",
+   "design": "Biomechanical model of the wrist with simultaneous force and EMG measurements during grasping and pinching",
+   "finding": "Grasping and pinching always create a moment that bends the wrist forward, so the wrist and finger extensors must work to hold it straight; force and EMG measurements supported this.",
+   "pmid": "3683157",
+   "doi": "10.1249/00005768-198710000-00016"
+  },
+  {
    "id": "snyder-2009",
    "authors": "Snyder BJ, Leech JR",
    "year": 2009,
@@ -28572,6 +33769,17 @@
    "finding": "Untrained lifters raised lat EMG after simple technique instruction.",
    "pmid": "19826307",
    "doi": "10.1519/jsc.0b013e3181bb7213"
+  },
+  {
+   "id": "solstad-2020",
+   "authors": "Solstad TE, Andersen V, Shaw M, Hoel EM, Vonheim A, Saeterbakken AH",
+   "year": 2020,
+   "title": "A Comparison of Muscle Activation between Barbell Bench Press and Dumbbell Flyes in Resistance-Trained Males",
+   "journal": "Journal of sports science & medicine",
+   "design": "sEMG, 17 resistance-trained men, 6RM barbell bench press vs dumbbell flyes; fifth repetition split into six phases",
+   "finding": "In trained men at 6RM, dumbbell flys gave 8-81% lower pectoralis major, anterior deltoid and triceps activity than the barbell bench press, and 57-86% higher biceps activity.",
+   "pmid": "33239937",
+   "doi": null
   },
   {
    "id": "song-2023",
@@ -28635,7 +33843,7 @@
    "title": "Swiss ball abdominal crunch with added elastic resistance is an effective alternative to training machines",
    "journal": "International journal of sports physical therapy",
    "design": "sEMG of 13 muscles, 42 untrained adults, 10RM abdominal crunch on Swiss ball with elastic band vs crunch machine",
-   "finding": "Method: sEMG normalised to MVIC.",
+   "finding": "No study of the kneeling cable crunch was found. In the closest loaded crunch (Swiss ball with elastic resistance, 10RM), rectus abdominis reached 104% MVIC versus 84% on a seated crunch machine, while rectus femoris was 27% versus 65%.",
    "pmid": "22893857",
    "doi": null
   },
@@ -28649,6 +33857,28 @@
    "finding": "With the arm at the side, infraspinatus (23% MVIC) led, followed by supraspinatus, lower trapezius and teres minor (14-17%).",
    "pmid": "41559205",
    "doi": "10.1038/s41598-025-34767-w"
+  },
+  {
+   "id": "szymanski-2004",
+   "authors": "Szymanski DJ, Szymanski JM, Molloy JM, Pascoe DD",
+   "year": 2004,
+   "title": "Effect of 12 weeks of wrist and forearm training on high school baseball players",
+   "journal": "Journal of strength and conditioning research",
+   "design": "Randomised trial, 43 male high school baseball players, 12 weeks: periodised full-body training with vs without added wrist and forearm exercises",
+   "finding": "Adding wrist and forearm exercises to a 12-week program gave greater 10RM pronation and supination strength gains than full-body training alone, which did not improve 10RM supination at all.",
+   "pmid": "15320673",
+   "doi": "10.1519/13703.1"
+  },
+  {
+   "id": "talsania-1998",
+   "authors": "Talsania JS, Kozin SH",
+   "year": 1998,
+   "title": "Normal digital contribution to grip strength assessed by a computerized digital dynamometer",
+   "journal": "Journal of hand surgery (Edinburgh, Scotland)",
+   "design": "Digital dynamometry, 100 hands of 50 healthy adults, three handle sizes",
+   "finding": "The index, middle, ring and little fingers supplied about 25%, 35%, 26% and 15% of grip force, whatever the handle size.",
+   "pmid": "9607650",
+   "doi": "10.1016/s0266-7681(98)80165-4"
   },
   {
    "id": "tanimoto-2023",
@@ -28682,6 +33912,17 @@
    "finding": "Whole-rep quad EMG in a 6RM leg press: vastus lateralis ~49%, vastus medialis ~48%, rectus femoris ~37% MVC.",
    "pmid": "43047382",
    "doi": "10.3389/fphys.2026.1982568"
+  },
+  {
+   "id": "townsend-1991",
+   "authors": "Townsend H, Jobe FW, Pink M, Perry J",
+   "year": 1991,
+   "title": "Electromyographic analysis of the glenohumeral muscles during a baseball rehabilitation program",
+   "journal": "The American journal of sports medicine",
+   "design": "Fine-wire EMG with cinematography, 15 healthy men, 17 shoulder rehabilitation exercises",
+   "finding": "Horizontal abduction with the arms turned out was one of four exercises consistently among the most challenging for every shoulder muscle studied, including the rotator cuff and all three deltoid portions.",
+   "pmid": "1867334",
+   "doi": "10.1177/036354659101900309"
   },
   {
    "id": "trebs-2010",
@@ -28726,6 +33967,28 @@
    "finding": "Average peak activity was 79% MVIC for biceps femoris, 75% for glute max and 55% for glute medius across one- and two-handed swings.",
    "pmid": "26618061",
    "doi": null
+  },
+  {
+   "id": "vasavada-1998",
+   "authors": "Vasavada AN, Li S, Delp SL",
+   "year": 1998,
+   "title": "Influence of muscle morphometry and moment arms on the moment-generating capacity of human neck muscles",
+   "journal": "Spine",
+   "design": "Three-dimensional musculoskeletal model of the neck",
+   "finding": "With the head upright, sternocleidomastoid has the largest moment arm and moment capacity for flexion of all neck muscles.",
+   "pmid": "9516695",
+   "doi": "10.1097/00007632-199802150-00002"
+  },
+  {
+   "id": "welsch-2005",
+   "authors": "Welsch EA, Bird M, Mayhew JL",
+   "year": 2005,
+   "title": "Electromyographic activity of the pectoralis major and anterior deltoid muscles during three upper-body lifts",
+   "journal": "Journal of strength and conditioning research",
+   "design": "sEMG, 12 college-age men and women, 6RM barbell bench press, dumbbell bench press and dumbbell fly (lifting phase)",
+   "finding": "Dumbbell flys produced pectoralis major and anterior deltoid activity no different from barbell or dumbbell bench press at 6RM, but for a shorter time.",
+   "pmid": "15903389",
+   "doi": "10.1519/14513.1"
   },
   {
    "id": "wickham-2010",

@@ -1,0 +1,309 @@
+{
+ "exercise_id": "dumbbell-pronation-supination",
+ "name": "Dumbbell Pronation and Supination",
+ "in_library": true,
+ "variant_notes": "Forearm supported on a bench, hand holding one end of a dumbbell or hammer and turning the palm down and up. No study of this exact exercise was found; muscle roles come from maximal isometric forearm-rotation studies (fine-wire and surface EMG) and a cadaver torque study, plus two training studies that included it.",
+ "rom": [
+  {
+   "joint": "forearm",
+   "motion": "pronation-supination",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Turns from palm up to palm down through the comfortable range; not measured in the studies found."
+  }
+ ],
+ "phases": [
+  {
+   "id": "palm_down",
+   "label": "Palm down",
+   "range": "upright to palm down and back",
+   "description": "With the weight on one end, the head tips inward; the muscles that turn the palm up (supinator, biceps) control it down and lift it back to upright (mechanics)."
+  },
+  {
+   "id": "palm_up",
+   "label": "Palm up",
+   "range": "upright to palm up and back",
+   "description": "The head tips outward; the muscles that turn the palm down (pronator teres and quadratus) control it down and lift it back (mechanics)."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "pronator teres and pronator quadratus",
+   "target": "forearm_rotators",
+   "role": "primary",
+   "action": "forearm pronation",
+   "how": "Main drivers of pronation; the deep head of pronator quadratus is also active when turning the palm up, as a joint stabiliser.",
+   "by_phase": {
+    "palm_down": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "palm_up": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "gordon-2004",
+    "note": "Fine-wire EMG at maximal isometric efforts; values not in the abstract."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "supinator",
+   "target": "forearm_rotators",
+   "role": "primary",
+   "action": "forearm supination",
+   "how": "Main driver of supination together with biceps.",
+   "by_phase": {
+    "palm_down": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "palm_up": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "gordon-2004",
+    "note": "Fine-wire EMG at maximal isometric efforts; values not in the abstract."
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "biceps brachii",
+   "target": "biceps",
+   "role": "secondary",
+   "action": "forearm supination",
+   "how": "Strong supinator, especially when the palm starts facing down: about four times more supination torque with the forearm turned down.",
+   "by_phase": {
+    "palm_down": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "palm_up": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "haugstvedt-2001",
+    "note": "Cadaver torque study; EMG involvement confirmed by Gordon 2004."
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "extensor carpi radialis brevis",
+   "target": "forearm_extensors",
+   "role": "stabilizer",
+   "action": "hold the wrist steady",
+   "how": "Works hard during resisted forearm turning, as a wrist stabiliser.",
+   "by_phase": {
+    "palm_down": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "palm_up": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "osullivan-2002",
+    "note": "17-55% MVE during maximal pronation and 26-43% during maximal supination torques."
+   },
+   "rank": null
+  },
+  {
+   "muscle": "brachioradialis",
+   "target": "brachioradialis",
+   "role": "secondary",
+   "action": "brings the forearm back to a thumb-up position",
+   "how": "Recorded in one study but values were not in the abstract (anatomy).",
+   "by_phase": {
+    "palm_down": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "palm_up": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 4
+  },
+  {
+   "muscle": "wrist and finger flexors",
+   "target": "forearm_flexors",
+   "role": "stabilizer",
+   "action": "grip the handle",
+   "how": "Hold the handle (anatomy); flexor carpi ulnaris adds little rotation torque.",
+   "by_phase": {
+    "palm_down": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "palm_up": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null,
+    "note": "Haugstvedt 2001: FCU and ECU contribute much less rotation torque than the prime movers."
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "Fine-wire EMG showed pronator teres and both heads of pronator quadratus driving pronation, and supinator and biceps driving supination; the deep head of pronator quadratus was active in both directions, likely as a joint stabiliser [gordon-2004].",
+  "Supination was strongest starting from a palm-down position and pronation strongest from a palm-up position [gordon-2004].",
+  "In cadaver arms, biceps produced four times more supination torque with the forearm turned down; pronator teres and quadratus were most efficient around the thumb-up position [haugstvedt-2001].",
+  "Maximal supination (16.2 Nm) was stronger than pronation (13.1 Nm), and the wrist extensor ECRB worked at 17-55% MVE as a stabiliser [osullivan-2002].",
+  "Adding wrist and forearm exercises to a 12-week program gave greater 10RM pronation and supination strength gains than full-body training alone, which did not improve 10RM supination at all [szymanski-2004]."
+ ],
+ "variations": [
+  {
+   "change": "hold further from the weight",
+   "effect": "Longer lever, so harder; used as the progression in an 8-week forearm program",
+   "source": "lopez-2025"
+  },
+  {
+   "change": "full-body training without forearm work",
+   "effect": "Pronation strength still improves, but less; supination did not improve",
+   "source": "szymanski-2004"
+  }
+ ],
+ "studies": [
+  "gordon-2004",
+  "haugstvedt-2001",
+  "osullivan-2002",
+  "szymanski-2004",
+  "lopez-2025"
+ ],
+ "confidence": "moderate",
+ "gaps": "No study measured this exact dumbbell exercise; muscle roles come from maximal isometric efforts and a cadaver study. The app also cites Basmajian and Travill 1961 (Anat Rec), whose Europe PMC records could not be found while the search service was down.",
+ "plain": {
+  "summary": "Resting your forearm on a bench and slowly turning a weight held at one end, palm down then palm up. It trains the small muscles that twist your forearm.",
+  "phases": {
+   "palm_down": "Turn palm down",
+   "palm_up": "Turn palm up"
+  },
+  "rom": [
+   {
+    "joint": "Forearm",
+    "text": "Turns from palm up to palm down and back"
+   }
+  ],
+  "findings": [
+   {
+    "text": "Two small muscles near the elbow and wrist turn the palm down; a muscle near the elbow and the biceps turn it up.",
+    "studies": [
+     "gordon-2004"
+    ]
+   },
+   {
+    "text": "The biceps helps much more when the palm starts facing down.",
+    "studies": [
+     "haugstvedt-2001"
+    ]
+   },
+   {
+    "text": "The muscles on the back of the forearm also work hard to keep the wrist steady.",
+    "studies": [
+     "osullivan-2002"
+    ]
+   },
+   {
+    "text": "Young players who added this kind of forearm work got stronger at twisting than those who only did normal training.",
+    "studies": [
+     "szymanski-2004"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Hold further from the weight",
+    "effect": "Harder, because the weight is further from your hand.",
+    "studies": [
+     "lopez-2025"
+    ]
+   },
+   {
+    "change": "Skip the forearm work",
+    "effect": "Turning the palm up may not get any stronger.",
+    "studies": [
+     "szymanski-2004"
+    ]
+   }
+  ],
+  "evidence": "Moderate: lab studies show which muscles twist the forearm, but none tested this exact exercise."
+ }
+}

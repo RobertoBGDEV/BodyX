@@ -1,0 +1,184 @@
+{
+ "exercise_id": "pelvic-floor-contraction",
+ "name": "Pelvic Floor Contraction",
+ "in_library": true,
+ "variant_notes": "Squeezing and lifting the pelvic floor as if stopping wind and urine, holding up to 10 seconds, then relaxing fully. Evidence: a Cochrane review of training trials in women with urinary incontinence (Dumoulin 2018) and two small fine-wire EMG studies of abdominal co-activation (Sapsford 2001, Neumann 2002).",
+ "rom": [],
+ "phases": [
+  {
+   "id": "squeeze",
+   "label": "Squeeze and hold",
+   "range": "pelvic floor lifts and holds",
+   "description": "Pelvic floor muscles squeeze and lift; the deep abdominal muscles switch on with them."
+  },
+  {
+   "id": "relax",
+   "label": "Relax",
+   "range": "pelvic floor lets go fully",
+   "description": "The muscles relax completely before the next squeeze."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "pelvic floor muscles (levator ani, including pubococcygeus)",
+   "target": "pelvic_floor",
+   "role": "primary",
+   "action": "squeeze and lift the pelvic floor",
+   "how": "Main target; training them improves or cures stress urinary incontinence in many women.",
+   "by_phase": {
+    "squeeze": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "relax": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null,
+    "note": "Activity itself not quantified in the studies found; training effects in Dumoulin 2018."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "transversus abdominis and internal oblique",
+   "target": "transversus",
+   "role": "stabilizer",
+   "action": "co-contract with the pelvic floor",
+   "how": "Switched on in every pelvic floor contraction; it was not possible to squeeze the pelvic floor well with these relaxed.",
+   "by_phase": {
+    "squeeze": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "relax": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "neumann-2002",
+    "note": "Recruited in all contractions (4 women, fine-wire); co-activation also in Sapsford 2001."
+   },
+   "rank": null
+  },
+  {
+   "muscle": "rectus abdominis and external oblique",
+   "target": "rectus_abdominis",
+   "role": "stabilizer",
+   "action": "co-contract",
+   "how": "Also rose above rest; external oblique most when the lower back was rounded.",
+   "by_phase": {
+    "squeeze": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "relax": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "sapsford-2001",
+    "note": "Increase above baseline; transversus rose more than these when the back was arched."
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "In women with stress urinary incontinence, pelvic floor muscle training made cure eight times more likely than no or inactive treatment (56% vs 6%; 4 trials, 165 women; high-quality evidence) [dumoulin-2018].",
+  "For any type of urinary incontinence, cure was about five times more likely with training (35% vs 6%) [dumoulin-2018].",
+  "Transversus abdominis and internal oblique were recruited in every pelvic floor contraction, and the pelvic floor could not be contracted effectively with the deep abdominals relaxed; a maximal squeeze raised abdominal pressure by about 10 mmHg lying down [neumann-2002].",
+  "Abdominal muscle activity rose during pelvic floor contractions in all women tested, and abdominal contractions in turn activated the pelvic floor [sapsford-2001]."
+ ],
+ "variations": [
+  {
+   "change": "trying to keep the tummy fully relaxed",
+   "effect": "Not possible for the people tested; advice to relax the deep abdominals may hinder the squeeze",
+   "source": "neumann-2002"
+  },
+  {
+   "change": "lower back rounded vs arched",
+   "effect": "Rounded: more external oblique; arched: transversus rises more than the other abdominals",
+   "source": "sapsford-2001"
+  }
+ ],
+ "studies": [
+  "dumoulin-2018",
+  "neumann-2002",
+  "sapsford-2001"
+ ],
+ "confidence": "high",
+ "gaps": "Training evidence is for women with urinary incontinence; effects in men and in people without symptoms were not covered. The EMG studies were very small (4 and 7 women).",
+ "plain": {
+  "summary": "Squeezing and lifting the muscles at the base of your pelvis, as if stopping wind and urine, then letting go fully. It trains the muscles that support your bladder and bowel.",
+  "phases": {
+   "squeeze": "Squeeze and hold",
+   "relax": "Let go"
+  },
+  "rom": [],
+  "findings": [
+   {
+    "text": "In women who leak when they cough or jump, training these muscles made being cured about eight times more likely.",
+    "studies": [
+     "dumoulin-2018"
+    ]
+   },
+   {
+    "text": "For any kind of bladder leaking, training made being cured about five times more likely.",
+    "studies": [
+     "dumoulin-2018"
+    ]
+   },
+   {
+    "text": "The deep tummy muscles always switch on with the squeeze; people could not squeeze well with them relaxed.",
+    "studies": [
+     "neumann-2002",
+     "sapsford-2001"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Don't force the tummy to relax",
+    "effect": "Letting the deep tummy muscles help may give a better squeeze.",
+    "studies": [
+     "neumann-2002"
+    ]
+   }
+  ],
+  "evidence": "Strong for women with bladder leaking, from a large review of trials; the muscle studies were very small."
+ }
+}

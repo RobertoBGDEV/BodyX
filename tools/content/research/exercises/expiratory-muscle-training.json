@@ -1,0 +1,204 @@
+{
+ "exercise_id": "expiratory-muscle-training",
+ "name": "Expiratory Muscle Training",
+ "in_library": true,
+ "variant_notes": "Breathing in fully, then blowing out hard against a loaded valve. Evidence: one training study in rowers (Griffiths 2007) and a review of respiratory muscle training in athletes (HajGhanbari 2013). Muscle activity during the breaths was not measured; the app also cites Tsukamoto 2024, which could not be located without the search service.",
+ "rom": [],
+ "phases": [
+  {
+   "id": "exhale",
+   "label": "Blow out hard",
+   "range": "forceful breath out",
+   "description": "Abdominal wall and the muscles that pull the ribs down push air out against the valve."
+  },
+  {
+   "id": "inhale",
+   "label": "Breathe in",
+   "range": "full breath in",
+   "description": "Breathing-out muscles relax."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "internal intercostals and other expiratory muscles",
+   "target": "breathing_out",
+   "role": "primary",
+   "action": "pull the ribs down",
+   "how": "Main expiratory muscles (anatomy); expiratory strength rose with training.",
+   "by_phase": {
+    "exhale": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "inhale": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null,
+    "note": "Activity not measured; expiratory pressure +31% after training (Griffiths 2007)."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "rectus abdominis",
+   "target": "rectus_abdominis",
+   "role": "secondary",
+   "action": "push the belly in",
+   "how": "Abdominal wall helps forced breathing out (anatomy; not measured).",
+   "by_phase": {
+    "exhale": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "inhale": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "external and internal oblique",
+   "target": "obliques",
+   "role": "secondary",
+   "action": "squeeze the belly and lower ribs",
+   "how": "Not measured (anatomy).",
+   "by_phase": {
+    "exhale": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "inhale": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "transversus abdominis",
+   "target": "transversus",
+   "role": "secondary",
+   "action": "squeeze the belly",
+   "how": "Not measured (anatomy).",
+   "by_phase": {
+    "exhale": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "inhale": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 4
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "In club rowers, 4 weeks of expiratory training at about 50% of peak pressure, then 6 weeks combined with inspiratory training, raised peak expiratory pressure by 31% but did not improve rowing performance, whereas inspiratory training did [griffiths-2007].",
+  "Across trials in athletes, respiratory muscle training improved time trials and endurance, with benefits depending on the type of training used [hajghanbari-2013]."
+ ],
+ "variations": [
+  {
+   "change": "inspiratory training instead",
+   "effect": "Improved rowing performance where expiratory training did not",
+   "source": "griffiths-2007"
+  }
+ ],
+ "studies": [
+  "griffiths-2007",
+  "hajghanbari-2013"
+ ],
+ "confidence": "low",
+ "gaps": "No study measured which muscles work during the device breaths. Only one small expiratory training study was found; the app's Tsukamoto 2024 (fatigue resistance) was not located.",
+ "plain": {
+  "summary": "Breathing in fully, then blowing out hard through a hand-held trainer that resists your breath. It works your stomach muscles and the muscles between your ribs that push air out.",
+  "phases": {
+   "exhale": "Blow out hard",
+   "inhale": "Breathe in"
+  },
+  "rom": [],
+  "findings": [
+   {
+    "text": "In rowers, a few weeks of this training made breathing out about a third stronger.",
+    "studies": [
+     "griffiths-2007"
+    ]
+   },
+   {
+    "text": "It did not improve their rowing, but training the breath in did.",
+    "studies": [
+     "griffiths-2007"
+    ]
+   },
+   {
+    "text": "Across many trials, breathing muscle training helped athletes in timed races and endurance.",
+    "studies": [
+     "hajghanbari-2013"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Train the breath in",
+    "effect": "Improved rowing in the same study, unlike this one.",
+    "studies": [
+     "griffiths-2007"
+    ]
+   }
+  ],
+  "evidence": "Thin: one small training study and a broad review; no study measured the muscles during the breaths."
+ }
+}

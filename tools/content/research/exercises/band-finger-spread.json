@@ -1,0 +1,127 @@
+{
+ "exercise_id": "band-finger-spread",
+ "name": "Band Finger Spread",
+ "in_library": true,
+ "variant_notes": "A band round the straight fingers: spreading them apart and holding, then squeezing a folded towel between straight fingers. No study of these exercises was found; entries are anatomy-based with no numbers.",
+ "rom": [
+  {
+   "joint": "fingers",
+   "motion": "abduction and adduction",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Fingers spread apart and come back together; not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "spread",
+   "label": "Spread",
+   "range": "fingers spread apart",
+   "description": "Dorsal interossei and the little-finger abductor spread the fingers against the band."
+  },
+  {
+   "id": "squeeze",
+   "label": "Squeeze",
+   "range": "fingers squeeze together",
+   "description": "Palmar interossei pull the fingers together on the towel."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "dorsal and palmar interossei",
+   "target": "hand_intrinsics",
+   "role": "primary",
+   "action": "spread and close the fingers",
+   "how": "Main movers (anatomy).",
+   "by_phase": {
+    "spread": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "squeeze": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null,
+    "note": "No EMG data found."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "abductor pollicis brevis and other thumb muscles",
+   "target": "thenar",
+   "role": "secondary",
+   "action": "move the thumb out",
+   "how": "Help if the thumb is included (anatomy).",
+   "by_phase": {
+    "spread": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "squeeze": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 2
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [],
+ "variations": [],
+ "studies": [],
+ "confidence": "low",
+ "gaps": "No study of finger spreading or squeezing exercises was found. Everything here is anatomy with no numbers.",
+ "plain": {
+  "summary": "Spreading your straight fingers apart against a band, then squeezing a folded towel between them. It works the small muscles between the bones of your hand.",
+  "phases": {
+   "spread": "Spread apart",
+   "squeeze": "Squeeze together"
+  },
+  "rom": [
+   {
+    "joint": "Fingers",
+    "text": "Spread apart, then squeeze together"
+   }
+  ],
+  "findings": [
+   {
+    "text": "No study of this exercise was found. By anatomy, small muscles between the hand bones spread and close the fingers.",
+    "studies": []
+   },
+   {
+    "text": "Thumb muscles help only if the thumb is in the band.",
+    "studies": []
+   }
+  ],
+  "tips": [],
+  "evidence": "None: no published study of this exercise was found, so everything here is based on anatomy."
+ }
+}

@@ -1,0 +1,152 @@
+{
+ "exercise_id": "plate-pinch",
+ "name": "Plate Pinch",
+ "in_library": true,
+ "variant_notes": "Holding two smooth plates together between flat fingers and thumb, arm straight at the side, for time. No study of the plate pinch was found; evidence covers isometric pinch with the thumb (Cooney 1985) and the wrist moment created by pinching (Snijders 1987).",
+ "rom": [],
+ "phases": [
+  {
+   "id": "hold",
+   "label": "Hold",
+   "range": "pinch held for time",
+   "description": "Thumb muscles press the thumb against the fingers; finger flexors press back; wrist extensors hold the wrist straight."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "adductor pollicis and thenar muscles",
+   "target": "thenar",
+   "role": "primary",
+   "action": "press the thumb toward the fingers",
+   "how": "Adductor pollicis shared pinch work about equally with flexor pollicis longus.",
+   "by_phase": {
+    "hold": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "cooney-1985",
+    "note": "Isometric pinch; activity rose with force; values not in the abstract."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "flexor pollicis longus and finger flexors",
+   "target": "forearm_flexors",
+   "role": "primary",
+   "action": "bend the thumb tip and press the fingers",
+   "how": "Flexor pollicis longus worked about as hard as adductor pollicis.",
+   "by_phase": {
+    "hold": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "cooney-1985",
+    "note": "Isometric pinch."
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "first dorsal interosseous",
+   "target": "hand_intrinsics",
+   "role": "secondary",
+   "action": "steady the index finger",
+   "how": "Helped secondarily in pinch.",
+   "by_phase": {
+    "hold": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "cooney-1985",
+    "note": "Secondary contributor in pinch and grasp."
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "wrist extensors",
+   "target": "forearm_extensors",
+   "role": "stabilizer",
+   "action": "hold the wrist straight",
+   "how": "Pinching always tends to bend the wrist forward, so the extensors must work.",
+   "by_phase": {
+    "hold": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "snijders-1987",
+    "note": "Model supported by force and EMG measurements."
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "In isometric pinch, adductor pollicis and flexor pollicis longus worked about equally, with activity rising as force rose; first dorsal interosseous and extensor pollicis longus helped secondarily [cooney-1985].",
+  "Pinching always creates a moment that bends the wrist forward, so the wrist extensors must work to hold it [snijders-1987]."
+ ],
+ "variations": [],
+ "studies": [
+  "cooney-1985",
+  "snijders-1987"
+ ],
+ "confidence": "low",
+ "gaps": "No study used plates or a wide pinch, so thumb position and load effects are unknown. The app also cites Date 2024 (J Hand Surg Eur), which could not be found without the search service.",
+ "plain": {
+  "summary": "Pinching two smooth weight plates together between flat fingers and thumb and holding them at your side. It trains your thumb and finger squeeze.",
+  "phases": {
+   "hold": "Pinch and hold"
+  },
+  "rom": [],
+  "findings": [
+   {
+    "text": "A thumb muscle in the palm and a long thumb muscle from the forearm share the pinching about equally.",
+    "studies": [
+     "cooney-1985"
+    ]
+   },
+   {
+    "text": "Pinching tips the wrist forward, so the back of the forearm works to hold it straight.",
+    "studies": [
+     "snijders-1987"
+    ]
+   }
+  ],
+  "tips": [],
+  "evidence": "Thin: studies of pinching in general; none used plates or a wide pinch."
+ }
+}

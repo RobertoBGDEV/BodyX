@@ -1,0 +1,197 @@
+{
+ "exercise_id": "pallof-press",
+ "name": "Pallof Press",
+ "in_library": true,
+ "variant_notes": "Standing side-on to a cable or band at chest height, pressing the handle straight out and holding while resisting the twist. No study of the Pallof press was found while the search service was down; the only related evidence is that rotation torques in bridge exercises raised trunk rotator activity (Garcia-Vaquero 2012).",
+ "rom": [
+  {
+   "joint": "shoulder and elbow",
+   "motion": "press out and back",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Arms press straight out from the chest and return; the trunk should not turn. Not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "press",
+   "label": "Press and hold",
+   "range": "arms straight out",
+   "description": "The twisting pull is largest with the arms out; the obliques and deep abdominals hold the trunk square."
+  },
+  {
+   "id": "return",
+   "label": "Return",
+   "range": "hands back to the chest",
+   "description": "The twisting pull is smaller with the handle close to the body."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "internal and external oblique",
+   "target": "obliques",
+   "role": "primary",
+   "action": "resist rotation",
+   "how": "Trunk rotators work to stop the twist; the internal oblique rose most when rotation torques were added in bridge exercises.",
+   "by_phase": {
+    "press": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "return": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "garcia-vaquero-2012",
+    "note": "Bridges with one leg lifted (rotation torque); Pallof press not measured."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "transversus abdominis",
+   "target": "transversus",
+   "role": "primary",
+   "action": "brace the trunk",
+   "how": "Not measured (anatomy).",
+   "by_phase": {
+    "press": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "return": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "rectus abdominis",
+   "target": "rectus_abdominis",
+   "role": "secondary",
+   "action": "brace the trunk",
+   "how": "Not measured (anatomy).",
+   "by_phase": {
+    "press": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "return": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "quadratus lumborum",
+   "target": "quadratus_lumborum",
+   "role": "secondary",
+   "action": "steady the trunk",
+   "how": "Not measured (anatomy).",
+   "by_phase": {
+    "press": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "return": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 4
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "No study of the Pallof press was found. In bridge exercises, adding a rotation torque (lifting one leg) raised trunk activity, mostly in the trunk rotators and especially the internal oblique [garcia-vaquero-2012]."
+ ],
+ "variations": [],
+ "studies": [
+  "garcia-vaquero-2012"
+ ],
+ "confidence": "low",
+ "gaps": "No study of the Pallof press itself was found while the search service was down. Muscle levels, the effect of stance, arm distance and load are unknown.",
+ "plain": {
+  "summary": "Standing side-on to a cable or band, pressing the handle straight out from your chest and holding it while you stop it twisting you. It works the sides of your waist and deep stomach muscles.",
+  "phases": {
+   "press": "Press and hold",
+   "return": "Bring back"
+  },
+  "rom": [
+   {
+    "joint": "Arms",
+    "text": "Press straight out from the chest and back"
+   }
+  ],
+  "findings": [
+   {
+    "text": "No study has tested this exercise. In other exercises, resisting a twist made the side waist muscles work harder.",
+    "studies": [
+     "garcia-vaquero-2012"
+    ]
+   },
+   {
+    "text": "The deeper side waist muscle rose the most when a twist had to be resisted.",
+    "studies": [
+     "garcia-vaquero-2012"
+    ]
+   }
+  ],
+  "tips": [],
+  "evidence": "Very thin: no study of this exercise; one study shows that resisting a twist works the side waist muscles."
+ }
+}

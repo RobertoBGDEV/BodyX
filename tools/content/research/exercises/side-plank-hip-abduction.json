@@ -1,0 +1,273 @@
+{
+ "exercise_id": "side-plank-hip-abduction",
+ "name": "Side Plank Hip Abduction",
+ "in_library": true,
+ "variant_notes": "Side plank on the forearm with the top leg lifted and lowered. Body weight, healthy adults. Boren 2011 reports average peak %MVIC (higher than mean values) for the leg underneath (support) and the leg on top (lifting).",
+ "rom": [
+  {
+   "joint": "hip (top leg)",
+   "motion": "abduction",
+   "from_deg": 0,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "From legs stacked to the top of the lift; range not measured in the studies found."
+  }
+ ],
+ "phases": [
+  {
+   "id": "lift",
+   "label": "Lift",
+   "range": "top leg rising",
+   "description": "Top-leg abductors shorten to lift the leg; the bottom-leg abductors and trunk hold the hips up."
+  },
+  {
+   "id": "lower",
+   "label": "Lower",
+   "range": "top leg descending",
+   "description": "Top-leg abductors lengthen to control the leg; the side plank is held throughout."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "gluteus medius (both legs)",
+   "target": "glute_med",
+   "role": "primary",
+   "action": "hip abduction (top leg); hold the pelvis up (bottom leg)",
+   "how": "Highest gluteus medius activity of 18 glute exercises, in both the supporting and the lifting leg.",
+   "by_phase": {
+    "lift": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "lower": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 103,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "boren-2011",
+    "note": "Average peak, supporting (bottom) leg; 89% in the lifting (top) leg."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "gluteus maximus (both legs)",
+   "target": "glute_max",
+   "role": "secondary",
+   "action": "hip abduction and stabilisation",
+   "how": "Also high; one of four exercises above 70% MVIC for both glutes.",
+   "by_phase": {
+    "lift": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "lower": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 73,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "boren-2011",
+    "note": "Average peak, lifting (top) leg; 71% in the supporting leg."
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "external and internal oblique",
+   "target": "obliques",
+   "role": "secondary",
+   "action": "resist sideways bending and rotation",
+   "how": "Side bridges load mainly the obliques; lifting a leg raised oblique activity further.",
+   "by_phase": {
+    "lift": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "lower": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "garcia-vaquero-2012",
+    "note": "No value for this variation in the abstract; plain side bridge above 45% MVIC for external oblique (Ekstrom 2007)."
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "quadratus lumborum",
+   "target": "quadratus_lumborum",
+   "role": "secondary",
+   "action": "resist sideways bending",
+   "how": "Not measured in the studies found (anatomy).",
+   "by_phase": {
+    "lift": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "lower": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 4
+  },
+  {
+   "muscle": "tensor fasciae latae",
+   "target": "tfl",
+   "role": "secondary",
+   "action": "hip abduction",
+   "how": "Not measured in the studies found; it works with gluteus medius in lifting the leg sideways (anatomy).",
+   "by_phase": {
+    "lift": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "lower": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 5
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "Side plank with hip abduction gave the highest gluteus medius activity of 18 common glute exercises: 103% peak MVIC in the supporting leg and 89% in the lifting leg [boren-2011].",
+  "It also reached 71-73% peak MVIC in gluteus maximus, one of only four exercises above 70% for both gluteus medius and maximus [boren-2011].",
+  "Side bridges mainly activate the muscles that resist the sideways moment, mostly the obliques; lifting a leg raised trunk activity further, especially in the obliques [garcia-vaquero-2012].",
+  "Even without the leg lift, the side bridge reached strengthening-level activity (>45% MVIC) in gluteus medius and external oblique [ekstrom-2007]."
+ ],
+ "variations": [
+  {
+   "change": "plain side plank, no leg lift",
+   "effect": "Less trunk activity; gluteus medius still above 45% MVIC",
+   "source": "garcia-vaquero-2012; ekstrom-2007"
+  },
+  {
+   "change": "single-leg squat instead",
+   "effect": "Somewhat lower gluteus medius (82% peak MVIC) and similar gluteus maximus (71%)",
+   "source": "boren-2011"
+  },
+  {
+   "change": "front plank with a leg lifted back",
+   "effect": "Highest gluteus maximus (106% peak MVIC) but less gluteus medius (75%)",
+   "source": "boren-2011"
+  }
+ ],
+ "studies": [
+  "boren-2011",
+  "garcia-vaquero-2012",
+  "ekstrom-2007"
+ ],
+ "confidence": "moderate",
+ "gaps": "Only one study measured this exact exercise, and only the glutes; obliques, quadratus lumborum and TFL were not measured with the leg lift. Peak values are higher than the mean values used in most other studies.",
+ "plain": {
+  "summary": "Holding a side plank on your forearm while lifting and lowering the top leg. It works the side of the hips on both legs, plus the side of your waist.",
+  "phases": {
+   "lift": "Leg up",
+   "lower": "Leg down"
+  },
+  "rom": [
+   {
+    "joint": "Top hip",
+    "text": "Leg lifts out to the side and comes back down"
+   }
+  ],
+  "findings": [
+   {
+    "text": "In one study it was the best of eighteen exercises for the side of the hip, on both the supporting and the lifting leg.",
+    "studies": [
+     "boren-2011"
+    ]
+   },
+   {
+    "text": "The main glute also worked hard, so it trains both glute muscles at once.",
+    "studies": [
+     "boren-2011"
+    ]
+   },
+   {
+    "text": "Lifting a leg in a side plank makes the side of your waist work harder than the plain side plank.",
+    "studies": [
+     "garcia-vaquero-2012"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Plain side plank",
+    "effect": "Easier; the side of the hip still works fairly hard.",
+    "studies": [
+     "garcia-vaquero-2012",
+     "ekstrom-2007"
+    ]
+   },
+   {
+    "change": "Front plank with leg lift",
+    "effect": "Works the main glute more and the side of the hip less.",
+    "studies": [
+     "boren-2011"
+    ]
+   }
+  ],
+  "evidence": "Moderate: one study measured this exact exercise, and only the glutes; two others support the waist findings."
+ }
+}

@@ -2,7 +2,7 @@
  "exercise_id": "reverse-wrist-curl",
  "name": "Reverse Wrist Curl",
  "in_library": true,
- "variant_notes": "Seated dumbbell wrist extension, forearm supported, palm down. No EMG, ROM or training study was found in Europe PMC; entries are anatomy-based (expert) with no numbers.",
+ "variant_notes": "Seated dumbbell wrist extension, forearm supported, palm down. No EMG or ROM study was found in Europe PMC, so muscle entries are anatomy-based (expert) with no numbers. Two training studies used it inside forearm programs (Szymanski 2004, Lopez 2025).",
  "rom": [
   {
    "joint": "wrist",
@@ -125,13 +125,25 @@
   }
  ],
  "sticking_point": null,
- "takeaways": [],
- "variations": [],
- "studies": [],
+ "takeaways": [
+  "Adding wrist and forearm exercises to a 12-week full-body program gave greater gains in 10RM barbell wrist extension (reverse wrist curl) strength than the full-body program alone, but no extra gain in grip strength [szymanski-2004].",
+  "In an 8-week forearm program with supported dumbbell reverse wrist curls (3 x 10), college pitchers progressed from 4.5 to 8.0 kg; forearm girth (29.2 to 29.5 cm) and grip strength rose slightly, but girth rose in the untrained arm too [lopez-2025]."
+ ],
+ "variations": [
+  {
+   "change": "full-body training without wrist work",
+   "effect": "Wrist strength still improves, but less; grip strength improves just as much",
+   "source": "szymanski-2004"
+  }
+ ],
+ "studies": [
+  "szymanski-2004",
+  "lopez-2025"
+ ],
  "confidence": "low",
- "gaps": "No study of the reverse wrist curl found in Europe PMC. Everything here is expert anatomy with no numbers.",
+ "gaps": "No EMG, range-of-motion or muscle-size study of this exercise itself was found. Both training studies combined it with other forearm exercises, and only one had a control group, so muscle roles remain anatomy-based.",
  "plain": {
-  "summary": "Resting your forearms on your thighs, palms down, and lifting a weight using only your wrists. It works the muscles on the back of your forearm.",
+  "summary": "Resting your forearms on your thighs, palms down, and lifting a weight using only your wrists. By anatomy, it works the muscles on the back of your forearm.",
   "phases": {
    "bottom": "Wrist down",
    "top": "Wrist raised"
@@ -144,15 +156,33 @@
   ],
   "findings": [
    {
-    "text": "No study has measured this exercise yet. By anatomy, the muscles on the back of your forearm do the lifting.",
-    "studies": []
+    "text": "Young players who added wrist exercises to their normal training got stronger at this lift than those who did normal training alone.",
+    "studies": [
+     "szymanski-2004"
+    ]
    },
    {
-    "text": "The forearm muscle near your elbow probably helps keep your forearm steady.",
-    "studies": []
+    "text": "The extra wrist work did not improve their grip any more than normal training did.",
+    "studies": [
+     "szymanski-2004"
+    ]
+   },
+   {
+    "text": "In one small eight-week program, players nearly doubled the weight they used; their forearms grew a little, but the untrained arm grew too.",
+    "studies": [
+     "lopez-2025"
+    ]
    }
   ],
-  "tips": [],
-  "evidence": "None: no published study has measured the reverse wrist curl, so everything here is based on anatomy."
+  "tips": [
+   {
+    "change": "Skip the wrist work",
+    "effect": "Your wrists still get stronger from other lifts, just less.",
+    "studies": [
+     "szymanski-2004"
+    ]
+   }
+  ],
+  "evidence": "Thin: no study has measured the muscles in this exercise; two training studies used it as part of forearm programs."
  }
 }

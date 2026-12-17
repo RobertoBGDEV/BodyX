@@ -1,0 +1,254 @@
+{
+ "exercise_id": "hand-gripper",
+ "name": "Hand Gripper",
+ "in_library": true,
+ "variant_notes": "Squeezing a spring gripper closed and opening it slowly. No study of the gripper itself was found; data come from gripping studies with dynamometers and EMG.",
+ "rom": [
+  {
+   "joint": "fingers",
+   "motion": "flexion",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Fingers close from open to fully closed; not measured."
+  },
+  {
+   "joint": "wrist",
+   "motion": "held in extension",
+   "from_deg": 35,
+   "to_deg": null,
+   "evidence": "measured",
+   "source": "odriscoll-1992",
+   "note": "Self-chosen wrist position for the strongest grip was 35 deg of extension (and 7 deg of ulnar deviation); at least 25 deg was needed."
+  }
+ ],
+ "phases": [
+  {
+   "id": "close",
+   "label": "Squeeze",
+   "range": "gripper closes",
+   "description": "Finger and thumb flexors close the hand; wrist extensors hold the wrist back against the pull."
+  },
+  {
+   "id": "open",
+   "label": "Open slowly",
+   "range": "gripper opens",
+   "description": "The flexors lengthen to let the spring open under control."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "finger flexors (flexor digitorum superficialis and profundus)",
+   "target": "forearm_flexors",
+   "role": "primary",
+   "action": "close the fingers",
+   "how": "Main movers; the middle finger contributes most force.",
+   "by_phase": {
+    "close": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "open": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null,
+    "note": "Activity not quantified in the abstracts found; finger shares in Talsania 1998."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "wrist and finger extensors (ECRB, extensor digitorum)",
+   "target": "forearm_extensors",
+   "role": "stabilizer",
+   "action": "hold the wrist back",
+   "how": "Always active in gripping, and they fatigue sooner than the flexors.",
+   "by_phase": {
+    "close": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "open": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "hagg-1997",
+    "note": "Fatigue signs at every work/rest ratio at 25% MVC; flexors only at the longest. Active in gripping in van Elk 2004."
+   },
+   "rank": null
+  },
+  {
+   "muscle": "adductor pollicis and flexor pollicis longus",
+   "target": "thenar",
+   "role": "secondary",
+   "action": "press the thumb in",
+   "how": "Shared the thumb work about equally in grasp.",
+   "by_phase": {
+    "close": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "open": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "cooney-1985",
+    "note": "First dorsal interosseous and extensor pollicis longus helped secondarily."
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "interossei and lumbricals",
+   "target": "hand_intrinsics",
+   "role": "secondary",
+   "action": "steady the fingers",
+   "how": "Not measured in the studies found (anatomy); first dorsal interosseous helped the thumb in grasp.",
+   "by_phase": {
+    "close": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "open": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 3
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "Grasping and pinching always create a moment that bends the wrist forward, so the wrist and finger extensors must work to hold it straight; force and EMG measurements supported this [snijders-1987].",
+  "In repeated gripping at 25% of maximum, the extensors showed fatigue at every work/rest ratio, the flexors only at the longest (30 s work, 10 s rest) [hagg-1997].",
+  "Wrist extensor activity during gripping fell when the wrist was supported by an external extension force, most in ECRB and extensor digitorum [van-elk-2004].",
+  "Grip was strongest with the self-chosen wrist position of about 35 deg extension; with only 15 deg of extension or neutral sideways position, grip fell to two-thirds to three-quarters [odriscoll-1992].",
+  "The index, middle, ring and little fingers supplied about 25%, 35%, 26% and 15% of grip force, whatever the handle size [talsania-1998].",
+  "In grasp, adductor pollicis and flexor pollicis longus worked about equally, with first dorsal interosseous and extensor pollicis longus helping [cooney-1985]."
+ ],
+ "variations": [
+  {
+   "change": "wrist bent forward or straight",
+   "effect": "Weaker grip (two-thirds to three-quarters of maximum at 15 deg extension)",
+   "source": "odriscoll-1992"
+  },
+  {
+   "change": "larger grip setting",
+   "effect": "The wrist extends less",
+   "source": "odriscoll-1992"
+  }
+ ],
+ "studies": [
+  "snijders-1987",
+  "hagg-1997",
+  "van-elk-2004",
+  "odriscoll-1992",
+  "talsania-1998",
+  "cooney-1985"
+ ],
+ "confidence": "moderate",
+ "gaps": "No study used a spring gripper or measured training effects. Finger flexor activity levels were not in the abstracts found.",
+ "plain": {
+  "summary": "Squeezing a spring gripper closed, then letting it open slowly. It works the finger muscles in your forearm, while the back of the forearm holds your wrist steady.",
+  "phases": {
+   "close": "Squeeze",
+   "open": "Open slowly"
+  },
+  "rom": [
+   {
+    "joint": "Fingers",
+    "text": "Close from open to fully shut"
+   },
+   {
+    "joint": "Wrist",
+    "text": "Stays bent slightly back"
+   }
+  ],
+  "findings": [
+   {
+    "text": "Squeezing always tips the wrist forward, so the muscles on the back of the forearm must work to hold it.",
+    "studies": [
+     "snijders-1987",
+     "van-elk-2004"
+    ]
+   },
+   {
+    "text": "In repeated squeezing, those back-of-forearm muscles tired sooner than the gripping muscles.",
+    "studies": [
+     "hagg-1997"
+    ]
+   },
+   {
+    "text": "Your middle finger gives the most force and your little finger the least.",
+    "studies": [
+     "talsania-1998"
+    ]
+   },
+   {
+    "text": "Grip is strongest with the wrist bent slightly back.",
+    "studies": [
+     "odriscoll-1992"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Keep the wrist slightly back",
+    "effect": "A straight or bent-forward wrist makes your grip clearly weaker.",
+    "studies": [
+     "odriscoll-1992"
+    ]
+   }
+  ],
+  "evidence": "Moderate: several lab studies of gripping agree, but none used a spring gripper."
+ }
+}

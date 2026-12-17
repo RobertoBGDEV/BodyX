@@ -1,0 +1,228 @@
+{
+ "exercise_id": "low-to-high-cable-fly",
+ "name": "Low-to-High Cable Fly",
+ "in_library": true,
+ "variant_notes": "Cables set low; the hands sweep up and together in front of the upper chest with slightly bent elbows. No study of this exercise was found; the upper-chest emphasis is inferred from incline pressing studies and anatomy.",
+ "rom": [
+  {
+   "joint": "shoulder",
+   "motion": "flexion and horizontal adduction",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Arms sweep from low at the sides to about shoulder height in front; not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "raise",
+   "label": "Sweep up",
+   "range": "hands rise and come together",
+   "description": "Upper chest and front shoulder muscles lift the arms forward and in."
+  },
+  {
+   "id": "lower",
+   "label": "Lower",
+   "range": "arms return down and out",
+   "description": "The same muscles lengthen to control the arms down."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "pectoralis major (clavicular, upper fibres)",
+   "target": "pec_upper",
+   "role": "primary",
+   "action": "shoulder flexion and horizontal adduction",
+   "how": "The upper chest fibres lift the arm forward (anatomy); upper-chest activity rises when the arms push upward at a moderate incline in presses.",
+   "by_phase": {
+    "raise": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "lower": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null,
+    "note": "Not measured in this exercise; incline press data in Rodriguez-Ridao 2020."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "anterior deltoid",
+   "target": "delt_front",
+   "role": "secondary",
+   "action": "shoulder flexion",
+   "how": "Works with the upper chest to lift the arms; front-delt work rises with steeper upward angles in presses.",
+   "by_phase": {
+    "raise": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "lower": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null,
+    "note": "Not measured in this exercise."
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "pectoralis major (sternal, middle fibres)",
+   "target": "pec_mid",
+   "role": "secondary",
+   "action": "horizontal adduction",
+   "how": "Helps bring the hands together (anatomy).",
+   "by_phase": {
+    "raise": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "lower": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "biceps brachii",
+   "target": "biceps",
+   "role": "stabilizer",
+   "action": "hold the elbow slightly bent",
+   "how": "More active in flys than in presses (dumbbell fly data).",
+   "by_phase": {
+    "raise": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "lower": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "solstad-2020",
+    "note": "Dumbbell flyes vs barbell bench press; this cable version not measured."
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "No study of the low-to-high cable fly was found, so its emphasis is inferred. In bench pressing, a 30 deg incline gave the highest upper-chest activity of five angles, while 45-60 deg mostly added front-deltoid work; this suggests a moderate upward arm path favours the upper chest [rodriguez-ridao-2020].",
+  "In flys, the biceps works more than in pressing to hold the elbow bent [solstad-2020].",
+  "In dumbbell flys the anterior deltoid worked at 18.8% MVIC, with very little middle or rear deltoid [campos-2020]."
+ ],
+ "variations": [
+  {
+   "change": "cable fly at chest height",
+   "effect": "Main emphasis moves to the middle chest (anatomy; not measured)",
+   "source": null
+  },
+  {
+   "change": "incline bench press at about 30 deg",
+   "effect": "Measured highest upper-chest activity among bench angles",
+   "source": "rodriguez-ridao-2020"
+  }
+ ],
+ "studies": [
+  "rodriguez-ridao-2020",
+  "solstad-2020",
+  "campos-2020"
+ ],
+ "confidence": "low",
+ "gaps": "No study measured this exercise. The upper-chest emphasis comes from anatomy and incline pressing studies; actual muscle activity, range and resistance profile are unknown.",
+ "plain": {
+  "summary": "Sweeping your hands up and together from low cables, ending in front of your upper chest. It is meant to work the upper part of your chest and the front of your shoulders.",
+  "phases": {
+   "raise": "Sweep up",
+   "lower": "Lower down"
+  },
+  "rom": [
+   {
+    "joint": "Shoulder",
+    "text": "Arms sweep from low at your sides up to chest height"
+   }
+  ],
+  "findings": [
+   {
+    "text": "No study has tested this exercise. Pressing studies suggest that pushing upward at a gentle slope works the upper chest most.",
+    "studies": [
+     "rodriguez-ridao-2020"
+    ]
+   },
+   {
+    "text": "In fly movements, the front of the shoulder helps a little; the side and back barely work.",
+    "studies": [
+     "campos-2020"
+    ]
+   },
+   {
+    "text": "In flys, the biceps works more than in presses, to keep the elbow bent.",
+    "studies": [
+     "solstad-2020"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Gentle incline press instead",
+    "effect": "Measured to work the upper chest well.",
+    "studies": [
+     "rodriguez-ridao-2020"
+    ]
+   }
+  ],
+  "evidence": "Very thin: no study of this exercise; the upper chest focus is based on anatomy and pressing studies."
+ }
+}

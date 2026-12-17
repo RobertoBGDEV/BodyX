@@ -206,7 +206,8 @@
   "In four-point kneeling exercises, the lumbar multifidus and gluteus maximus on the side of the lifted leg were the most active muscles (>20% MVIC); rectus abdominis stayed below 10% [stevens-2007].",
   "With the arm and leg lifted, the internal oblique on the arm side and the erector spinae on the opposite side were the most active trunk muscles [garcia-vaquero-2012].",
   "The quadruped arm and leg lift reached strengthening-level activity (>45% MVIC) in gluteus maximus [ekstrom-2007].",
-  "On an unstable surface, the hand-knee exercise raised activity in the larger trunk muscles [imai-2010]."
+  "On an unstable surface, the hand-knee exercise raised activity in the larger trunk muscles [imai-2010].",
+  "Of 11 fine-wire-recorded stabilisation exercises including hand-knee versions, transversus abdominis was most active in the elbow-toe plank with the opposite arm and leg lifted, and its activity often differed between sides [okubo-2010]."
  ],
  "variations": [
   {
@@ -218,13 +219,19 @@
    "change": "unstable surface",
    "effect": "More activity in the larger trunk muscles",
    "source": "imai-2010"
+  },
+  {
+   "change": "front plank with opposite arm and leg lifted",
+   "effect": "Greatest transversus abdominis activity of the stabilisation exercises tested",
+   "source": "okubo-2010"
   }
  ],
  "studies": [
   "stevens-2007",
   "garcia-vaquero-2012",
   "ekstrom-2007",
-  "imai-2010"
+  "imai-2010",
+  "okubo-2010"
  ],
  "confidence": "moderate",
  "gaps": "Exact values are mostly in closed full texts; normalisation differs between studies (20% vs 45% thresholds). Deep muscles like transversus abdominis were not reported for the bird-dog itself.",

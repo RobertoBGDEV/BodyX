@@ -1,0 +1,144 @@
+{
+ "exercise_id": "chin-tuck-against-resistance",
+ "name": "Chin Tuck Against Resistance",
+ "in_library": true,
+ "variant_notes": "Sitting tall with a small ball between the chin and the top of the breastbone, tucking the chin down to squeeze the ball. The app cites Yoon 2014 (Dysphagia), which could not be located without the search service; the only checked evidence concerns the deep neck flexors during chin nods (Falla 2003, 2004).",
+ "rom": [
+  {
+   "joint": "upper neck",
+   "motion": "craniocervical flexion",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Chin tucks down onto the ball; not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "squeeze",
+   "label": "Squeeze",
+   "range": "chin presses the ball",
+   "description": "The muscles under the jaw and the deep neck flexors pull the chin down against the ball."
+  },
+  {
+   "id": "release",
+   "label": "Release",
+   "range": "chin lifts off",
+   "description": "The muscles relax as the chin comes back up."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "suprahyoid muscles (under the jaw)",
+   "target": "hyoid",
+   "role": "primary",
+   "action": "pull the chin down and lift the throat",
+   "how": "Main target (anatomy); not measured in the studies checked.",
+   "by_phase": {
+    "squeeze": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "release": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null,
+    "note": "Yoon 2014, cited by the app, could not be checked."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "longus colli and longus capitis",
+   "target": "deep_neck_flexors",
+   "role": "secondary",
+   "action": "nod the head",
+   "how": "Deep neck flexor activity rises with a deeper nod.",
+   "by_phase": {
+    "squeeze": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "release": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "falla-2003",
+    "note": "Chin nod lying on the back, not against a ball."
+   },
+   "rank": 2
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "In chin nods lying on the back, deep neck flexor activity rose in a straight line with each deeper stage of the nod [falla-2003].",
+  "People with chronic neck pain showed lower deep neck flexor activity in the deeper nod stages [falla-2004]."
+ ],
+ "variations": [
+  {
+   "change": "chin nod lying down (chin tuck)",
+   "effect": "Trains the deep neck flexors, more with a deeper nod",
+   "source": "falla-2003"
+  }
+ ],
+ "studies": [
+  "falla-2003",
+  "falla-2004"
+ ],
+ "confidence": "low",
+ "gaps": "The main study of this exercise (Yoon 2014, cited by the app) could not be located without the search service, so suprahyoid activity is not covered here.",
+ "plain": {
+  "summary": "Sitting tall with a small ball under your chin and tucking your chin down to squeeze it. It works the muscles under your jaw used in swallowing, plus the deep front neck muscles.",
+  "phases": {
+   "squeeze": "Squeeze the ball",
+   "release": "Let go"
+  },
+  "rom": [
+   {
+    "joint": "Upper neck",
+    "text": "Chin tucks down onto the ball"
+   }
+  ],
+  "findings": [
+   {
+    "text": "A deeper chin nod makes the deep front neck muscles work harder.",
+    "studies": [
+     "falla-2003"
+    ]
+   },
+   {
+    "text": "People with long-term neck pain tend to use these deep neck muscles less.",
+    "studies": [
+     "falla-2004"
+    ]
+   }
+  ],
+  "tips": [],
+  "evidence": "Very thin: the main study of this exercise could not be checked; only a related neck study was used."
+ }
+}

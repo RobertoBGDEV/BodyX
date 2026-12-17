@@ -1,0 +1,223 @@
+{
+ "exercise_id": "neck-extension",
+ "name": "Neck Extension",
+ "in_library": true,
+ "variant_notes": "Lying face down with the head over the end of a bench and a light plate on the back of the head, lifting the head up. MRI studies of loaded head extension (Conley 1995; Conley 1997 training study) and a neck muscle model (Vasavada 1998).",
+ "rom": [
+  {
+   "joint": "neck",
+   "motion": "extension",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "From the chin tucked down to the head level or slightly up; not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "lift",
+   "label": "Lift",
+   "range": "head lifts up",
+   "description": "Neck extensors lift the head and plate."
+  },
+  {
+   "id": "lower",
+   "label": "Lower",
+   "range": "head lowers",
+   "description": "The same muscles lengthen to lower the head slowly."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "semispinalis capitis and cervicis",
+   "target": "neck_extensors",
+   "role": "primary",
+   "action": "neck extension",
+   "how": "Extensively used in loaded head extension.",
+   "by_phase": {
+    "lift": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "lower": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "conley-1995",
+    "note": "MRI T2 shift; values not in the abstract."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "splenius capitis",
+   "target": "neck_extensors",
+   "role": "primary",
+   "action": "neck extension",
+   "how": "Extensively used; large extension moment capacity.",
+   "by_phase": {
+    "lift": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "lower": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "conley-1995",
+    "note": "Large extension moment arm and capacity in a model (Vasavada 1998)."
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "levator scapulae, longissimus, multifidus",
+   "target": "neck_extensors",
+   "role": "secondary",
+   "action": "assist extension",
+   "how": "Used at the start of training; levator scapulae and longissimus dropped out of submaximal efforts after training.",
+   "by_phase": {
+    "lift": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "lower": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "conley-1997",
+    "note": "About 20% or more of their area was used before training."
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "upper trapezius",
+   "target": "traps_upper",
+   "role": "secondary",
+   "action": "assist extension",
+   "how": "Not singled out in the neck extension studies found (anatomy).",
+   "by_phase": {
+    "lift": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "lower": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "In loaded head extension, semispinalis capitis and cervicis and splenius capitis were the muscles extensively used, and MRI signal rose with heavier loads [conley-1995].",
+  "With the head upright, semispinalis capitis and splenius capitis have the largest extension moment capacity of the neck muscles [vasavada-1998].",
+  "After training that included head-extension exercise, people used about a third less neck muscle area for the same submaximal lift but 16% more for a maximal one; general resistance training alone had no such effect [conley-1997]."
+ ],
+ "variations": [
+  {
+   "change": "general resistance training without neck work",
+   "effect": "No change in how the neck extensors are used",
+   "source": "conley-1997"
+  }
+ ],
+ "studies": [
+  "conley-1995",
+  "vasavada-1998",
+  "conley-1997"
+ ],
+ "confidence": "moderate",
+ "gaps": "Small MRI studies with values in closed full texts, plus a model. Range and safe loading were not measured; upper trapezius was not reported.",
+ "plain": {
+  "summary": "Lying face down, head off the end of a bench and a light weight on the back of your head, lifting your head up. It works the muscles at the back of your neck.",
+  "phases": {
+   "lift": "Head up",
+   "lower": "Head down"
+  },
+  "rom": [
+   {
+    "joint": "Neck",
+    "text": "Head moves from chin tucked to level"
+   }
+  ],
+  "findings": [
+   {
+    "text": "A scan study found the long muscles at the back of the neck did most of the work.",
+    "studies": [
+     "conley-1995"
+    ]
+   },
+   {
+    "text": "After training with this exercise, people needed less muscle for the same lift and could use more for an all-out effort.",
+    "studies": [
+     "conley-1997"
+    ]
+   },
+   {
+    "text": "Normal gym training without neck work did not change how these muscles worked.",
+    "studies": [
+     "conley-1997"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Add direct neck work",
+    "effect": "Needed to train these neck muscles; other lifts did not.",
+    "studies": [
+     "conley-1997"
+    ]
+   }
+  ],
+  "evidence": "Moderate: small scan studies, including one training study, plus a computer model."
+ }
+}

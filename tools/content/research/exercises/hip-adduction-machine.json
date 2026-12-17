@@ -1,0 +1,120 @@
+{
+ "exercise_id": "hip-adduction-machine",
+ "name": "Hip Adduction Machine",
+ "in_library": true,
+ "variant_notes": "Seated in the machine with the legs opened wide, squeezing the pads together. No study of the machine was found while the search service was down; related evidence comes from other resisted hip adduction exercises in football players.",
+ "rom": [
+  {
+   "joint": "hip",
+   "motion": "adduction",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Legs move from wide apart to together; not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "squeeze",
+   "label": "Squeeze in",
+   "range": "legs come together",
+   "description": "The adductors pull the legs together against the pads."
+  },
+  {
+   "id": "open",
+   "label": "Open",
+   "range": "legs go back out",
+   "description": "The adductors lengthen to control the pads back out."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "adductor longus, magnus and brevis, gracilis",
+   "target": "adductors",
+   "role": "primary",
+   "action": "hip adduction",
+   "how": "Main movers. Partner-resisted adduction reached strength-training levels in adductor longus.",
+   "by_phase": {
+    "squeeze": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "open": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 87,
+    "unit": "%MVC",
+    "evidence": "measured",
+    "source": "krommes-2017",
+    "note": "Partner-resisted dynamic adduction in football players; machine not measured."
+   },
+   "rank": 1
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "No study of the adduction machine was found. Partner-resisted dynamic hip adduction reached 87% of MVC in adductor longus, a strength-training level [krommes-2017].",
+  "Adductor longus activity differed widely between eight adduction exercises (peaks 14-108% of MVC); the Copenhagen adduction and elastic-band adduction were the high-intensity dynamic options [serner-2014]."
+ ],
+ "variations": [
+  {
+   "change": "elastic-band hip adduction",
+   "effect": "High-intensity dynamic option measured in football players",
+   "source": "serner-2014"
+  }
+ ],
+ "studies": [
+  "krommes-2017",
+  "serner-2014"
+ ],
+ "confidence": "low",
+ "gaps": "No study of the machine itself was found; values come from partner and band adduction in male football players. Range, seat position and hip angle effects are unknown.",
+ "plain": {
+  "summary": "Sitting in the machine with your legs wide and squeezing the pads together. It works the muscles on the inside of your thighs.",
+  "phases": {
+   "squeeze": "Squeeze in",
+   "open": "Let out"
+  },
+  "rom": [
+   {
+    "joint": "Hips",
+    "text": "Legs move from wide apart to together"
+   }
+  ],
+  "findings": [
+   {
+    "text": "No study has tested the machine. When a partner resisted the same movement, the inner thigh worked at strength-building levels.",
+    "studies": [
+     "krommes-2017"
+    ]
+   },
+   {
+    "text": "How hard the inner thigh works varies a lot between exercises; a band pull and a leg-on-bench side plank were the hardest moving ones tested.",
+    "studies": [
+     "serner-2014"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Band inner-thigh pull",
+    "effect": "One of the hardest moving inner-thigh exercises tested.",
+    "studies": [
+     "serner-2014"
+    ]
+   }
+  ],
+  "evidence": "Thin: no study of the machine; findings come from similar exercises in football players."
+ }
+}

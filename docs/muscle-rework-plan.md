@@ -551,5 +551,8 @@ anatomical and gym names stay underneath, for search and as small subtitles.
   the progress, train, ask and library screens.
 - **Checks**: `testShownTextIsInEverydayWords` fails the build if shown text uses words such as MVIC, EMG,
   eccentric, hypertrophy or prime mover. Both app audits are unchanged against the baseline.
-- **Research coverage**: 71 of the 100 exercises now have studies (up from 52); the research agent is adding
-  the rest.
+- **Research coverage**: all 100 exercises now have a research file with everyday text (212 studies, each
+  checked by its PubMed id). 64 are well supported. 36 are partial: thin or indirect studies, and the tibialis
+  raise and band finger spread have none, so their cards say they rest on anatomy. The wrist curls still have no
+  study of their muscles; two training studies are cited. Europe PMC search was down during the last stretch,
+  so the partial files are the first to retry.

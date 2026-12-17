@@ -1,0 +1,212 @@
+{
+ "exercise_id": "farmers-carry",
+ "name": "Farmer's Carry",
+ "in_library": true,
+ "variant_notes": "Walking while holding a heavy dumbbell or handle in each hand. The only study found (McGill 2009) measured the farmer's walk among seven strongman events, but its abstract gives no farmer's-walk values; muscle entries are therefore anatomy-based.",
+ "rom": [],
+ "phases": [
+  {
+   "id": "carry",
+   "label": "Carry",
+   "range": "walking with the weights",
+   "description": "The grip holds the weights; trunk and hip muscles keep the body upright and the pelvis level as weight shifts from leg to leg."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "finger and wrist flexors",
+   "target": "forearm_flexors",
+   "role": "primary",
+   "action": "grip the handles",
+   "how": "Hold the weights for the whole carry (anatomy; not measured).",
+   "by_phase": {
+    "carry": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "upper trapezius",
+   "target": "traps_upper",
+   "role": "primary",
+   "action": "hold the shoulders up",
+   "how": "Stops the weights pulling the shoulders down (anatomy; not measured).",
+   "by_phase": {
+    "carry": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "quadratus lumborum",
+   "target": "quadratus_lumborum",
+   "role": "secondary",
+   "action": "hold the pelvis level",
+   "how": "In heavy carries it helped support the pelvis when hip strength fell short (measured in the yoke walk).",
+   "by_phase": {
+    "carry": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null,
+    "note": "McGill 2009 measured this in the yoke walk; farmer's walk values not in the abstract."
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "external and internal oblique",
+   "target": "obliques",
+   "role": "secondary",
+   "action": "stiffen the trunk",
+   "how": "Torso muscles co-contract to stiffen the spine in heavy carries.",
+   "by_phase": {
+    "carry": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null,
+    "note": "Co-contraction described for carries in McGill 2009; values not in the abstract."
+   },
+   "rank": 4
+  },
+  {
+   "muscle": "gluteus medius",
+   "target": "glute_med",
+   "role": "secondary",
+   "action": "hold the pelvis level on each step",
+   "how": "Hip abductors support the pelvis on the standing leg (anatomy).",
+   "by_phase": {
+    "carry": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 5
+  },
+  {
+   "muscle": "transversus abdominis",
+   "target": "transversus",
+   "role": "stabilizer",
+   "action": "brace the trunk",
+   "how": "Not measured (anatomy).",
+   "by_phase": {
+    "carry": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "Loaded carries challenged the body differently from lifting events, suggesting carrying could complement lifting-based strength programs [mcgill-2009].",
+  "In heavy carries the torso muscles co-contracted to stiffen the spine; in the yoke walk, quadratus lumborum helped support the pelvis where hip abductor strength was not enough [mcgill-2009].",
+  "The super yoke carry produced the highest spine load of seven strongman events, from the load plus strong torso co-contraction [mcgill-2009]."
+ ],
+ "variations": [
+  {
+   "change": "weight on the shoulders (yoke walk)",
+   "effect": "Highest spine load of the events tested; hip demand exceeded hip strength",
+   "source": "mcgill-2009"
+  }
+ ],
+ "studies": [
+  "mcgill-2009"
+ ],
+ "confidence": "low",
+ "gaps": "No farmer's-walk muscle values were available (closed full text; search service down). Grip, trapezius and hip muscle activity, carry distance and load effects are unknown; one-hand (suitcase) carries were measured but not reported in the abstract.",
+ "plain": {
+  "summary": "Walking with a heavy weight in each hand. It works your grip and upper back, while your trunk and hips keep you upright and steady.",
+  "phases": {
+   "carry": "Walking"
+  },
+  "rom": [],
+  "findings": [
+   {
+    "text": "Carrying heavy things challenges the body differently from lifting, so it can add something to a normal lifting routine.",
+    "studies": [
+     "mcgill-2009"
+    ]
+   },
+   {
+    "text": "In heavy carries, the trunk muscles tighten together to keep the spine stiff and the hips level.",
+    "studies": [
+     "mcgill-2009"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Weight on the shoulders",
+    "effect": "Puts the most load on your spine of the carries tested.",
+    "studies": [
+     "mcgill-2009"
+    ]
+   }
+  ],
+  "evidence": "Thin: one study of strongman events; it gave no numbers for this carry, so the muscle list is based on anatomy."
+ }
+}

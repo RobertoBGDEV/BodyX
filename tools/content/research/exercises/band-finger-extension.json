@@ -1,0 +1,172 @@
+{
+ "exercise_id": "band-finger-extension",
+ "name": "Band Finger Extension",
+ "in_library": true,
+ "variant_notes": "A rubber band round the fingertips and thumb; opening the hand wide against it and closing slowly. No study of this exercise was found; evidence covers which muscles straighten the thumb and how hard the extensors already work during gripping.",
+ "rom": [
+  {
+   "joint": "fingers and thumb",
+   "motion": "extension and spreading",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "From fingertips together to hand wide open; not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "open",
+   "label": "Open",
+   "range": "hand opens wide",
+   "description": "Finger and thumb extensors open the hand against the band."
+  },
+  {
+   "id": "close",
+   "label": "Close slowly",
+   "range": "hand closes",
+   "description": "The same muscles lengthen to let the band close the hand under control."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "extensor digitorum",
+   "target": "forearm_extensors",
+   "role": "primary",
+   "action": "straighten the fingers",
+   "how": "Main finger opener (anatomy); the extensors already work hard and tire early during gripping.",
+   "by_phase": {
+    "open": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "close": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null,
+    "note": "Not measured in this exercise; extensor fatigue in gripping in Hagg 1997."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "extensor pollicis longus and abductor pollicis longus",
+   "target": "thumb_extensors",
+   "role": "primary",
+   "action": "straighten and lift the thumb",
+   "how": "Primary muscles for thumb extension.",
+   "by_phase": {
+    "open": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "close": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "cooney-1985",
+    "note": "Isometric thumb extension; values not in the abstract."
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "interossei and lumbricals",
+   "target": "hand_intrinsics",
+   "role": "secondary",
+   "action": "straighten the finger tips and spread the fingers",
+   "how": "Not measured (anatomy).",
+   "by_phase": {
+    "open": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "close": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 3
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "In isometric thumb extension, extensor pollicis longus and abductor pollicis longus were the primary muscles [cooney-1985].",
+  "During repeated gripping, the forearm extensors showed fatigue at every work/rest ratio tested, sooner than the flexors [hagg-1997].",
+  "Wrist and finger extensors (ECRB, extensor digitorum) work during gripping to hold the wrist; supporting the wrist reduced their activity [van-elk-2004]."
+ ],
+ "variations": [],
+ "studies": [
+  "cooney-1985",
+  "hagg-1997",
+  "van-elk-2004"
+ ],
+ "confidence": "low",
+ "gaps": "No study of band finger extension or its training effects was found. The evidence shows that the extensors work during gripping, not what this exercise adds.",
+ "plain": {
+  "summary": "Opening your hand wide against a rubber band around your fingertips and thumb, then closing slowly. It works the muscles that straighten your fingers and thumb.",
+  "phases": {
+   "open": "Open wide",
+   "close": "Close slowly"
+  },
+  "rom": [
+   {
+    "joint": "Fingers",
+    "text": "From tips together to hand wide open"
+   }
+  ],
+  "findings": [
+   {
+    "text": "Two muscles running down to the thumb do most of the work of straightening it.",
+    "studies": [
+     "cooney-1985"
+    ]
+   },
+   {
+    "text": "The muscles that open the hand already work, and tire early, every time you grip.",
+    "studies": [
+     "hagg-1997",
+     "van-elk-2004"
+    ]
+   }
+  ],
+  "tips": [],
+  "evidence": "Thin: no study of this exercise; studies only show which muscles open the hand and that they work during gripping."
+ }
+}

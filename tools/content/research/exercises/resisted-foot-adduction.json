@@ -1,0 +1,163 @@
+{
+ "exercise_id": "resisted-foot-adduction",
+ "name": "Resisted Foot Adduction",
+ "in_library": true,
+ "variant_notes": "Seated with the heel on the floor, sweeping the forefoot inward against a band (closed-chain foot adduction). One MRI study in 5 healthy adults (Kulig 2004).",
+ "rom": [
+  {
+   "joint": "foot (forefoot)",
+   "motion": "adduction",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Forefoot sweeps inward and back with the heel fixed; not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "sweep",
+   "label": "Sweep in",
+   "range": "forefoot sweeps inward",
+   "description": "Tibialis posterior pulls the forefoot in and lifts the arch against the band."
+  },
+  {
+   "id": "return",
+   "label": "Return",
+   "range": "forefoot goes back out",
+   "description": "The same muscle lengthens to control the band back."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "tibialis posterior",
+   "target": "deep_calf",
+   "role": "primary",
+   "action": "foot adduction and arch support",
+   "how": "Worked selectively: the largest MRI change of three exercises, while the other lower-leg muscles barely changed.",
+   "by_phase": {
+    "sweep": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "return": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 50,
+    "unit": "% MRI signal increase",
+    "evidence": "measured",
+    "source": "kulig-2004",
+    "note": "SD 6; heel raise 27%, open-chain foot supination 26%."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "tibialis anterior, calf muscles and peroneus longus",
+   "target": "tibialis_anterior",
+   "role": "stabilizer",
+   "action": "little involvement",
+   "how": "Almost no change on MRI.",
+   "by_phase": {
+    "sweep": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "return": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": 5,
+    "unit": "% MRI signal increase",
+    "evidence": "measured",
+    "source": "kulig-2004",
+    "note": "Mean change in the other four muscles was below 5%."
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "Closed-chain resisted foot adduction raised the tibialis posterior MRI signal by 50%, while tibialis anterior, medial gastrocnemius, soleus and peroneus longus changed by less than 5% on average [kulig-2004].",
+  "The one-leg heel raise worked tibialis posterior less (27%) and mainly loaded medial gastrocnemius (99%), peroneus longus (57%) and soleus (39%) [kulig-2004].",
+  "Open-chain resisted foot supination raised tibialis posterior by only 26%, significantly less than foot adduction [kulig-2004]."
+ ],
+ "variations": [
+  {
+   "change": "open-chain foot supination (foot in the air)",
+   "effect": "About half the tibialis posterior activation",
+   "source": "kulig-2004"
+  },
+  {
+   "change": "one-leg heel raise",
+   "effect": "Some tibialis posterior work, but mainly the calf and peroneus longus",
+   "source": "kulig-2004"
+  }
+ ],
+ "studies": [
+  "kulig-2004"
+ ],
+ "confidence": "moderate",
+ "gaps": "One small study (5 adults with normal arches). Load, range and effects in flat feet or tendon problems were not measured.",
+ "plain": {
+  "summary": "Sitting with your heel on the floor and sweeping the front of your foot inward against a band. It targets a deep calf muscle that holds up the arch of your foot.",
+  "phases": {
+   "sweep": "Sweep in",
+   "return": "Let back out"
+  },
+  "rom": [
+   {
+    "joint": "Foot",
+    "text": "Front of the foot sweeps in, then back out"
+   }
+  ],
+  "findings": [
+   {
+    "text": "A scan study found this worked the deep arch muscle hard while the other lower-leg muscles stayed almost still.",
+    "studies": [
+     "kulig-2004"
+    ]
+   },
+   {
+    "text": "Calf raises worked that muscle only about half as much and mostly loaded the calf.",
+    "studies": [
+     "kulig-2004"
+    ]
+   },
+   {
+    "text": "Doing the same move with the foot in the air also worked it only about half as much.",
+    "studies": [
+     "kulig-2004"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Keep the heel on the floor",
+    "effect": "Works the deep arch muscle about twice as hard.",
+    "studies": [
+     "kulig-2004"
+    ]
+   }
+  ],
+  "evidence": "Moderate: one direct scan study, but it had only five people."
+ }
+}

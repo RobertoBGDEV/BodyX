@@ -1,0 +1,195 @@
+{
+ "exercise_id": "copenhagen-adduction",
+ "name": "Copenhagen Adduction",
+ "in_library": true,
+ "variant_notes": "Side plank on the forearm with the top leg resting on a bench (or held by a partner); the bottom leg is lowered to the floor and lifted back up to meet the bench while the body rises. Studied in football players: EMG (Serner 2014), strength trials (Ishoi 2016, Haroy 2017) and an injury-prevention trial (Haroy 2019).",
+ "rom": [
+  {
+   "joint": "hip (bottom leg)",
+   "motion": "adduction",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Bottom leg lowers toward the floor and lifts back to the bench; the top leg stays on the bench. Not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "lift",
+   "label": "Lift",
+   "range": "body and bottom leg rise",
+   "description": "The top-leg adductors pull the body up toward the bench; the bottom leg lifts to meet it."
+  },
+  {
+   "id": "lower",
+   "label": "Lower",
+   "range": "body and bottom leg descend",
+   "description": "The top-leg adductors lengthen under load to lower the body slowly; the strength trials focused on this lowering strength."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "adductor longus and the other adductors (top leg)",
+   "target": "adductors",
+   "role": "primary",
+   "action": "hip adduction",
+   "how": "Main working muscles; one of the two high-intensity dynamic adduction exercises of eight tested.",
+   "by_phase": {
+    "lift": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "lower": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "serner-2014",
+    "note": "Peak adductor longus activity across the eight exercises ranged 14-108% of MVC; exact value for this exercise not in the abstract."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "external oblique",
+   "target": "obliques",
+   "role": "secondary",
+   "action": "hold the side plank",
+   "how": "Relatively low compared with the adductors.",
+   "by_phase": {
+    "lift": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "lower": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "serner-2014",
+    "note": "Gluteal and abdominal peaks were 5-48% of MVC across the exercises."
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "gluteus medius",
+   "target": "glute_med",
+   "role": "secondary",
+   "action": "hold the pelvis up",
+   "how": "Relatively low activity, but hip abduction strength also rose after training.",
+   "by_phase": {
+    "lift": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "lower": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "serner-2014",
+    "note": "5-48% of MVC across exercises; eccentric abduction strength +20% after 8 weeks (Ishoi 2016)."
+   },
+   "rank": 3
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "Of eight hip adduction exercises, the Copenhagen adduction and elastic-band adduction were the high-intensity dynamic options for adductor longus (peaks across all exercises 14-108% of MVC), with relatively low gluteal and abdominal activity (5-48%) [serner-2014].",
+  "Eight weeks of progressive Copenhagen adduction training raised eccentric hip adduction strength by 36% and abduction strength by 20%, with no change in the control group [ishoi-2016].",
+  "Adding the Copenhagen adduction to the FIFA 11+ warm-up raised eccentric adduction strength by 8.9% more than the standard programme, which gave no gain [haroy-2017].",
+  "In a cluster-randomised trial of 652 players, a programme built on this one exercise lowered the risk of groin problems by 41% (season prevalence 13.5% vs 21.3%) [haroy-2019]."
+ ],
+ "variations": [
+  {
+   "change": "elastic-band hip adduction",
+   "effect": "The other high-intensity dynamic adduction exercise",
+   "source": "serner-2014"
+  }
+ ],
+ "studies": [
+  "serner-2014",
+  "ishoi-2016",
+  "haroy-2017",
+  "haroy-2019"
+ ],
+ "confidence": "high",
+ "gaps": "Exact EMG values per exercise are in a closed full text. All studies tested male football players; range of motion was not measured.",
+ "plain": {
+  "summary": "A side plank with your top leg resting on a bench, lifting your body and bottom leg up to the bench. It works the inner thigh hard, plus the side of your waist and hip.",
+  "phases": {
+   "lift": "Lifting up",
+   "lower": "Lowering down"
+  },
+  "rom": [
+   {
+    "joint": "Bottom hip",
+    "text": "Bottom leg drops to the floor and lifts back up"
+   }
+  ],
+  "findings": [
+   {
+    "text": "It was one of the two hardest moving exercises for the inner thigh out of eight tested.",
+    "studies": [
+     "serner-2014"
+    ]
+   },
+   {
+    "text": "Eight weeks of training made the inner thigh about a third stronger.",
+    "studies": [
+     "ishoi-2016",
+     "haroy-2017"
+    ]
+   },
+   {
+    "text": "In a large trial, football teams doing it had about 40 out of 100 fewer groin problems.",
+    "studies": [
+     "haroy-2019"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Band inner-thigh pull instead",
+    "effect": "The other hard moving inner-thigh exercise.",
+    "studies": [
+     "serner-2014"
+    ]
+   }
+  ],
+  "evidence": "Strong: several studies, including large trials, agree; all tested male football players."
+ }
+}

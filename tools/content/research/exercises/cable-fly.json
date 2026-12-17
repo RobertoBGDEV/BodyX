@@ -1,0 +1,252 @@
+{
+ "exercise_id": "cable-fly",
+ "name": "Cable Fly",
+ "in_library": true,
+ "variant_notes": "Standing between two cable pulleys and bringing the hands together in front of the chest with slightly bent elbows (cable cross-over). No EMG study of the cable fly was found; joint data come from Schutz 2022 (cable cross-over at 15% and 30% of body weight, inverse dynamics) and muscle data from dumbbell fly studies.",
+ "rom": [
+  {
+   "joint": "shoulder",
+   "motion": "horizontal adduction",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "measured",
+   "source": "schutz-2022",
+   "note": "Largest shoulder range of four chest exercises in the cable cross-over; values shown only in figures."
+  },
+  {
+   "joint": "elbow",
+   "motion": "flexion-extension (small)",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "measured",
+   "source": "schutz-2022",
+   "note": "Elbow angle changes only 21.8 deg (15% BW) to 32.5 deg (30% BW), versus 76-84 deg in bench presses; the elbow stays slightly bent."
+  }
+ ],
+ "phases": [
+  {
+   "id": "close",
+   "label": "Close",
+   "range": "hands come together",
+   "description": "Chest and front shoulder muscles pull the arms in across the body against the cables."
+  },
+  {
+   "id": "open",
+   "label": "Open",
+   "range": "arms return out to the sides",
+   "description": "The same muscles lengthen to control the arms back; the chest is stretched at the end."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "pectoralis major (sternal, middle fibres)",
+   "target": "pec_mid",
+   "role": "primary",
+   "action": "horizontal adduction",
+   "how": "Main mover; in dumbbell flys as active as in presses in one study, lower in another.",
+   "by_phase": {
+    "close": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "open": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "welsch-2005",
+    "note": "Dumbbell fly at 6RM: not different from bench presses (Welsch 2005); 8-81% lower than barbell bench press in trained men (Solstad 2020). Cable fly not measured."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "pectoralis major (clavicular, upper fibres)",
+   "target": "pec_upper",
+   "role": "secondary",
+   "action": "horizontal adduction and shoulder flexion",
+   "how": "Not measured separately in the fly studies found (anatomy).",
+   "by_phase": {
+    "close": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "open": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "anterior deltoid",
+   "target": "delt_front",
+   "role": "secondary",
+   "action": "horizontal adduction",
+   "how": "Low to moderate, similar to the bench press.",
+   "by_phase": {
+    "close": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "open": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": 18.8,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "campos-2020",
+    "note": "Dumbbell fly at 60% 1RM; bench press 21.4%. Middle deltoid 3.4%, rear deltoid 2.5%."
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "biceps brachii",
+   "target": "biceps",
+   "role": "stabilizer",
+   "action": "hold the elbow slightly bent",
+   "how": "More active than in the bench press.",
+   "by_phase": {
+    "close": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "open": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "solstad-2020",
+    "note": "57-86% higher than in the barbell bench press; absolute level not in the abstract."
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "No EMG study of the cable fly itself was found. In the cable cross-over the shoulder carried larger peak moments than in the bench press (0.65 vs 0.44 Nm/kg at 15% body weight; 1.03 vs 0.76 at 30%), while the elbow moved only 22-33 deg versus 76-84 deg [schutz-2022].",
+  "The cable cross-over gave the largest shoulder range and more fluctuating joint angles of four chest exercises; the authors advise care to keep the joints stable [schutz-2022].",
+  "Dumbbell flys produced pectoralis major and anterior deltoid activity no different from barbell or dumbbell bench press at 6RM, but for a shorter time [welsch-2005].",
+  "In trained men at 6RM, dumbbell flys gave 8-81% lower pectoralis major, anterior deltoid and triceps activity than the barbell bench press, and 57-86% higher biceps activity [solstad-2020].",
+  "In dumbbell flys the anterior deltoid worked at 18.8% MVIC, similar to the bench press, with very little middle (3.4%) or rear (2.5%) deltoid [campos-2020]."
+ ],
+ "variations": [
+  {
+   "change": "dumbbell fly",
+   "effect": "Similar muscles; pec activity lower than the bench press in one study and similar in another",
+   "source": "solstad-2020; welsch-2005"
+  },
+  {
+   "change": "barbell bench press",
+   "effect": "More pec, front delt and triceps activity, with a much larger elbow range and smaller shoulder moments",
+   "source": "solstad-2020; schutz-2022"
+  }
+ ],
+ "studies": [
+  "schutz-2022",
+  "welsch-2005",
+  "solstad-2020",
+  "campos-2020"
+ ],
+ "confidence": "moderate",
+ "gaps": "Muscle activity during the cable fly itself was not found (search service down); values come from dumbbell flys. Cable height, arm path and how tension changes through the range were not measured.",
+ "plain": {
+  "summary": "Standing between two cables and hugging your arms together in front of your chest, elbows slightly bent. It works your chest, with the front of the shoulders helping.",
+  "phases": {
+   "close": "Arms together",
+   "open": "Arms apart"
+  },
+  "rom": [
+   {
+    "joint": "Shoulder",
+    "text": "Arms sweep wide open, then together in front"
+   },
+   {
+    "joint": "Elbow",
+    "text": "Stays slightly bent and barely moves"
+   }
+  ],
+  "findings": [
+   {
+    "text": "The cable version puts more load on the shoulder than the bench press, while the elbows hardly move.",
+    "studies": [
+     "schutz-2022"
+    ]
+   },
+   {
+    "text": "With dumbbells, one study found the chest worked as hard as in a bench press; another found it worked less.",
+    "studies": [
+     "welsch-2005",
+     "solstad-2020"
+    ]
+   },
+   {
+    "text": "The front of the shoulder helps a little; the side and back of the shoulder barely work.",
+    "studies": [
+     "campos-2020"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Bench press instead",
+    "effect": "Your chest, shoulders and arms work harder.",
+    "studies": [
+     "solstad-2020"
+    ]
+   },
+   {
+    "change": "Control the arms out",
+    "effect": "The shoulder moves a long way, so keep it steady.",
+    "studies": [
+     "schutz-2022"
+    ]
+   }
+  ],
+  "evidence": "Moderate: three studies of the same arm movement with dumbbells and one movement study of the cable version."
+ }
+}

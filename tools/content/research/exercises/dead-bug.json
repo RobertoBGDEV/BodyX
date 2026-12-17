@@ -1,0 +1,260 @@
+{
+ "exercise_id": "dead-bug",
+ "name": "Dead Bug",
+ "in_library": true,
+ "variant_notes": "Lying on the back with hips and knees at 90 degrees and arms up, slowly reaching one arm and the opposite leg out while the lower back stays on the floor. No study of the moving dead bug was found; values come from a dead-bug-like tabletop hold lying on inflatable discs (Andersen 2026, 28 trained adults, open full text) and a review of hip flexor EMG.",
+ "rom": [
+  {
+   "joint": "hip",
+   "motion": "extension (leg reaching out)",
+   "from_deg": 90,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Moving leg goes from 90 deg of hip flexion toward straight; arm goes from pointing up to overhead. Not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "reach",
+   "label": "Reach",
+   "range": "opposite arm and leg extend",
+   "description": "Abdominals hold the lower back down against the pull of the reaching leg; hip flexors control the leg."
+  },
+  {
+   "id": "return",
+   "label": "Return",
+   "range": "arm and leg come back",
+   "description": "The same muscles bring the limbs back to the start."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "transversus abdominis",
+   "target": "transversus",
+   "role": "primary",
+   "action": "brace the trunk",
+   "how": "Deep bracing muscle; not measured in the studies found.",
+   "by_phase": {
+    "reach": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "return": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null,
+    "note": "Not measured (surface EMG cannot record it)."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "rectus abdominis",
+   "target": "rectus_abdominis",
+   "role": "secondary",
+   "action": "keep the lower back down",
+   "how": "Rose from 8% to 23% MIVC when both legs were lifted to the tabletop position.",
+   "by_phase": {
+    "reach": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "return": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": 22.9,
+    "unit": "%MIVC",
+    "evidence": "measured",
+    "source": "andersen-2026",
+    "note": "Tabletop hold on inflatable discs (SD 15.4); 7.8% with feet on the floor."
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "external oblique",
+   "target": "obliques",
+   "role": "secondary",
+   "action": "keep the trunk steady",
+   "how": "The most active of the muscles recorded in the tabletop hold.",
+   "by_phase": {
+    "reach": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "return": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": 36.9,
+    "unit": "%MIVC",
+    "evidence": "measured",
+    "source": "andersen-2026",
+    "note": "Tabletop hold on inflatable discs (SD 18.4); 10.4% with feet on the floor."
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "iliopsoas",
+   "target": "hip_flexors",
+   "role": "secondary",
+   "action": "hold and lower the leg",
+   "how": "Hip flexors work hardest in leg-lowering exercises in the mid-range of hip flexion.",
+   "by_phase": {
+    "reach": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "return": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "juan-2024",
+    "note": "40-60% MVIC in mid-range straight-leg raises; dead bug not measured."
+   },
+   "rank": 4
+  },
+  {
+   "muscle": "erector spinae",
+   "target": "erectors",
+   "role": "stabilizer",
+   "action": "steady the spine",
+   "how": "Low.",
+   "by_phase": {
+    "reach": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    },
+    "return": {
+     "level": null,
+     "value": null,
+     "unit": null,
+     "evidence": "none",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "low",
+    "value": 16.3,
+    "unit": "%MIVC",
+    "evidence": "measured",
+    "source": "andersen-2026",
+    "note": "Tabletop hold on inflatable discs."
+   },
+   "rank": null
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "No study of the moving dead bug was found. In a dead-bug-like hold lying on inflatable discs, lifting both legs to the tabletop position raised external oblique from 10% to 37% MIVC and rectus abdominis from 8% to 23%, compared with feet on the floor [andersen-2026].",
+  "Lifting only one leg gave intermediate activity (external oblique 22%, rectus abdominis 14% MIVC), and crossing the arms on top of the tabletop hold added nothing further [andersen-2026].",
+  "Iliopsoas activity is highest in the mid-range of hip flexion during leg raising and lowering [juan-2024]."
+ ],
+ "variations": [
+  {
+   "change": "one leg lifted instead of both",
+   "effect": "Less abdominal activity (EO 22% vs 37% MIVC)",
+   "source": "andersen-2026"
+  },
+  {
+   "change": "feet on the floor",
+   "effect": "Much less abdominal activity (EO 10%, RA 8% MIVC)",
+   "source": "andersen-2026"
+  }
+ ],
+ "studies": [
+  "andersen-2026",
+  "juan-2024"
+ ],
+ "confidence": "low",
+ "gaps": "No study of the moving dead bug was found while the search service was down; values come from a static hold on unstable discs. Transversus abdominis, the main target, was not measured.",
+ "plain": {
+  "summary": "Lying on your back, arms up and knees over your hips, slowly reaching one arm and the opposite leg away while your lower back stays down. It trains your deep stomach muscles.",
+  "phases": {
+   "reach": "Reach out",
+   "return": "Come back"
+  },
+  "rom": [
+   {
+    "joint": "Hip",
+    "text": "Leg reaches from bent over the hip towards straight"
+   }
+  ],
+  "findings": [
+   {
+    "text": "No study has tested this exact exercise. In a similar hold, lifting both legs made the stomach muscles work about three times harder than feet on the floor.",
+    "studies": [
+     "andersen-2026"
+    ]
+   },
+   {
+    "text": "Lifting one leg gave less than half that extra work.",
+    "studies": [
+     "andersen-2026"
+    ]
+   },
+   {
+    "text": "The hip muscles that lift the leg work hardest part of the way down.",
+    "studies": [
+     "juan-2024"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Keep one foot down",
+    "effect": "Easier: your stomach muscles work less.",
+    "studies": [
+     "andersen-2026"
+    ]
+   }
+  ],
+  "evidence": "Thin: no study of the moving exercise; findings come from a similar hold on wobbly cushions."
+ }
+}

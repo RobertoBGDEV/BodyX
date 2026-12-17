@@ -1,0 +1,276 @@
+{
+ "exercise_id": "reverse-pec-deck",
+ "name": "Reverse Pec Deck",
+ "in_library": true,
+ "variant_notes": "Seated facing the pec deck machine, arms at shoulder height, pulling the handles back and out (horizontal abduction). No study of the machine itself was found; muscle data come from the same arm movement done lying face down (prone horizontal abduction, fine-wire and surface EMG) and from a model of the bent-over dumbbell rear-delt raise.",
+ "rom": [
+  {
+   "joint": "shoulder",
+   "motion": "horizontal abduction",
+   "from_deg": null,
+   "to_deg": null,
+   "evidence": "expert",
+   "source": null,
+   "note": "Arms move from in front of the chest to in line with the body; not measured."
+  }
+ ],
+ "phases": [
+  {
+   "id": "open",
+   "label": "Open",
+   "range": "arms pull back and out",
+   "description": "Rear shoulder and upper-back muscles pull the arms back and squeeze the shoulder blades together."
+  },
+  {
+   "id": "return",
+   "label": "Return",
+   "range": "arms come forward",
+   "description": "The same muscles lengthen to control the handles forward."
+  }
+ ],
+ "muscles": [
+  {
+   "muscle": "posterior deltoid",
+   "target": "delt_rear",
+   "role": "primary",
+   "action": "horizontal abduction",
+   "how": "Main mover; highest posterior deltoid activity of seven shoulder exercises in the prone version.",
+   "by_phase": {
+    "open": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "return": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 88,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "reinold-2004",
+    "note": "Peak, fine-wire, prone horizontal abduction at 100 deg with full external rotation; machine not measured."
+   },
+   "rank": 1
+  },
+  {
+   "muscle": "middle trapezius",
+   "target": "traps_mid",
+   "role": "secondary",
+   "action": "retract the shoulder blades",
+   "how": "Among the greatest middle trapezius activity of ten exercises in the prone version.",
+   "by_phase": {
+    "open": {
+     "level": "high",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "return": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": null,
+    "unit": null,
+    "evidence": "measured",
+    "source": "ekstrom-2003",
+    "note": "Prone shoulder horizontal extension with external rotation; value not in the abstract."
+   },
+   "rank": 2
+  },
+  {
+   "muscle": "rhomboids",
+   "target": "rhomboids",
+   "role": "secondary",
+   "action": "retract the shoulder blades",
+   "how": "Not measured in the studies found (anatomy).",
+   "by_phase": {
+    "open": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "return": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "moderate",
+    "value": null,
+    "unit": null,
+    "evidence": "expert",
+    "source": null
+   },
+   "rank": 3
+  },
+  {
+   "muscle": "rotator cuff (supraspinatus, infraspinatus, teres minor)",
+   "target": "rotator_cuff",
+   "role": "secondary",
+   "action": "steady the shoulder; external rotation",
+   "how": "Very active in the prone version; supraspinatus was highest of seven exercises.",
+   "by_phase": {
+    "open": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "return": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 82,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "reinold-2004",
+    "note": "Supraspinatus, peak, fine-wire; the movement was among the most challenging for every rotator cuff muscle in Townsend 1991."
+   },
+   "rank": 4
+  },
+  {
+   "muscle": "middle deltoid",
+   "target": "delt_side",
+   "role": "secondary",
+   "action": "horizontal abduction",
+   "how": "Also highly active in the prone version.",
+   "by_phase": {
+    "open": {
+     "level": "moderate",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    },
+    "return": {
+     "level": "low",
+     "value": null,
+     "unit": null,
+     "evidence": "expert",
+     "source": null
+    }
+   },
+   "overall": {
+    "level": "high",
+    "value": 87,
+    "unit": "%MVIC",
+    "evidence": "measured",
+    "source": "reinold-2004",
+    "note": "Peak, fine-wire, prone horizontal abduction at 100 deg with external rotation."
+   },
+   "rank": 5
+  }
+ ],
+ "sticking_point": null,
+ "takeaways": [
+  "Lying face down, horizontal abduction at 100 deg with the arm turned out gave the highest posterior deltoid (88% peak MVIC), middle deltoid (87%) and supraspinatus (82%) activity of seven shoulder exercises (fine-wire EMG) [reinold-2004].",
+  "Horizontal abduction with the arms turned out was one of four exercises consistently among the most challenging for every shoulder muscle studied, including the rotator cuff and all three deltoid portions [townsend-1991].",
+  "Prone shoulder horizontal extension with external rotation was one of the two exercises with the greatest middle trapezius activity [ekstrom-2003].",
+  "In a musculoskeletal model, the bent-over dumbbell rear-delt raise gave posterior deltoid force (58.6 N) similar to the face pull (58.2 N) and higher than the bent-over row (47.9 N) [zhu-2025]."
+ ],
+ "variations": [
+  {
+   "change": "bent-over dumbbell rear-delt raise",
+   "effect": "Similar rear-deltoid force to the face pull, more than the bent-over row (model)",
+   "source": "zhu-2025"
+  },
+  {
+   "change": "thumbs up (arm turned out)",
+   "effect": "Version measured in the fine-wire study: very high rear and middle deltoid and rotator cuff activity",
+   "source": "reinold-2004"
+  }
+ ],
+ "studies": [
+  "reinold-2004",
+  "townsend-1991",
+  "ekstrom-2003",
+  "zhu-2025"
+ ],
+ "confidence": "moderate",
+ "gaps": "No study of the machine itself was found; data come from the same arm movement done lying face down, often with the arm turned out. Rhomboids were not measured, and the effect of grip and machine resistance is unknown.",
+ "plain": {
+  "summary": "Sitting facing the machine and pulling the handles back and out at shoulder height. It works the back of your shoulders and the muscles between your shoulder blades.",
+  "phases": {
+   "open": "Arms back",
+   "return": "Arms forward"
+  },
+  "rom": [
+   {
+    "joint": "Shoulder",
+    "text": "Arms open from in front of you to out to the sides"
+   }
+  ],
+  "findings": [
+   {
+    "text": "Done lying face down, this arm movement was the best of seven shoulder exercises for the back of the shoulder.",
+    "studies": [
+     "reinold-2004"
+    ]
+   },
+   {
+    "text": "It also works the side of the shoulder and the small muscles that steady the joint.",
+    "studies": [
+     "reinold-2004",
+     "townsend-1991"
+    ]
+   },
+   {
+    "text": "It is one of the best exercises for the middle of the upper back.",
+    "studies": [
+     "ekstrom-2003"
+    ]
+   },
+   {
+    "text": "A computer model found a bent-over dumbbell version works the back of the shoulder as much as the face pull.",
+    "studies": [
+     "zhu-2025"
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "change": "Thumbs pointing up",
+    "effect": "The version tested; works the shoulder muscles very hard.",
+    "studies": [
+     "reinold-2004"
+    ]
+   },
+   {
+    "change": "Bent-over dumbbell raise instead",
+    "effect": "Similar work for the back of the shoulder.",
+    "studies": [
+     "zhu-2025"
+    ]
+   }
+  ],
+  "evidence": "Moderate: several studies of the same arm movement done lying down, but none on the machine itself."
+ }
+}
