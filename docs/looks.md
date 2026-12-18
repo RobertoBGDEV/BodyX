@@ -73,5 +73,7 @@ python3 -m http.server 8767 --bind 127.0.0.1
 node tools/looks/render.cjs tools/looks/shots.json /tmp/looks engraving,placard   # name filter is optional
 ```
 
-`tools/looks/shots.json` lists every picture in the portfolio. The spec format is at the top of `web/looks.js`.
+`tools/looks/shots.json` lists every picture in the portfolio. `tools/looks/ui_shots.json` lists the pictures for the
+UI themes portfolio: for each shortlisted look, a full body, a shoulder close-up and a back-and-front pair, in the
+theme's own two colours. The spec format is at the top of `web/looks.js`.
 Rendering uses Playwright's Chromium with the software GPU: 3 to 8 s per picture, and about 30 s for a gym chart.

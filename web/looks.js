@@ -628,12 +628,14 @@ if (look.points) {
     uniforms: { uSize: { value: (spec.pointSize || 1.25) * DPR } },
     vertexShader: `attribute vec3 aCol; attribute float aSel; attribute float aR; uniform float uSize; varying vec3 vC;
       void main() { vec4 mv = modelViewMatrix * vec4(position + normal * (aR - 0.5) * 0.006, 1.0); gl_Position = projectionMatrix * mv;
-        gl_PointSize = uSize * mix(1.0, 1.7, aSel) * (2.6 / -mv.z);
+        gl_PointSize = uSize * mix(1.0, 1.7, aSel) * (2.6 / -mv.z) * projectionMatrix[1][1] / 4.33;   // 4.33: the default 26° lens
         vec3 nV = normalize(normalMatrix * normal); float fr = 1.0 - abs(dot(nV, normalize(-mv.xyz)));
         float front = step(0.0, dot(nV, normalize(-mv.xyz)));
         vC = mix(vec3(0.5, 0.68, 1.0) * (0.012 + 0.09 * pow(fr, 2.0)) * mix(0.3, 1.0, front), aCol * mix(0.06, 0.45, front), aSel) * (0.6 + 0.8 * aR); }`,
     fragmentShader: 'varying vec3 vC; void main() { float d = length(gl_PointCoord - 0.5); if (d > 0.5) discard; gl_FragColor = vec4(vC * smoothstep(0.5, 0.05, d), 1.0); }' }));
-  scene.add(pts);
+  for (const cp of spec.copies || [{ x: 0, rotY: 0 }]) {
+    const c = cp.x || cp.rotY ? pts.clone() : pts; c.position.x = cp.x || 0; c.rotation.y = cp.rotY || 0; scene.add(c);
+  }
 }
 
 // ------------------------------------------------------------------ camera: hero (upper body), full, detail, or spec.cam
