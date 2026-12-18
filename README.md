@@ -77,8 +77,10 @@ Content/content.json    Targets, exercises, labs, studies                   ← 
 tools/anatomy-pipeline/ Blender (bpy) pipeline that builds the sculpture from Z-Anatomy
 tools/render/           Studio turntable + muscle-ID maps (Cycles), packed into Assets/Hero
 tools/content/          Content source + validator
+tools/looks/            Renders the look-lab pictures (web/looks.html), see docs/looks.md
 web/                    three.js preview viewer (bxm.js decoder shares the app's format)
 docs/PLAN.md            Product plan and research
+docs/looks.md           Body looks: the shortlist and which view gets which look
 ```
 
 ## Rebuild the sculpture

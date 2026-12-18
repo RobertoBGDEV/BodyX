@@ -1,0 +1,77 @@
+# Body looks: shortlist and direction
+
+Status: direction agreed on 2026-12-18. Not built into the app yet.
+
+The 16 looks were made as prototypes on our own clay bodies. The pictures are in the looks portfolio
+(https://claude.ai/artifact/6imqbbPazsqL6HvpW3gwez, private to the owner). The code that renders them is in
+`web/looks.html` and `web/looks.js` (see "Re-rendering" below).
+
+## Direction
+
+- **No look switcher.** People won't pick a skin for the body. Instead, each view in the app has its own look,
+  chosen by us.
+- **One or two looks in the end.** The shortlist below is where they will come from.
+- **Mixes are welcome.** Some of the final looks may combine two from the shortlist.
+
+## Shortlist
+
+The owner liked 8 of the 16. Engraving plate is the favourite.
+
+| Look | What it is | Uses from the body's data | Phone cost |
+|---|---|---|---|
+| **Engraving plate** (favourite) | A hand-engraved anatomy plate. Ink lines follow each muscle's fibres and cross in the shadows; the worked muscles get a watercolour wash. | fibres, muscle borders, surface shape | light |
+| Gym machine chart | The chart printed on gym machines. Back and front side by side, flat grey muscle blocks parted by black gaps, a thin white outline, and the worked muscles in flat red and pink. | muscle borders, muscle colours | light (with a cheaper outline, see below) |
+| Contour map | The body as a topographic map, with the worked muscles in stepped colour bands. | surface shape, muscle colours | light |
+| Neon fibres | A matte black body. The worked muscles' fibres light up as thin neon threads. | fibres, muscle borders | medium (glow) |
+| Hologram scan | A cyan body of light with scan lines and a bright band sweeping up it. | muscle borders, fibres, muscle colours | medium (glow) |
+| Glass body | Clear glass with the muscle borders etched in; only the worked muscles glow inside. | muscle colours, muscle borders, fibres | medium (glow) |
+| Points of light | The body as a cloud of points, with the worked muscles brighter and in colour. | muscle colours | heavy |
+| Anatomical wax | Deep red varnished muscles like 18th-century Florentine wax models, with pale lines between them. | fibres, muscle borders | light |
+
+These were not shortlisted: today's clay, marble, bronze, porcelain, chrome, pearl, satin, crystal and risograph. Their
+code is still in `web/looks.js`.
+
+## Which view could use which look
+
+This is a proposal, not a decision yet.
+
+- **Exercise screen** ("what this works"): Gym machine chart. Anyone who trains can read it at a glance.
+- **Tap a muscle** (the fibre close-up): Engraving plate, because its lines are the real fibre directions. Neon fibres
+  would be the dark-screen version.
+- **Explore** (walk round the body): Contour map or Hologram scan. Both are dark, and the coloured muscles stay easy
+  to read.
+- **Opening a workout**: Points of light gathering into the body, or the Hologram band sweeping up it. These are short
+  animations, not a look to keep on screen.
+- **Learning the muscles**: Anatomical wax.
+- **Deep muscles**: Glass body. The muscles on top turn to glass and the deep one glows inside.
+
+## Mixes to try
+
+- **Engraving + wax:** engraved fibre lines on the red wax, like a hand-coloured atlas plate.
+- **Engraving + neon:** engraving lines on a dark body, glowing only on the worked muscles.
+- **Gym chart + engraving:** the flat chart, with engraving lines inside the worked muscles only.
+- **Contour + hologram:** contour lines with the scan band sweeping up.
+
+## Building them into the app
+
+- **Web:** each look is a short patch to the body's three.js material (`onBeforeCompile`), the way the fibre lens
+  works now. The glowing looks add a bloom pass.
+- **iPhone:** each look is a RealityKit `CustomMaterial` with a Metal surface shader, like
+  `App/Sculpture/Obsidian.metal`. Glow needs RealityKit's post-process hook, so the glowing looks are the most work.
+- **Gym chart outline:** in the prototype the white outline is a slow test pass (up to about 700 texture reads per pixel).
+  The app needs a cheaper one, such as an edge pass on a smaller buffer or an inverted-hull mesh. The prototype tried
+  a hull first: it showed white streaks in the creases between muscles.
+- **Phone cost:** the costs above are estimates from what each shader does per pixel. None of them were measured on
+  a phone.
+
+## Re-rendering
+
+From the repo root:
+
+```
+python3 -m http.server 8767 --bind 127.0.0.1
+node tools/looks/render.cjs tools/looks/shots.json /tmp/looks engraving,placard   # name filter is optional
+```
+
+`tools/looks/shots.json` lists every picture in the portfolio. The spec format is at the top of `web/looks.js`.
+Rendering uses Playwright's Chromium with the software GPU: 3 to 8 s per picture, and about 30 s for a gym chart.
