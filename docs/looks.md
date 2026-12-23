@@ -108,3 +108,21 @@ breath in and sinks with the breath out, and the glow spread over the whole scre
 The look lab gained three spec keys for this: `rims` (coloured light on the outline, any look), `band` (the moving band
 of light) and, tried and not used, `backdrop` (a studio floor and wall that takes the body's real shadow).
 Rendering uses Playwright's Chromium with the software GPU: 3 to 8 s per picture, and about 30 s for a gym chart.
+
+### Pulse in calmer colours, as a body atlas
+
+The orange-red Pulse read as too aggressive, so `tools/looks/ui_atlas_shots.json` renders the same neon body in five calmer palettes: Glacier (sky blue + violet), Mint (mint + blue), Iris (violet + pink), Amber (gold + ice blue) and Pearl (white + periwinkle). Each palette has four images:
+
+- `_lo` and `_hi`: the full-screen home body at low and high outline glow. The page crossfades the two on the shared 8 s beat.
+- `_lens`: a close-up of the deltoid. The side part is lit in the main colour; the front and rear parts are in the helper colour.
+- `_pair`: the overhead press, back and front. Front and side delts are in the main colour; triceps, upper chest, upper traps and serratus are in the helper colour.
+
+Pearl's outline runs at about half strength (0.5 / 1.4), because white light blooms more than coloured light.
+
+The screens are now an atlas, not a workout planner: home, a muscle with the exercises that train it, an exercise with the muscles it works, and how it moves. The numbers come from `tools/content/research`:
+
+- deltoid effort from Campos 2020;
+- the hardest point (sticking region) from Hernández-Belmonte 2021;
+- range of motion: shoulder 30→170°, elbow 100→0°.
+
+Effort at each phase of the lift is an estimate from how the joints move, and the screen says so.

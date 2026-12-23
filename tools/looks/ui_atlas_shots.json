@@ -1,0 +1,897 @@
+[
+ {
+  "name": "at_glacier_lo",
+  "w": 330,
+  "h": 714,
+  "scale": 2,
+  "spec": {
+   "look": "neon",
+   "body": "studio",
+   "az": -14,
+   "el": 4,
+   "fov": 26,
+   "ty": 0.455,
+   "span": 1.136,
+   "bg": {
+    "c0": "#0b1825",
+    "c1": "#020407",
+    "cy": 0.36
+   },
+   "rimPow": 2.0,
+   "sel": [
+    [
+     "deltoid",
+     "#56c8ff"
+    ]
+   ],
+   "rims": [
+    [
+     "#56c8ff",
+     0.9,
+     [
+      -1,
+      0.35,
+      -0.5
+     ]
+    ],
+    [
+     "#56c8ff",
+     0.9,
+     [
+      1,
+      0.35,
+      -0.5
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "name": "at_glacier_hi",
+  "w": 330,
+  "h": 714,
+  "scale": 2,
+  "spec": {
+   "look": "neon",
+   "body": "studio",
+   "az": -14,
+   "el": 4,
+   "fov": 26,
+   "ty": 0.455,
+   "span": 1.136,
+   "bg": {
+    "c0": "#0b1825",
+    "c1": "#020407",
+    "cy": 0.36
+   },
+   "rimPow": 2.0,
+   "sel": [
+    [
+     "deltoid",
+     "#56c8ff"
+    ]
+   ],
+   "rims": [
+    [
+     "#56c8ff",
+     2.6,
+     [
+      -1,
+      0.35,
+      -0.5
+     ]
+    ],
+    [
+     "#56c8ff",
+     2.6,
+     [
+      1,
+      0.35,
+      -0.5
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "name": "at_glacier_lens",
+  "w": 420,
+  "h": 420,
+  "scale": 1,
+  "spec": {
+   "look": "neon",
+   "body": "studio",
+   "shot": "detail",
+   "dist": 0.6,
+   "bg": {
+    "c0": "#000000",
+    "c1": "#000000"
+   },
+   "sel": [
+    [
+     "acromial_part_of_deltoid",
+     "#56c8ff"
+    ],
+    [
+     "clavicular_part_of_deltoid",
+     "#a08cff"
+    ],
+    [
+     "scapular_spinal_part_of_deltoid",
+     "#a08cff"
+    ]
+   ]
+  }
+ },
+ {
+  "name": "at_glacier_pair",
+  "w": 720,
+  "h": 600,
+  "scale": 1,
+  "spec": {
+   "look": "neon",
+   "body": "studio",
+   "ty": 0.5,
+   "span": 0.575,
+   "az": 0,
+   "el": 0,
+   "fov": 10,
+   "copies": [
+    {
+     "x": -0.41,
+     "rotY": 3.14159
+    },
+    {
+     "x": 0.41,
+     "rotY": 0
+    }
+   ],
+   "bg": {
+    "c0": "#000000",
+    "c1": "#000000"
+   },
+   "sel": [
+    [
+     "clavicular_part_of_deltoid",
+     "#56c8ff"
+    ],
+    [
+     "acromial_part_of_deltoid",
+     "#56c8ff"
+    ],
+    [
+     "triceps_brachii",
+     "#a08cff"
+    ],
+    [
+     "clavicular_head_of_pectoralis",
+     "#a08cff"
+    ],
+    [
+     "descending_part_of_trapezius",
+     "#a08cff"
+    ],
+    [
+     "serratus_anterior",
+     "#a08cff"
+    ]
+   ]
+  }
+ },
+ {
+  "name": "at_mint_lo",
+  "w": 330,
+  "h": 714,
+  "scale": 2,
+  "spec": {
+   "look": "neon",
+   "body": "studio",
+   "az": -14,
+   "el": 4,
+   "fov": 26,
+   "ty": 0.455,
+   "span": 1.136,
+   "bg": {
+    "c0": "#081b1a",
+    "c1": "#010605",
+    "cy": 0.36
+   },
+   "rimPow": 2.0,
+   "sel": [
+    [
+     "deltoid",
+     "#3fe0b2"
+    ]
+   ],
+   "rims": [
+    [
+     "#3fe0b2",
+     0.9,
+     [
+      -1,
+      0.35,
+      -0.5
+     ]
+    ],
+    [
+     "#3fe0b2",
+     0.9,
+     [
+      1,
+      0.35,
+      -0.5
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "name": "at_mint_hi",
+  "w": 330,
+  "h": 714,
+  "scale": 2,
+  "spec": {
+   "look": "neon",
+   "body": "studio",
+   "az": -14,
+   "el": 4,
+   "fov": 26,
+   "ty": 0.455,
+   "span": 1.136,
+   "bg": {
+    "c0": "#081b1a",
+    "c1": "#010605",
+    "cy": 0.36
+   },
+   "rimPow": 2.0,
+   "sel": [
+    [
+     "deltoid",
+     "#3fe0b2"
+    ]
+   ],
+   "rims": [
+    [
+     "#3fe0b2",
+     2.6,
+     [
+      -1,
+      0.35,
+      -0.5
+     ]
+    ],
+    [
+     "#3fe0b2",
+     2.6,
+     [
+      1,
+      0.35,
+      -0.5
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "name": "at_mint_lens",
+  "w": 420,
+  "h": 420,
+  "scale": 1,
+  "spec": {
+   "look": "neon",
+   "body": "studio",
+   "shot": "detail",
+   "dist": 0.6,
+   "bg": {
+    "c0": "#000000",
+    "c1": "#000000"
+   },
+   "sel": [
+    [
+     "acromial_part_of_deltoid",
+     "#3fe0b2"
+    ],
+    [
+     "clavicular_part_of_deltoid",
+     "#5aa8ff"
+    ],
+    [
+     "scapular_spinal_part_of_deltoid",
+     "#5aa8ff"
+    ]
+   ]
+  }
+ },
+ {
+  "name": "at_mint_pair",
+  "w": 720,
+  "h": 600,
+  "scale": 1,
+  "spec": {
+   "look": "neon",
+   "body": "studio",
+   "ty": 0.5,
+   "span": 0.575,
+   "az": 0,
+   "el": 0,
+   "fov": 10,
+   "copies": [
+    {
+     "x": -0.41,
+     "rotY": 3.14159
+    },
+    {
+     "x": 0.41,
+     "rotY": 0
+    }
+   ],
+   "bg": {
+    "c0": "#000000",
+    "c1": "#000000"
+   },
+   "sel": [
+    [
+     "clavicular_part_of_deltoid",
+     "#3fe0b2"
+    ],
+    [
+     "acromial_part_of_deltoid",
+     "#3fe0b2"
+    ],
+    [
+     "triceps_brachii",
+     "#5aa8ff"
+    ],
+    [
+     "clavicular_head_of_pectoralis",
+     "#5aa8ff"
+    ],
+    [
+     "descending_part_of_trapezius",
+     "#5aa8ff"
+    ],
+    [
+     "serratus_anterior",
+     "#5aa8ff"
+    ]
+   ]
+  }
+ },
+ {
+  "name": "at_iris_lo",
+  "w": 330,
+  "h": 714,
+  "scale": 2,
+  "spec": {
+   "look": "neon",
+   "body": "studio",
+   "az": -14,
+   "el": 4,
+   "fov": 26,
+   "ty": 0.455,
+   "span": 1.136,
+   "bg": {
+    "c0": "#140e24",
+    "c1": "#040307",
+    "cy": 0.36
+   },
+   "rimPow": 2.0,
+   "sel": [
+    [
+     "deltoid",
+     "#a68cff"
+    ]
+   ],
+   "rims": [
+    [
+     "#a68cff",
+     0.9,
+     [
+      -1,
+      0.35,
+      -0.5
+     ]
+    ],
+    [
+     "#a68cff",
+     0.9,
+     [
+      1,
+      0.35,
+      -0.5
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "name": "at_iris_hi",
+  "w": 330,
+  "h": 714,
+  "scale": 2,
+  "spec": {
+   "look": "neon",
+   "body": "studio",
+   "az": -14,
+   "el": 4,
+   "fov": 26,
+   "ty": 0.455,
+   "span": 1.136,
+   "bg": {
+    "c0": "#140e24",
+    "c1": "#040307",
+    "cy": 0.36
+   },
+   "rimPow": 2.0,
+   "sel": [
+    [
+     "deltoid",
+     "#a68cff"
+    ]
+   ],
+   "rims": [
+    [
+     "#a68cff",
+     2.6,
+     [
+      -1,
+      0.35,
+      -0.5
+     ]
+    ],
+    [
+     "#a68cff",
+     2.6,
+     [
+      1,
+      0.35,
+      -0.5
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "name": "at_iris_lens",
+  "w": 420,
+  "h": 420,
+  "scale": 1,
+  "spec": {
+   "look": "neon",
+   "body": "studio",
+   "shot": "detail",
+   "dist": 0.6,
+   "bg": {
+    "c0": "#000000",
+    "c1": "#000000"
+   },
+   "sel": [
+    [
+     "acromial_part_of_deltoid",
+     "#a68cff"
+    ],
+    [
+     "clavicular_part_of_deltoid",
+     "#ff8fd6"
+    ],
+    [
+     "scapular_spinal_part_of_deltoid",
+     "#ff8fd6"
+    ]
+   ]
+  }
+ },
+ {
+  "name": "at_iris_pair",
+  "w": 720,
+  "h": 600,
+  "scale": 1,
+  "spec": {
+   "look": "neon",
+   "body": "studio",
+   "ty": 0.5,
+   "span": 0.575,
+   "az": 0,
+   "el": 0,
+   "fov": 10,
+   "copies": [
+    {
+     "x": -0.41,
+     "rotY": 3.14159
+    },
+    {
+     "x": 0.41,
+     "rotY": 0
+    }
+   ],
+   "bg": {
+    "c0": "#000000",
+    "c1": "#000000"
+   },
+   "sel": [
+    [
+     "clavicular_part_of_deltoid",
+     "#a68cff"
+    ],
+    [
+     "acromial_part_of_deltoid",
+     "#a68cff"
+    ],
+    [
+     "triceps_brachii",
+     "#ff8fd6"
+    ],
+    [
+     "clavicular_head_of_pectoralis",
+     "#ff8fd6"
+    ],
+    [
+     "descending_part_of_trapezius",
+     "#ff8fd6"
+    ],
+    [
+     "serratus_anterior",
+     "#ff8fd6"
+    ]
+   ]
+  }
+ },
+ {
+  "name": "at_amber_lo",
+  "w": 330,
+  "h": 714,
+  "scale": 2,
+  "spec": {
+   "look": "neon",
+   "body": "studio",
+   "az": -14,
+   "el": 4,
+   "fov": 26,
+   "ty": 0.455,
+   "span": 1.136,
+   "bg": {
+    "c0": "#1b140a",
+    "c1": "#060403",
+    "cy": 0.36
+   },
+   "rimPow": 2.0,
+   "sel": [
+    [
+     "deltoid",
+     "#ffd47e"
+    ]
+   ],
+   "rims": [
+    [
+     "#ffd47e",
+     0.9,
+     [
+      -1,
+      0.35,
+      -0.5
+     ]
+    ],
+    [
+     "#ffd47e",
+     0.9,
+     [
+      1,
+      0.35,
+      -0.5
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "name": "at_amber_hi",
+  "w": 330,
+  "h": 714,
+  "scale": 2,
+  "spec": {
+   "look": "neon",
+   "body": "studio",
+   "az": -14,
+   "el": 4,
+   "fov": 26,
+   "ty": 0.455,
+   "span": 1.136,
+   "bg": {
+    "c0": "#1b140a",
+    "c1": "#060403",
+    "cy": 0.36
+   },
+   "rimPow": 2.0,
+   "sel": [
+    [
+     "deltoid",
+     "#ffd47e"
+    ]
+   ],
+   "rims": [
+    [
+     "#ffd47e",
+     2.6,
+     [
+      -1,
+      0.35,
+      -0.5
+     ]
+    ],
+    [
+     "#ffd47e",
+     2.6,
+     [
+      1,
+      0.35,
+      -0.5
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "name": "at_amber_lens",
+  "w": 420,
+  "h": 420,
+  "scale": 1,
+  "spec": {
+   "look": "neon",
+   "body": "studio",
+   "shot": "detail",
+   "dist": 0.6,
+   "bg": {
+    "c0": "#000000",
+    "c1": "#000000"
+   },
+   "sel": [
+    [
+     "acromial_part_of_deltoid",
+     "#ffd47e"
+    ],
+    [
+     "clavicular_part_of_deltoid",
+     "#7fd0ff"
+    ],
+    [
+     "scapular_spinal_part_of_deltoid",
+     "#7fd0ff"
+    ]
+   ]
+  }
+ },
+ {
+  "name": "at_amber_pair",
+  "w": 720,
+  "h": 600,
+  "scale": 1,
+  "spec": {
+   "look": "neon",
+   "body": "studio",
+   "ty": 0.5,
+   "span": 0.575,
+   "az": 0,
+   "el": 0,
+   "fov": 10,
+   "copies": [
+    {
+     "x": -0.41,
+     "rotY": 3.14159
+    },
+    {
+     "x": 0.41,
+     "rotY": 0
+    }
+   ],
+   "bg": {
+    "c0": "#000000",
+    "c1": "#000000"
+   },
+   "sel": [
+    [
+     "clavicular_part_of_deltoid",
+     "#ffd47e"
+    ],
+    [
+     "acromial_part_of_deltoid",
+     "#ffd47e"
+    ],
+    [
+     "triceps_brachii",
+     "#7fd0ff"
+    ],
+    [
+     "clavicular_head_of_pectoralis",
+     "#7fd0ff"
+    ],
+    [
+     "descending_part_of_trapezius",
+     "#7fd0ff"
+    ],
+    [
+     "serratus_anterior",
+     "#7fd0ff"
+    ]
+   ]
+  }
+ },
+ {
+  "name": "at_pearl_lo",
+  "w": 330,
+  "h": 714,
+  "scale": 2,
+  "spec": {
+   "look": "neon",
+   "body": "studio",
+   "az": -14,
+   "el": 4,
+   "fov": 26,
+   "ty": 0.455,
+   "span": 1.136,
+   "bg": {
+    "c0": "#151922",
+    "c1": "#040506",
+    "cy": 0.36
+   },
+   "rimPow": 2.0,
+   "sel": [
+    [
+     "deltoid",
+     "#eef2fa"
+    ]
+   ],
+   "rims": [
+    [
+     "#eef2fa",
+     0.5,
+     [
+      -1,
+      0.35,
+      -0.5
+     ]
+    ],
+    [
+     "#eef2fa",
+     0.5,
+     [
+      1,
+      0.35,
+      -0.5
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "name": "at_pearl_hi",
+  "w": 330,
+  "h": 714,
+  "scale": 2,
+  "spec": {
+   "look": "neon",
+   "body": "studio",
+   "az": -14,
+   "el": 4,
+   "fov": 26,
+   "ty": 0.455,
+   "span": 1.136,
+   "bg": {
+    "c0": "#151922",
+    "c1": "#040506",
+    "cy": 0.36
+   },
+   "rimPow": 2.0,
+   "sel": [
+    [
+     "deltoid",
+     "#eef2fa"
+    ]
+   ],
+   "rims": [
+    [
+     "#eef2fa",
+     1.4,
+     [
+      -1,
+      0.35,
+      -0.5
+     ]
+    ],
+    [
+     "#eef2fa",
+     1.4,
+     [
+      1,
+      0.35,
+      -0.5
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "name": "at_pearl_lens",
+  "w": 420,
+  "h": 420,
+  "scale": 1,
+  "spec": {
+   "look": "neon",
+   "body": "studio",
+   "shot": "detail",
+   "dist": 0.6,
+   "bg": {
+    "c0": "#000000",
+    "c1": "#000000"
+   },
+   "sel": [
+    [
+     "acromial_part_of_deltoid",
+     "#eef2fa"
+    ],
+    [
+     "clavicular_part_of_deltoid",
+     "#86a8ff"
+    ],
+    [
+     "scapular_spinal_part_of_deltoid",
+     "#86a8ff"
+    ]
+   ]
+  }
+ },
+ {
+  "name": "at_pearl_pair",
+  "w": 720,
+  "h": 600,
+  "scale": 1,
+  "spec": {
+   "look": "neon",
+   "body": "studio",
+   "ty": 0.5,
+   "span": 0.575,
+   "az": 0,
+   "el": 0,
+   "fov": 10,
+   "copies": [
+    {
+     "x": -0.41,
+     "rotY": 3.14159
+    },
+    {
+     "x": 0.41,
+     "rotY": 0
+    }
+   ],
+   "bg": {
+    "c0": "#000000",
+    "c1": "#000000"
+   },
+   "sel": [
+    [
+     "clavicular_part_of_deltoid",
+     "#eef2fa"
+    ],
+    [
+     "acromial_part_of_deltoid",
+     "#eef2fa"
+    ],
+    [
+     "triceps_brachii",
+     "#86a8ff"
+    ],
+    [
+     "clavicular_head_of_pectoralis",
+     "#86a8ff"
+    ],
+    [
+     "descending_part_of_trapezius",
+     "#86a8ff"
+    ],
+    [
+     "serratus_anterior",
+     "#86a8ff"
+    ]
+   ]
+  }
+ }
+]
