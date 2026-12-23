@@ -1,0 +1,952 @@
+[
+ {
+  "name": "final_halo_today",
+  "w": 480,
+  "h": 900,
+  "scale": 2,
+  "spec": {
+   "look": "glass",
+   "body": "fit",
+   "sel": [
+    [
+     "deltoid",
+     "#ff9f43"
+    ],
+    [
+     "triceps_brachii",
+     "#5ed1ff"
+    ]
+   ],
+   "shot": "full",
+   "az": -22,
+   "bg": {
+    "c0": "#000000",
+    "c1": "#000000"
+   }
+  }
+ },
+ {
+  "name": "final_halo_today_K",
+  "w": 480,
+  "h": 900,
+  "scale": 2,
+  "spec": {
+   "look": "glass",
+   "body": "fit",
+   "sel": [
+    [
+     "deltoid",
+     "#ff9f43"
+    ],
+    [
+     "triceps_brachii",
+     "#5ed1ff"
+    ]
+   ],
+   "shot": "full",
+   "az": -22,
+   "bg": {
+    "c0": "#000000",
+    "c1": "#000000"
+   },
+   "bloom": 0
+  }
+ },
+ {
+  "name": "final_halo_today_W",
+  "w": 480,
+  "h": 900,
+  "scale": 2,
+  "spec": {
+   "look": "glass",
+   "body": "fit",
+   "sel": [
+    [
+     "deltoid",
+     "#ff9f43"
+    ],
+    [
+     "triceps_brachii",
+     "#5ed1ff"
+    ]
+   ],
+   "shot": "full",
+   "az": -22,
+   "bg": {
+    "c0": "#ffffff",
+    "c1": "#ffffff"
+   },
+   "bloom": 0
+  }
+ },
+ {
+  "name": "final_halo_muscle",
+  "w": 560,
+  "h": 560,
+  "scale": 2,
+  "spec": {
+   "look": "neon",
+   "body": "fit",
+   "sel": [
+    [
+     "deltoid",
+     "#ff9f43"
+    ],
+    [
+     "triceps_brachii",
+     "#5ed1ff"
+    ]
+   ],
+   "shot": "detail",
+   "dist": 0.6,
+   "bg": {
+    "c0": "#000000",
+    "c1": "#000000"
+   }
+  }
+ },
+ {
+  "name": "final_halo_exercise",
+  "w": 720,
+  "h": 600,
+  "scale": 2,
+  "spec": {
+   "look": "glass",
+   "body": "fit",
+   "sel": [
+    [
+     "deltoid",
+     "#ff9f43"
+    ],
+    [
+     "triceps_brachii",
+     "#5ed1ff"
+    ]
+   ],
+   "ty": 0.5,
+   "span": 0.575,
+   "az": 0,
+   "el": 0,
+   "fov": 10,
+   "copies": [
+    {
+     "x": -0.38,
+     "rotY": 3.14159
+    },
+    {
+     "x": 0.38,
+     "rotY": 0
+    }
+   ],
+   "bg": {
+    "c0": "#000000",
+    "c1": "#000000"
+   }
+  }
+ },
+ {
+  "name": "final_halo_exercise_K",
+  "w": 720,
+  "h": 600,
+  "scale": 2,
+  "spec": {
+   "look": "glass",
+   "body": "fit",
+   "sel": [
+    [
+     "deltoid",
+     "#ff9f43"
+    ],
+    [
+     "triceps_brachii",
+     "#5ed1ff"
+    ]
+   ],
+   "ty": 0.5,
+   "span": 0.575,
+   "az": 0,
+   "el": 0,
+   "fov": 10,
+   "copies": [
+    {
+     "x": -0.38,
+     "rotY": 3.14159
+    },
+    {
+     "x": 0.38,
+     "rotY": 0
+    }
+   ],
+   "bg": {
+    "c0": "#000000",
+    "c1": "#000000"
+   },
+   "bloom": 0
+  }
+ },
+ {
+  "name": "final_halo_exercise_W",
+  "w": 720,
+  "h": 600,
+  "scale": 2,
+  "spec": {
+   "look": "glass",
+   "body": "fit",
+   "sel": [
+    [
+     "deltoid",
+     "#ff9f43"
+    ],
+    [
+     "triceps_brachii",
+     "#5ed1ff"
+    ]
+   ],
+   "ty": 0.5,
+   "span": 0.575,
+   "az": 0,
+   "el": 0,
+   "fov": 10,
+   "copies": [
+    {
+     "x": -0.38,
+     "rotY": 3.14159
+    },
+    {
+     "x": 0.38,
+     "rotY": 0
+    }
+   ],
+   "bg": {
+    "c0": "#ffffff",
+    "c1": "#ffffff"
+   },
+   "bloom": 0
+  }
+ },
+ {
+  "name": "final_pulse_today",
+  "w": 480,
+  "h": 900,
+  "scale": 2,
+  "spec": {
+   "look": "neon",
+   "body": "studio",
+   "sel": [
+    [
+     "deltoid",
+     "#ff6a2b"
+    ],
+    [
+     "triceps_brachii",
+     "#b06bff"
+    ]
+   ],
+   "shot": "full",
+   "az": -22,
+   "bg": {
+    "c0": "#000000",
+    "c1": "#000000"
+   }
+  }
+ },
+ {
+  "name": "final_pulse_today_K",
+  "w": 480,
+  "h": 900,
+  "scale": 2,
+  "spec": {
+   "look": "neon",
+   "body": "studio",
+   "sel": [
+    [
+     "deltoid",
+     "#ff6a2b"
+    ],
+    [
+     "triceps_brachii",
+     "#b06bff"
+    ]
+   ],
+   "shot": "full",
+   "az": -22,
+   "bg": {
+    "c0": "#000000",
+    "c1": "#000000"
+   },
+   "bloom": 0
+  }
+ },
+ {
+  "name": "final_pulse_today_W",
+  "w": 480,
+  "h": 900,
+  "scale": 2,
+  "spec": {
+   "look": "neon",
+   "body": "studio",
+   "sel": [
+    [
+     "deltoid",
+     "#ff6a2b"
+    ],
+    [
+     "triceps_brachii",
+     "#b06bff"
+    ]
+   ],
+   "shot": "full",
+   "az": -22,
+   "bg": {
+    "c0": "#ffffff",
+    "c1": "#ffffff"
+   },
+   "bloom": 0
+  }
+ },
+ {
+  "name": "final_pulse_muscle",
+  "w": 560,
+  "h": 560,
+  "scale": 2,
+  "spec": {
+   "look": "neon",
+   "body": "studio",
+   "sel": [
+    [
+     "deltoid",
+     "#ff6a2b"
+    ],
+    [
+     "triceps_brachii",
+     "#b06bff"
+    ]
+   ],
+   "shot": "detail",
+   "dist": 0.6,
+   "bg": {
+    "c0": "#000000",
+    "c1": "#000000"
+   }
+  }
+ },
+ {
+  "name": "final_pulse_exercise",
+  "w": 720,
+  "h": 600,
+  "scale": 2,
+  "spec": {
+   "look": "neon",
+   "body": "studio",
+   "sel": [
+    [
+     "deltoid",
+     "#ff6a2b"
+    ],
+    [
+     "triceps_brachii",
+     "#b06bff"
+    ]
+   ],
+   "ty": 0.5,
+   "span": 0.575,
+   "az": 0,
+   "el": 0,
+   "fov": 10,
+   "copies": [
+    {
+     "x": -0.41,
+     "rotY": 3.14159
+    },
+    {
+     "x": 0.41,
+     "rotY": 0
+    }
+   ],
+   "bg": {
+    "c0": "#000000",
+    "c1": "#000000"
+   }
+  }
+ },
+ {
+  "name": "final_pulse_exercise_K",
+  "w": 720,
+  "h": 600,
+  "scale": 2,
+  "spec": {
+   "look": "neon",
+   "body": "studio",
+   "sel": [
+    [
+     "deltoid",
+     "#ff6a2b"
+    ],
+    [
+     "triceps_brachii",
+     "#b06bff"
+    ]
+   ],
+   "ty": 0.5,
+   "span": 0.575,
+   "az": 0,
+   "el": 0,
+   "fov": 10,
+   "copies": [
+    {
+     "x": -0.41,
+     "rotY": 3.14159
+    },
+    {
+     "x": 0.41,
+     "rotY": 0
+    }
+   ],
+   "bg": {
+    "c0": "#000000",
+    "c1": "#000000"
+   },
+   "bloom": 0
+  }
+ },
+ {
+  "name": "final_pulse_exercise_W",
+  "w": 720,
+  "h": 600,
+  "scale": 2,
+  "spec": {
+   "look": "neon",
+   "body": "studio",
+   "sel": [
+    [
+     "deltoid",
+     "#ff6a2b"
+    ],
+    [
+     "triceps_brachii",
+     "#b06bff"
+    ]
+   ],
+   "ty": 0.5,
+   "span": 0.575,
+   "az": 0,
+   "el": 0,
+   "fov": 10,
+   "copies": [
+    {
+     "x": -0.41,
+     "rotY": 3.14159
+    },
+    {
+     "x": 0.41,
+     "rotY": 0
+    }
+   ],
+   "bg": {
+    "c0": "#ffffff",
+    "c1": "#ffffff"
+   },
+   "bloom": 0
+  }
+ },
+ {
+  "name": "final_stardust_today",
+  "w": 480,
+  "h": 900,
+  "scale": 2,
+  "spec": {
+   "look": "points",
+   "body": "woman",
+   "sel": [
+    [
+     "deltoid",
+     "#ff3d3d"
+    ],
+    [
+     "triceps_brachii",
+     "#ffc23d"
+    ]
+   ],
+   "shot": "full",
+   "az": -22,
+   "pointSize": 2.2,
+   "bg": {
+    "c0": "#000000",
+    "c1": "#000000"
+   }
+  }
+ },
+ {
+  "name": "final_stardust_today_K",
+  "w": 480,
+  "h": 900,
+  "scale": 2,
+  "spec": {
+   "look": "points",
+   "body": "woman",
+   "sel": [
+    [
+     "deltoid",
+     "#ff3d3d"
+    ],
+    [
+     "triceps_brachii",
+     "#ffc23d"
+    ]
+   ],
+   "shot": "full",
+   "az": -22,
+   "pointSize": 2.2,
+   "bg": {
+    "c0": "#000000",
+    "c1": "#000000"
+   },
+   "bloom": 0
+  }
+ },
+ {
+  "name": "final_stardust_today_W",
+  "w": 480,
+  "h": 900,
+  "scale": 2,
+  "spec": {
+   "look": "points",
+   "body": "woman",
+   "sel": [
+    [
+     "deltoid",
+     "#ff3d3d"
+    ],
+    [
+     "triceps_brachii",
+     "#ffc23d"
+    ]
+   ],
+   "shot": "full",
+   "az": -22,
+   "pointSize": 2.2,
+   "bg": {
+    "c0": "#ffffff",
+    "c1": "#ffffff"
+   },
+   "bloom": 0
+  }
+ },
+ {
+  "name": "final_stardust_muscle",
+  "w": 560,
+  "h": 560,
+  "scale": 2,
+  "spec": {
+   "look": "points",
+   "body": "woman",
+   "sel": [
+    [
+     "deltoid",
+     "#ff3d3d"
+    ],
+    [
+     "triceps_brachii",
+     "#ffc23d"
+    ]
+   ],
+   "shot": "detail",
+   "dist": 0.6,
+   "pointSize": 1.25,
+   "bg": {
+    "c0": "#000000",
+    "c1": "#000000"
+   }
+  }
+ },
+ {
+  "name": "final_stardust_exercise",
+  "w": 720,
+  "h": 600,
+  "scale": 2,
+  "spec": {
+   "look": "points",
+   "body": "woman",
+   "sel": [
+    [
+     "deltoid",
+     "#ff3d3d"
+    ],
+    [
+     "triceps_brachii",
+     "#ffc23d"
+    ]
+   ],
+   "ty": 0.5,
+   "span": 0.575,
+   "az": 0,
+   "el": 0,
+   "fov": 10,
+   "copies": [
+    {
+     "x": -0.36,
+     "rotY": 3.14159
+    },
+    {
+     "x": 0.36,
+     "rotY": 0
+    }
+   ],
+   "pointSize": 1.1,
+   "bg": {
+    "c0": "#000000",
+    "c1": "#000000"
+   }
+  }
+ },
+ {
+  "name": "final_stardust_exercise_K",
+  "w": 720,
+  "h": 600,
+  "scale": 2,
+  "spec": {
+   "look": "points",
+   "body": "woman",
+   "sel": [
+    [
+     "deltoid",
+     "#ff3d3d"
+    ],
+    [
+     "triceps_brachii",
+     "#ffc23d"
+    ]
+   ],
+   "ty": 0.5,
+   "span": 0.575,
+   "az": 0,
+   "el": 0,
+   "fov": 10,
+   "copies": [
+    {
+     "x": -0.36,
+     "rotY": 3.14159
+    },
+    {
+     "x": 0.36,
+     "rotY": 0
+    }
+   ],
+   "pointSize": 1.1,
+   "bg": {
+    "c0": "#000000",
+    "c1": "#000000"
+   },
+   "bloom": 0
+  }
+ },
+ {
+  "name": "final_stardust_exercise_W",
+  "w": 720,
+  "h": 600,
+  "scale": 2,
+  "spec": {
+   "look": "points",
+   "body": "woman",
+   "sel": [
+    [
+     "deltoid",
+     "#ff3d3d"
+    ],
+    [
+     "triceps_brachii",
+     "#ffc23d"
+    ]
+   ],
+   "ty": 0.5,
+   "span": 0.575,
+   "az": 0,
+   "el": 0,
+   "fov": 10,
+   "copies": [
+    {
+     "x": -0.36,
+     "rotY": 3.14159
+    },
+    {
+     "x": 0.36,
+     "rotY": 0
+    }
+   ],
+   "pointSize": 1.1,
+   "bg": {
+    "c0": "#ffffff",
+    "c1": "#ffffff"
+   },
+   "bloom": 0
+  }
+ },
+ {
+  "name": "final_halo_today_SK",
+  "w": 480,
+  "h": 900,
+  "scale": 2,
+  "spec": {
+   "look": "neon",
+   "body": "fit",
+   "sel": [
+    [
+     "deltoid",
+     "#ff9f43"
+    ],
+    [
+     "triceps_brachii",
+     "#5ed1ff"
+    ]
+   ],
+   "shot": "full",
+   "az": -22,
+   "bg": {
+    "c0": "#000000",
+    "c1": "#000000"
+   },
+   "bloom": 0
+  }
+ },
+ {
+  "name": "final_halo_today_SW",
+  "w": 480,
+  "h": 900,
+  "scale": 2,
+  "spec": {
+   "look": "neon",
+   "body": "fit",
+   "sel": [
+    [
+     "deltoid",
+     "#ff9f43"
+    ],
+    [
+     "triceps_brachii",
+     "#5ed1ff"
+    ]
+   ],
+   "shot": "full",
+   "az": -22,
+   "bg": {
+    "c0": "#ffffff",
+    "c1": "#ffffff"
+   },
+   "bloom": 0
+  }
+ },
+ {
+  "name": "final_halo_exercise_SK",
+  "w": 720,
+  "h": 600,
+  "scale": 2,
+  "spec": {
+   "look": "neon",
+   "body": "fit",
+   "sel": [
+    [
+     "deltoid",
+     "#ff9f43"
+    ],
+    [
+     "triceps_brachii",
+     "#5ed1ff"
+    ]
+   ],
+   "ty": 0.5,
+   "span": 0.575,
+   "az": 0,
+   "el": 0,
+   "fov": 10,
+   "copies": [
+    {
+     "x": -0.38,
+     "rotY": 3.14159
+    },
+    {
+     "x": 0.38,
+     "rotY": 0
+    }
+   ],
+   "bg": {
+    "c0": "#000000",
+    "c1": "#000000"
+   },
+   "bloom": 0
+  }
+ },
+ {
+  "name": "final_halo_exercise_SW",
+  "w": 720,
+  "h": 600,
+  "scale": 2,
+  "spec": {
+   "look": "neon",
+   "body": "fit",
+   "sel": [
+    [
+     "deltoid",
+     "#ff9f43"
+    ],
+    [
+     "triceps_brachii",
+     "#5ed1ff"
+    ]
+   ],
+   "ty": 0.5,
+   "span": 0.575,
+   "az": 0,
+   "el": 0,
+   "fov": 10,
+   "copies": [
+    {
+     "x": -0.38,
+     "rotY": 3.14159
+    },
+    {
+     "x": 0.38,
+     "rotY": 0
+    }
+   ],
+   "bg": {
+    "c0": "#ffffff",
+    "c1": "#ffffff"
+   },
+   "bloom": 0
+  }
+ },
+ {
+  "name": "final_stardust_today_SK",
+  "w": 480,
+  "h": 900,
+  "scale": 2,
+  "spec": {
+   "look": "neon",
+   "body": "woman",
+   "sel": [
+    [
+     "deltoid",
+     "#ff3d3d"
+    ],
+    [
+     "triceps_brachii",
+     "#ffc23d"
+    ]
+   ],
+   "shot": "full",
+   "az": -22,
+   "bg": {
+    "c0": "#000000",
+    "c1": "#000000"
+   },
+   "bloom": 0
+  }
+ },
+ {
+  "name": "final_stardust_today_SW",
+  "w": 480,
+  "h": 900,
+  "scale": 2,
+  "spec": {
+   "look": "neon",
+   "body": "woman",
+   "sel": [
+    [
+     "deltoid",
+     "#ff3d3d"
+    ],
+    [
+     "triceps_brachii",
+     "#ffc23d"
+    ]
+   ],
+   "shot": "full",
+   "az": -22,
+   "bg": {
+    "c0": "#ffffff",
+    "c1": "#ffffff"
+   },
+   "bloom": 0
+  }
+ },
+ {
+  "name": "final_stardust_exercise_SK",
+  "w": 720,
+  "h": 600,
+  "scale": 2,
+  "spec": {
+   "look": "neon",
+   "body": "woman",
+   "sel": [
+    [
+     "deltoid",
+     "#ff3d3d"
+    ],
+    [
+     "triceps_brachii",
+     "#ffc23d"
+    ]
+   ],
+   "ty": 0.5,
+   "span": 0.575,
+   "az": 0,
+   "el": 0,
+   "fov": 10,
+   "copies": [
+    {
+     "x": -0.36,
+     "rotY": 3.14159
+    },
+    {
+     "x": 0.36,
+     "rotY": 0
+    }
+   ],
+   "bg": {
+    "c0": "#000000",
+    "c1": "#000000"
+   },
+   "bloom": 0
+  }
+ },
+ {
+  "name": "final_stardust_exercise_SW",
+  "w": 720,
+  "h": 600,
+  "scale": 2,
+  "spec": {
+   "look": "neon",
+   "body": "woman",
+   "sel": [
+    [
+     "deltoid",
+     "#ff3d3d"
+    ],
+    [
+     "triceps_brachii",
+     "#ffc23d"
+    ]
+   ],
+   "ty": 0.5,
+   "span": 0.575,
+   "az": 0,
+   "el": 0,
+   "fov": 10,
+   "copies": [
+    {
+     "x": -0.36,
+     "rotY": 3.14159
+    },
+    {
+     "x": 0.36,
+     "rotY": 0
+    }
+   ],
+   "bg": {
+    "c0": "#ffffff",
+    "c1": "#ffffff"
+   },
+   "bloom": 0
+  }
+ }
+]

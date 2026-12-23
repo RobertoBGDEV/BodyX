@@ -76,4 +76,16 @@ node tools/looks/render.cjs tools/looks/shots.json /tmp/looks engraving,placard 
 `tools/looks/shots.json` lists every picture in the portfolio. `tools/looks/ui_shots.json` lists the pictures for the
 UI themes portfolio: for each shortlisted look, a full body, a shoulder close-up and a back-and-front pair, in the
 theme's own two colours. The spec format is at the top of `web/looks.js`.
+`tools/looks/ui_final_shots.json` lists the pictures for the three final UI variants (Halo: mostly glass, Pulse:
+mostly neon, Stardust: mostly dots). Each body is also rendered on black and on white with bloom off, so
+`tools/looks/cutouts.py` can cut it out and write the masks a page needs to put light behind the body:
+
+```
+node tools/looks/render.cjs tools/looks/ui_final_shots.json /tmp/final
+python3 tools/looks/cutouts.py /tmp/final /tmp/final/img
+```
+
+Light behind a dark body is what makes it stand out. Measured edge contrast on the final page, against the 3:1 that
+WCAG asks of graphics people need to see: flat dark background 1.25:1, lit circle 7.2:1, colour-changing circle
+7.2 to 7.6:1, ring and floor light 6.8:1, glow outline 4.4 to 4.8:1.
 Rendering uses Playwright's Chromium with the software GPU: 3 to 8 s per picture, and about 30 s for a gym chart.
