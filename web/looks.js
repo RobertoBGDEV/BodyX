@@ -14,6 +14,13 @@
 //   az, el, fov, cam {pos, target}, light (studio | museum | neon | sunset), exposure, bloom, scanY, time
 //   copies [{x, rotY}, ...] draws the body more than once (the chart's back and front views side by side)
 //   placard only: gut (half the gap between muscles, m), shade, printW / printM (outline and margin, px), printThr
+//   rims   [[hex, strength, [x, y, z]], ...] up to two coloured edge lights; the direction is in camera space
+//          ([-1, 0.3, 0] lights the body's left outline as seen on screen); rimPow sets how thin the edge is (default 2.5)
+//   backdrop {c, spot: [hex, intensity, [x, y, z]], angle, pen, wallZ, soft} a floor that curves up into a wall behind
+//          the body, lit by a spotlight (position relative to the body's feet) that casts the body's shadow on it
+//   occlude  true: a points body also hides what is behind it and casts a shadow
+//   band   {y, w, c, k} a soft band of light across the body at height y (0 feet, 1 head), w wide (both as a share of
+//          the body's height), in colour c at strength k: frames of a light rising up the body
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
@@ -236,7 +243,19 @@ const fibTex = async (f) => {
 const [FIB_A, FIB_N] = await Promise.all([fibTex('fibre_albedo.png'), fibTex('fibre_normal.png')]);
 const U = { uTime: { value: spec.time ?? 0.7 }, uKeyV: { value: new THREE.Vector3(0, 0, 1) }, uRimV: { value: new THREE.Vector3(0, 0, 1) },
   uFibA: { value: FIB_A }, uFibN: { value: FIB_N }, uInflate: { value: 0 }, uScanY: { value: y0 + 0.8 * HT },
-  uContourDir: { value: new THREE.Vector3(0, 0, 1) }, uDot: { value: 6.5 * DPR } };
+  uContourDir: { value: new THREE.Vector3(0, 0, 1) }, uDot: { value: 6.5 * DPR },
+  uRimA: { value: new THREE.Color(0, 0, 0) }, uRimAD: { value: new THREE.Vector3(-1, 0, 0) },
+  uRimB: { value: new THREE.Color(0, 0, 0) }, uRimBD: { value: new THREE.Vector3(1, 0, 0) }, uRimP: { value: spec.rimPow || 2.5 },
+  uBandC: { value: new THREE.Color(0, 0, 0) }, uBandY: { value: 0 }, uBandW: { value: 0.1 } };
+if (spec.band) {
+  U.uBandC.value.set(spec.band.c || '#ffffff').convertSRGBToLinear().multiplyScalar(spec.band.k ?? 1);
+  U.uBandY.value = y0 + spec.band.y * HT; U.uBandW.value = (spec.band.w ?? 0.12) * HT;
+}
+(spec.rims || []).slice(0, 2).forEach(([h, k, d], i) => {
+  U[i ? 'uRimB' : 'uRimA'].value.set(h).convertSRGBToLinear().multiplyScalar(k); U[i ? 'uRimBD' : 'uRimAD'].value.fromArray(d).normalize(); });
+const RIM = spec.rims || spec.band ? `{ vec3 nR = normalize(normal); float frR = pow(1.0 - clamp(dot(nR, normalize(vViewPosition)), 0.0, 1.0), uRimP);
+  totalEmissiveRadiance += frR * (uRimA * smoothstep(-0.15, 0.75, dot(nR, uRimAD)) + uRimB * smoothstep(-0.15, 0.75, dot(nR, uRimBD)));
+  totalEmissiveRadiance += uBandC * exp(-pow((vWPos.y - uBandY) / uBandW, 2.0)) * (0.12 + frR); }` : '';
 const VDECL = `attribute vec3 aCol; attribute float aSel; attribute float aMus; attribute float aRnd; attribute vec2 aFib;
 attribute float aFw; attribute float aBd; attribute vec2 aCv; attribute float aBm; uniform float uInflate; varying float vBm;
 varying vec3 vCol; varying float vSel; varying float vMus; varying float vRnd; varying vec2 vFib; varying float vFw;
@@ -250,6 +269,8 @@ const FDECL = `varying vec3 vCol; varying float vSel; varying float vMus; varyin
 varying float vBd; varying vec2 vCv; varying vec3 vOPos; varying vec3 vWPos; varying float vBm;
 uniform float uTime; uniform vec3 uKeyV; uniform vec3 uRimV; uniform sampler2D uFibA; uniform sampler2D uFibN;
 uniform float uScanY; uniform vec3 uContourDir; uniform float uDot; uniform mat3 normalMatrix;
+uniform vec3 uRimA; uniform vec3 uRimAD; uniform vec3 uRimB; uniform vec3 uRimBD; uniform float uRimP;
+uniform vec3 uBandC; uniform float uBandY; uniform float uBandW;
 float hash13(vec3 p) { p = fract(p * 0.1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
 vec3 hash33(vec3 p) { p = fract(p * vec3(0.1031, 0.1030, 0.0973)); p += dot(p, p.yxz + 33.33); return fract((p.xxy + p.yxx) * p.zyx); }
 float vnoise(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
@@ -278,7 +299,7 @@ function physical(params, parts, extra = {}) {
     let f = sh.fragmentShader.replace('#include <clipping_planes_pars_fragment>', '#include <clipping_planes_pars_fragment>\n' + FDECL + (parts.decl || ''));
     const at = (chunk, code) => { if (code) { const k = `#include <${chunk}>`; if (!f.includes(k)) throw new Error('no chunk ' + chunk); f = f.replace(k, `${k}\n${code}`); } };
     at('color_fragment', parts.col); at('metalnessmap_fragment', parts.rough); at('normal_fragment_maps', parts.nrm);
-    at('emissivemap_fragment', parts.emis); at('lights_physical_fragment', parts.phys); at('opaque_fragment', parts.out);
+    at('emissivemap_fragment', (parts.emis || '') + RIM); at('lights_physical_fragment', parts.phys); at('opaque_fragment', parts.out);
     sh.fragmentShader = f;
   };
   m.customProgramCacheKey = () => JSON.stringify(parts) + JSON.stringify(Object.keys(extra));
@@ -603,7 +624,7 @@ if (look.hemi && look.hemi[2] > 0) scene.add(new THREE.HemisphereLight(col(look.
 const lamp = (d) => { const l = new THREE.DirectionalLight(col(d[0]), d[1]); l.position.fromArray(d[2]); camera.add(l); return l; };
 const key = lamp(look.key), rim = lamp(look.rim); lamp(look.fill);
 const keyTarget = new THREE.Object3D(); scene.add(keyTarget); key.target = keyTarget; rim.target = keyTarget;
-key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0004; key.shadow.normalBias = 0.015;
+key.castShadow = !spec.backdrop; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0004; key.shadow.normalBias = 0.015;
 Object.assign(key.shadow.camera, { left: -1.2, right: 1.2, top: 1.2, bottom: -1.2, near: 0.1, far: 20 });
 
 // copies: [{x, rotY}] places the body more than once (the placard's back and front side by side)
@@ -625,17 +646,46 @@ if (look.points) {
   for (const n of ['position', 'normal', 'aCol', 'aSel']) pg.setAttribute(n, geom.attributes[n]);
   pg.setAttribute('aR', new THREE.BufferAttribute(pr, 1));
   const pts = new THREE.Points(pg, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-    uniforms: { uSize: { value: (spec.pointSize || 1.25) * DPR } },
+    uniforms: { uSize: { value: (spec.pointSize || 1.25) * DPR }, uRimA: U.uRimA, uRimAD: U.uRimAD, uRimB: U.uRimB, uRimBD: U.uRimBD, uRimP: U.uRimP,
+      uBandC: U.uBandC, uBandY: U.uBandY, uBandW: U.uBandW },
     vertexShader: `attribute vec3 aCol; attribute float aSel; attribute float aR; uniform float uSize; varying vec3 vC;
+      uniform vec3 uRimA; uniform vec3 uRimAD; uniform vec3 uRimB; uniform vec3 uRimBD; uniform float uRimP;
+      uniform vec3 uBandC; uniform float uBandY; uniform float uBandW;
       void main() { vec4 mv = modelViewMatrix * vec4(position + normal * (aR - 0.5) * 0.006, 1.0); gl_Position = projectionMatrix * mv;
         gl_PointSize = uSize * mix(1.0, 1.7, aSel) * (2.6 / -mv.z) * projectionMatrix[1][1] / 4.33;   // 4.33: the default 26° lens
         vec3 nV = normalize(normalMatrix * normal); float fr = 1.0 - abs(dot(nV, normalize(-mv.xyz)));
         float front = step(0.0, dot(nV, normalize(-mv.xyz)));
-        vC = mix(vec3(0.5, 0.68, 1.0) * (0.012 + 0.09 * pow(fr, 2.0)) * mix(0.3, 1.0, front), aCol * mix(0.06, 0.45, front), aSel) * (0.6 + 0.8 * aR); }`,
+        vC = mix(vec3(0.5, 0.68, 1.0) * (0.012 + 0.09 * pow(fr, 2.0)) * mix(0.3, 1.0, front), aCol * mix(0.06, 0.45, front), aSel) * (0.6 + 0.8 * aR);
+        vC += pow(fr, uRimP) * 0.25 * (uRimA * smoothstep(-0.15, 0.75, dot(nV, uRimAD)) + uRimB * smoothstep(-0.15, 0.75, dot(nV, uRimBD))) * (0.6 + 0.8 * aR);
+        vC += uBandC * exp(-pow((position.y - uBandY) / uBandW, 2.0)) * (0.04 + 0.3 * pow(fr, uRimP)) * (0.6 + 0.8 * aR); }`,
     fragmentShader: 'varying vec3 vC; void main() { float d = length(gl_PointCoord - 0.5); if (d > 0.5) discard; gl_FragColor = vec4(vC * smoothstep(0.5, 0.05, d), 1.0); }' }));
   for (const cp of spec.copies || [{ x: 0, rotY: 0 }]) {
     const c = cp.x || cp.rotY ? pts.clone() : pts; c.position.x = cp.x || 0; c.rotation.y = cp.rotY || 0; scene.add(c);
+    if (spec.occlude || spec.backdrop) {
+      const o = new THREE.Mesh(geom, new THREE.MeshBasicMaterial({ colorWrite: false }));
+      o.position.x = cp.x || 0; o.rotation.y = cp.rotY || 0; o.renderOrder = 0; o.castShadow = true; scene.add(o);
+    }
   }
+}
+
+// backdrop: a floor curving up into a wall (a photo studio sweep), lit by a spotlight that casts the body's shadow
+if (spec.backdrop) {
+  const b = spec.backdrop, R = b.radius ?? 0.7, zW = -(b.wallZ ?? 0.55), prof = [];
+  for (let z = 6; z > zW + R; z -= 0.25) prof.push([z, 0]);
+  for (let i = 0; i <= 24; i++) { const a = (i / 24) * Math.PI / 2; prof.push([zW + R - Math.sin(a) * R, R - Math.cos(a) * R]); }
+  for (let y = R + 0.25; y <= 7; y += 0.25) prof.push([zW, y]);
+  const pos = [], idx = [];
+  prof.forEach(([z, y]) => { pos.push(-8, y0 + y, z, 8, y0 + y, z); });
+  for (let i = 0; i < prof.length - 1; i++) { const a = 2 * i; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+  const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); sg.setIndex(idx); sg.computeVertexNormals();
+  const sweep = new THREE.Mesh(sg, new THREE.MeshStandardMaterial({ color: col(b.c || '#30333a'), roughness: 0.92, metalness: 0 }));
+  sweep.receiveShadow = true; sweep.renderOrder = 1; scene.add(sweep);
+  const [sc, si, sp] = b.spot || ['#ffffff', 40, [-0.6, 2.4, 2.2]];
+  const spot = new THREE.SpotLight(col(sc), si, 0, b.angle ?? 0.55, b.pen ?? 1, 2);
+  spot.position.set(sp[0], y0 + sp[1], sp[2]); spot.target.position.set(0, y0 + (b.aim ?? 0.45) * HT, zW * 0.6); scene.add(spot, spot.target);
+  spot.castShadow = true; spot.shadow.mapSize.set(2048, 2048); spot.shadow.bias = -0.0002; spot.shadow.normalBias = 0.02;
+  spot.shadow.radius = b.soft ?? 12; spot.shadow.blurSamples = 24; spot.shadow.camera.near = 0.3; spot.shadow.camera.far = 12;
+  renderer.shadowMap.type = THREE.VSMShadowMap;
 }
 
 // ------------------------------------------------------------------ camera: hero (upper body), full, detail, or spec.cam

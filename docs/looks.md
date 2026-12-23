@@ -88,4 +88,23 @@ python3 tools/looks/cutouts.py /tmp/final /tmp/final/img
 Light behind a dark body is what makes it stand out. Measured edge contrast on the final page, against the 3:1 that
 WCAG asks of graphics people need to see: flat dark background 1.25:1, lit circle 7.2:1, colour-changing circle
 7.2 to 7.6:1, ring and floor light 6.8:1, glow outline 4.4 to 4.8:1.
+
+### The body gives off its own light
+
+The lit circles, rings and glows behind the body were dropped. The direction now is the one the points body already
+had: the body itself gives off light, so its outline is always brighter than the screen, and nothing sits behind it.
+`tools/looks/ui_glow_shots.json` renders each variant's body as a whole phone screen, and `tools/looks/glow_frames.py`
+turns the renders into the frames a page crossfades:
+
+```
+node tools/looks/render.cjs tools/looks/ui_glow_shots.json /tmp/glow
+python3 tools/looks/glow_frames.py /tmp/glow /tmp/glow/img
+```
+
+Four ways, all on one shared 8 second beat (4 s brighter, 4 s softer) with the main button, today's dot and the tab
+light: a glowing outline that breathes, the two muscle colours trading sides, a band of light that rises with the
+breath in and sinks with the breath out, and the glow spread over the whole screen.
+
+The look lab gained three spec keys for this: `rims` (coloured light on the outline, any look), `band` (the moving band
+of light) and, tried and not used, `backdrop` (a studio floor and wall that takes the body's real shadow).
 Rendering uses Playwright's Chromium with the software GPU: 3 to 8 s per picture, and about 30 s for a gym chart.
