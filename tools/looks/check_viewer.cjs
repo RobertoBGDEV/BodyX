@@ -1,6 +1,6 @@
 // Checks the body atlas (web/clay.html) in a real browser: every page opens, every control works, nothing sticks out.
 //   python3 -m http.server 8767 --bind 127.0.0.1        (from the repository root)
-//   node tools/looks/check_viewer.cjs [part ...]        parts: pages desktop phone explore bodies (default: all, side by side)
+//   node tools/looks/check_viewer.cjs [part ...]        parts: pages desktop phone explore bodies moves (default: all, side by side)
 // Prints one line a check; exits 1 when one fails.
 const { chromium } = require('playwright');
 const URL_ = process.env.ATLAS_URL || 'http://127.0.0.1:8767/web/clay.html';
@@ -121,6 +121,60 @@ const PARTS = {
     await p.click('#lg [data-m]'); ok('explore', 'a name opens its page', await p.isVisible('#card'));
     await p.click('#card [data-ex]'); ok('explore', 'and leads on to an exercise', (await p.evaluate(() => __clay.state().mode)) === 'exercises' && !(await p.isVisible('#legend')));
     await p.done();
+  },
+  // the body performs every exercise (tools/motion), in the free part of the window
+  async moves(b) {
+    const p = await openPage(b, 'moves', '?body=woman'), act = () => p.evaluate(() => __clay.act());
+    await p.evaluate(() => __clay.acts);
+    ok('moves', 'every exercise has a movement', await p.evaluate(() => __clay.exercises().every((e) => __clay.moves()[e])));
+    const r = await p.evaluate(async () => {
+      const C = window.__clay, bad = [], pts = Array.from({ length: 500 }, (_, i) => i * 630);
+      const free = () => [document.getElementById('side').getBoundingClientRect().right, document.getElementById('card').getBoundingClientRect().left];
+      for (const id of C.exercises()) {
+        C.hold(0); C.open({ kind: 'exercise', key: id, mode: 'exercises' }); C.settle();
+        const near = Math.max(...C.moves()[id].half) < 0.65, was = pts.map((v) => C.now(v)), [x0, x1] = free(); let moved = 0;
+        for (const t of [0, 0.3, 0.55]) {
+          C.hold(t); C.settle();
+          const q = pts.map((v) => C.pixel(v)), out = q.filter(([x, y]) => !(x > x0 - 4 && x < x1 + 4 && y > 60 && y < innerHeight)).length;
+          if (near ? out > 480 : out > 5) bad.push([id, t, out]);
+          pts.forEach((v, i) => { const n = C.now(v); moved = Math.max(moved, Math.hypot(n[0] - was[i][0], n[1] - was[i][1], n[2] - was[i][2])); });
+        }
+        if (!(moved > 0.002)) bad.push([id, 'does not move', moved]);
+        if (C.act().id !== id || C.act().f !== 1) bad.push([id, C.act()]);
+        await new Promise((f) => setTimeout(f));
+      }
+      return [bad.length, bad.slice(0, 8)];
+    });
+    ok('moves', 'all of them move, inside the picture', r[0] === 0, r);
+    // a tap on the bent leg opens the muscle that is there now, and the way back leads on into the exercise
+    await p.evaluate(() => { __clay.hold(0.05); __clay.open({ kind: 'exercise', key: 'back-squat', mode: 'exercises' }); __clay.settle(); });
+    const at = await p.evaluate(() => { let best = null; for (let v = 0; v < 300000; v += 37) { const n = __clay.now(v); if (n[1] > 0.45 && n[1] < 0.62 && n[0] > 0.12 && (!best || n[2] > best[1])) best = [v, n[2]]; } return __clay.pixel(best[0]); });
+    await p.mouse.click(at[0], at[1]);
+    ok('moves', 'a tap finds the muscle on the moving body', /quad|knee/i.test(await p.textContent('#card h2')), await p.textContent('#card h2'));
+    await p.evaluate(() => __clay.settle());
+    ok('moves', 'a muscle is shown on the standing body', (await act()).posed === 0 && !(await act()).kit.length && !(await p.isVisible('#hold')), await act());
+    await p.click('[data-do="back"]'); await p.evaluate(() => __clay.settle());
+    ok('moves', 'back carries on with the exercise', (await act()).id === 'back-squat' && (await act()).posed === 1, await act());
+    // the pause button by the body, and the dot
+    await p.evaluate(() => __clay.hold(null)); await p.click('#hold'); await p.waitForTimeout(300);
+    const hip = () => p.evaluate(() => __clay.now(0)), a = await hip(); await p.waitForTimeout(700);
+    ok('moves', 'pause stops the body', JSON.stringify(a) === JSON.stringify(await hip()) && (await p.getAttribute('#hold', 'aria-label')) === 'Play');
+    await p.click('[data-tab="movement"]'); await p.locator('.track input').focus(); await p.keyboard.press('End'); await p.waitForTimeout(300); const top = await hip();
+    await p.keyboard.press('Home'); await p.waitForTimeout(300); const low = await hip();
+    ok('moves', 'the dot moves the body', Math.abs(top[1] - low[1]) > 0.1 || Math.hypot(top[0] - low[0], top[1] - low[1], top[2] - low[2]) > 0.1, [top, low]);
+    await p.evaluate(() => __clay.open({ kind: 'exercise', key: 'deadlift', mode: 'exercises' }));
+    ok('moves', 'another exercise starts moving again', (await p.getAttribute('#hold', 'aria-label')) === 'Pause');
+    await p.evaluate(() => { __clay.home(); __clay.settle(); });
+    ok('moves', 'closing it, the body stands', (await act()).posed === 0, await act());
+    await p.done();
+    // someone who asked their device for less motion: the exercise waits, and moves when they say so
+    const q = await openPage(b, 'moves', '?exercise=back-squat', { reducedMotion: 'reduce' });
+    await q.evaluate(() => __clay.acts); await q.waitForTimeout(300);
+    const y = () => q.evaluate(() => __clay.now(0)[1]), y0 = await y(); await q.waitForTimeout(500);
+    ok('moves', 'with less motion asked for it waits', (await y()) === y0 && (await q.evaluate(() => __clay.act().posed)) === 1 && (await q.getAttribute('#hold', 'aria-label')) === 'Play');
+    await q.click('#hold'); await q.waitForTimeout(900);
+    ok('moves', 'and moves on request', Math.abs((await y()) - y0) > 0.002, [y0, await y()]);
+    await q.done();
   },
   async bodies(b) {
     for (const k of ['fit', 'woman', 'anatomical']) {

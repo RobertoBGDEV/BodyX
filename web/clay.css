@@ -116,7 +116,7 @@ button.work:hover { background: var(--raise); }
 /* the movement page */
 .play { display: flex; align-items: center; gap: 12px; margin: 18px 0 4px; }
 .play .round { flex: none; box-shadow: var(--glow); }
-.play .round svg { fill: currentColor; stroke: none; }
+.play .round svg, #hold svg { fill: currentColor; stroke: none; }
 .play output { flex: 1; font-weight: 500; }
 .play output small { display: block; color: var(--mut); font-weight: 400; font-size: 13px; }
 .dials { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -181,9 +181,11 @@ body.explore #side { display: none; }
 #lg b { font-weight: 500; }
 #lg small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
-#turn { position: fixed; z-index: 2; left: 50%; bottom: 18px; margin-left: -26px; width: 52px; height: 52px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); }
-#turn:hover { box-shadow: var(--glow); }
-body.explore #turn { display: none; }
+#turn, #hold { position: fixed; z-index: 2; left: 50%; bottom: 18px; margin-left: -26px; width: 52px; height: 52px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); }
+#turn:hover, #hold:hover { box-shadow: var(--glow); }
+body.explore #turn, body:not(.acting) #hold { display: none; }
+body.acting #turn { margin-left: 6px; }
+body.acting #hold { margin-left: -58px; }
 #status { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 18px; color: var(--mut); pointer-events: none; }
 #status i { width: 46px; height: 46px; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--lit); animation: breathe 2s ease-in-out infinite; }
 @keyframes breathe { 50% { transform: scale(1.14); opacity: .55; } }
@@ -210,7 +212,8 @@ body.explore #turn { display: none; }
   header::before { height: calc(var(--top) + 130px); } body.reading header::before { height: calc(var(--top) + 60px); }
   #side:not(.open) #list { display: none; }
   #card h2 { font-size: 22px; }
-  #turn { left: auto; right: 16px; bottom: auto; top: calc(var(--top) + 112px); margin: 0; width: 46px; height: 46px; } body.reading #turn { top: calc(var(--top) + 52px); }
+  #turn, #hold { left: auto; right: 16px; bottom: auto; top: calc(var(--top) + 112px); margin: 0 !important; width: 46px; height: 46px; } body.reading #turn { top: calc(var(--top) + 52px); }
+  body.reading #hold { top: calc(var(--top) + 108px); }
   #legend { max-height: 30dvh; padding: 14px 10px 8px; }
   #legend .hint { font-size: 13px; margin: 6px 6px; }
   #lg { display: grid; grid-template-columns: 1fr 1fr; } #lg small { display: none; }
