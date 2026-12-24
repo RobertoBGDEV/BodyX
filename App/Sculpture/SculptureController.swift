@@ -100,6 +100,21 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
     private var chartColours = false
     /// The movement page: how bright each muscle is at this moment, asked for with every frame.
     var liveStrengths: (@MainActor () -> [String: Double])?
+    /// The clay bodies perform the exercises (BodyXCore Motion). Every mesh hangs on a small skeleton of the bones it
+    /// follows: `joints` has their numbers for each mesh, in the order the mesh wants them (-1: the root).
+    private var motion: BodyMotion?
+    private var player: MotionPlayer?
+    private var joints: [[Int]] = []
+    /// the moment of the rep, asked for with every frame
+    private var repMoment: (@MainActor () -> Double)?
+    private var lastMoment = -1.0
+    private var poseDirty = false
+    /// the equipment on the screen: the last is the exercise's now, the others are on their way out
+    private struct Kit { let id: String; let root: Entity; let parts: [ModelEntity]; var shown: Float = 0; var drawn: Float = -1 }
+    private var kits: [Kit] = []
+    private var kitMeshes: [String: MeshResource] = [:]
+    /// The exercise the body performs (nil: it stands).
+    @Published private(set) var performing: String?
     /// Seconds drawn so far: the light on the body breathes by the same clock (Pearl.metal).
     private var clock = 0.0
     /// The moment of the breath it is now (BodyXCore Rep): a rep that starts here moves in step with the light.
@@ -122,7 +137,20 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
     private var tints: [String: UIColor] = [:]
     private var lastYawStep = 0
     /// 0…0.5: shifts the framed subject up when a sheet covers the bottom of the screen.
-    var verticalBias: Float = 0 { didSet { applyCamera() } }
+    var verticalBias: Float = 0
+    /// What covers the view, in points from its safe top and from its bottom. An exercise needs room: it is held in what
+    /// is left between them.
+    var covered: (top: CGFloat, bottom: CGFloat) = (0, 0)
+    /// how far up the picture goes, and how much of the view's height the body has to itself
+    private var room: (bias: Float, free: Float) {
+        let height = arView.bounds.height, top = arView.safeAreaInsets.top + covered.top
+        guard performing != nil, covered.bottom > 0, height > top + covered.bottom + 100 else { return (verticalBias, 1) }
+        return (Float((covered.bottom - top) / 2 / height), Float(1 - (top + covered.bottom) / height))
+    }
+    /// where the picture is on its way there
+    private var bias: Float = 0
+    /// The exercise the camera holds in the picture, and the view it was worked out for.
+    private var watching: (id: String, aspect: Float, free: Float)?
     let fieldOfView: Float = 30
 
     override init() {
@@ -224,7 +252,7 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
 
     // MARK: - Loading
 
-    func load(pack: BXMPack, catalog: AnatomyCatalog, library: ContentLibrary? = nil) async {
+    func load(pack: BXMPack, catalog: AnatomyCatalog, library: ContentLibrary? = nil, motion: BodyMotion? = nil) async {
         guard !isLoaded else { return }
         let index = StructureIndex(catalog)
         self.catalog = index
@@ -243,15 +271,25 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
             borders = await Task.detached(priority: .userInitiated) { await PearlLight.borders(muscles) }.value
         }
 
+        self.motion = pearl == nil ? nil : motion
+        var first = 0
         for (i, m) in meshes.enumerated() {
             let s = index[m.id]
             let entity: ModelEntity
             do {
-                entity = try makeEntity(m, materials: lib, border: borders[m.id])
+                if let (e, order) = try makeBending(m, first: first, border: borders[m.id]) {
+                    entity = e
+                    joints.append(order)
+                } else {
+                    self.motion = nil                    // this phone or pack cannot bend it: the body stands
+                    entity = try makeEntity(m, materials: lib, border: borders[m.id])
+                }
             } catch {
+                self.motion = nil
                 entity = ModelEntity()
                 entity.isEnabled = false
             }
+            first += m.positions.count
             entity.name = m.id
             bodyRoot.addChild(entity)
             entities.append(entity)
@@ -269,6 +307,8 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
         packMeshes = isClayPack ? meshes : nil
         lightGoal = Array(repeating: Glow(), count: entities.count)
         lightNow = lightGoal
+        if joints.count != entities.count { self.motion = nil }
+        player = self.motion.map { MotionPlayer(pack: $0.pack) }
         if let pearl {
             let sheet = pearl.makeBackdrop(fieldOfView: fieldOfView, still: UIAccessibility.isReduceMotionEnabled)
             camera.addChild(sheet)
@@ -315,6 +355,15 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
         strengths = [:]
         chartColours = false
         liveStrengths = nil
+        motion = nil
+        player = nil
+        joints = []
+        repMoment = nil
+        for kit in kits { kit.root.removeFromParent() }
+        kits = []
+        kitMeshes = [:]
+        performing = nil
+        watching = nil
         exploreRig = nil
         exploreSamples = nil
         packMeshes = nil
@@ -337,23 +386,65 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
         isLoaded = false
     }
 
+    private func frames(_ m: BXMMesh) -> (tangents: [SIMD3<Float>], bitangents: [SIMD3<Float>]) {
+        (m.tangents.map { SIMD3($0.x, $0.y, $0.z) }, m.tangents.indices.map { i in
+            let t = m.tangents[i]
+            return vcross(m.normals[i], SIMD3(t.x, t.y, t.z)) * t.w
+        })
+    }
+
+    /// A clay mesh that bends with the body's bones, and the bones in the order it wants them. nil when the body has no
+    /// movements or the mesh did not keep its skeleton.
+    private func makeBending(_ m: BXMMesh, first: Int, border: [Float]?) throws -> (ModelEntity, [Int])? {
+        guard let motion, let pearl else { return nil }
+        let own = motion.skin.joints(of: first..<(first + m.positions.count))
+        // one root that never moves, and every bone straight under it: a bone's transform is then its place on the body
+        typealias Joint = MeshResource.Skeleton.Joint
+        let still = Transform(scale: .one, rotation: simd_quatf(ix: 0, iy: 0, iz: 0, r: 1), translation: .zero)
+        var bones = [Joint(name: "root", parentIndex: nil, inverseBindPoseMatrix: matrix_identity_float4x4, restPoseTransform: still)]
+        for b in own.bones {
+            let at = motion.pack.origin[b]
+            var back = matrix_identity_float4x4
+            back.columns.3 = SIMD4(-at.x, -at.y, -at.z, 1)
+            bones.append(Joint(name: "root/" + motion.pack.bones[b], parentIndex: 0, inverseBindPoseMatrix: back,
+                               restPoseTransform: Transform(scale: .one, rotation: still.rotation, translation: at)))
+        }
+        var part = MeshResource.Part(id: "part", materialIndex: 0)
+        part.positions = MeshBuffers.Positions(m.positions)
+        part.normals = MeshBuffers.Normals(m.normals)
+        part.textureCoordinates = MeshBuffers.TextureCoordinates(PearlLight.coordinates(m, border: border))
+        let (tangents, bitangents) = frames(m)
+        part.tangents = MeshBuffers.Tangents(tangents)
+        part.bitangents = MeshBuffers.Tangents(bitangents)
+        part.triangleIndices = MeshBuffers.TriangleIndices(m.indices)
+        part.skeletonID = "bones"
+        part.jointInfluences = MeshResource.JointInfluences(
+            influences: MeshBuffers.JointInfluences(own.follows.map { MeshJointInfluence(jointIndex: $0.joint + 1, weight: $0.weight) }),
+            influencesPerVertex: own.each)
+        var contents = MeshResource.Contents()
+        contents.skeletons = [MeshResource.Skeleton(id: "bones", joints: bones)]
+        contents.models = [MeshResource.Model(id: "model", parts: [part])]
+        contents.instances = [MeshResource.Instance(id: "instance", model: "model", at: matrix_identity_float4x4)]
+        let entity = ModelEntity(mesh: try MeshResource.generate(from: contents), materials: [pearl.material(color: 0, strength: 0, kind: [])])
+        let numbers = Dictionary(uniqueKeysWithValues: own.bones.map { (motion.pack.bones[$0], $0) })
+        let order = entity.jointNames.map { name in
+            let last = name.split(separator: "/").last.map(String.init) ?? ""
+            return last == "root" ? -1 : numbers[last] ?? -2
+        }
+        guard order.count == bones.count, !order.contains(-2) else { return nil }
+        // a body that lies down or hangs is far from where it stood: do not leave it out of the picture for that
+        entity.model?.boundsMargin = 2
+        return (entity, order)
+    }
+
     private func makeEntity(_ m: BXMMesh, materials lib: MaterialLibrary, border: [Float]?) throws -> ModelEntity {
         var d = MeshDescriptor(name: m.id)
         d.positions = MeshBuffers.Positions(m.positions)
         d.normals = MeshBuffers.Normals(m.normals)
         d.textureCoordinates = MeshBuffers.TextureCoordinates(pearl == nil ? m.uvs : PearlLight.coordinates(m, border: border))
-        var tangents = [SIMD3<Float>]()
-        var bitangents = [SIMD3<Float>]()
-        tangents.reserveCapacity(m.tangents.count)
-        bitangents.reserveCapacity(m.tangents.count)
-        for i in 0..<m.tangents.count {
-            let t4 = m.tangents[i]
-            let t = SIMD3<Float>(t4.x, t4.y, t4.z)
-            tangents.append(t)
-            bitangents.append(vcross(m.normals[i], t) * t4.w)
-        }
+        let (tangents, bitangents) = frames(m)
         d.tangents = MeshBuffers.Tangents(tangents)
-        d.bitangents = MeshBuffers.Bitangents(bitangents)
+        d.bitangents = MeshBuffers.Tangents(bitangents)
         d.primitives = .triangles(m.indices)
         var faceMaterials = [UInt32](repeating: 0, count: m.indices.count / 3)
         for (si, sm) in m.submeshes.enumerated() {
@@ -539,6 +630,7 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
             }
             entities[i].isEnabled = visible
         }
+        poseDirty = true                                   // a mesh that comes into the picture takes the body's pose
         if isClayPack { applyXray() }
     }
 
@@ -552,6 +644,106 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
             if on { entities[i].components.set(OpacityComponent(opacity: 0.28)) } else { entities[i].components.remove(OpacityComponent.self) }
         }
         applyLight()
+    }
+
+    // MARK: - Performing an exercise
+
+    /// The body goes from however it is now into an exercise and keeps doing it; `moment` says where the rep is. A body
+    /// without movements stays as it stands.
+    func perform(_ id: String, moment: @escaping @MainActor () -> Double) {
+        repMoment = moment
+        go(into: id)
+    }
+
+    /// Back to standing, with every muscle in a steady light.
+    func stand() {
+        liveStrengths = nil
+        watching = nil
+        go(into: nil)
+    }
+
+    private func go(into id: String?) {
+        guard player?.perform(id, atOnce: UIAccessibility.isReduceMotionEnabled) == true else { return }
+        performing = player?.id
+        poseDirty = true
+        if let id = performing, let names = player?.move?.props, !names.isEmpty { bring(names, for: id) }
+    }
+
+    private func bring(_ names: [String], for id: String) {
+        guard let pearl, let motion else { return }
+        let still = UIAccessibility.isReduceMotionEnabled
+        let look = pearl.material(color: 0, strength: 0, kind: still ? [.kit, .still] : [.kit])
+        let root = Entity()
+        root.isEnabled = false
+        let parts = names.map { name -> ModelEntity in
+            if kitMeshes[name] == nil, let m = motion.props[name] {
+                var d = MeshDescriptor(name: name)
+                d.positions = MeshBuffers.Positions(m.positions)
+                d.normals = MeshBuffers.Normals(m.normals)
+                d.primitives = .triangles(m.indices)
+                kitMeshes[name] = try? MeshResource.generate(from: [d])
+            }
+            let part = kitMeshes[name].map { ModelEntity(mesh: $0, materials: [look]) } ?? ModelEntity()
+            root.addChild(part)
+            return part
+        }
+        world.addChild(root)
+        kits.append(Kit(id: id, root: root, parts: parts))
+    }
+
+    private func tickMotion(_ dt: Float) {
+        guard player != nil else { return }
+        let t = repMoment?() ?? beat
+        let moving = player?.resting == false && ((player?.arrived ?? 1) < 1 || t != lastMoment)
+        lastMoment = t
+        if moving || poseDirty {
+            poseDirty = false
+            player?.step(moving ? dt : 0, at: t)
+            if let player { bend(player.pose) }
+            if let player, kits.last?.id == performing, let kit = kits.last {
+                for (part, at) in zip(kit.parts, player.kit) {
+                    part.transform = Transform(scale: [1, at.size, 1], rotation: simd_quatf(vector: at.turn), translation: at.place)
+                }
+            }
+        }
+        // the equipment comes as the body arrives, and goes at once
+        for i in kits.indices {
+            let mine = i == kits.count - 1 && kits[i].id == performing
+            kits[i].shown = mine ? player?.kitShown ?? 0 : UIAccessibility.isReduceMotionEnabled ? 0 : max(0, kits[i].shown - dt / 0.25)
+            guard kits[i].shown != kits[i].drawn else { continue }
+            kits[i].drawn = kits[i].shown
+            kits[i].root.isEnabled = kits[i].shown > 0
+            if kits[i].shown < 1 { kits[i].root.components.set(OpacityComponent(opacity: kits[i].shown)) } else { kits[i].root.components.remove(OpacityComponent.self) }
+        }
+        let mine = kits.last?.id == performing ? kits.count - 1 : kits.count
+        for i in kits.indices.reversed() where i < mine && kits[i].shown <= 0 {
+            kits[i].root.removeFromParent()
+            kits.remove(at: i)
+        }
+    }
+
+    /// Every mesh in the picture takes the pose.
+    private func bend(_ pose: [MotionPlace]) {
+        let still = Transform(scale: .one, rotation: simd_quatf(ix: 0, iy: 0, iz: 0, r: 1), translation: .zero)
+        let places = pose.map { Transform(scale: SIMD3(repeating: $0.size), rotation: simd_quatf(vector: $0.turn), translation: $0.place) }
+        for i in entities.indices where entities[i].isEnabled {
+            entities[i].jointTransforms = joints[i].map { $0 < 0 ? still : places[$0] }
+        }
+    }
+
+    /// The camera that shows an exercise best and holds the whole of it. False when the body cannot perform it.
+    func watch(_ id: String) -> Bool {
+        guard let move = player?.pack.moves[id] else { return false }
+        let aspect = viewAspect, free = room.free
+        if let w = watching, w.id == id, abs(w.aspect - aspect) < 0.01, abs(w.free - free) < 0.01 { return true }
+        animate(to: move.camera(fovDegrees: fieldOfView, aspect: aspect, free: free), duration: watching?.id == id ? 0.5 : MotionPlayer.glide)
+        watching = (id, aspect, free)
+        return true
+    }
+
+    private var viewAspect: Float {
+        let b = arView.bounds
+        return b.width > 1 && b.height > 1 ? Float(b.width / b.height) : 0.5
     }
 
     // MARK: - Cutaways
@@ -594,10 +786,15 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
     // MARK: - Camera
 
     func animate(to target: OrbitState, duration: Float = 0.85) {
+        watching = nil
         animation = (orbit, target.clamped(), 0, max(duration, 0.01))
     }
 
-    func resetView() { animate(to: .fullBody) }
+    /// The whole body, or the whole of the exercise it performs.
+    func resetView() {
+        if let performing, watch(performing) { return }
+        animate(to: .fullBody)
+    }
 
     func showFront() { animate(to: OrbitState(target: orbit.target, yaw: 0, pitch: orbit.pitch, distance: orbit.distance)) }
 
@@ -605,7 +802,12 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
 
     var isShowingBack: Bool { cos(orbit.yaw) < 0 }
 
-    func turnRound() { isShowingBack ? showFront() : showBack() }
+    func turnRound() {
+        guard performing == nil else {
+            return animate(to: OrbitState(target: orbit.target, yaw: orbit.yaw + .pi, pitch: orbit.pitch, distance: orbit.distance))
+        }
+        isShowingBack ? showFront() : showBack()
+    }
 
     /// Fly to one structure, looking along the tapped surface normal when we have it.
     func focus(on id: String, normal: SIMD3<Float>? = nil) {
@@ -636,8 +838,17 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
 
     private func tick(_ dt: Float) {
         clock += Double(dt)
+        tickMotion(dt)
         tickLight(dt)
-        if exploring { tickExplore(dt); return }
+        let room = room
+        if exploring { bias = room.bias; tickExplore(dt); return }
+        // the view got another shape, or a sheet came or went: hold the exercise in what is left
+        if let watching { _ = watch(watching.id) }
+        if bias != room.bias {
+            bias += (room.bias - bias) * (1 - exp(-6 * dt))
+            if abs(bias - room.bias) < 0.0005 { bias = room.bias }
+            if animation == nil { applyCamera() }
+        }
         if var a = animation {
             a.t += dt / a.duration
             if a.t >= 1 {
@@ -658,7 +869,7 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
         let forward = vnormalize(orbit.target - eye)
         let right = vnormalize(vcross(forward, SIMD3<Float>(0, 1, 0)))
         let up = vcross(right, forward)
-        let shift = up * (orbit.distance * tan(fieldOfView * .pi / 360) * 2 * verticalBias)
+        let shift = up * (orbit.distance * tan(fieldOfView * .pi / 360) * 2 * bias)
         camera.look(at: orbit.target - shift, from: eye - shift, relativeTo: nil)
         lightRig.orientation = simd_quatf(angle: orbit.yaw, axis: SIMD3<Float>(0, 1, 0))
     }
@@ -700,7 +911,7 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
                 }
             }
         }
-        animation = nil
+        letGo()
         let off = orbit.eye - orbit.target
         let yaw = atan2(off.x, off.z)
         exCur = ExploreState(yaw: yaw, y: orbit.target.y, distance: max((off.x * off.x + off.z * off.z).squareRoot(), 0.6),
@@ -777,6 +988,12 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
 
     // MARK: - Gestures
 
+    /// The finger has the camera.
+    private func letGo() {
+        animation = nil
+        watching = nil
+    }
+
     @objc private func handlePan(_ g: UIPanGestureRecognizer) {
         let d = g.translation(in: arView)
         g.setTranslation(.zero, in: arView)
@@ -788,7 +1005,7 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
             if let rig = exploreRig { exGoal = rig.clamped(exGoal) }
             return
         }
-        animation = nil
+        letGo()
         orbit.yaw -= Float(d.x) * 0.0065
         orbit.pitch = clampf(orbit.pitch + Float(d.y) * 0.005, -1.1, 1.1)
         let step = Int((orbit.yaw / (.pi / 4)).rounded(.down))
@@ -807,7 +1024,7 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
             if let rig = exploreRig { exGoal = rig.clamped(exGoal) }
             return
         }
-        animation = nil
+        letGo()
         let right = SIMD3<Float>(cos(orbit.yaw), 0, -sin(orbit.yaw))
         let k = orbit.distance * 0.0016
         orbit.target += (-right * Float(d.x) + SIMD3<Float>(0, 1, 0) * Float(d.y)) * k
@@ -823,7 +1040,7 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
             if let rig = exploreRig { exGoal = rig.clamped(exGoal) }
             return
         }
-        animation = nil
+        letGo()
         orbit.distance = clampf(orbit.distance / Float(g.scale), 0.18, 7.5)
         g.scale = 1
         applyCamera()
@@ -835,10 +1052,19 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
     }
 
     @objc private func handleTap(_ g: UITapGestureRecognizer) {
-        guard let picker else { return }
+        guard let standing = picker else { return }
         let p = g.location(in: arView)
         guard let ray = arView.ray(through: p) else { return }
         let visible = entities.map(\.isEnabled)
+        // a body in the middle of an exercise is tapped where it is now
+        var posed: PosedPicker?
+        if let player, !player.resting, let motion, let meshes = packMeshes {
+            posed = PosedPicker(meshes: meshes, skin: motion.skin, pack: motion.pack, pose: player.pose, include: { visible[$0] })
+        }
+        func pick(_ isPickable: (Int, String) -> Bool) -> MeshPicker.Hit? {
+            posed?.pick(origin: ray.origin, direction: ray.direction, isPickable: isPickable)
+                ?? (posed == nil ? standing.pick(origin: ray.origin, direction: ray.direction, isPickable: isPickable) : nil)
+        }
         let structs = structures
         let peel = effectivePeel
         let selected = focusStructure?.id
@@ -847,17 +1073,17 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
         let aside = focusStructure?.stepAside ?? []
         let clay = isClayPack
         // x-ray: a deep muscle drawn through the translucent clay takes the tap before the surface in front of it
-        if xrayOn, let deep = picker.pick(origin: ray.origin, direction: ray.direction, isPickable: { i, _ in
+        if xrayOn, let deep = pick({ i, _ in
             guard i < structs.count, let s = structs[i] else { return false }
             return s.layer > 0 && s.tissue == .muscle && i < visible.count && visible[i]
         }) {
             Haptics.select()
-            onPick?(deep.id, deep)
+            onPick?(deep.id, posed == nil ? deep : nil)
             return
         }
         // The skin never takes the tap: the ray goes through it to the first anatomical structure
         // shown (or lying under the skin) at the current depth. A bone in front blocks the tap.
-        let anatomy = picker.pick(origin: ray.origin, direction: ray.direction) { i, _ in
+        let anatomy = pick { i, _ in
             guard i < structs.count, let s = structs[i] else { return false }
             if aside.contains(s.id) { return false }
             // clay athlete: a deep muscle is picked only while it is drawn
@@ -870,9 +1096,9 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
             }
         }
         // the sculpted head, and the clay athlete's unlabelled skin (head, hands, feet), block a tap behind them
-        let head = picker.pick(origin: ray.origin, direction: ray.direction) { i, id in (id == "head" || id == "clay_body") && i < visible.count && visible[i] }
+        let head = pick { i, id in (id == "head" || id == "clay_body") && i < visible.count && visible[i] }
         if presentation == .anatomy && hasSkin && !revealAll {
-            let skin = picker.pick(origin: ray.origin, direction: ray.direction) { i, id in
+            let skin = pick { i, id in
                 i < visible.count && visible[i] && id.hasPrefix("skin_") && id != "skin_body"
             }
             if let sk = skin, sk.distance < (anatomy?.distance ?? .greatestFiniteMagnitude) - 1e-4,
@@ -893,6 +1119,6 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
             exAuto = auto
             if auto && h.point.y < rig.hipY { exLeg = h.point.x >= rig.axis.x ? 1 : -1 }
         }
-        onPick?(hit?.id, hit)
+        onPick?(hit?.id, posed == nil ? hit : nil)         // the muscle's page shows it standing: no direction from here
     }
 }

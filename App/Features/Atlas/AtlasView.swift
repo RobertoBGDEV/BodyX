@@ -86,6 +86,7 @@ struct AtlasView: View {
         .onDisappear {
             // the other screens show the same body: they start from the plain one
             sculpture.verticalBias = 0
+            sculpture.covered = (0, 0)
             if app.exploring { app.exploring = false }
         }
         .onChange(of: app.page) { _, page in
@@ -94,8 +95,12 @@ struct AtlasView: View {
         }
     }
 
-    /// The body moves up when a page covers the bottom of the screen.
-    private func settle() { sculpture.verticalBias = app.page == nil || app.exploring ? 0 : 0.2 }
+    /// The body moves up when a page covers the bottom of the screen: the bars above it and the resting sheet below.
+    private func settle() {
+        let open = app.page != nil && !app.exploring
+        sculpture.verticalBias = open ? 0.2 : 0
+        sculpture.covered = open ? (112, 346) : (0, 0)
+    }
 
     @ViewBuilder
     private var sheetContent: some View {
@@ -168,6 +173,7 @@ struct AtlasView: View {
                     RoundButton(icon: "scope", label: "Back to the middle of the body") { sculpture.recentreExplore() }
                 } else {
                     RoundButton(icon: "arrow.triangle.2.circlepath", label: "Turn the body round") { sculpture.turnRound() }
+                    HoldButton(player: app.rep, sculpture: sculpture)
                     if app.page == nil {
                         RoundButton(icon: "arrow.counterclockwise", label: "Show the whole body") { sculpture.resetView() }
                     }

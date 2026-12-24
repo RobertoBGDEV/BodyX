@@ -42,7 +42,7 @@ struct CompareView: View {
         let ex = showing == .a ? a : b
         app.paint(exercise: ex)
         let ids = (a.primaryTargets + b.primaryTargets).flatMap { app.litIds(forTarget: $0) }
-        app.sculpture.focus(onIds: ids)
+        if !app.sculpture.watch(ex.id) { app.sculpture.focus(onIds: ids) }
     }
 
     private var diverging: some View {

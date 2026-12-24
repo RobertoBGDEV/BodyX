@@ -117,7 +117,7 @@ final class MaterialLibrary {
             m.specular = .init(floatLiteral: 0.4)
             #if compiler(>=6.0)
             // a cutaway's rim reads as a cut in the skin, not a hole into the void
-            if #available(iOS 18.0, *) { m.faceCulling = .none }
+            m.faceCulling = .none
             #endif
         case "ocularfilm":
             m.baseColor = .init(tint: UIColor(hex: 0x948074))
@@ -137,7 +137,7 @@ final class MaterialLibrary {
             m.specular = .init(floatLiteral: fibre ? 0.28 : 0.12)
             if !fibre, let scalpNormal { m.normal = .init(texture: MaterialParameters.Texture(scalpNormal, sampler: clampSampler)) }
             #if compiler(>=6.0)
-            if #available(iOS 18.0, *) { m.faceCulling = .none }
+            m.faceCulling = .none
             #endif
         case "haircard":
             if let tex = hairStrands {
@@ -150,7 +150,7 @@ final class MaterialLibrary {
             m.roughness = .init(floatLiteral: 0.9)          // matte: no foil-like glints on the flat cards
             m.specular = .init(floatLiteral: 0.2)
             #if compiler(>=6.0)
-            if #available(iOS 18.0, *) { m.faceCulling = .none }
+            m.faceCulling = .none
             #endif
         case "eyeball":
             if let tex = eyeTexture { m.baseColor = .init(tint: .white, texture: MaterialParameters.Texture(tex, sampler: clampSampler)) }

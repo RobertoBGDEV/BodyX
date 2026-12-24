@@ -20,6 +20,8 @@ final class PearlLight {
         static let skin = Kind(rawValue: 8)
         /// Reduce Motion: the light holds still
         static let still = Kind(rawValue: 16)
+        /// equipment: only the outline, dimmer than the body's
+        static let kit = Kind(rawValue: 32)
     }
 
     private let surface: CustomMaterial

@@ -7,7 +7,7 @@
 //   y  how strong the light is: 0 unlit, 1 full, a little more for the hardest work
 //   z  the beat: 0 to 1, how far out the breath is; below 0, the shader's own clock
 //   w  the kind of surface, a sum of: 1 chart colours (map, explore), 2 a deep muscle, 4 the body turned to glass,
-//      8 bare skin (no fibres), 16 hold still (Reduce Motion)
+//      8 bare skin (no fibres), 16 hold still (Reduce Motion), 32 equipment (the outline alone)
 // Texture coordinates (SculptureController.makeEntity): x across the muscle's fibres, in tiles of 2.2 cm (below -900:
 // no fibre direction known here), y the distance to the muscle's border in metres.
 //
@@ -45,7 +45,7 @@ void pearlSurface(realitykit::surface_parameters params) {
     float4 custom = params.uniforms().custom_parameter();
     float time = params.uniforms().time();
     int kind = int(custom.w + 0.5f);
-    bool chart = (kind & 1) != 0, deep = (kind & 2) != 0, glass = (kind & 4) != 0, skin = (kind & 8) != 0, still = (kind & 16) != 0;
+    bool chart = (kind & 1) != 0, deep = (kind & 2) != 0, glass = (kind & 4) != 0, skin = (kind & 8) != 0, still = (kind & 16) != 0, kit = (kind & 32) != 0;
     float3 color = pearlUnpack(custom.x);
     float strength = custom.y;
     float on = saturate(strength);
@@ -60,10 +60,10 @@ void pearlSurface(realitykit::surface_parameters params) {
 
     float2 uv = params.geometry().uv0();
     float drawn = pearlLines(uv.x * 8.0f, 0.22f);
-    float fibre = skin ? 0.0f : uv.x < -900.0f ? 0.2f : drawn;
+    float fibre = skin || kit ? 0.0f : uv.x < -900.0f ? 0.2f : drawn;
     float border = min(uv.y, 1.0f - uv.y);                          // the same whichever way up the coordinates arrive
     float b = max(fwidth(border), 1e-5f);
-    float edge = skin || deep ? 0.0f : 1.0f - smoothstep(0.0007f - b, 0.0007f + b, border);
+    float edge = skin || deep || kit ? 0.0f : 1.0f - smoothstep(0.0007f - b, 0.0007f + b, border);
     // a slow run of light up the body, three to a beat
     float flow = 0.8f + 0.2f * sin(params.geometry().world_position().y * 50.0f - (still ? 0.0f : time * 2.356f));
     float gain = 0.95f + 1.25f * far;
@@ -83,6 +83,7 @@ void pearlSurface(realitykit::surface_parameters params) {
         light += pearlRim * (0.4f + 0.75f * k) * (0.34f + 0.66f * far) * (chart ? 0.6f : 1.0f)
                * pow(1.0f - nv, 3.4f - 1.2f * far) * sides;
     }
+    if (kit) light = light * 0.62f + pearlRim * 0.012f;
     // the glass body is drawn at a quarter of its strength (SculptureController.applyXray): keep its outline
     if (glass) light *= 2.2f;
 

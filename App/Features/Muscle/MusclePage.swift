@@ -166,7 +166,11 @@ struct BodyWindow: View {
             .frame(height: height)
             .clipShape(RoundedRectangle(cornerRadius: 30, style: .continuous))
             .overlay(alignment: .topTrailing) {
-                RoundButton(icon: "arrow.triangle.2.circlepath", label: "Turn the body round") { app.sculpture.turnRound() }.padding(10)
+                VStack(spacing: 8) {
+                    RoundButton(icon: "arrow.triangle.2.circlepath", label: "Turn the body round") { app.sculpture.turnRound() }
+                    HoldButton(player: app.rep, sculpture: app.sculpture)
+                }
+                .padding(10)
             }
     }
 }

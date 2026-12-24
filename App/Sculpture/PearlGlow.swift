@@ -38,7 +38,7 @@ final class PearlGlow {
         shrink.encode(commandBuffer: commands, sourceTexture: near[0], destinationTexture: wide[0])
         blur.encode(commandBuffer: commands, sourceTexture: near[0], destinationTexture: near[1])
         blur.encode(commandBuffer: commands, sourceTexture: wide[0], destinationTexture: wide[1])
-        run(add, on: commands, textures: [picture, near[1], wide[1], context.compatibleTargetTexture])
+        run(add, on: commands, textures: [picture, near[1], wide[1], context.targetColorTexture])
     }
 
     private func pass(_ context: ARView.PostProcessContext) {

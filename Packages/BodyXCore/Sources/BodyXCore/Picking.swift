@@ -104,6 +104,36 @@ public final class MeshPicker: @unchecked Sendable {
     }
 }
 
+/// The same for a body in the middle of an exercise: its points are moved with its bones for the one tap.
+public struct PosedPicker {
+    private let picker: MeshPicker
+    private let index: [Int]
+
+    /// `include`: the meshes that can be tapped now (the others are not worked out).
+    public init(meshes: [BXMMesh], skin: MotionSkin, pack: MotionPack, pose: [MotionPlace], include: (Int) -> Bool = { _ in true }) {
+        var moved: [BXMMesh] = [], index: [Int] = [], first = 0
+        for (i, m) in meshes.enumerated() {
+            if include(i) {
+                var p = m
+                p.positions = skin.moved(m.positions, from: first, pack: pack, pose: pose)
+                p.bounds = AABB(points: p.positions)
+                moved.append(p)
+                index.append(i)
+            }
+            first += m.positions.count
+        }
+        picker = MeshPicker(meshes: moved)
+        self.index = index
+    }
+
+    /// Hits carry the mesh's number in the whole body.
+    public func pick(origin: Vec3, direction: Vec3, isPickable: (Int, String) -> Bool) -> MeshPicker.Hit? {
+        var hit = picker.pick(origin: origin, direction: direction) { isPickable(index[$0], $1) }
+        if let i = hit?.meshIndex { hit?.meshIndex = index[i] }
+        return hit
+    }
+}
+
 /// Orbit camera maths shared by the atlas, the lab and the web preview.
 public struct OrbitState: Equatable, Sendable {
     public var target: Vec3

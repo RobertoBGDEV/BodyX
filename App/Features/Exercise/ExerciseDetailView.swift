@@ -3,17 +3,14 @@ import SwiftData
 import BodyXCore
 
 /// An exercise in three parts: the muscles it works and how hard, how the body moves through it, and what the studies
-/// say. The body lights the muscles in the colours of their roles, each as bright as it works hard; on the movement
-/// part it follows the rep.
+/// say. The body performs it, the muscles in the colours of their roles, each as bright as it works hard at that moment.
 struct ExerciseDetailView: View {
     @EnvironmentObject private var app: AppModel
     @Environment(\.embedsBody) private var embedsBody
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let exercise: Exercise
 
     enum Part: Hashable { case muscles, movement, studies }
     @State private var part: Part = .muscles
-    @StateObject private var player = RepPlayer()
     @State private var comparing = false
     @State private var other: Exercise?
 
@@ -27,7 +24,7 @@ struct ExerciseDetailView: View {
                     Segments(options: [(Part.muscles, "Muscles"), (Part.movement, "Movement"), (Part.studies, "Studies")], selection: $part)
                     switch part {
                     case .muscles: muscles
-                    case .movement: MovementPart(research: r, player: player)
+                    case .movement: MovementPart(research: r, player: app.rep)
                     case .studies: StudiesPart(research: r)
                     }
                 } else {
@@ -40,7 +37,6 @@ struct ExerciseDetailView: View {
         .page()
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
-            if reduceMotion { player.hold(at: 0) } else if player.playing { player.start(at: app.sculpture.beat) }
             paint()
             app.focus(exercise: exercise)
         }
@@ -56,8 +52,7 @@ struct ExerciseDetailView: View {
     }
 
     private func paint() {
-        guard part == .movement else { return app.paint(exercise: exercise) }
-        app.paint(exercise: exercise, live: { [weak player] in player?.moment() ?? 0 })
+        app.paint(exercise: exercise, live: part == .movement)
     }
 
     // MARK: - Muscles
@@ -157,12 +152,31 @@ final class RepPlayer: ObservableObject {
     @Published private(set) var playing = true
     @Published private(set) var held = 0.0
     private var offset = 0.0
+    private var exercise: String?
 
+    /// Another exercise starts running from this moment, in step with the body's light. With Reduce Motion it holds
+    /// still, half way.
+    func open(_ id: String, at t: Double) {
+        guard id != exercise else { return }
+        exercise = id
+        if UIAccessibility.isReduceMotionEnabled { hold(at: 0.25) } else { start(at: t) }
+    }
     func moment(_ date: Date = Date()) -> Double { playing ? Rep.wrap(Rep.now(date) + offset) : held }
     /// Run from this moment on.
     func start(at t: Double) { offset = t - Rep.now(); playing = true }
     func hold(at t: Double) { held = t; playing = false }
     func toggle() { playing ? hold(at: moment()) : start(at: held) }
+}
+
+/// Hold the exercise the body performs, or let it go on.
+struct HoldButton: View {
+    @ObservedObject var player: RepPlayer
+    @ObservedObject var sculpture: SculptureController
+    var body: some View {
+        if sculpture.performing != nil {
+            RoundButton(icon: player.playing ? "pause.fill" : "play.fill", label: player.playing ? "Pause" : "Play") { player.toggle() }
+        }
+    }
 }
 
 /// The studies behind a statement: "Campos et al. 2020, …"

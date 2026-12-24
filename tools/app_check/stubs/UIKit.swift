@@ -2,7 +2,8 @@
 @_exported import CoreGraphics
 @_exported import ImageIO
 @MainActor open class UIResponder {}
-@MainActor open class UIView: UIResponder { public init(frame: CGRect) {}; public override init() {}; public var backgroundColor: UIColor?; public var window: UIWindow?; public var bounds: CGRect { .zero }; public var frame: CGRect = .zero; public weak var superview: UIView?
+public struct UIEdgeInsets { public init() {}; public var top: CGFloat = 0, left: CGFloat = 0, bottom: CGFloat = 0, right: CGFloat = 0 }
+@MainActor open class UIView: UIResponder { public init(frame: CGRect) {}; public override init() {}; public var backgroundColor: UIColor?; public var window: UIWindow?; public var bounds: CGRect { .zero }; public var safeAreaInsets: UIEdgeInsets { UIEdgeInsets() }; public var frame: CGRect = .zero; public weak var superview: UIView?
   public func addSubview(_ v: UIView) {}; public func removeFromSuperview() {}; public func addGestureRecognizer(_ g: UIGestureRecognizer) {}; open func didMoveToWindow() {}
   public struct AutoresizingMask: OptionSet { public let rawValue: Int; public init(rawValue: Int) { self.rawValue = rawValue }; public static let flexibleWidth = AutoresizingMask(rawValue: 1), flexibleHeight = AutoresizingMask(rawValue: 2) }
   public var autoresizingMask: AutoresizingMask = [] }
