@@ -1,19 +1,31 @@
 # BodyX
 
-Obsidian is an interactive graphite sculpture. White inlays follow the projected muscle boundaries. Tap a muscle in Body mode to select it, open a local cutaway or peel layers in Anatomy, and select an exercise to see its primary, secondary and stabilizing muscles. The previous scan-based athlete remains available in the model menu and at `web/?look=classic`.
+An atlas of the body's muscles. A matte black body gives off its own light: tap a muscle to see its fibres, what it does and which exercises train it, or pick an exercise to see the muscles it works, how the joints move and what the studies measured. White marks the muscles that do the work, soft blue the ones that help. The look is called Pearl; see [docs/looks.md](docs/looks.md).
+
+The atlas runs at `web/clay.html` and is the iPhone app's main screen. The earlier Obsidian sculpture is at `web/`, and the scan-based athlete at `web/?look=classic`.
 
 Native iPhone app (SwiftUI + RealityKit), with a web version of the same experience (three.js, phones and desktop).
 
 | | |
 |---|---|
-| **Character** | Obsidian uses a sculpted athletic shell, swept solid hair and a distance field registered to the underlying muscle bellies. The scan-based and earlier fallback packs remain available. |
+| **Atlas** | Three sculpted bodies (muscular man, fit man, fit woman), 185 named muscles, 99 of them deep inside. Pages for muscles, groups, exercises, movement and studies, plus a colour map and the explore view. |
+| **Obsidian** | The earlier sculpture uses a sculpted athletic shell, swept solid hair and a distance field registered to the underlying muscle bellies. The scan-based and earlier fallback packs remain available. |
 | **Muscles** | 319 individual muscles (plus tendons, aponeuroses and bones) with stable ids, names, left/right and layers, from Z-Anatomy / BodyParts3D. Each one carries its fibre direction. |
 | **Body · Anatomy · Exercise** | Select the surface, open anatomical layers and cutaways, or inspect exercise activation by role. |
-| **Links** | Muscle → its training target → ranked exercises; exercise → its targets → the actual muscles (both sides). 43 training targets, 70 exercises, 7 Exercise Labs, 13 cited studies. |
+| **Links** | Muscle → its training target → ranked exercises; exercise → its targets → the actual muscles (both sides). 56 training targets, 100 exercises, 212 cited studies. |
 | **Phones** | The default sculpture draws 272,731 triangles in 74 calls in the web viewer. A shared activation palette updates all exterior patches. |
 | **Explore** | On the clay bodies: walk round the body close up. Only the muscles inside a fixed circle in the middle of the view light up, each in its own colour with its fibres, with a legend, like a colour-coded anatomy chart. See the Explore section of [docs/muscle-rework-plan.md](docs/muscle-rework-plan.md). |
 | **Studio view** | A pre-rendered 36-angle turntable of the statue (Military Press board style), with a pixel-exact muscle map under every frame. See [docs/HERO_PIPELINE.md](docs/HERO_PIPELINE.md). |
-| **App** | Atlas · Library · Train (SwiftData log, rest timer, Live Activity) · Progress (weekly volume / recovery painted on the body) · Ask (on-device Apple Intelligence where available) · AR placement · widget |
+| **App** | Atlas · Exercises · Ask (on-device Apple Intelligence where available) · AR placement · widget. Workout logging and progress are written but switched off (`AppModel.showsTraining`): for now the app is an atlas. |
+
+<p align="center">
+  <img src="docs/images/pearl_muscle.jpg" width="24%" alt="Middle chest: the muscle fills the view with its fibres, above what it does and its exercises">
+  <img src="docs/images/pearl_exercise.jpg" width="24%" alt="Pull-up: the lats glow white and the helping muscles blue">
+  <img src="docs/images/pearl_movement.jpg" width="24%" alt="Back squat: a dot to drag through the rep, and the joints that move">
+  <img src="docs/images/pearl_map.jpg" width="24%" alt="Map: every muscle in its own colour">
+</p>
+
+Earlier looks, still in the repo:
 
 <p align="center">
   <img src="docs/images/app_body.jpg" width="24%" alt="Body mode: the skin-covered athlete">
@@ -51,22 +63,23 @@ open BodyX.xcodeproj
 
 In Xcode, select the **BodyX** target, then **Signing & Capabilities**, and pick your team (repeat for **BodyXWidgets**). Run on a device. The simulator works too, but AR and Live Activities need hardware.
 
-> The project was written without access to a Mac, so it has not been compiled yet. Expect a first build pass to fix small API mismatches. Platform-neutral logic lives in `Packages/BodyXCore` with unit tests (`swift test` in that folder, or ⌘U in Xcode).
+> The project was written without access to a Mac, so it has not been compiled yet. Expect a first build pass to fix small API mismatches. Platform-neutral logic lives in `Packages/BodyXCore` with unit tests (`swift test` in that folder, or ⌘U in Xcode). Without a Mac, `tools/app_check/check.sh` type-checks the app against stand-ins for Apple's frameworks, and `tools/looks/metal_check/draw.py` compiles the body shader and draws the app's models with it. Neither replaces a real build.
 
 ## Web preview (any device, including iPhone Safari)
 
 ```bash
 python3 -m http.server 8000      # from the repo root
-# open http://localhost:8000/web/              (Obsidian: Body · Anatomy · Exercise)
+# open http://localhost:8000/web/clay.html     (the atlas, in the Pearl look)
+#      http://localhost:8000/web/              (Obsidian: Body · Anatomy · Exercise)
 #      http://localhost:8000/web/hero.html     (studio view)  ·  /web/?model=anatomical  (full écorché)
 ```
 
-The default viewer loads `Assets/Obsidian/body_obsidian.bxm`. The previous athlete is available at `/web/?look=classic`, and `/web/?model=anatomical` opens the full atlas.
+`node tools/looks/check_viewer.cjs` checks the atlas in a browser, with the server on port 8767. The Obsidian viewer loads `Assets/Obsidian/body_obsidian.bxm`. The previous athlete is available at `/web/?look=classic`, and `/web/?model=anatomical` opens the full atlas.
 
 ## Repository map
 
 ```
-App/                    SwiftUI app (Atlas, Library, Exercise Lab, Compare, Train, Progress, Ask, AR, Onboarding)
+App/                    SwiftUI app (Atlas, Exercises, Compare, Ask, AR, Onboarding; Train and Progress are switched off)
   Sculpture/            RealityKit sculpture: mesh pack → entities, materials, picking, orbit camera
 Packages/BodyXCore/     Pure-Swift core: BXM decoder, catalog, content, picking maths, analytics, search (+ tests)
 Widgets/                Muscle-of-the-day widget + rest-timer Live Activity
@@ -77,6 +90,7 @@ Content/content.json    Targets, exercises, labs, studies                   ← 
 tools/anatomy-pipeline/ Blender (bpy) pipeline that builds the sculpture from Z-Anatomy
 tools/render/           Studio turntable + muscle-ID maps (Cycles), packed into Assets/Hero
 tools/content/          Content source + validator
+tools/app_check/        Type-checks the app without Xcode
 tools/looks/            Renders the look-lab pictures (web/looks.html), see docs/looks.md
 web/                    three.js preview viewer (bxm.js decoder shares the app's format)
 docs/PLAN.md            Product plan and research

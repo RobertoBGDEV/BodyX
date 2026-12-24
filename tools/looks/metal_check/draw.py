@@ -2,7 +2,7 @@
 """Look at the iOS app's body without a Mac: compile App/Sculpture/Pearl.metal with clang (shim/ stands in for the Metal
 and RealityKit headers) and draw the app's own packs (Assets/Clay*/body_clay*.bxm) with it, through the camera, the light
 values, the texture coordinates and the glow the app uses. It checks the shader's code and look, not the phone's exact
-tones: RealityKit lights and tone maps a little differently.
+tones: the material is unlit, but RealityKit tone maps a little differently.
 
 usage: python3 tools/looks/metal_check/draw.py OUT_DIR [scene ...]      (needs clang++, libglm-dev, numpy, Pillow)
 scenes: body, breath_out, pullup, muscle, deep, map, woman (all by default)

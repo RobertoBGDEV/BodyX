@@ -262,7 +262,8 @@ What exists now:
   - stronger displacement smoothing (`--dsmooth 70`) and label diffusion (`--label-smooth 80`);
   - a mannequin crotch (`--crotch`);
   - the egg head on a round neck stub.
-- **Web page**: `web/clay.html` + `web/clay.js`.
+- **Web page**: `web/clay.html` + `web/clay.js`. (Colours and layout below are the first version. Since 2026-12-24 it
+  uses the Pearl look, see [looks.md](looks.md).)
   - Tap a muscle, a group chip or an exercise. The worked muscles glow ember (primary), amber (secondary) or
     pale (stabiliser), feathered over their borders.
   - The camera turns to the selection.

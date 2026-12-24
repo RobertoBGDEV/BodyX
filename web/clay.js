@@ -140,16 +140,18 @@ const load = async (url) => {
   const r = await fetch(url);
   if (!r.ok) return null;
   const all = +r.headers.get('content-length') || 0;
-  if (!r.body || !all) return r.arrayBuffer();
+  if (!r.body) return r.arrayBuffer();
   const parts = [], rd = r.body.getReader();
   let n = 0;
   for (;;) {
     const { done, value } = await rd.read();
     if (done) break;
     parts.push(value); n += value.length;
-    sizes.set(url, [n, Math.max(all, n)]);
+    sizes.set(url, [n, all && Math.max(all, n)]);
     const [a, b] = [...sizes.values()].reduce((s, x) => [s[0] + x[0], s[1] + x[1]], [0, 0]);
-    $('status').querySelector('span').textContent = `Loading the body, ${Math.min(99, Math.round((100 * a) / b))}%`;
+    // some hosts do not say how big a file is: then how much has come
+    const far = [...sizes.values()].every((x) => x[1]) ? `${Math.min(99, Math.round((100 * a) / b))}%` : `${Math.round(a / 1e6)} MB so far`;
+    $('status').querySelector('span').textContent = `Loading the body, ${far}`;
   }
   const out = new Uint8Array(n);
   let o = 0;
@@ -966,6 +968,10 @@ function renderChips() {
   else for (const [g, name] of groupsPresent) chip(name, p?.kind === 'group' && p.key === g, () => (p?.kind === 'group' && p.key === g ? home() : open({ kind: 'group', key: g })));
   el.scrollLeft = x;
 }
+// the licences ask for these (docs and App/Features/Settings/AboutView.swift say the same)
+const CREDITS = `<details class="about"><summary>About this atlas</summary>
+  <p>The muscles come from <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (CC BY-SA 4.0), which is based on <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html">BodyParts3D</a> by The Database Center for Life Science (CC BY-SA 2.1 Japan). We changed them to fit our bodies, and share the result under CC BY-SA 4.0. Muscle descriptions are partly adapted from Wikipedia (CC BY-SA 3.0).</p>
+  <p>The exercise numbers come from the studies named on each page. BodyX is for learning and does not give medical advice.</p></details>`;
 function renderList() {
   const el = $('list'), q = $('q').value.trim().toLowerCase(), p = page();
   const secs = new Map(), add = (g, html) => { if (!secs.has(g)) secs.set(g, []); secs.get(g).push(html); };
@@ -981,7 +987,7 @@ function renderList() {
   }
   const order = GROUPS.map(([g]) => g).filter((g) => secs.has(g));
   for (const g of secs.keys()) if (!order.includes(g)) order.push(g);
-  el.innerHTML = order.length ? order.map((g) => `<h3>${esc(groupName(g))}</h3>${secs.get(g).join('')}`).join('') : `<p class="none">Nothing called “${esc($('q').value.trim())}”. Try another word.</p>`;
+  el.innerHTML = order.length ? order.map((g) => `<h3>${esc(groupName(g))}</h3>${secs.get(g).join('')}`).join('') + CREDITS : `<p class="none">Nothing called “${esc($('q').value.trim())}”. Try another word.</p>`;
 }
 $('list').addEventListener('click', (e) => {
   const b = e.target.closest('button');

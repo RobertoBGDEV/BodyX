@@ -53,6 +53,9 @@ header::before { content: ""; position: fixed; z-index: -1; left: 0; right: 0; t
 #chips button:hover, .pill:hover { color: var(--ink); background: var(--raise2); }
 #chips button[aria-pressed="true"] { color: var(--ink); box-shadow: var(--glow); }
 #list { flex: 1; min-height: 0; overflow: auto; scrollbar-width: thin; scrollbar-color: #2b313d transparent; margin: 0 -4px; padding: 0 4px 8px; }
+.about { margin: 22px 0 8px; padding: 0 10px; color: var(--mut); font-size: 14px; line-height: 1.5; }
+.about summary { padding: 12px 0; cursor: pointer; }
+.about a { color: inherit; }
 #list h3, #card h3, #legend h3 { margin: 0; font: 500 14px/1.3 var(--disp); }
 #list h3 { padding: 14px 12px 6px; font-size: 13px; color: var(--mut); }
 .row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 46px; padding: 8px 12px; border: 0; border-radius: 18px; background: none; text-align: left; }

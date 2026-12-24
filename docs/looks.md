@@ -1,6 +1,8 @@
 # Body looks: shortlist and direction
 
-Status: direction agreed on 2026-12-18. Not built into the app yet.
+Status: **Pearl** (the glowing body, white light with periwinkle) was chosen on 2026-12-24 and is built into the web atlas
+(`web/clay.html`) and the iPhone app. The iPhone app has not been built in Xcode yet. The rest of this page records how we
+got there and the other looks.
 
 The 16 looks were made as prototypes on our own clay bodies. The pictures are in the looks portfolio
 (https://claude.ai/artifact/6imqbbPazsqL6HvpW3gwez, private to the owner). The code that renders them is in
@@ -130,3 +132,29 @@ The screens are now an atlas, not a workout planner: home, a muscle with the exe
 - range of motion: shoulder 30→170°, elbow 100→0°.
 
 Effort at each phase of the lift is an estimate from how the joints move, and the screen says so.
+
+### Pearl, polished
+
+`tools/looks/ui_pearl_shots.json` renders the choices that were left open. What we picked, and why:
+
+| Question | Options | Choice |
+|---|---|---|
+| Which white | cooler `#dfeaff`, pearl `#eef2fa`, warmer `#fff1df` | **Pearl.** The cooler one runs into the blue of the helping muscles; the warmer one turns the body gold. |
+| Second colour | periwinkle `#86a8ff`, mint `#7fe3c4`, gold `#f3c57c` | **Periwinkle.** It stands furthest from white: ΔE (OKLab × 100) 24.9, and 23.2 for colour-blind viewers. Mint is 15.6 and 9.2, gold 16.2 and 15.6. |
+| Breathing | the whole outline, or a band of light that climbs the body | **The whole outline**, over 8 s. The band pulls the eye away from the chosen muscle; it could suit an opening screen. |
+
+Steadying muscles are `#66779f`. The screen runs from `#151922` to `#040506`.
+
+### How Pearl is built
+
+| | Web | iPhone |
+|---|---|---|
+| Body light | `web/clay.js`, a patch to the three.js material | `App/Sculpture/Pearl.metal` with `PearlLight.swift`, an unlit `CustomMaterial` |
+| Glow round the body | bloom pass | `PearlGlow.swift`, RealityKit's post-process hook (off in the simulator) |
+| The beat, reps and joint figures | `web/rep.js` | `Rep`, `JointDial` in `Packages/BodyXCore` |
+| Colours, type and shapes | `web/clay.css` | `App/DesignSystem/Theme.swift` |
+
+- One 8 s beat drives the breathing, the reps and the light in each muscle. Everything holds still under Reduce Motion.
+- On an exercise's movement page each muscle is as bright as the studies say it works at that moment of the rep.
+- Checks: `node tools/looks/check_viewer.cjs`, `node --test web/rep.test.mjs`, `swift test` in the core package,
+  `tools/app_check/check.sh` and `python3 tools/looks/metal_check/draw.py OUT`. None of them measure speed on a phone.
