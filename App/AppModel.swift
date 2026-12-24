@@ -5,6 +5,10 @@ import BodyXCore
 /// App-wide state: loaded content, the shared sculpture and the current selection.
 @MainActor
 final class AppModel: ObservableObject {
+    /// The app is a body atlas. The workout log and the weekly balance are built but stay out of sight for now
+    /// (Features/Train, Features/Progress).
+    static let showsTraining = false
+
     let sculpture = SculptureController()
 
     @Published private(set) var catalog: AnatomyCatalog?
@@ -13,7 +17,9 @@ final class AppModel: ObservableObject {
     @Published private(set) var loadError: String?
 
     /// Currently selected structure id on the atlas.
-    @Published var selectedId: String?
+    @Published var selectedId: String? { didSet { if selectedId != nil { selectedGroup = nil } } }
+    /// The muscle group whose page is open on the atlas.
+    @Published var selectedGroup: String?
 
     /// Home view: the pre-rendered hero sculpture (default) or the interactive 3D sculpture.
     enum AtlasMode: String { case hero, sculpture }
@@ -22,17 +28,22 @@ final class AppModel: ObservableObject {
     }
     /// The pre-rendered turntable + muscle-ID maps (nil if the app was built without them).
     lazy var hero: HeroAssets? = HeroAssets()
+    /// The turntable while the atlas shows it: a view of the older models only.
+    var heroShown: HeroAssets? { !variant.isClay && atlasMode == .hero ? hero : nil }
     /// Selected training target on the hero view.
     @Published var selectedTarget: String?
     /// Exercise shown in Exercise mode (its movers revealed through the skin, coloured by role).
-    @Published var selectedExercise: Exercise?
+    @Published var selectedExercise: Exercise? { didSet { if selectedExercise != nil { selectedGroup = nil } } }
 
     /// Structure ids an exercise moves (primary and secondary targets, both sides).
     func moverIds(for exercise: Exercise) -> [String] {
-        exercise.muscles.filter { $0.role != .stabilizer }.flatMap { structureIds(forTarget: $0.target) }
+        exercise.muscles.filter { $0.role != .stabilizer }.flatMap { litIds(forTarget: $0.target) }
     }
 
-    /// Exercise mode: reveal and colour an exercise's muscles; nil returns to the picker.
+    /// The exercise's main muscles, from which side to look at it.
+    func mainIds(for exercise: Exercise) -> [String] { exercise.primaryTargets.flatMap { litIds(forTarget: $0) } }
+
+    /// Light an exercise's muscles; nil goes back to the whole body.
     func showExercise(_ e: Exercise?) {
         selectedId = nil
         selectedExercise = e
@@ -40,13 +51,20 @@ final class AppModel: ObservableObject {
         guard let e else {
             sculpture.reveal(structures: [])
             sculpture.setXray([])
-            if mapOn { paintSelection() } else { sculpture.clearTints() }
+            paintSelection()
             return
         }
         if sculpture.presentation != .exercise { sculpture.presentation = .exercise }
         paint(exercise: e)
+        focus(exercise: e)
+    }
+
+    /// Frame every muscle the exercise moves, seen from the side its main muscles are on.
+    func focus(exercise e: Exercise) {
         let movers = moverIds(for: e)
-        if !movers.isEmpty { sculpture.focus(onIds: movers) }
+        guard !movers.isEmpty else { return }
+        let main = mainIds(for: e).compactMap { structure($0) }
+        sculpture.focus(onIds: movers, preferBack: main.isEmpty ? nil : main.filter(\.facesBack).count * 2 > main.count)
     }
     /// Colours painted on the hero view, by training target id.
     @Published private(set) var heroTints: [String: UIColor] = [:]
@@ -64,7 +82,7 @@ final class AppModel: ObservableObject {
     /// Selects a training target on the hero view (both sides light up) and spins to it.
     func selectTarget(_ id: String?, focus: Bool = true) {
         selectedTarget = id
-        heroTints = id.map { [$0: Theme.uiEmber] } ?? [:]
+        heroTints = id.map { [$0: Theme.uiMain] } ?? [:]
         if let id, focus { heroFocus = HeroFocus(target: id, nonce: (heroFocus?.nonce ?? 0) + 1) }
     }
 
@@ -74,6 +92,8 @@ final class AppModel: ObservableObject {
     @Published var tab: AppTab = .atlas
 
     private(set) var structureIndex: StructureIndex?
+    /// Every structure of a muscle by its everyday name: both sides, and all parts that share the name.
+    private var idsByMuscle: [String: [String]] = [:]
 
     enum AppTab: Hashable { case atlas, library, train, progress, ask }
 
@@ -95,8 +115,8 @@ final class AppModel: ObservableObject {
         }
         var title: String {
             switch self {
-            case .clay: return "Muscular"
-            case .clayFit: return "Fit"
+            case .clay: return "Muscular man"
+            case .clayFit: return "Fit man"
             case .clayWoman: return "Fit woman"
             case .obsidian: return "Obsidian Athletic Upper Body"
             case .muscleStudy: return "Obsidian Muscle Study"
@@ -107,9 +127,9 @@ final class AppModel: ObservableObject {
             }
         }
         var subtitle: String {
-            self == .clay ? "Clay body with big muscles, every surface muscle"
-                : self == .clayFit ? "Clay body with an everyday athletic build"
-                : self == .clayWoman ? "Clay body of an athletic woman"
+            self == .clay ? "Big muscles, easy to tell apart"
+                : self == .clayFit ? "An everyday athletic build"
+                : self == .clayWoman ? "An everyday athletic build"
                 : isObsidian ? "Graphite sculpture with anatomical inlays"
                 : self == .athlete ? "Scan-based portrait and skin" : "Every structure, skull and face muscles"
         }
@@ -122,14 +142,17 @@ final class AppModel: ObservableObject {
             Bundle.main.url(forResource: bxm, withExtension: "bxm", subdirectory: archiveDirectory) != nil
                 && Bundle.main.url(forResource: catalogName, withExtension: "json", subdirectory: archiveDirectory) != nil
         }
-        /// The variants this build can show (the clay athlete only when its pack is bundled).
-        static var available: [ModelVariant] { allCases.filter { !$0.isClay || $0.isBundled } }
+        /// The bodies this build can show: the clay ones when any is bundled, else the older models.
+        static var available: [ModelVariant] {
+            let clay = allCases.filter { $0.isClay && $0.isBundled }
+            return clay.isEmpty ? allCases.filter { !$0.isClay } : clay
+        }
         /// The muscular clay body when bundled, else the obsidian sculpture.
-        static var preferred: ModelVariant { ModelVariant.clay.isBundled ? .clay : .obsidian }
+        static var preferred: ModelVariant { available.first ?? .obsidian }
     }
 
     @Published private(set) var variant: ModelVariant =
-        ModelVariant(rawValue: UserDefaults.standard.string(forKey: "modelVariant") ?? "").flatMap { $0.isClay && !$0.isBundled ? nil : $0 } ?? .preferred
+        ModelVariant(rawValue: UserDefaults.standard.string(forKey: "modelVariant") ?? "").flatMap { ModelVariant.available.contains($0) ? $0 : nil } ?? .preferred
 
     func switchModel(to v: ModelVariant) async {
         guard v != variant else { return }
@@ -142,6 +165,7 @@ final class AppModel: ObservableObject {
         catalog = nil
         await load()
         sculpture.resetView()
+        paintSelection()
         if wasExploring && v.isClay { exploring = true }
     }
 
@@ -169,8 +193,12 @@ final class AppModel: ObservableObject {
             }.value
             self.catalog = catalog
             self.structureIndex = StructureIndex(catalog)
+            self.idsByMuscle = Dictionary(grouping: catalog.structures.filter(\.isSelectable)) { s in
+                library.muscle(forBase: s.base)?.name ?? s.name
+            }.mapValues { $0.map(\.id) }
             self.searchIndex = SearchIndex(catalog: catalog, library: library)
             await sculpture.load(pack: pack, catalog: catalog, library: library)
+            paintSelection()
         } catch {
             loadError = error.localizedDescription
             sculpture.reportLoadError(error.localizedDescription)
@@ -187,16 +215,39 @@ final class AppModel: ObservableObject {
         return t.bases.flatMap { idx.byBase[$0] ?? [] }.map(\.id)
     }
 
-    func structureIds(forGroup group: String) -> [String] {
-        (structureIndex?.byGroup[group] ?? []).filter(\.isSelectable).map(\.id)
+    /// What to light for a training target: its muscles on the surface, or the deep ones when none reaches it.
+    func litIds(forTarget target: String) -> [String] { surfaceFirst(structureIds(forTarget: target)) }
+
+    private func surfaceFirst(_ ids: [String]) -> [String] {
+        guard variant.isClay else { return ids }
+        let top = ids.filter { structure($0)?.layer == 0 }
+        return top.isEmpty ? ids : top
     }
 
-    /// The other side's copy of a structure (left ↔ right).
-    func mirror(of s: Structure) -> Structure? {
-        guard s.side != .c else { return nil }
-        let other = s.side == .l ? "_r" : "_l"
-        let base = String(s.id.dropLast(2))
-        return structureIndex?[base + other]
+    /// The everyday name of a muscle ("Side shoulder"), else its anatomical one.
+    func name(of s: Structure) -> String { library?.muscle(forBase: s.base)?.name ?? s.name }
+
+    /// The whole muscle a tapped structure belongs to: both sides and all parts with the same everyday name.
+    func muscleIds(of s: Structure) -> [String] { surfaceFirst(idsByMuscle[name(of: s)] ?? [s.id]) }
+
+    /// The muscles of a group by their everyday names, each with one structure to open.
+    func muscles(inGroup group: String) -> (surface: [Structure], deep: [Structure]) {
+        var seen: Set<String> = [], surface: [Structure] = [], deep: [Structure] = []
+        for s in (structureIndex?.byGroup[group] ?? []).filter(\.isSelectable).sorted(by: { ($0.layer, name(of: $0)) < ($1.layer, name(of: $1)) })
+        where seen.insert(name(of: s)).inserted {
+            if s.layer == 0 { surface.append(s) } else { deep.append(s) }
+        }
+        return (surface, deep)
+    }
+
+    /// The exercises that train a muscle, with how hard they work it.
+    func hits(for s: Structure) -> [ExerciseHit] {
+        let ids = idsByMuscle[name(of: s)] ?? [s.id]
+        return library?.hits(forBases: Set(ids.compactMap { structure($0)?.base }), named: name(of: s)) ?? []
+    }
+
+    func structureIds(forGroup group: String) -> [String] {
+        (structureIndex?.byGroup[group] ?? []).filter(\.isSelectable).map(\.id)
     }
 
     // MARK: - Muscle map
@@ -214,26 +265,29 @@ final class AppModel: ObservableObject {
     /// The map shows unless an exercise is being shown (its own colours, by role).
     private var mapOn: Bool { muscleMap != .off && hasMuscleMap && selectedExercise == nil }
 
-    /// Map tints for every surface muscle; with a focus, the rest fade toward the clay and a focused deep muscle
-    /// (no map colour) glows Ember inside the translucent body.
-    func mapTints(focus: Set<String>?) -> [String: UIColor] {
-        guard let catalog else { return [:] }
-        let clay = UIColor(hex: 0xDCDAD6)
+    /// The map's colours for every surface muscle.
+    private func mapTints() -> [String: UIColor] {
         var map: [String: UIColor] = [:]
-        for s in catalog.structures {
+        for s in catalog?.structures ?? [] {
             guard let hex = Structure.hexValue(muscleMap == .groups ? s.groupColor ?? s.mapColor : s.mapColor) else { continue }
-            let c = UIColor(hex: hex)
-            let inFocus = focus?.contains(s.id) ?? true
-            map[s.id] = inFocus ? c : c.mixed(with: clay, amount: 0.72)
+            map[s.id] = UIColor(hex: hex)
         }
-        for id in focus ?? [] where map[id] == nil { map[id] = Theme.uiEmber }
         return map
+    }
+
+    /// The map; with a focus, the rest nearly goes out, and a deep muscle in it (which has no map colour) is white.
+    private func paintMap(focus: Set<String>?) {
+        var map = mapTints(), strengths: [String: Double] = [:]
+        for id in focus ?? [] where map[id] == nil { map[id] = Theme.uiMain }
+        if let focus { for id in map.keys where !focus.contains(id) { strengths[id] = 0.14 } }
+        sculpture.setTints(map, strengths: strengths, chart: true)
+        sculpture.setXray(focus ?? [])
     }
 
     // MARK: - Explore
 
     /// Explore (clay bodies): the camera comes close and walks round the body, and only the muscles in the circle
-    /// in the middle of the view light up, each in its own colour with its fibres; the rest is grey stone.
+    /// in the middle of the view light up, each in its own colour; the rest stays dark.
     @Published var exploring = false {
         didSet {
             guard exploring != oldValue else { return }
@@ -250,13 +304,12 @@ final class AppModel: ObservableObject {
     }
     @Published private(set) var exploreLegend: [ExploreItem] = []
     private var exploreColours = ExploreColours()
-    static let exploreStone = UIColor(hex: 0x83868B)
 
     private func startExplore() {
         guard variant.isClay, sculpture.canExplore else { exploring = false; return }
         selectedId = nil
         selectedExercise = nil
-        if sculpture.presentation == .exercise { sculpture.presentation = .body }
+        selectedGroup = nil
         exploreColours.reset()
         exploreLegend = []
         sculpture.onExploreFocus = { [weak self] ids, scores in self?.exploreFocusChanged(ids, scores: scores) }
@@ -264,6 +317,7 @@ final class AppModel: ObservableObject {
             // on a phone the muscle's sheet covers the legend: walking on closes it
             if UIDevice.current.userInterfaceIdiom == .phone, self?.selectedId != nil { self?.selectedId = nil }
         }
+        sculpture.liveStrengths = nil
         sculpture.reveal(selected: nil)
         sculpture.setXray([])
         paintExplore()
@@ -308,94 +362,80 @@ final class AppModel: ObservableObject {
         paintExplore()
     }
 
-    /// Stone everywhere with fibres on every surface muscle; the muscles in the circle in their colours.
+    /// The muscles in the circle in their colours, everything else dark.
     private func paintExplore() {
-        guard let catalog else { return }
         var map: [String: UIColor] = [:]
-        var fibres: Set<String> = []
-        for s in catalog.structures where s.layer == 0 {
-            map[s.id] = Self.exploreStone
-            if s.tissue == .muscle { fibres.insert(s.id) }
-        }
         for item in exploreLegend { for id in item.ids { map[id] = item.color } }
-        sculpture.setTints(map, fibres: fibres)
+        sculpture.setTints(map, chart: true)
     }
 
     // MARK: - Painting
 
-    /// Ember on the selected structure, a softer Ember on its mirror twin; on the muscle map, the selection keeps
-    /// its colour and the rest fades.
+    /// Paint what the atlas is showing: explore, the open page, or the whole body.
     func paintSelection() {
+        if exploring { sculpture.liveStrengths = nil; paintExplore(); return }
+        if let s = structure(selectedId) { paint(muscle: s); return }
+        if let e = selectedExercise { paint(exercise: e); return }
+        if let g = selectedGroup { showGroup(g, fly: false); return }
+        sculpture.liveStrengths = nil
+        if selectedTarget == nil { heroTints = [:] }
+        sculpture.reveal(selected: nil)
+        sculpture.setXray([])
+        if mapOn { paintMap(focus: nil) } else { sculpture.clearTints() }
+    }
+
+    /// Light a muscle on both sides; on the map it keeps its colour and the rest nearly goes out.
+    func paint(muscle s: Structure) {
+        sculpture.liveStrengths = nil
         if exploring { paintExplore(); return }
-        if mapOn, let s = structure(selectedId) {
-            var focus: Set<String> = [s.id]
-            if muscleMap == .groups { focus.formUnion(structureIds(forGroup: s.group)) }
-            else if let m = mirror(of: s) { focus.insert(m.id) }
-            sculpture.reveal(selected: s.id)
-            sculpture.setTints(mapTints(focus: focus), fibres: focus)
-            sculpture.setXray(focus)
-            return
-        }
-        guard let s = structure(selectedId) else {
-            if mapOn {
-                sculpture.setTints(mapTints(focus: nil), fibres: [])
-                sculpture.reveal(selected: nil)
-                sculpture.setXray([])
-                return
-            }
-            sculpture.clearTints()
-            if selectedTarget == nil { heroTints = [:] }
-            if let e = selectedExercise { paint(exercise: e) } else { sculpture.reveal(selected: nil); sculpture.setXray([]) }
-            return
-        }
+        let ids = muscleIds(of: s)
         sculpture.reveal(selected: s.id)
-        var map: [String: UIColor] = [s.id: Theme.uiEmber]
-        if let m = mirror(of: s) { map[m.id] = Theme.uiMuscle.mixed(with: Theme.uiEmber, amount: 0.55) }
-        sculpture.setTints(map)
-        sculpture.setXray(Set(map.keys))           // clay athlete: a deep muscle and its twin show through the clay
+        if mapOn {
+            paintMap(focus: Set(muscleMap == .groups ? structureIds(forGroup: s.group) : ids))
+        } else {
+            sculpture.setTints(Dictionary(ids.map { ($0, Theme.uiMain) }, uniquingKeysWith: { a, _ in a }))
+            sculpture.setXray(Set(ids))            // a deep muscle shows through the body turned to glass
+        }
     }
 
-    /// Paints an exercise: primary movers full Ember, secondary and stabilisers lighter.
-    func paint(exercise: Exercise) {
-        guard let library else { return }
+    /// Light some muscles, all in white: a training target, a group, the muscles of an answer.
+    func light(_ ids: [String]) {
+        sculpture.liveStrengths = nil
+        let ids = surfaceFirst(ids)
+        sculpture.setTints(Dictionary(ids.map { ($0, Theme.uiMain) }, uniquingKeysWith: { a, _ in a }))
+        sculpture.reveal(structures: ids)
+        sculpture.setXray(Set(ids))
+    }
+
+    /// Light an exercise's muscles in the colours of their roles, each as bright as it works hard. With a moment of
+    /// the rep, as it is then; `live` asks for that moment with every frame until something else is painted.
+    func paint(exercise: Exercise, live: (@MainActor () -> Double)? = nil) {
         var map: [String: UIColor] = [:]
         var hero: [String: UIColor] = [:]
-        for (target, weight) in library.emphasis(for: exercise) {
-            // primary Ember, secondary amber, stabilisers pale, on the same anatomical ids as everywhere else
-            let c: UIColor
-            if variant.isObsidian {
-                c = UIColor(hex: weight >= 1 ? 0xFF620F : weight >= 0.5 ? 0xD97D36 : 0x986A36)
-            } else {
-                c = weight >= 1 ? Theme.uiEmber : weight >= 0.5 ? Theme.uiAmber : Theme.uiPale
+        for m in exercise.muscles.sorted(by: { $0.role < $1.role }) {         // a muscle in two roles shows the stronger one
+            for id in litIds(forTarget: m.target) where map[id] == nil { map[id] = Theme.uiColor(m.role) }
+            if hero[m.target] == nil { hero[m.target] = Theme.uiColor(m.role) }
+        }
+        let rows = (exercise.research?.muscles ?? []).map { (muscle: $0, ids: litIds(forTarget: $0.target)) }
+        /// a muscle that two rows name takes the harder one
+        func strengths(_ effort: (ResearchMuscle) -> Double?) -> [String: Double] {
+            var out: [String: Double] = [:]
+            for r in rows {
+                let b = Rep.bright(effort(r.muscle))
+                for id in r.ids { out[id] = max(out[id] ?? 0, b) }
             }
-            for id in structureIds(forTarget: target) { map[id] = c }
-            hero[target] = Theme.uiEmber.withAlphaComponent(CGFloat(weight >= 1 ? 1 : weight >= 0.5 ? 0.65 : 0.35))
+            return out
         }
-        sculpture.setTints(map)
+        sculpture.setTints(map, strengths: strengths { $0.overall?.strength })
         sculpture.reveal(structures: moverIds(for: exercise))
-        sculpture.setXray(Set(map.keys))           // clay athlete: deep muscles the exercise works show through the clay
-        heroTints = hero
-    }
-
-    /// Paints a lab at a point of the movement: each target in its spectrum colour,
-    /// intensity following the activation curve.
-    func paint(lab: ExerciseLab, at x: Double) {
-        var map: [String: UIColor] = [:]
-        var hero: [String: UIColor] = [:]
-        for (i, series) in lab.activation.series.enumerated() {
-            let v = lab.activation.value(target: series.target, at: x) ?? 0
-            let base = Theme.uiSpectrum[i % Theme.uiSpectrum.count]
-            let c = Theme.uiMuscle.mixed(with: base, amount: CGFloat(0.15 + 0.85 * min(v / 90, 1)))
-            for id in structureIds(forTarget: series.target) { map[id] = c }
-            hero[series.target] = base.withAlphaComponent(CGFloat(0.2 + 0.8 * min(v / 90, 1)))
-        }
-        sculpture.setTints(map)
-        sculpture.reveal(structures: Array(map.keys))
         sculpture.setXray(Set(map.keys))
+        if let live, let research = exercise.research {
+            sculpture.liveStrengths = { let t = live(); return strengths { Rep.effort(of: $0, in: research, at: t) } }
+        } else {
+            sculpture.liveStrengths = nil
+        }
         heroTints = hero
     }
-
-    func color(forSeries index: Int) -> Color { Theme.spectrum[index % Theme.spectrum.count] }
 
     /// Paints weekly volume per group.
     func paintHeat(groupSets: [String: Double]) {
@@ -407,7 +447,8 @@ final class AppModel: ObservableObject {
             for s in structures where s.tissue == .muscle { map[s.id] = c }
             for t in targets(inGroupTrainable: group) { hero[t] = c }
         }
-        sculpture.setTints(map, fibres: [])
+        sculpture.liveStrengths = nil
+        sculpture.setTints(map, chart: true)
         sculpture.reveal(structures: Array(map.keys))
         sculpture.setXray([])
         heroTints = hero
@@ -420,17 +461,41 @@ final class AppModel: ObservableObject {
         var hero: [String: UIColor] = [:]
         for (group, structures) in idx.byGroup where BodyGroup.named(group).trainable {
             let r = recovery[group] ?? 1
-            let c = UIColor(hex: 0x3A3F47).mixed(with: UIColor(hex: 0xE9F2EE), amount: CGFloat(r))
+            let c = Theme.heatColor(r)
             for s in structures where s.tissue == .muscle { map[s.id] = c }
             for t in targets(inGroupTrainable: group) { hero[t] = c }
         }
-        sculpture.setTints(map, fibres: [])
+        sculpture.liveStrengths = nil
+        sculpture.setTints(map, chart: true)
         sculpture.reveal(structures: Array(map.keys))
         sculpture.setXray([])
         heroTints = hero
     }
 
     // MARK: - Selection
+
+    /// What the atlas has open under the body.
+    enum Page: Hashable {
+        case muscle(String), group(String), exercise(String), target(String)
+    }
+    var page: Page? {
+        if let selectedId { return .muscle(selectedId) }
+        if let selectedExercise { return .exercise(selectedExercise.id) }
+        if let selectedGroup { return .group(selectedGroup) }
+        return selectedTarget.map(Page.target)
+    }
+
+    /// Back to the whole body.
+    func closePage() {
+        guard page != nil else { return }
+        selectedId = nil
+        selectedExercise = nil
+        selectedGroup = nil
+        if selectedTarget != nil { selectTarget(nil) }
+        if sculpture.presentation == .exercise { sculpture.presentation = sculpture.hasSkin ? .body : .anatomy }
+        paintSelection()
+        if !exploring { sculpture.resetView() }
+    }
 
     func select(_ id: String?, normal: SIMD3<Float>? = nil, fly: Bool = true) {
         if exploring {
@@ -442,7 +507,7 @@ final class AppModel: ObservableObject {
         if id != nil && selectedExercise != nil {
             // tapping a muscle leaves the exercise for that muscle
             selectedExercise = nil
-            if sculpture.presentation == .exercise { sculpture.presentation = .body }
+            if sculpture.presentation == .exercise { sculpture.presentation = sculpture.hasSkin ? .body : .anatomy }
         }
         selectedId = id
         paintSelection()
@@ -450,24 +515,28 @@ final class AppModel: ObservableObject {
     }
 
     func selectGroup(_ group: String) {
-        if atlasMode == .hero, hero != nil, let first = library?.targets(inGroup: group).first {
+        if heroShown != nil, let first = library?.targets(inGroup: group).first {
             selectedTarget = first.id
             var tints: [String: UIColor] = [:]
-            for t in targets(inGroupTrainable: group) { tints[t] = Theme.uiEmber }
+            for t in targets(inGroupTrainable: group) { tints[t] = Theme.uiMain }
             heroTints = tints
             heroFocus = HeroFocus(target: first.id, nonce: (heroFocus?.nonce ?? 0) + 1)
             return
         }
+        selectedId = nil
+        selectedExercise = nil
+        selectedGroup = group
+    }
+
+    /// Light a whole group and bring it into view.
+    func showGroup(_ group: String, fly: Bool = true) {
         let ids = structureIds(forGroup: group)
-        guard let first = ids.first else { return }
-        selectedId = first
-        var map: [String: UIColor] = [:]
-        for id in ids { map[id] = Theme.uiEmber }
-        sculpture.setTints(mapOn ? mapTints(focus: Set(ids)) : map, fibres: Set(ids))
-        sculpture.reveal(structures: ids.filter { structure($0)?.layer ?? 9 <= 1 })
-        // clay athlete: a group with nothing on the surface (breathing, deep core) shows through the clay
-        let onSurface = ids.contains { (structure($0)?.layer ?? 0) == 0 }
-        sculpture.setXray(variant.isClay && !onSurface ? Set(ids) : [])
-        sculpture.focus(onIds: ids)
+        if mapOn {
+            sculpture.reveal(structures: [])
+            paintMap(focus: Set(surfaceFirst(ids)))
+        } else {
+            light(ids)
+        }
+        if fly { sculpture.focus(onIds: ids) }
     }
 }

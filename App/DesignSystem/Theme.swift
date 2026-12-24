@@ -2,54 +2,72 @@ import SwiftUI
 import UIKit
 import BodyXCore
 
-/// "Plaster & Ember": grey at rest, Ember when touched, the anatomy spectrum inside analysis.
+/// Pearl (docs/looks.md): matte black, white light, periwinkle for the muscles that help. Shapes are round, buttons
+/// that are on have a glowing outline, and text is Unbounded for names and Inter Tight for everything else. The same
+/// colours as web/clay.css.
 enum Theme {
-    // Neutrals
-    static let plaster = Color(hex: 0xF4F5F7)
-    static let marble = Color(hex: 0xDADDE2)
-    static let stone = Color(hex: 0xA3A7AE)
-    static let graphite = Color(hex: 0x3A3F47)
-    static let ink = Color(hex: 0x111317)
-    static let secondaryText = Color(hex: 0x4A4F57)
+    // the light of the main, the helping and the steadying muscles
+    static let main = Color(hex: 0xEEF2FA)
+    static let helps = Color(hex: 0x86A8FF)
+    static let steadies = Color(hex: 0x66779F)
 
-    // Accent
-    static let ember = Color(hex: 0xFF5A1F)
-    static let emberText = Color(hex: 0xB33A0E)
+    // text
+    static let ink = main
+    static let soft = Color(hex: 0x9AA5B9)
+    static let dim = Color(hex: 0x707B90)
 
-    // Sculpture materials (UIKit colours for RealityKit)
-    static let uiBackground = UIColor(hex: 0xEEF0F3)
-    static let uiMuscle = UIColor(hex: 0xA6A9B0)
-    static let uiTendon = UIColor(hex: 0xDAD6CC)
-    static let uiBone = UIColor(hex: 0xD8D3C6)
+    // surfaces
+    static let top = Color(hex: 0x151922)
+    static let bottom = Color(hex: 0x040506)
+    static let panel = Color(hex: 0x0D0F14, opacity: 0.78)
+    static let raise = Color(hex: 0xEEF2FA, opacity: 0.055)
+    static let raiseMore = Color(hex: 0xEEF2FA, opacity: 0.1)
+    static let line = Color(hex: 0xEEF2FA, opacity: 0.1)
+    static let track = Color(hex: 0xEEF2FA, opacity: 0.08)
+    /// a part of a joint's figure that stays still
+    static let still = Color(hex: 0x465068)
+
+    static let background = LinearGradient(colors: [Color(hex: 0x0D1016), bottom], startPoint: .top, endPoint: .bottom)
+
+    // the sculpture (UIKit colours for RealityKit)
+    static let uiMain = UIColor(hex: 0xEEF2FA)
+    static let uiHelps = UIColor(hex: 0x86A8FF)
+    static let uiSteadies = UIColor(hex: 0x66779F)
+    static let uiBackground = UIColor(hex: 0x0A0C11)
+    // the older models' tissues
+    static let uiMuscle = UIColor(hex: 0x5C626D)
+    static let uiTendon = UIColor(hex: 0x8D8F92)
+    static let uiBone = UIColor(hex: 0xA9A69C)
     static let uiEye = UIColor(hex: 0xEAE8E2)
-    // sculpted athlete head, from the character reference sheet palette
     static let uiSkin = UIColor(hex: 0xC9A98F)
     /// the body skin while a muscle or an exercise is shown (the colour belongs to the anatomy)
-    static let uiSkinGrey = UIColor(hex: 0xB3B5BA)
-    static let uiAmber = UIColor(hex: 0xFFA25C)
-    static let uiPale = UIColor(hex: 0xF1CFB4)
+    static let uiSkinGrey = UIColor(hex: 0x6E737C)
     static let uiHair = UIColor(hex: 0x1B1B1B)
     static let uiBrows = UIColor(hex: 0x241B16)
     static let uiLips = UIColor(hex: 0xB87373)
     static let uiSclera = UIColor(hex: 0xECE8E2)
     static let uiIris = UIColor(hex: 0x3B2A21)
     static let uiPupil = UIColor(hex: 0x0A0A0A)
-    static let uiEmber = UIColor(hex: 0xFF5A1F)
 
-    /// Analysis spectrum from the Military Press boards (front delt red, side delt orange, …).
-    static let spectrum: [Color] = [
-        Color(hex: 0xE5484D), Color(hex: 0xF5A524), Color(hex: 0x46C46B), Color(hex: 0x9B6CF2),
-        Color(hex: 0xF2D33D), Color(hex: 0x2FD0E0), Color(hex: 0x3E7BFA), Color(hex: 0xEC6FB5)
-    ]
-    static let uiSpectrum: [UIColor] = [
-        UIColor(hex: 0xE5484D), UIColor(hex: 0xF5A524), UIColor(hex: 0x46C46B), UIColor(hex: 0x9B6CF2),
-        UIColor(hex: 0xF2D33D), UIColor(hex: 0x2FD0E0), UIColor(hex: 0x3E7BFA), UIColor(hex: 0xEC6FB5)
-    ]
+    static func color(_ role: MuscleRole) -> Color {
+        switch role {
+        case .primary: return main
+        case .secondary: return helps
+        case .stabilizer: return steadies
+        }
+    }
 
-    /// Weekly-volume heat ramp (0 → 20+ sets).
+    static func uiColor(_ role: MuscleRole) -> UIColor {
+        switch role {
+        case .primary: return uiMain
+        case .secondary: return uiHelps
+        case .stabilizer: return uiSteadies
+        }
+    }
+
+    /// Weekly workload, 0 to 20 sets and more: from nearly dark to white.
     static let heatStops: [(Double, UIColor)] = [
-        (0.0, UIColor(hex: 0xA6A9B0)), (0.25, UIColor(hex: 0xC9C2B6)), (0.5, UIColor(hex: 0xFFB37A)),
-        (0.75, UIColor(hex: 0xFF7A3D)), (1.0, UIColor(hex: 0xE02E12))
+        (0.0, UIColor(hex: 0x232A38)), (0.35, uiSteadies), (0.7, uiHelps), (1.0, uiMain)
     ]
 
     static func heatColor(_ t: Double) -> UIColor {
@@ -62,17 +80,26 @@ enum Theme {
         return heatStops.last!.1
     }
 
-    // Typography: New York for names, SF for UI, SF Mono for data.
-    static func display(_ size: CGFloat, italic: Bool = false) -> Font {
-        let f = Font.system(size: size, weight: .regular, design: .serif)
-        return italic ? f.italic() : f
+    /// Names and titles (App/Fonts, Unbounded): it runs wide, so it needs smaller sizes than a system font.
+    static func display(_ size: CGFloat) -> Font { .custom("Unbounded-Medium", size: size, relativeTo: .title) }
+
+    /// Everything else (Inter Tight). Grows with the text size set on the phone.
+    static func text(_ size: CGFloat, _ weight: Font.Weight = .regular) -> Font {
+        let name = weight == .regular ? "InterTight-Regular" : weight == .medium ? "InterTight-Medium" : "InterTight-SemiBold"
+        return .custom(name, size: size, relativeTo: .body)
     }
 
-    static func mono(_ size: CGFloat, weight: Font.Weight = .regular) -> Font {
-        .system(size: size, weight: weight, design: .monospaced)
+    /// The parts SwiftUI has no say in: the titles of the navigation bars.
+    @MainActor static func dressBars() {
+        let bar = UINavigationBarAppearance()
+        bar.configureWithTransparentBackground()
+        let ink = UIColor(hex: 0xEEF2FA)
+        bar.titleTextAttributes = [.foregroundColor: ink, .font: UIFont(name: "Unbounded-Medium", size: 15) ?? .systemFont(ofSize: 17, weight: .medium)]
+        bar.largeTitleTextAttributes = [.foregroundColor: ink, .font: UIFont(name: "Unbounded-Medium", size: 25) ?? .systemFont(ofSize: 32, weight: .medium)]
+        UINavigationBar.appearance().standardAppearance = bar
+        UINavigationBar.appearance().scrollEdgeAppearance = bar
+        UINavigationBar.appearance().compactAppearance = bar
     }
-
-    static let background = LinearGradient(colors: [Color(hex: 0xF7F7F8), Color(hex: 0xE6E8EC)], startPoint: .top, endPoint: .bottom)
 }
 
 extension Color {
@@ -103,95 +130,197 @@ extension UIColor {
     }
 }
 
-// MARK: - Glass
+// MARK: - Surfaces
 
 extension View {
-    /// Liquid Glass on iOS 26+, ultra-thin material before that.
-    @ViewBuilder
-    func glassSurface(cornerRadius: CGFloat = 24) -> some View {
-        #if compiler(>=6.2)
-        if #available(iOS 26.0, *) {
-            self.glassEffect(.regular, in: RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
-        } else {
-            self.background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
-        }
-        #else
-        self.background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
-        #endif
+    /// A dark, slightly see-through panel over the body.
+    func panel(_ radius: CGFloat = 28) -> some View {
+        let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
+        return background(Theme.panel, in: shape)
+            .background(.ultraThinMaterial, in: shape)
+            .overlay(shape.strokeBorder(Theme.line, lineWidth: 1))
     }
 
-    @ViewBuilder
-    func glassCapsule() -> some View {
-        #if compiler(>=6.2)
-        if #available(iOS 26.0, *) {
-            self.glassEffect(.regular, in: Capsule())
-        } else {
-            self.background(.ultraThinMaterial, in: Capsule())
-        }
-        #else
-        self.background(.ultraThinMaterial, in: Capsule())
-        #endif
+    func panelCapsule() -> some View {
+        background(Theme.panel, in: Capsule())
+            .background(.ultraThinMaterial, in: Capsule())
+            .overlay(Capsule().strokeBorder(Theme.line, lineWidth: 1))
     }
 
-    func card(_ radius: CGFloat = 20) -> some View {
-        self.padding(14)
-            .background(Color.white, in: RoundedRectangle(cornerRadius: radius, style: .continuous))
-            .shadow(color: .black.opacity(0.05), radius: 12, y: 6)
+    /// A raised block of a page.
+    func card(_ radius: CGFloat = 24) -> some View {
+        padding(16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Theme.raise, in: RoundedRectangle(cornerRadius: radius, style: .continuous))
+    }
+
+    /// The glowing outline of what is on or chosen.
+    func lit<S: InsettableShape>(_ on: Bool, in shape: S) -> some View {
+        overlay(shape.strokeBorder(Theme.main.opacity(on ? 0.5 : 0), lineWidth: 1))
+            .shadow(color: Theme.main.opacity(on ? 0.2 : 0), radius: 9)
+    }
+
+    /// A page's background and default type.
+    func page() -> some View {
+        font(Theme.text(16))
+            .foregroundStyle(Theme.ink)
+            .background(Theme.background.ignoresSafeArea())
+    }
+
+    /// A list or form on the page's background.
+    func pageList() -> some View {
+        scrollContentBackground(.hidden).page()
     }
 }
 
 // MARK: - Small components
 
-struct Eyebrow: View {
-    let text: String
+/// A heading inside a page.
+struct Heading: View {
+    let title: String
+    var note: String?
     var body: some View {
-        Text(text.uppercased())
-            .font(Theme.mono(10.5, weight: .medium))
-            .tracking(1.6)
-            .foregroundStyle(Theme.secondaryText)
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+            Text(title).font(Theme.display(14)).foregroundStyle(Theme.ink)
+            if let note { Text(note).font(Theme.text(13)).foregroundStyle(Theme.soft) }
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isHeader)
     }
 }
 
+struct SmallLabel: View {
+    let text: String
+    var body: some View { Text(text).font(Theme.text(13, .medium)).foregroundStyle(Theme.soft) }
+}
+
+struct RoleDot: View {
+    let role: MuscleRole
+    var body: some View { Circle().fill(Theme.color(role)).frame(width: 9, height: 9) }
+}
+
 struct RoleBadge: View {
-    let role: String
-    var strong: Bool { role == MuscleRole.primary.label }
+    let role: MuscleRole
     var body: some View {
-        Text(role)
-            .font(.system(size: 11, weight: .semibold))
-            .padding(.horizontal, 8).padding(.vertical, 3)
-            .background(strong ? Theme.ink : Theme.ink.opacity(0.07), in: Capsule())
-            .foregroundStyle(strong ? Color.white : Theme.graphite)
+        HStack(spacing: 6) {
+            RoleDot(role: role)
+            Text(role.label).font(Theme.text(13, .medium)).foregroundStyle(Theme.soft)
+        }
     }
 }
 
 struct Chip: View {
     let title: String
     var selected = false
-    var color: Color = Theme.ink
     var body: some View {
         Text(title)
-            .font(.system(size: 13, weight: selected ? .semibold : .medium))
-            .padding(.horizontal, 12).padding(.vertical, 7)
-            .background(selected ? color : Color.black.opacity(0.06), in: Capsule())
-            .foregroundStyle(selected ? Color.white : Theme.graphite)
+            .font(Theme.text(14, .medium))
+            .padding(.horizontal, 14).padding(.vertical, 9)
+            .background(Theme.raise, in: Capsule())
+            .foregroundStyle(selected ? Theme.ink : Theme.soft)
+            .lit(selected, in: Capsule())
+            .accessibilityAddTraits(selected ? .isSelected : [])
     }
 }
 
-struct EmphasisBars: View {
-    let level: Int // 1…3
-    var color: Color = Theme.ember
+/// How hard a muscle works: a solid bar when a study measured it, an outline when it is estimated.
+struct EffortBar: View {
+    let strength: Double
+    let measured: Bool
+    var color: Color = Theme.main
     var body: some View {
-        HStack(spacing: 3) {
-            ForEach(1...3, id: \.self) { i in
-                RoundedRectangle(cornerRadius: 2).fill(i <= level ? color : Theme.ink.opacity(0.12)).frame(width: 6, height: 16)
+        GeometryReader { geo in
+            ZStack(alignment: .leading) {
+                Capsule().fill(Theme.track)
+                Group {
+                    if measured { Capsule().fill(color) } else { Capsule().strokeBorder(color, lineWidth: 1.5) }
+                }
+                .frame(width: max(9, geo.size.width * min(max(strength, 0), 1)))
             }
         }
-        .accessibilityLabel("Emphasis \(level) of 3")
+        .frame(height: 9)
+        .accessibilityHidden(true)
     }
 }
 
-extension MuscleRoleDisplay {
-    static func level(_ weight: Double) -> Int { weight >= 1 ? 3 : weight >= 0.5 ? 2 : 1 }
+struct EvidenceKey: View {
+    var body: some View {
+        HStack(spacing: 16) {
+            HStack(spacing: 7) { Capsule().fill(Theme.main).frame(width: 16, height: 9); Text("Measured in studies") }
+            HStack(spacing: 7) { Capsule().strokeBorder(Theme.main, lineWidth: 1.5).frame(width: 16, height: 9); Text("Estimated") }
+        }
+        .font(Theme.text(13)).foregroundStyle(Theme.soft)
+    }
 }
 
-enum MuscleRoleDisplay {}
+/// A row of choices in one capsule; the chosen one glows.
+struct Segments<Value: Hashable>: View {
+    let options: [(value: Value, title: String)]
+    @Binding var selection: Value
+    var body: some View {
+        HStack(spacing: 2) {
+            ForEach(options, id: \.value) { o in
+                let on = o.value == selection
+                Button {
+                    guard !on else { return }
+                    Haptics.tick()
+                    withAnimation(.easeOut(duration: 0.2)) { selection = o.value }
+                } label: {
+                    Text(o.title).font(Theme.text(15, .medium)).lineLimit(1).minimumScaleFactor(0.8)
+                        .foregroundStyle(on ? Theme.ink : Theme.soft)
+                        .padding(.horizontal, 12)
+                        .frame(maxWidth: .infinity, minHeight: 38)
+                        .background(on ? Theme.raise : .clear, in: Capsule())
+                        .lit(on, in: Capsule())
+                        .contentShape(Capsule())
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(on ? .isSelected : [])
+            }
+        }
+        .padding(4)
+        .panelCapsule()
+    }
+}
+
+/// A round button with a symbol.
+struct RoundButton: View {
+    let icon: String
+    let label: String
+    var on = false
+    let action: () -> Void
+    var body: some View {
+        Button(action: action) { RoundIcon(icon: icon, on: on) }
+            .buttonStyle(.plain)
+            .accessibilityLabel(label)
+    }
+}
+
+struct RoundIcon: View {
+    let icon: String
+    var on = false
+    var body: some View {
+        Image(systemName: icon)
+            .font(.system(size: 16, weight: .medium))
+            .foregroundStyle(Theme.ink)
+            .frame(width: 44, height: 44)
+            .panelCapsule()
+            .lit(on, in: Capsule())
+    }
+}
+
+/// A capsule button; `glows` for the page's main one.
+struct PillButtonStyle: ButtonStyle {
+    var glows = false
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(Theme.text(15, .medium))
+            .foregroundStyle(Theme.ink)
+            .padding(.horizontal, 18)
+            .frame(minHeight: 44)
+            .background(glows ? Theme.raiseMore : Theme.raise, in: Capsule())
+            .lit(glows, in: Capsule())
+            .contentShape(Capsule())
+            .opacity(configuration.isPressed ? 0.6 : 1)
+    }
+}

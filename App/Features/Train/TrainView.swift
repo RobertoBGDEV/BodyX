@@ -17,20 +17,20 @@ struct TrainView: View {
                         Button { path = [WorkoutRoute(id: active.id)] } label: {
                             HStack {
                                 VStack(alignment: .leading, spacing: 4) {
-                                    Eyebrow(text: "In progress")
-                                    Text(active.title).font(Theme.display(26)).foregroundStyle(Theme.ink)
+                                    SmallLabel(text: "In progress")
+                                    Text(active.title).font(Theme.display(18)).foregroundStyle(Theme.ink)
                                     Text("\(active.exercises.count) exercises · \(active.completedSets) sets logged")
-                                        .font(.system(size: 13)).foregroundStyle(Theme.secondaryText)
+                                        .font(Theme.text(13)).foregroundStyle(Theme.soft)
                                 }
                                 Spacer()
-                                Image(systemName: "chevron.right").foregroundStyle(Theme.secondaryText)
+                                Image(systemName: "chevron.right").foregroundStyle(Theme.soft)
                             }
                         }
                     } else {
                         VStack(alignment: .leading, spacing: 10) {
-                            Text("Ready when you are").font(Theme.display(26))
+                            Text("Ready when you are").font(Theme.display(18))
                             Text("Start a session, then add exercises from the library or the atlas. Every set you log paints the sculpture.")
-                                .font(.system(size: 14)).foregroundStyle(Theme.secondaryText)
+                                .font(Theme.text(14)).foregroundStyle(Theme.soft)
                             HStack {
                                 ForEach(["Push", "Pull", "Legs", "Full body"], id: \.self) { t in
                                     Button {
@@ -49,7 +49,7 @@ struct TrainView: View {
                             } label: {
                                 Label("Start an empty session", systemImage: "plus").frame(maxWidth: .infinity)
                             }
-                            .buttonStyle(EmberButtonStyle())
+                            .buttonStyle(PillButtonStyle(glows: true))
                         }
                         .padding(.vertical, 6)
                     }
@@ -57,14 +57,14 @@ struct TrainView: View {
                 Section("History") {
                     let done = sessions.filter { !$0.isActive }
                     if done.isEmpty {
-                        Text("Finished sessions appear here.").foregroundStyle(Theme.secondaryText)
+                        Text("Finished sessions appear here.").foregroundStyle(Theme.soft)
                     }
                     ForEach(done) { s in
                         NavigationLink(value: WorkoutRoute(id: s.id)) {
                             VStack(alignment: .leading, spacing: 3) {
-                                Text(s.title).font(.system(size: 16, weight: .semibold))
+                                Text(s.title).font(Theme.text(16, .semibold))
                                 Text("\(s.startedAt.formatted(date: .abbreviated, time: .shortened)) · \(s.completedSets) sets")
-                                    .font(.system(size: 12.5)).foregroundStyle(Theme.secondaryText)
+                                    .font(Theme.text(12.5)).foregroundStyle(Theme.soft)
                             }
                         }
                     }
@@ -115,7 +115,7 @@ struct SessionView: View {
                     .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
                     .listRowInsets(EdgeInsets())
                     .overlay(alignment: .bottomLeading) {
-                        Text("Muscles worked so far").font(Theme.mono(10.5)).padding(8).glassCapsule().padding(10)
+                        Text("Muscles worked so far").font(Theme.text(10.5)).padding(8).panelCapsule().padding(10)
                     }
             }
             if timer.isRunning {
@@ -153,7 +153,7 @@ struct SessionView: View {
                 } header: {
                     HStack {
                         Text(app.library?.exercisesById[e.exerciseId]?.name ?? e.exerciseId)
-                            .font(.system(size: 16, weight: .bold)).textCase(nil).foregroundStyle(Theme.ink)
+                            .font(Theme.text(16, .semibold)).textCase(nil).foregroundStyle(Theme.ink)
                         Spacer()
                         if let ex = app.library?.exercisesById[e.exerciseId] {
                             NavigationLink(value: ex) { Image(systemName: "info.circle") }
@@ -178,14 +178,14 @@ struct SessionView: View {
                     } label: {
                         Text("Finish session").frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(EmberButtonStyle())
+                    .buttonStyle(PillButtonStyle(glows: true))
                     .listRowBackground(Color.clear)
                 }
             }
         }
         .navigationTitle(session.title)
         .navigationBarTitleDisplayMode(.inline)
-        .navigationDestination(for: Exercise.self) { ex in ExerciseDetailView(exercise: ex, embedsSculpture: true) }
+        .atlasPages()
         .sheet(isPresented: $showPicker) {
             ExercisePicker(title: "Add exercise") { ex in
                 WorkoutActions.add(exerciseId: ex.id, context: context)
@@ -200,21 +200,21 @@ struct SessionView: View {
     private var restCard: some View {
         HStack(spacing: 14) {
             ZStack {
-                Circle().stroke(Theme.ink.opacity(0.1), lineWidth: 6)
-                Circle().trim(from: 0, to: timer.progress).stroke(Theme.ember, style: StrokeStyle(lineWidth: 6, lineCap: .round)).rotationEffect(.degrees(-90))
-                Text(timeString(timer.remaining)).font(Theme.mono(13, weight: .medium))
+                Circle().stroke(Theme.track, lineWidth: 6)
+                Circle().trim(from: 0, to: timer.progress).stroke(Theme.main, style: StrokeStyle(lineWidth: 6, lineCap: .round)).rotationEffect(.degrees(-90))
+                Text(timeString(timer.remaining)).font(Theme.text(13, .medium))
             }
             .frame(width: 62, height: 62)
             VStack(alignment: .leading, spacing: 3) {
-                Text("Resting").font(.system(size: 15, weight: .semibold))
-                Text("Your phone taps you at 0:10. Also on your Lock Screen.").font(.system(size: 12)).foregroundStyle(Theme.secondaryText)
+                Text("Resting").font(Theme.text(15, .semibold))
+                Text("Your phone taps you at 0:10. Also on your Lock Screen.").font(Theme.text(12)).foregroundStyle(Theme.soft)
             }
             Spacer()
             VStack(spacing: 6) {
                 Button("+15") { timer.add(15) }.buttonStyle(.bordered)
                 Button("Skip") { timer.skip() }.buttonStyle(.bordered)
             }
-            .font(.system(size: 12, weight: .semibold))
+            .font(Theme.text(12, .semibold))
         }
     }
 
@@ -240,16 +240,16 @@ struct SetRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            Text("\(index + 1)").font(Theme.mono(13, weight: .medium)).frame(width: 18)
+            Text("\(index + 1)").font(Theme.text(13, .medium)).frame(width: 18)
             HStack(spacing: 4) {
                 TextField("kg", value: $set.weight, format: .number)
                     .keyboardType(.decimalPad)
                     .multilineTextAlignment(.center)
                     .frame(width: 58)
                     .padding(.vertical, 6)
-                    .background(Theme.ink.opacity(0.05), in: RoundedRectangle(cornerRadius: 9))
+                    .background(Theme.raise, in: RoundedRectangle(cornerRadius: 9))
                     .accessibilityLabel("Weight in kilograms")
-                Text("kg").font(.system(size: 12)).foregroundStyle(Theme.secondaryText)
+                Text("kg").font(Theme.text(12)).foregroundStyle(Theme.soft)
             }
             HStack(spacing: 4) {
                 TextField("reps", value: $set.reps, format: .number)
@@ -257,15 +257,15 @@ struct SetRow: View {
                     .multilineTextAlignment(.center)
                     .frame(width: 44)
                     .padding(.vertical, 6)
-                    .background(Theme.ink.opacity(0.05), in: RoundedRectangle(cornerRadius: 9))
+                    .background(Theme.raise, in: RoundedRectangle(cornerRadius: 9))
                     .accessibilityLabel("Repetitions")
-                Text("reps").font(.system(size: 12)).foregroundStyle(Theme.secondaryText)
+                Text("reps").font(Theme.text(12)).foregroundStyle(Theme.soft)
             }
             Spacer()
             Button(action: onToggle) {
                 Image(systemName: set.completed ? "checkmark.circle.fill" : "circle")
-                    .font(.system(size: 26))
-                    .foregroundStyle(set.completed ? Theme.ember : Theme.ink.opacity(0.3))
+                    .font(Theme.text(26))
+                    .foregroundStyle(set.completed ? Theme.main : Theme.ink.opacity(0.3))
             }
             .buttonStyle(.plain)
             .accessibilityLabel(set.completed ? "Logged" : "Log set")

@@ -83,8 +83,27 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
     private var hasSculptedHead = false
     /// The clay athlete (tools/muscle/clay_pack.py): one surface mesh per muscle plus deep muscles inside it.
     private var isClayPack = false
-    /// Clay athlete: highlighted muscles drawn with their fibres (setTints).
-    private var fibreIds: Set<String> = []
+    /// The clay bodies' own light (PearlLight.swift): for each mesh its colour, how bright it is going to be, how
+    /// bright it is now and what the screen last got.
+    private struct Glow: Equatable {
+        var color: UInt32 = 0
+        var strength: Float = 0
+        var kind: PearlLight.Kind = []
+    }
+    private var pearl: PearlLight?
+    private var lightGoal: [Glow] = []
+    private var lightNow: [Glow] = []
+    private var lightMoving = false
+    private let glow = PearlGlow()
+    private var backdrop: ModelEntity?
+    private var strengths: [String: Double] = [:]
+    private var chartColours = false
+    /// The movement page: how bright each muscle is at this moment, asked for with every frame.
+    var liveStrengths: (@MainActor () -> [String: Double])?
+    /// Seconds drawn so far: the light on the body breathes by the same clock (Pearl.metal).
+    private var clock = 0.0
+    /// The moment of the breath it is now (BodyXCore Rep): a rep that starts here moves in step with the light.
+    var beat: Double { Rep.wrap(clock / Rep.beat) }
     /// Deep clay muscles to draw (a selection or an exercise's movers); while any is drawn the clay surface
     /// turns translucent so they show through it (the x-ray view).
     private var xrayIds: Set<String> = []
@@ -186,6 +205,7 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
     }
 
     /// Soft grey studio dome used for image-based lighting.
+    /// (The clay bodies take no light: they give off their own.)
     private static func makeStudioEnvironment() -> EnvironmentResource? {
         let w = 256, h = 128
         let cs = CGColorSpaceCreateDeviceRGB()
@@ -211,16 +231,23 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
         mineralFinish = pack.header.obsidian != nil
         obsidian = pack.header.obsidian.flatMap { ObsidianPalette(field: $0) }
         arView.environment.background = .color(mineralFinish ? UIColor(hex: 0x121619) : Theme.uiBackground)
+        isClayPack = pack.mesh(id: "clay_body") != nil
+        pearl = isClayPack ? PearlLight() : nil
         let lib = MaterialLibrary(photographic: !mineralFinish, athleticCast: (pack.header.obsidian?.version ?? 1) >= 2)
         materials = lib
         let meshes = pack.meshes
         let pickerTask = Task.detached(priority: .userInitiated) { MeshPicker(meshes: meshes) }
+        var borders: [String: [Float]] = [:]
+        if pearl != nil {
+            let muscles = meshes.filter { index[$0.id].map { $0.layer == 0 && $0.tissue == .muscle } ?? false }
+            borders = await Task.detached(priority: .userInitiated) { await PearlLight.borders(muscles) }.value
+        }
 
         for (i, m) in meshes.enumerated() {
             let s = index[m.id]
             let entity: ModelEntity
             do {
-                entity = try makeEntity(m, materials: lib)
+                entity = try makeEntity(m, materials: lib, border: borders[m.id])
             } catch {
                 entity = ModelEntity()
                 entity.isEnabled = false
@@ -239,8 +266,18 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
         }
         picker = await pickerTask.value
         hasSculptedHead = structures.contains { $0?.tissue == .skin }
-        isClayPack = indexById["clay_body"] != nil
         packMeshes = isClayPack ? meshes : nil
+        lightGoal = Array(repeating: Glow(), count: entities.count)
+        lightNow = lightGoal
+        if let pearl {
+            let sheet = pearl.makeBackdrop(fieldOfView: fieldOfView, still: UIAccessibility.isReduceMotionEnabled)
+            camera.addChild(sheet)
+            backdrop = sheet
+            #if !targetEnvironment(simulator)
+            let glow = glow
+            arView.renderCallbacks.postProcess = { glow.draw($0) }
+            #endif
+        }
         // deep muscles open their training target's patch, as on the web (ContentLibrary.cutawayTarget)
         if let library {
             planner = CutawayPlanner(structures: catalog.structures, targetOf: { library.cutawayTarget(for: $0) })
@@ -267,11 +304,20 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
         submeshKinds = []
         hasSculptedHead = false
         isClayPack = false
-        if exploring { exploring = false; arView.environment.background = .color(Theme.uiBackground) }
+        exploring = false
+        arView.environment.background = .color(Theme.uiBackground)
+        arView.renderCallbacks.postProcess = nil
+        backdrop?.removeFromParent()
+        backdrop = nil
+        pearl = nil
+        lightGoal = []
+        lightNow = []
+        strengths = [:]
+        chartColours = false
+        liveStrengths = nil
         exploreRig = nil
         exploreSamples = nil
         packMeshes = nil
-        fibreIds = []
         xrayIds = []
         xrayOn = false
         planner = nil
@@ -291,11 +337,11 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
         isLoaded = false
     }
 
-    private func makeEntity(_ m: BXMMesh, materials lib: MaterialLibrary) throws -> ModelEntity {
+    private func makeEntity(_ m: BXMMesh, materials lib: MaterialLibrary, border: [Float]?) throws -> ModelEntity {
         var d = MeshDescriptor(name: m.id)
         d.positions = MeshBuffers.Positions(m.positions)
         d.normals = MeshBuffers.Normals(m.normals)
-        d.textureCoordinates = MeshBuffers.TextureCoordinates(m.uvs)
+        d.textureCoordinates = MeshBuffers.TextureCoordinates(pearl == nil ? m.uvs : PearlLight.coordinates(m, border: border))
         var tangents = [SIMD3<Float>]()
         var bitangents = [SIMD3<Float>]()
         tangents.reserveCapacity(m.tangents.count)
@@ -316,6 +362,10 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
         }
         d.materials = .perFace(faceMaterials)
         let resource = try MeshResource.generate(from: [d])
+        if let pearl {
+            let dark = pearl.material(color: 0, strength: 0, kind: [])
+            return ModelEntity(mesh: resource, materials: Array(repeating: dark, count: max(m.submeshes.count, 1)))
+        }
         let mats = m.submeshes.map { lib.material(kind: $0.material) }
         return ModelEntity(mesh: resource, materials: mats.isEmpty ? [lib.material(kind: "muscle")] : mats)
     }
@@ -335,11 +385,13 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
 
     // MARK: - Appearance
 
-    /// Per-structure tint overrides (id → colour). Everything else keeps its tissue colour.
-    /// fibres: the clay muscles that show their fibre texture (nil: every tinted one; ignored by other packs).
-    func setTints(_ map: [String: UIColor], fibres: Set<String>? = nil) {
+    /// Per-structure colours (id → colour). On the clay bodies they are light: everything else stays dark,
+    /// `strengths` says how bright each one is (1 when missing), and `chart` spreads the colour over the whole muscle,
+    /// as the map and explore do. On the other models everything else keeps its tissue colour.
+    func setTints(_ map: [String: UIColor], strengths: [String: Double] = [:], chart: Bool = false) {
         tints = map
-        fibreIds = fibres ?? Set(map.keys)
+        self.strengths = strengths
+        chartColours = chart
         applyMaterials()
     }
 
@@ -360,15 +412,52 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
     /// A clay muscle that never reaches the skin.
     private func isDeepClay(_ s: Structure) -> Bool { isClayPack && s.layer > 0 && s.tissue == .muscle }
 
+    /// What each mesh of a clay body should look like; `tickLight` fades it there.
+    private func applyLight() {
+        guard pearl != nil, lightGoal.count == entities.count else { return }
+        let still = UIAccessibility.isReduceMotionEnabled
+        for i in entities.indices {
+            guard let s = structures[i] else { continue }
+            let tint = tints[s.id]
+            if let tint { lightGoal[i].color = tint.hexValue }           // a light that goes out keeps its colour
+            lightGoal[i].strength = tint == nil ? 0 : Float(strengths[s.id] ?? 1)
+            var kind: PearlLight.Kind = still ? [.still] : []
+            if chartColours { kind.insert(.chart) }
+            if isDeepClay(s) { kind.insert(.deep) } else if xrayOn { kind.insert(.glass) }
+            if s.tissue != .muscle { kind.insert(.skin) }
+            lightGoal[i].kind = kind
+        }
+        lightMoving = true
+    }
+
+    private func tickLight(_ dt: Float) {
+        guard let pearl, lightGoal.count == entities.count else { return }
+        if let live = liveStrengths {
+            for (id, v) in live() { if let i = indexById[id], tints[id] != nil { lightGoal[i].strength = Float(v) } }
+        } else if !lightMoving { return }
+        lightMoving = false
+        // half a second from dark to full; faster in explore, where the circle keeps moving
+        let step = dt * (exploring ? 4 : 2)
+        for i in entities.indices where lightNow[i] != lightGoal[i] {
+            let goal = lightGoal[i]
+            var now = goal
+            now.strength = lightNow[i].strength + min(max(goal.strength - lightNow[i].strength, -step), step)
+            if now != goal { lightMoving = true }
+            lightNow[i] = now
+            entities[i].model?.materials = Array(repeating: pearl.material(color: now.color, strength: now.strength, kind: now.kind),
+                                                 count: max(submeshKinds[i].count, 1))
+        }
+    }
+
     private func applyMaterials() {
+        if pearl != nil { applyLight(); return }
         guard let lib = materials else { return }
         let paletteChanged = obsidian?.update(tints) ?? false
         for i in entities.indices {
             guard let s = structures[i] else { continue }
             let tint = tints[s.id]
             let isBodySkin = s.tissue == .skin
-            let fibres = isClayPack && tint != nil && s.tissue == .muscle && fibreIds.contains(s.id)
-            let key = (tint.map(MaterialLibrary.key) ?? "-") + (isBodySkin && greyBody ? "|grey" : "") + (fibres ? "|fibres" : "")
+            let key = (tint.map(MaterialLibrary.key) ?? "-") + (isBodySkin && greyBody ? "|grey" : "")
             if appliedKeys[i] == key && !(paletteChanged && s.isSkinPatch) { continue }
             appliedKeys[i] = key
             let kinds = submeshKinds[i]
@@ -381,13 +470,10 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
                     return lib.material(kind: "mineral", tint: UIColor(hex: neutral))
                 }
                 if isBodySkin {
-                    // the clay athlete's bare skin takes a tint too (explore: stone, like the muscles outside the circle)
-                    if isClayPack && kind == "clay", let tint { return lib.material(kind: kind, tint: tint) }
                     if greyBody && (kind == "skin" || kind == "lips" || kind == "face") { return lib.material(kind: kind, tint: Theme.uiSkinGrey) }
                     return lib.material(kind: kind)
                 }
                 guard let tint, !MaterialLibrary.fixedKinds.contains(kind) else { return lib.material(kind: kind) }
-                if fibres && kind == "clay" { return lib.material(kind: "clayfibre", tint: tint) }
                 // a muscle's tendon takes a paler tint; a structure with no belly (a tendon, ligament or tract
                 // such as the iliotibial tract) the full one
                 if kind == "tendon" && kinds.contains("muscle") { return lib.material(kind: kind, tint: tint.mixed(with: Theme.uiTendon, amount: 0.55)) }
@@ -465,6 +551,7 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
             guard let s = structures[i], !isDeepClay(s) else { continue }
             if on { entities[i].components.set(OpacityComponent(opacity: 0.28)) } else { entities[i].components.remove(OpacityComponent.self) }
         }
+        applyLight()
     }
 
     // MARK: - Cutaways
@@ -518,6 +605,8 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
 
     var isShowingBack: Bool { cos(orbit.yaw) < 0 }
 
+    func turnRound() { isShowingBack ? showFront() : showBack() }
+
     /// Fly to one structure, looking along the tapped surface normal when we have it.
     func focus(on id: String, normal: SIMD3<Float>? = nil) {
         guard let s = catalog?[id] else { return }
@@ -546,6 +635,8 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
     }
 
     private func tick(_ dt: Float) {
+        clock += Double(dt)
+        tickLight(dt)
         if exploring { tickExplore(dt); return }
         if var a = animation {
             a.t += dt / a.duration
@@ -622,7 +713,6 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
         exploring = true
         xrayIds = []
         applyVisibility()
-        arView.environment.background = .color(UIColor(hex: 0x17191C))
         applyExploreCamera()
     }
 
@@ -630,7 +720,6 @@ final class SculptureController: NSObject, ObservableObject, UIGestureRecognizer
     func endExplore() {
         guard exploring else { return }
         exploring = false
-        arView.environment.background = .color(mineralFinish ? UIColor(hex: 0x121619) : Theme.uiBackground)
         if let rig = exploreRig {
             let cam = rig.camera(exCur)
             let off = cam.eye - cam.target

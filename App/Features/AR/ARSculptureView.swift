@@ -3,40 +3,29 @@ import RealityKit
 import ARKit
 import BodyXCore
 
-/// Puts the sculpture in your room: tap a floor to place it, life-size or table-top.
+/// Puts the body in your room, with the same muscles lit: tap a floor to place it, life-size or table-top.
 struct ARSculptureView: View {
     @EnvironmentObject private var app: AppModel
     @Environment(\.dismiss) private var dismiss
-    let highlightIds: Set<String>
     @State private var lifeSize = true
     @State private var placed = false
 
     var body: some View {
         ZStack {
-            ARPlacementContainer(controller: app.sculpture, highlightIds: highlightIds, lifeSize: lifeSize, placed: $placed)
+            ARPlacementContainer(controller: app.sculpture, lifeSize: lifeSize, placed: $placed)
                 .ignoresSafeArea()
             VStack {
                 HStack {
-                    Button { dismiss() } label: {
-                        Image(systemName: "xmark").font(.system(size: 16, weight: .bold)).frame(width: 44, height: 44)
-                    }
-                    .glassCapsule()
-                    .accessibilityLabel("Close AR")
+                    RoundButton(icon: "xmark", label: "Close") { dismiss() }
                     Spacer()
-                    Text(placed ? "Anchored" : "Find the floor, then tap")
-                        .font(.system(size: 13, weight: .semibold))
+                    Text(placed ? "Tap to move it" : "Point at the floor, then tap")
+                        .font(Theme.text(13, .semibold))
                         .padding(.horizontal, 12).padding(.vertical, 8)
-                        .glassCapsule()
+                        .panelCapsule()
                 }
                 Spacer()
-                Picker("Scale", selection: $lifeSize) {
-                    Text("Life size").tag(true)
-                    Text("Table").tag(false)
-                }
-                .pickerStyle(.segmented)
-                .frame(width: 220)
-                .padding(8)
-                .glassSurface(cornerRadius: 16)
+                Segments(options: [(true, "Life size"), (false, "Table")], selection: $lifeSize)
+                    .frame(width: 240)
             }
             .padding(16)
             .foregroundStyle(Theme.ink)
@@ -46,7 +35,6 @@ struct ARSculptureView: View {
 
 struct ARPlacementContainer: UIViewRepresentable {
     let controller: SculptureController
-    let highlightIds: Set<String>
     let lifeSize: Bool
     @Binding var placed: Bool
 

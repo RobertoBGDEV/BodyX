@@ -84,6 +84,13 @@ targets:
         LSRequiresIPhoneOS: true
         UILaunchScreen:
           UIColorName: LaunchBackground
+        UIUserInterfaceStyle: Dark
+        # App/Fonts, made by tools/looks/make_app_fonts.py; each file is named after its PostScript name
+        UIAppFonts:
+          - Unbounded-Medium.ttf
+          - InterTight-Regular.ttf
+          - InterTight-Medium.ttf
+          - InterTight-SemiBold.ttf
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
         UIRequiredDeviceCapabilities: [arm64]
@@ -107,6 +114,8 @@ targets:
     sources:
       - path: Widgets
       - path: Shared
+      - path: App/Fonts
+        buildPhase: resources
     info:
       path: Widgets/Info.plist
       properties:
@@ -119,6 +128,7 @@ targets:
         CFBundlePackageType: $(PRODUCT_BUNDLE_PACKAGE_TYPE)
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UIAppFonts: [Unbounded-Medium.ttf, InterTight-Regular.ttf, InterTight-Medium.ttf, InterTight-SemiBold.ttf]
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
     settings:

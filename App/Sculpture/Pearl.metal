@@ -61,8 +61,9 @@ void pearlSurface(realitykit::surface_parameters params) {
     float2 uv = params.geometry().uv0();
     float drawn = pearlLines(uv.x * 8.0f, 0.22f);
     float fibre = skin ? 0.0f : uv.x < -900.0f ? 0.2f : drawn;
-    float b = max(fwidth(uv.y), 1e-5f);
-    float edge = skin || deep ? 0.0f : 1.0f - smoothstep(0.0007f - b, 0.0007f + b, uv.y);
+    float border = min(uv.y, 1.0f - uv.y);                          // the same whichever way up the coordinates arrive
+    float b = max(fwidth(border), 1e-5f);
+    float edge = skin || deep ? 0.0f : 1.0f - smoothstep(0.0007f - b, 0.0007f + b, border);
     // a slow run of light up the body, three to a beat
     float flow = 0.8f + 0.2f * sin(params.geometry().world_position().y * 50.0f - (still ? 0.0f : time * 2.356f));
     float gain = 0.95f + 1.25f * far;

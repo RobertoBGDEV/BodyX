@@ -1,405 +1,181 @@
 import SwiftUI
-import Charts
 import SwiftData
 import BodyXCore
 
-/// Exercise page: which muscles work, (for flagship lifts) the Exercise Lab — scrub the rep and watch the
-/// sculpture re-tint along how hard each muscle works — and what the studies say (ResearchSection), all in
-/// everyday words.
+/// An exercise in three parts: the muscles it works and how hard, how the body moves through it, and what the studies
+/// say. The body lights the muscles in the colours of their roles, each as bright as it works hard; on the movement
+/// part it follows the rep.
 struct ExerciseDetailView: View {
     @EnvironmentObject private var app: AppModel
-    @Environment(\.modelContext) private var modelContext
+    @Environment(\.embedsBody) private var embedsBody
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let exercise: Exercise
-    /// Embed the sculpture at the top (Library tab). In the atlas sheet the main sculpture is visible above.
-    var embedsSculpture: Bool = true
 
-    @State private var x: Double = 0
-    @State private var compareWith: Exercise?
-    @State private var showComparePicker = false
-    @State private var addedToWorkout = false
-
-    private var lab: ExerciseLab? { app.library?.lab(for: exercise) }
+    enum Part: Hashable { case muscles, movement, studies }
+    @State private var part: Part = .muscles
+    @StateObject private var player = RepPlayer()
+    @State private var comparing = false
+    @State private var other: Exercise?
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                if embedsSculpture {
-                    SculptureView(controller: app.sculpture)
-                        .frame(height: 360)
-                        .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
-                        .overlay(alignment: .bottomLeading) {
-                            Text(lab == nil ? "Orange = the main muscles" : "Colours follow how hard each muscle works")
-                                .font(Theme.mono(10.5)).padding(8).glassCapsule().padding(10)
-                        }
+                if embedsBody { BodyWindow(height: 320) }
+                Text(exercise.name).font(Theme.display(24)).fixedSize(horizontal: false, vertical: true)
+                    .accessibilityAddTraits(.isHeader)
+                if let r = exercise.research {
+                    Segments(options: [(Part.muscles, "Muscles"), (Part.movement, "Movement"), (Part.studies, "Studies")], selection: $part)
+                    switch part {
+                    case .muscles: muscles
+                    case .movement: MovementPart(research: r, player: player)
+                    case .studies: StudiesPart(research: r)
+                    }
+                } else {
+                    muscles
                 }
-                header
-                musclesSection
-                if let lab {
-                    LabSection(lab: lab, x: $x)
-                }
-                if let research = exercise.research {
-                    ResearchSection(research: research)
-                } else if lab == nil, let studies = app.library?.studies(for: exercise), !studies.isEmpty {
-                    StudiesCard(studies: studies)
-                }
-                cuesSection
-                actions
             }
-            .padding(.horizontal, 18)
-            .padding(.vertical, 16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(20)
         }
-        .background(Theme.plaster.ignoresSafeArea())
-        .navigationTitle(exercise.name)
+        .page()
         .navigationBarTitleDisplayMode(.inline)
-        .onAppear(perform: paint)
-        .onChange(of: x) { _, newValue in
-            if let lab { app.paint(lab: lab, at: newValue) }
+        .onAppear {
+            if reduceMotion { player.hold(at: 0) } else if player.playing { player.start(at: app.sculpture.beat) }
+            paint()
+            app.focus(exercise: exercise)
         }
-        .onDisappear { app.paintSelection() }
-        .sheet(isPresented: $showComparePicker) {
+        .onChange(of: part) { _, _ in paint() }
+        .sheet(isPresented: $comparing) {
             ExercisePicker(title: "Compare with") { picked in
-                compareWith = picked
-                showComparePicker = false
+                comparing = false
+                other = picked
             }
             .environmentObject(app)
         }
-        .navigationDestination(item: $compareWith) { other in
-            CompareView(a: exercise, b: other)
-        }
+        .navigationDestination(item: $other) { CompareView(a: exercise, b: $0) }
     }
 
     private func paint() {
-        if let lab {
-            if x == 0 { x = lab.phases.dropFirst().first?.focus ?? lab.range.lowerBound }
-            app.paint(lab: lab, at: x)
+        guard part == .movement else { return app.paint(exercise: exercise) }
+        app.paint(exercise: exercise, live: { [weak player] in player?.moment() ?? 0 })
+    }
+
+    // MARK: - Muscles
+
+    private struct Row: Identifiable {
+        let id: Int
+        let name: String
+        let role: MuscleRole
+        let level: ActivationLevel?
+        /// the muscle's page
+        let structure: String?
+    }
+
+    /// The studies' rows when there are any, else the exercise's muscles: main ones first, then the harder work.
+    private var rows: [Row] {
+        let found: [(name: String, role: MuscleRole, target: String, level: ActivationLevel?)]
+        if let r = exercise.research {
+            found = r.muscles.map { ($0.name.capitalizedFirst, $0.role, $0.target, $0.overall) }
         } else {
-            app.paint(exercise: exercise)
+            found = exercise.muscles.map { (app.library?.targetsById[$0.target]?.name ?? $0.target, $0.role, $0.target, nil) }
         }
-        let ids = exercise.muscles.filter { $0.role != .stabilizer }.flatMap { app.structureIds(forTarget: $0.target) }
-        app.sculpture.focus(onIds: ids)
+        return found
+            .sorted { a, b in
+                if a.role != b.role { return a.role < b.role }
+                let x = a.level?.strength ?? 0, y = b.level?.strength ?? 0
+                return x != y ? x > y : (a.level?.value ?? 0) > (b.level?.value ?? 0)
+            }
+            .enumerated().map { i, r in Row(id: i, name: r.name, role: r.role, level: r.level, structure: app.litIds(forTarget: r.target).first) }
     }
 
-    private var header: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Eyebrow(text: [exercise.level.capitalizedFirst, exercise.movement ?? exercise.pattern.replacingOccurrences(of: "_", with: " ")].joined(separator: " · "))
-            Text(exercise.name).font(Theme.display(38)).fixedSize(horizontal: false, vertical: true)
-            Text(exercise.equipmentLabel).font(.system(size: 14)).foregroundStyle(Theme.secondaryText)
-            Text(exercise.summary).font(.system(size: 15)).foregroundStyle(Theme.ink).padding(.top, 2)
-        }
+    private func note(_ r: Row) -> String {
+        guard let level = r.level, let word = level.short else { return "not known yet" }
+        guard let v = level.value, level.unit == ActivationLevel.percent else { return word }
+        return "\(word), \(Int(v.rounded()))%"
     }
 
-    private var musclesSection: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text("Muscles worked").font(.system(size: 17, weight: .bold))
-            ForEach(MuscleRole.allCases, id: \.self) { role in
-                let items = exercise.muscles.filter { $0.role == role }
-                if !items.isEmpty {
-                    VStack(alignment: .leading, spacing: 6) {
-                        Eyebrow(text: role.label)
-                        ForEach(items, id: \.target) { m in
-                            if let t = app.library?.targetsById[m.target] {
-                                Button {
-                                    let ids = app.structureIds(forTarget: t.id)
-                                    app.sculpture.focus(onIds: ids)
-                                    Haptics.tick()
-                                } label: {
-                                    HStack {
-                                        VStack(alignment: .leading, spacing: 1) {
-                                            Text(t.name).font(.system(size: 15, weight: .semibold)).foregroundStyle(Theme.ink)
-                                            Text(t.anatomical).font(.system(size: 12)).foregroundStyle(Theme.secondaryText)
-                                        }
-                                        Spacer()
-                                        EmphasisBars(level: MuscleRoleDisplay.level(role.weight))
-                                    }
-                                }
-                                .buttonStyle(.plain)
-                            }
-                        }
+    private var muscles: some View {
+        let rows = rows
+        let percents = rows.compactMap(\.level).filter { $0.value != nil && $0.unit == ActivationLevel.percent }
+        let sources = Set(percents.flatMap(\.studies))
+        return VStack(alignment: .leading, spacing: 20) {
+            Text(exercise.summary)
+            VStack(alignment: .leading, spacing: 4) {
+                Heading(title: "Muscles it works").padding(.bottom, 4)
+                ForEach(rows) { r in
+                    if let id = r.structure {
+                        NavigationLink(value: MuscleRoute(id: id)) { EffortRow(name: r.name, note: note(r), level: r.level, role: r.role) }
+                            .buttonStyle(.plain)
+                    } else {
+                        EffortRow(name: r.name, note: note(r), level: r.level, role: r.role)
                     }
                 }
+                HStack(spacing: 16) {
+                    ForEach(MuscleRole.allCases.filter { role in rows.contains { $0.role == role } }, id: \.self) { RoleBadge(role: $0) }
+                }
+                .padding(.top, 10)
+                if rows.contains(where: { $0.level?.strength != nil }) { EvidenceKey().padding(.top, 4) }
             }
-        }
-        .card()
-    }
-
-    private var cuesSection: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text("How to do it well").font(.system(size: 17, weight: .bold))
-            ForEach(Array(exercise.cues.enumerated()), id: \.offset) { i, cue in
-                HStack(alignment: .top, spacing: 10) {
-                    Text(String(format: "%02d", i + 1)).font(Theme.mono(11)).foregroundStyle(Theme.secondaryText)
-                    Text(cue).font(.system(size: 14.5))
+            if !percents.isEmpty {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("The percentages say how much of the hardest effort the muscle can make was used. They come from \(sources.count == 1 ? "one study." : "\(sources.count) studies with different weights, so compare them loosely.")")
+                        .font(Theme.text(14)).foregroundStyle(Theme.soft)
+                    Cites(ids: sources.sorted())
                 }
             }
-        }
-    }
-
-    private var actions: some View {
-        HStack(spacing: 10) {
-            Button { showComparePicker = true } label: {
-                Label("Compare", systemImage: "rectangle.split.2x1").frame(maxWidth: .infinity)
+            if !exercise.cues.isEmpty {
+                VStack(alignment: .leading, spacing: 10) {
+                    Heading(title: "How to do it well")
+                    ForEach(exercise.cues, id: \.self) { Text($0) }
+                }
             }
-            .buttonStyle(PillButtonStyle(filled: false))
-            Button {
-                WorkoutActions.add(exerciseId: exercise.id, context: modelContext)
-                addedToWorkout = true
-                Haptics.success()
-            } label: {
-                Label(addedToWorkout ? "Added" : "Add to workout", systemImage: addedToWorkout ? "checkmark" : "plus").frame(maxWidth: .infinity)
+            HStack(spacing: 8) {
+                Button("Compare with another") { comparing = true }.buttonStyle(PillButtonStyle())
+                if AppModel.showsTraining { AddToWorkout(exercise: exercise) }
             }
-            .buttonStyle(EmberButtonStyle())
         }
-        .padding(.top, 4)
     }
 }
 
-struct EmberButtonStyle: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .font(.system(size: 15, weight: .semibold))
-            .padding(.horizontal, 16).padding(.vertical, 14)
-            .background(Theme.ember, in: Capsule())
-            .foregroundStyle(Theme.ink)
-            .opacity(configuration.isPressed ? 0.8 : 1)
+struct AddToWorkout: View {
+    @Environment(\.modelContext) private var context
+    let exercise: Exercise
+    @State private var added = false
+    var body: some View {
+        Button(added ? "Added" : "Add to workout") {
+            WorkoutActions.add(exerciseId: exercise.id, context: context)
+            added = true
+            Haptics.success()
+        }
+        .buttonStyle(PillButtonStyle(glows: true))
     }
 }
 
-// MARK: - Lab
+/// Where the rep is: it runs on the app's beat (BodyXCore Rep), or holds still where the finger left it.
+@MainActor
+final class RepPlayer: ObservableObject {
+    @Published private(set) var playing = true
+    @Published private(set) var held = 0.0
+    private var offset = 0.0
 
-struct LabSection: View {
+    func moment(_ date: Date = Date()) -> Double { playing ? Rep.wrap(Rep.now(date) + offset) : held }
+    /// Run from this moment on.
+    func start(at t: Double) { offset = t - Rep.now(); playing = true }
+    func hold(at t: Double) { held = t; playing = false }
+    func toggle() { playing ? hold(at: moment()) : start(at: held) }
+}
+
+/// The studies behind a statement: "Campos et al. 2020, …"
+struct Cites: View {
     @EnvironmentObject private var app: AppModel
-    let lab: ExerciseLab
-    @Binding var x: Double
-
-    private var phase: LabPhase? { lab.phase(at: x) }
-
+    let ids: [String]
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            HStack(alignment: .firstTextBaseline) {
-                Text("Exercise Lab").font(Theme.display(26))
-                Spacer()
-                Eyebrow(text: lab.evidence.gradeLabel)
-            }
-            phasePicker
-            scrubber
-            if let phase { phaseNotes(phase) }
-            ActivationChartView(lab: lab, x: x)
-            if !lab.share.isEmpty { shareSection }
-            EvidenceCard(lab: lab)
-        }
-        .padding(16)
-        .background(Theme.ink, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
-        .foregroundStyle(Color(hex: 0xF2F3F5))
-        .environment(\.colorScheme, .dark)
-    }
-
-    private var phasePicker: some View {
-        HStack(spacing: 6) {
-            ForEach(lab.phases) { p in
-                let on = phase?.id == p.id
-                Button {
-                    withAnimation(.easeInOut(duration: 0.35)) { x = p.focus }
-                    Haptics.tick()
-                } label: {
-                    VStack(spacing: 2) {
-                        Text(p.name).font(.system(size: 13, weight: .semibold))
-                        Text("\(Int(p.start))–\(Int(p.end))\(lab.unit)").font(Theme.mono(10)).opacity(0.8)
-                    }
-                    .frame(maxWidth: .infinity, minHeight: 48)
-                    .background(on ? Color(hex: 0xF2F3F5) : Color.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                    .foregroundStyle(on ? Theme.ink : Color(hex: 0xD5D8DE))
-                }
-                .buttonStyle(.plain)
-                .accessibilityAddTraits(on ? .isSelected : [])
-            }
-        }
-    }
-
-    private var scrubber: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Slider(value: $x, in: lab.range) {
-                Text(lab.axisLabel)
-            }
-            .tint(Theme.ember)
-            HStack {
-                Text(lab.axisLabel).font(Theme.mono(10.5))
-                Spacer()
-                Text("\(Int(x))\(lab.unit)").font(Theme.mono(12, weight: .medium))
-            }
-            .foregroundStyle(Color(hex: 0xA4A9B3))
-        }
-    }
-
-    private func phaseNotes(_ p: LabPhase) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Eyebrow(text: p.caption)
-            ForEach(Array(p.notes.enumerated()), id: \.offset) { _, note in
-                HStack(alignment: .top, spacing: 10) {
-                    Circle().fill(color(for: note.target)).frame(width: 8, height: 8).padding(.top, 5)
-                    (Text(app.library?.targetsById[note.target]?.name ?? note.target).bold() + Text(" " + note.text))
-                        .font(.system(size: 14))
-                        .foregroundStyle(Color(hex: 0xD5D8DE))
-                }
-            }
-        }
-    }
-
-    private var shareSection: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack {
-                Text("Share of the work").font(.system(size: 15, weight: .bold))
-                Spacer()
-                Text("Estimated")
-                    .font(.system(size: 10.5, weight: .semibold))
-                    .padding(.horizontal, 8).padding(.vertical, 3)
-                    .background(Color(hex: 0xF5A524).opacity(0.18), in: Capsule())
-                    .foregroundStyle(Color(hex: 0xFFC56B))
-            }
-            ForEach(lab.share, id: \.target) { s in
-                HStack(spacing: 10) {
-                    Text(app.library?.targetsById[s.target]?.name ?? s.target).font(.system(size: 12.5)).frame(width: 110, alignment: .leading)
-                    GeometryReader { geo in
-                        ZStack(alignment: .leading) {
-                            Capsule().fill(Color.white.opacity(0.08))
-                            Capsule().fill(color(for: s.target).opacity(0.35)).frame(width: geo.size.width * s.high / 60)
-                            Capsule().fill(color(for: s.target)).frame(width: geo.size.width * s.low / 60)
-                        }
-                    }
-                    .frame(height: 10)
-                    Text(s.low == 0 ? "<\(Int(s.high))%" : "\(Int(s.low))–\(Int(s.high))%").font(Theme.mono(11)).frame(width: 54, alignment: .trailing)
-                }
-            }
-            Text("Estimated, so treat these ranges as rough.")
-                .font(.system(size: 11.5)).foregroundStyle(Color(hex: 0xA4A9B3))
-        }
-    }
-
-    func color(for target: String) -> Color {
-        let i = lab.activation.series.firstIndex { $0.target == target } ?? 0
-        return app.color(forSeries: i)
+        let names = ids.compactMap { app.library?.studiesById[$0]?.shortCite }
+        if !names.isEmpty { Text(names.joined(separator: ", ")).font(Theme.text(13)).foregroundStyle(Theme.soft) }
     }
 }
 
-struct ActivationChartView: View {
-    @EnvironmentObject private var app: AppModel
-    let lab: ExerciseLab
-    let x: Double
-
-    struct Point: Identifiable {
-        let id: String
-        let series: String
-        let x: Double
-        let y: Double
-    }
-
-    private var points: [Point] {
-        var out: [Point] = []
-        let lo = lab.range.lowerBound, hi = lab.range.upperBound
-        for s in lab.activation.series {
-            let name = app.library?.targetsById[s.target]?.name ?? s.target
-            for k in 0...40 {
-                let xv = lo + (hi - lo) * Double(k) / 40
-                out.append(Point(id: "\(s.target)-\(k)", series: name, x: xv, y: lab.activation.value(target: s.target, at: xv) ?? 0))
-            }
-        }
-        return out
-    }
-
-    private var names: [String] { lab.activation.series.map { app.library?.targetsById[$0.target]?.name ?? $0.target } }
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack {
-                Text("How hard each muscle works").font(.system(size: 15, weight: .bold))
-                Spacer()
-                Text("EFFORT").font(Theme.mono(10)).foregroundStyle(Color(hex: 0xA4A9B3))
-            }
-            Chart {
-                ForEach(points) { p in
-                    LineMark(x: .value(lab.axisLabel, p.x), y: .value("Effort", p.y))
-                        .foregroundStyle(by: .value("Muscle", p.series))
-                        .lineStyle(StrokeStyle(lineWidth: 2.2, lineCap: .round))
-                }
-                RuleMark(x: .value("Now", x))
-                    .foregroundStyle(Color.white.opacity(0.7))
-                    .lineStyle(StrokeStyle(lineWidth: 1, dash: [3, 3]))
-            }
-            .chartForegroundStyleScale(domain: names, range: names.indices.map { app.color(forSeries: $0) })
-            .chartYScale(domain: 0...100)
-            .chartLegend(position: .bottom, alignment: .leading, spacing: 8)
-            .frame(height: 220)
-            .accessibilityLabel("How hard each muscle works: \(names.joined(separator: ", "))")
-
-            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible()), GridItem(.flexible())], alignment: .leading, spacing: 6) {
-                ForEach(Array(lab.activation.series.enumerated()), id: \.offset) { i, s in
-                    HStack(spacing: 6) {
-                        RoundedRectangle(cornerRadius: 2).fill(app.color(forSeries: i)).frame(width: 8, height: 8)
-                        Text(app.library?.targetsById[s.target]?.name ?? s.target).font(.system(size: 11)).lineLimit(1)
-                        Spacer(minLength: 2)
-                        Text("\(Int(lab.activation.value(target: s.target, at: x) ?? 0))").font(Theme.mono(11, weight: .medium))
-                    }
-                }
-            }
-            Text("Curves \(lab.activation.method). They show the shape of the effort, not exact numbers.")
-                .font(.system(size: 11)).foregroundStyle(Color(hex: 0xA4A9B3))
-        }
-    }
-}
-
-struct EvidenceCard: View {
-    @EnvironmentObject private var app: AppModel
-    let lab: ExerciseLab
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack {
-                Text("How we know").font(Theme.display(22))
-                Spacer()
-                Text(lab.evidence.gradeLabel.uppercased()).font(Theme.mono(10.5, weight: .medium)).foregroundStyle(Theme.secondaryText)
-            }
-            Text(lab.evidence.summary).font(.system(size: 13.5)).foregroundStyle(Theme.graphite)
-            ForEach(lab.evidence.studies, id: \.self) { id in
-                if let st = app.library?.studiesById[id] { StudyRow(study: st) }
-            }
-            Text("How hard a muscle works in one rep does not tell you how much it will grow.").font(.system(size: 11.5)).foregroundStyle(Theme.secondaryText)
-        }
-        .padding(16)
-        .background(Theme.plaster, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
-        .foregroundStyle(Theme.ink)
-        .environment(\.colorScheme, .light)
-    }
-}
-
-/// The studies behind an exercise that has no lab: which muscles it works and why.
-struct StudiesCard: View {
-    let studies: [Study]
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text("How we know").font(Theme.display(22))
-            ForEach(studies) { StudyRow(study: $0) }
-            Text("How hard a muscle works in one rep does not tell you how much it will grow.").font(.system(size: 11.5)).foregroundStyle(Theme.secondaryText)
-        }
-        .padding(16)
-        .background(Theme.plaster, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
-        .foregroundStyle(Theme.ink)
-        .environment(\.colorScheme, .light)
-    }
-}
-
-struct StudyRow: View {
-    let study: Study
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 3) {
-            Divider()
-            Text("\(study.authors), \(String(study.year))").font(.system(size: 13, weight: .bold))
-            Text(study.title).font(.system(size: 12.5, weight: .medium)).foregroundStyle(Theme.ink)
-            Text("\(study.journal) · \(study.design)").font(.system(size: 11.5)).foregroundStyle(Theme.secondaryText)
-            Text(study.finding).font(.system(size: 12.5)).foregroundStyle(Theme.graphite)
-            if let url = study.link {
-                Link("Find on PubMed", destination: url).font(.system(size: 12, weight: .semibold)).tint(Theme.emberText)
-            }
-        }
-    }
+extension String {
+    /// "front shoulder" -> "Front shoulder"
+    var capitalizedFirst: String { prefix(1).uppercased() + dropFirst() }
 }

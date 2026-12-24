@@ -10,6 +10,15 @@ struct BodyXWidgetBundle: WidgetBundle {
     }
 }
 
+/// The app's look (App/DesignSystem/Theme.swift), as much of it as the widgets need.
+enum Pearl {
+    static let ink = Color(red: 0.933, green: 0.949, blue: 0.98)
+    static let soft = Color(red: 0.604, green: 0.647, blue: 0.725)
+    static let helps = Color(red: 0.525, green: 0.659, blue: 1)
+    static func display(_ size: CGFloat) -> Font { .custom("Unbounded-Medium", size: size) }
+    static func text(_ size: CGFloat) -> Font { .custom("InterTight-Regular", size: size) }
+}
+
 // MARK: - Muscle of the day
 
 struct MuscleFact: Hashable {
@@ -60,20 +69,19 @@ struct MuscleOfTheDayView: View {
     let entry: FactEntry
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("MUSCLE OF THE DAY")
-                .font(.system(size: 9, weight: .medium, design: .monospaced))
-                .tracking(1.2)
-                .foregroundStyle(Color(red: 0.64, green: 0.66, blue: 0.70))
+            Text("Muscle of the day")
+                .font(Pearl.text(12))
+                .foregroundStyle(Pearl.soft)
             Text(entry.fact.name)
-                .font(.system(size: 22, weight: .regular, design: .serif))
-                .foregroundStyle(.white)
+                .font(Pearl.display(16))
+                .foregroundStyle(Pearl.ink)
                 .minimumScaleFactor(0.7)
             Text(entry.fact.fact)
-                .font(.system(size: 11.5))
-                .foregroundStyle(Color(red: 0.79, green: 0.8, blue: 0.83))
+                .font(Pearl.text(13))
+                .foregroundStyle(Pearl.soft)
             Spacer(minLength: 0)
         }
-        .containerBackground(for: .widget) { Color(red: 0.067, green: 0.075, blue: 0.09) }
+        .containerBackground(for: .widget) { LinearGradient(colors: [Color(red: 0.082, green: 0.098, blue: 0.133), Color(red: 0.016, green: 0.02, blue: 0.024)], startPoint: .top, endPoint: .bottom) }
     }
 }
 
@@ -91,49 +99,47 @@ struct MuscleOfTheDayWidget: Widget {
 // MARK: - Rest timer Live Activity
 
 struct RestTimerLiveActivity: Widget {
-    private let ember = Color(red: 1, green: 0.353, blue: 0.122)
-
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: RestActivityAttributes.self) { context in
             VStack(alignment: .leading, spacing: 8) {
                 HStack {
-                    Text(context.attributes.sessionTitle).font(.system(size: 18, weight: .regular, design: .serif))
+                    Text(context.attributes.sessionTitle).font(Pearl.display(14))
                     Spacer()
                     Text(timerInterval: Date()...max(Date(), context.state.endDate), countsDown: true)
-                        .font(.system(size: 22, weight: .medium, design: .monospaced))
-                        .foregroundStyle(ember)
+                        .font(Pearl.text(22).monospacedDigit())
+                        .foregroundStyle(Pearl.helps)
                         .multilineTextAlignment(.trailing)
                         .frame(width: 90)
                 }
-                Text("Next · \(context.state.exerciseName)").font(.system(size: 12.5)).foregroundStyle(.secondary)
-                Text(context.state.nextSet).font(.system(size: 14, weight: .semibold))
+                Text("Next · \(context.state.exerciseName)").font(Pearl.text(13)).foregroundStyle(.secondary)
+                Text(context.state.nextSet).font(Pearl.text(15))
             }
             .padding(14)
-            .activityBackgroundTint(Color(red: 0.12, green: 0.13, blue: 0.15))
+            .activityBackgroundTint(Color(red: 0.051, green: 0.059, blue: 0.078))
             .activitySystemActionForegroundColor(.white)
         } dynamicIsland: { context in
             DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
-                    Image(systemName: "dumbbell.fill").foregroundStyle(ember)
+                    Image(systemName: "dumbbell.fill").foregroundStyle(Pearl.helps)
                 }
                 DynamicIslandExpandedRegion(.trailing) {
                     Text(timerInterval: Date()...max(Date(), context.state.endDate), countsDown: true)
-                        .font(.system(size: 17, weight: .medium, design: .monospaced))
-                        .foregroundStyle(ember)
+                        .font(Pearl.text(17).monospacedDigit())
+                        .foregroundStyle(Pearl.helps)
                         .frame(width: 64)
                 }
                 DynamicIslandExpandedRegion(.bottom) {
-                    Text("\(context.state.exerciseName) · \(context.state.nextSet)").font(.system(size: 13))
+                    Text("\(context.state.exerciseName) · \(context.state.nextSet)").font(Pearl.text(14))
                 }
             } compactLeading: {
-                Image(systemName: "dumbbell.fill").foregroundStyle(ember)
+                Image(systemName: "dumbbell.fill").foregroundStyle(Pearl.helps)
             } compactTrailing: {
                 Text(timerInterval: Date()...max(Date(), context.state.endDate), countsDown: true)
-                    .font(.system(size: 13, weight: .medium, design: .monospaced))
-                    .foregroundStyle(ember)
+                    .font(Pearl.text(13).monospacedDigit())
+                    .foregroundStyle(Pearl.helps)
                     .frame(width: 44)
             } minimal: {
-                Image(systemName: "timer").foregroundStyle(ember)
+                Image(systemName: "timer").foregroundStyle(Pearl.helps)
             }
         }
     }

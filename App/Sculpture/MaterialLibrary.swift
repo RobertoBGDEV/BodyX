@@ -73,8 +73,8 @@ final class MaterialLibrary {
 
     /// kind: "muscle", "tendon", "connective", "bone", "eye", or one of the sculpted head's
     /// materials: "skin", "hair", "brows", "lips", "sclera", "iris", "pupil", and the photoreal
-    /// character's "face", "haircard", "eyeball", "cornea", "cloth"; "clay" for the clay athlete, and
-    /// "clayfibre" for a clay muscle that shows its fibres.
+    /// character's "face", "haircard", "eyeball", "cornea", "cloth"; "clay" for a clay body on a device that cannot
+    /// run its own light (PearlLight.swift).
     func material(kind: String, tint: UIColor? = nil, opacity: Float = 1) -> RealityKit.Material {
         let key = "\(kind)|\(tint.map(MaterialLibrary.key) ?? "-")|\(opacity)"
         if let m = cache[key] { return m }
@@ -187,17 +187,9 @@ final class MaterialLibrary {
             m.baseColor = .init(tint: Theme.uiPupil)
             m.roughness = .init(floatLiteral: 0.1)
         case "clay":
-            // the clay athlete: matte warm white; a highlight tints the whole muscle
-            m.baseColor = .init(tint: tint ?? UIColor(hex: 0xDCDAD6))
+            m.baseColor = .init(tint: tint ?? UIColor(hex: 0x1B1F27))
             m.roughness = .init(floatLiteral: 0.62)
             m.specular = .init(floatLiteral: 0.3)
-        case "clayfibre":
-            // a highlighted clay muscle: its tint over the fibre texture, laid along the muscle's own fibres
-            // (the clay pack's texture coordinates run across and along them, tools/muscle/fibres.py)
-            m.baseColor = .init(tint: tint ?? UIColor(hex: 0xDCDAD6), texture: albedoTexture)
-            m.roughness = .init(floatLiteral: 0.58)
-            m.specular = .init(floatLiteral: 0.35)
-            if let normal { m.normal = PhysicallyBasedMaterial.Normal(texture: MaterialParameters.Texture(normal, sampler: sampler)) }
         case "tendon", "connective":
             m.baseColor = .init(tint: tint ?? Theme.uiTendon, texture: albedoTexture)
             m.roughness = .init(floatLiteral: 0.36)

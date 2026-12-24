@@ -1,70 +1,50 @@
 import SwiftUI
-import UIKit
 import BodyXCore
 
-/// Search muscles (all ~500 structures), groups, training targets and exercises.
+/// Find a muscle, a group or an exercise by its everyday name, its anatomical name or gym slang.
 struct SearchView: View {
     @EnvironmentObject private var app: AppModel
-    @Environment(\.dismiss) private var dismiss
+    let onPick: (SearchResult) -> Void
+    let onClose: () -> Void
     @State private var query = ""
-
-    private var results: [SearchResult] { app.searchIndex?.search(query, limit: 40) ?? [] }
 
     var body: some View {
         NavigationStack {
             List {
                 if query.isEmpty {
-                    Section("Try") {
-                        ForEach(["delts", "upper chest", "rdl", "rotator cuff", "soleus", "serratus"], id: \.self) { s in
-                            Button(s) { query = s }
+                    Section {
+                        ForEach(["Side shoulder", "Upper chest", "Lats", "Rotator cuff", "Glutes", "Squat"], id: \.self) { s in
+                            Button(s) { query = s }.foregroundStyle(Theme.ink)
                         }
+                    } header: {
+                        SmallLabel(text: "Try")
                     }
-                }
-                ForEach(results) { r in
-                    switch r.kind {
-                    case .exercise:
-                        if let e = app.library?.exercisesById[r.key] {
-                            NavigationLink(value: e) { row(r, icon: "dumbbell") }
-                        }
-                    case .structure:
-                        Button {
-                            app.sculpture.isolate(nil)
-                            app.select(r.key)
-                            dismiss()
-                        } label: { row(r, icon: "figure.stand") }
-                    case .group:
-                        Button {
-                            app.tab = .atlas
-                            app.selectGroup(r.key)
-                            dismiss()
-                        } label: { row(r, icon: "square.grid.2x2") }
-                    case .target:
-                        Button {
-                            let ids = app.structureIds(forTarget: r.key)
-                            if let first = ids.first { app.select(first) }
-                            var map: [String: UIColor] = [:]
-                            for id in ids { map[id] = Theme.uiEmber }
-                            app.sculpture.setTints(map)
-                            app.sculpture.focus(onIds: ids)
-                            dismiss()
-                        } label: { row(r, icon: "scope") }
+                    .listRowBackground(Theme.raise)
+                } else {
+                    let results = app.searchIndex?.search(query, limit: 40) ?? []
+                    if results.isEmpty {
+                        Text("Nothing found. Try another name.").foregroundStyle(Theme.soft).listRowBackground(Color.clear)
+                    }
+                    ForEach(results) { r in
+                        Button { onPick(r) } label: { row(r) }.listRowBackground(Theme.raise)
                     }
                 }
             }
+            .pageList()
             .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Muscle, group or exercise")
             .navigationTitle("Search")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } } }
-            .navigationDestination(for: Exercise.self) { ExerciseDetailView(exercise: $0, embedsSculpture: true) }
+            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close", action: onClose) } }
         }
     }
 
-    private func row(_ r: SearchResult, icon: String) -> some View {
-        HStack(spacing: 12) {
-            Image(systemName: icon).frame(width: 24).foregroundStyle(Theme.emberText)
+    private func row(_ r: SearchResult) -> some View {
+        HStack(spacing: 14) {
+            Image(systemName: r.kind == .exercise ? "figure.strengthtraining.traditional" : r.kind == .group ? "circle.grid.2x2" : "figure.stand")
+                .frame(width: 24).foregroundStyle(Theme.helps)
             VStack(alignment: .leading, spacing: 2) {
-                Text(r.title).font(.system(size: 15, weight: .semibold)).foregroundStyle(Theme.ink)
-                Text(r.subtitle).font(.system(size: 12)).foregroundStyle(Theme.secondaryText).lineLimit(1)
+                Text(r.title).foregroundStyle(Theme.ink)
+                Text(r.subtitle).font(Theme.text(13)).foregroundStyle(Theme.soft).lineLimit(1)
             }
         }
     }

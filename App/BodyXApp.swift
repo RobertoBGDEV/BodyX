@@ -5,12 +5,16 @@ import SwiftData
 struct BodyXApp: App {
     @StateObject private var app = AppModel()
 
+    init() { Theme.dressBars() }
+
     var body: some Scene {
         WindowGroup {
             RootView()
                 .environmentObject(app)
                 .task { await app.load() }
-                .tint(Theme.ink)
+                .font(Theme.text(16))
+                .tint(Theme.main)
+                .preferredColorScheme(.dark)
         }
         .modelContainer(for: [WorkoutSession.self, WorkoutExercise.self, WorkoutSet.self])
     }
@@ -29,14 +33,16 @@ struct RootView: View {
                     .tabItem { Label("Atlas", systemImage: "figure.stand") }
                     .tag(AppModel.AppTab.atlas)
                 ExerciseLibraryView()
-                    .tabItem { Label("Library", systemImage: "books.vertical") }
+                    .tabItem { Label("Exercises", systemImage: "list.bullet") }
                     .tag(AppModel.AppTab.library)
-                TrainView()
-                    .tabItem { Label("Train", systemImage: "dumbbell") }
-                    .tag(AppModel.AppTab.train)
-                BalanceView()
-                    .tabItem { Label("Progress", systemImage: "chart.bar.xaxis") }
-                    .tag(AppModel.AppTab.progress)
+                if AppModel.showsTraining {
+                    TrainView()
+                        .tabItem { Label("Train", systemImage: "dumbbell") }
+                        .tag(AppModel.AppTab.train)
+                    BalanceView()
+                        .tabItem { Label("Progress", systemImage: "chart.bar.xaxis") }
+                        .tag(AppModel.AppTab.progress)
+                }
                 AskView()
                     .tabItem { Label("Ask", systemImage: "sparkles") }
                     .tag(AppModel.AppTab.ask)

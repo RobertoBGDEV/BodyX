@@ -23,24 +23,15 @@ struct CompareView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                SculptureView(controller: app.sculpture)
-                    .frame(height: 300)
-                    .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
-                    .overlay(alignment: .top) {
-                        Picker("Showing", selection: $showing) {
-                            Text(a.name).tag(Side.a)
-                            Text(b.name).tag(Side.b)
-                        }
-                        .pickerStyle(.segmented)
-                        .padding(10)
-                    }
+                BodyWindow(height: 300)
+                Segments(options: [(Side.a, a.name), (Side.b, b.name)], selection: $showing)
                 diverging
                 facts
                 verdict
             }
             .padding(18)
         }
-        .background(Theme.plaster.ignoresSafeArea())
+        .page()
         .navigationTitle("Compare")
         .navigationBarTitleDisplayMode(.inline)
         .onAppear { paint() }
@@ -50,29 +41,29 @@ struct CompareView: View {
     private func paint() {
         let ex = showing == .a ? a : b
         app.paint(exercise: ex)
-        let ids = (a.primaryTargets + b.primaryTargets).flatMap { app.structureIds(forTarget: $0) }
+        let ids = (a.primaryTargets + b.primaryTargets).flatMap { app.litIds(forTarget: $0) }
         app.sculpture.focus(onIds: ids)
     }
 
     private var diverging: some View {
         VStack(spacing: 8) {
             HStack {
-                Text("← \(a.name)").lineLimit(1)
+                Text(a.name).lineLimit(1)
                 Spacer()
-                Text("\(b.name) →").lineLimit(1)
+                Text(b.name).lineLimit(1)
             }
-            .font(Theme.mono(10.5, weight: .medium))
-            .foregroundStyle(Theme.secondaryText)
+            .font(Theme.text(10.5, .medium))
+            .foregroundStyle(Theme.soft)
             ForEach(rows) { row in
                 HStack(spacing: 8) {
                     bar(row.a, leading: true)
-                    Text(row.target.name).font(.system(size: 12, weight: .semibold)).frame(width: 104).multilineTextAlignment(.center)
+                    Text(row.target.name).font(Theme.text(12, .semibold)).frame(width: 104).multilineTextAlignment(.center)
                     bar(row.b, leading: false)
                 }
-                .frame(height: 22)
+                .frame(height: 18)
             }
-            Text("Bars show each muscle's role (steadies · helps · main), not exact effort.")
-                .font(.system(size: 11)).foregroundStyle(Theme.secondaryText)
+            Text("Bars show each muscle's part (steadies, helps, main), not exact effort.")
+                .font(Theme.text(11)).foregroundStyle(Theme.soft)
         }
         .card()
     }
@@ -82,11 +73,11 @@ struct CompareView: View {
             HStack {
                 if leading { Spacer(minLength: 0) }
                 if w > 0 {
-                    RoundedRectangle(cornerRadius: 6)
-                        .fill(Theme.ember.opacity(0.35 + 0.65 * w))
+                    Capsule()
+                        .fill(w >= 1 ? Theme.main : w >= 0.5 ? Theme.helps : Theme.steadies)
                         .frame(width: geo.size.width * CGFloat(w))
                 } else {
-                    Circle().fill(Theme.ink.opacity(0.15)).frame(width: 6, height: 6)
+                    Circle().fill(Theme.raiseMore).frame(width: 6, height: 6)
                 }
                 if !leading { Spacer(minLength: 0) }
             }
@@ -102,14 +93,14 @@ struct CompareView: View {
 
     private func fact(_ e: Exercise) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Eyebrow(text: "\(e.mechanic == "compound" ? "Several joints" : "One joint") · \(e.level)")
-            Text(e.name).font(.system(size: 14, weight: .bold))
+            SmallLabel(text: "\(e.mechanic == "compound" ? "Several joints" : "One joint"), \(e.level)")
+            Text(e.name).font(Theme.text(14, .semibold))
             Text(e.mechanic == "compound" ? "Works many muscles at once and takes heavier weights; more tiring." : "Focuses on one area with lighter weights; less tiring.")
-                .font(.system(size: 12.5)).foregroundStyle(Theme.graphite)
+                .font(Theme.text(12.5)).foregroundStyle(Theme.soft)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(12)
-        .background(Theme.ink.opacity(0.05), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .background(Theme.raise, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
 
     private var verdict: some View {
@@ -117,19 +108,18 @@ struct CompareView: View {
         let onlyB = rows.filter { $0.b >= 1 && $0.a < 1 }.map(\.target.name)
         let text: String
         if onlyA.isEmpty && onlyB.isEmpty {
-            text = "Both hit the same primary movers. Pick the one you can load and progress best."
+            text = "Both work the same main muscles."
         } else {
             var parts: [String] = []
             if !onlyA.isEmpty { parts.append("\(a.name) leads with \(onlyA.joined(separator: ", "))") }
             if !onlyB.isEmpty { parts.append("\(b.name) leads with \(onlyB.joined(separator: ", "))") }
-            text = parts.joined(separator: "; ") + ". Keep both if you want all of them trained hard."
+            text = parts.joined(separator: "; ") + "."
         }
         return VStack(alignment: .leading, spacing: 8) {
-            Eyebrow(text: "Verdict")
-            Text(text).font(Theme.display(21)).foregroundStyle(Color(hex: 0xF2F3F5))
+            Heading(title: "In short")
+            Text(text)
         }
-        .padding(16)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Theme.ink, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .card()
+        .lit(true, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
     }
 }

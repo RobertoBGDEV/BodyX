@@ -26,8 +26,8 @@ struct BalanceView: View {
                 VStack(alignment: .leading, spacing: 16) {
                     HStack(alignment: .bottom) {
                         VStack(alignment: .leading, spacing: 2) {
-                            Eyebrow(text: "Last 7 days")
-                            Text("Balance").font(Theme.display(38))
+                            SmallLabel(text: "Last 7 days")
+                            Text("Balance").font(Theme.display(26))
                         }
                         Spacer()
                         Picker("Mode", selection: $mode) {
@@ -36,29 +36,17 @@ struct BalanceView: View {
                         .pickerStyle(.segmented)
                         .frame(width: 190)
                     }
-                    ZStack(alignment: .topTrailing) {
-                        SculptureView(controller: app.sculpture)
-                            .frame(height: 430)
-                            .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
-                        Button {
-                            app.sculpture.isShowingBack ? app.sculpture.showFront() : app.sculpture.showBack()
-                        } label: {
-                            Image(systemName: "arrow.triangle.2.circlepath").frame(width: 44, height: 44)
-                        }
-                        .glassCapsule()
-                        .padding(10)
-                        .accessibilityLabel("Turn the sculpture")
-                    }
+                    BodyWindow(height: 430)
                     legend
                     if sessions.isEmpty {
                         Text("Log a session in Train and this map fills in. Each completed set warms the muscles it trains.")
-                            .font(.system(size: 14)).foregroundStyle(Theme.secondaryText)
+                            .font(Theme.text(14)).foregroundStyle(Theme.soft)
                     }
                     insightsCard
                 }
                 .padding(18)
             }
-            .background(Theme.plaster.ignoresSafeArea())
+            .page()
             .onAppear(perform: repaint)
             .onChange(of: mode) { _, _ in repaint() }
             .onChange(of: sessions.count) { _, _ in repaint() }
@@ -79,38 +67,38 @@ struct BalanceView: View {
                     .frame(height: 10).clipShape(Capsule())
                 HStack { Text("0"); Spacer(); Text("5"); Spacer(); Text("10"); Spacer(); Text("15"); Spacer(); Text("20+ sets") }
             } else {
-                LinearGradient(colors: [Color(hex: 0x3A3F47), Color(hex: 0xE9F2EE)], startPoint: .leading, endPoint: .trailing)
+                LinearGradient(colors: Theme.heatStops.map { Color(uiColor: $0.1) }, startPoint: .leading, endPoint: .trailing)
                     .frame(height: 10).clipShape(Capsule())
                 HStack { Text("Tired"); Spacer(); Text("Recovering"); Spacer(); Text("Fresh") }
             }
         }
-        .font(Theme.mono(10.5))
-        .foregroundStyle(Theme.secondaryText)
+        .font(Theme.text(10.5))
+        .foregroundStyle(Theme.soft)
     }
 
     private var insightsCard: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(mode == .volume ? "This week's gaps" : "Ready to train").font(.system(size: 17, weight: .bold))
+            Text(mode == .volume ? "This week's gaps" : "Ready to train").font(Theme.text(17, .semibold))
             if mode == .volume {
                 ForEach(TrainingAnalytics.insights(groupSets: groupSets)) { i in
                     HStack(spacing: 10) {
                         Circle().fill(Color(uiColor: Theme.heatColor(TrainingAnalytics.heat(sets: i.sets)))).frame(width: 10, height: 10)
-                        Text(i.message).font(.system(size: 13.5))
+                        Text(i.message).font(Theme.text(13.5))
                         Spacer()
                     }
-                    .onTapGesture { app.selectGroupHighlightOnly(i.group) }
+                    .onTapGesture { app.showGroup(i.group) }
                 }
             } else {
                 let sorted = recovery.filter { ["chest", "shoulders", "lats", "upper_back", "biceps", "triceps", "quads", "hamstrings", "glutes", "calves", "abs"].contains($0.key) }
                     .sorted { $0.value < $1.value }
                 ForEach(sorted, id: \.key) { item in
                     HStack {
-                        Text(BodyGroup.named(item.key).name).font(.system(size: 14, weight: .semibold))
+                        Text(BodyGroup.named(item.key).name).font(Theme.text(14, .semibold))
                         Spacer()
-                        Text("\(Int(item.value * 100))%").font(Theme.mono(13, weight: .medium))
+                        Text("\(Int(item.value * 100))%").font(Theme.text(13, .medium))
                     }
                 }
-                Text("Estimate from your log, not a measurement.").font(.system(size: 11.5)).foregroundStyle(Theme.secondaryText)
+                Text("Estimate from your log, not a measurement.").font(Theme.text(11.5)).foregroundStyle(Theme.soft)
             }
         }
         .card()
