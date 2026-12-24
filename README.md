@@ -9,6 +9,7 @@ Native iPhone app (SwiftUI + RealityKit), with a web version of the same experie
 | | |
 |---|---|
 | **Atlas** | Three sculpted bodies (muscular man, fit man, fit woman), 185 named muscles, 99 of them deep inside. Pages for muscles, groups, exercises, movement and studies, plus a colour map and the explore view. |
+| **Movements** | The body performs all 100 exercises, with the equipment, while its muscles light up with the work. See [docs/movements.md](docs/movements.md). |
 | **Obsidian** | The earlier sculpture uses a sculpted athletic shell, swept solid hair and a distance field registered to the underlying muscle bellies. The scan-based and earlier fallback packs remain available. |
 | **Muscles** | 319 individual muscles (plus tendons, aponeuroses and bones) with stable ids, names, left/right and layers, from Z-Anatomy / BodyParts3D. Each one carries its fibre direction. |
 | **Body · Anatomy · Exercise** | Select the surface, open anatomical layers and cutaways, or inspect exercise activation by role. |
@@ -20,8 +21,8 @@ Native iPhone app (SwiftUI + RealityKit), with a web version of the same experie
 
 <p align="center">
   <img src="docs/images/pearl_muscle.jpg" width="24%" alt="Middle chest: the muscle fills the view with its fibres, above what it does and its exercises">
-  <img src="docs/images/pearl_exercise.jpg" width="24%" alt="Pull-up: the lats glow white and the helping muscles blue">
-  <img src="docs/images/pearl_movement.jpg" width="24%" alt="Back squat: a dot to drag through the rep, and the joints that move">
+  <img src="docs/images/pearl_exercise.jpg" width="24%" alt="Barbell bench press: the body lies on the bench and presses, its chest lit">
+  <img src="docs/images/pearl_movement.jpg" width="24%" alt="Romanian deadlift: the body moves with a dot you can drag through the rep">
   <img src="docs/images/pearl_map.jpg" width="24%" alt="Map: every muscle in its own colour">
 </p>
 
@@ -53,7 +54,7 @@ Earlier looks, still in the repo:
 
 ## Run the iOS app
 
-Requirements: a Mac with **Xcode 16 or later** (Xcode 26 recommended; Liquid Glass and Apple Intelligence features need the iOS 26 SDK), and an iPhone on **iOS 17+**.
+Requirements: a Mac with **Xcode 16 or later** (Xcode 26 recommended; Liquid Glass and Apple Intelligence features need the iOS 26 SDK), and an iPhone on **iOS 18+** (every iPhone that runs iOS 17 can).
 
 ```bash
 brew install xcodegen
@@ -85,15 +86,18 @@ Packages/BodyXCore/     Pure-Swift core: BXM decoder, catalog, content, picking 
 Widgets/                Muscle-of-the-day widget + rest-timer Live Activity
 Shared/                 ActivityKit attributes shared by app + widget
 Assets/Anatomy/         body.bxm (mesh pack), catalog.json, fibre textures   ← CC BY-SA 4.0 (see LICENSE-ANATOMY.md)
+Assets/Motion/          the equipment; each clay body's movements lie next to it (motion_*.bin, skin*.bin)
 Assets/Hero/            studio frames (WebP), muscle-ID maps (PNG), hero_regions.json  ← CC BY-SA 4.0
 Content/content.json    Targets, exercises, labs, studies                   ← built by tools/content/build_content.py
 tools/anatomy-pipeline/ Blender (bpy) pipeline that builds the sculpture from Z-Anatomy
 tools/render/           Studio turntable + muscle-ID maps (Cycles), packed into Assets/Hero
 tools/content/          Content source + validator
+tools/motion/           The skeleton, the 100 movements and the equipment, see docs/movements.md
 tools/app_check/        Type-checks the app without Xcode
 tools/looks/            Renders the look-lab pictures (web/looks.html), see docs/looks.md
 web/                    three.js preview viewer (bxm.js decoder shares the app's format)
 docs/PLAN.md            Product plan and research
+docs/movements.md       How the body performs the exercises
 docs/looks.md           Body looks: the shortlist and which view gets which look
 ```
 

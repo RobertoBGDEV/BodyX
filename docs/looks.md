@@ -155,6 +155,7 @@ Steadying muscles are `#66779f`. The screen runs from `#151922` to `#040506`.
 | Colours, type and shapes | `web/clay.css` | `App/DesignSystem/Theme.swift` |
 
 - One 8 s beat drives the breathing, the reps and the light in each muscle. Everything holds still under Reduce Motion.
-- On an exercise's movement page each muscle is as bright as the studies say it works at that moment of the rep.
+- While the body performs an exercise ([movements.md](movements.md)), each muscle is as bright as the studies say it works
+  at that moment of the rep. Equipment has the body's outline, dimmer.
 - Checks: `node tools/looks/check_viewer.cjs`, `node --test web/rep.test.mjs`, `swift test` in the core package,
   `tools/app_check/check.sh` and `python3 tools/looks/metal_check/draw.py OUT`. None of them measure speed on a phone.
