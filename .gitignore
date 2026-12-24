@@ -9,3 +9,6 @@ DerivedData/
 .build/
 .swiftpm/
 __pycache__/
+
+# working files of tools/motion (rig.py)
+tools/motion/.cache/
