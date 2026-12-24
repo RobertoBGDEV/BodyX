@@ -111,6 +111,10 @@ Rendering uses Playwright's Chromium with the software GPU: 3 to 8 s per picture
 
 ### Pulse in calmer colours, as a body atlas
 
+**Chosen: Pearl** (white outline light with periwinkle for the helping muscles), picked by the owner on 2026-12-24.
+The other four palettes stay in the shot list for reference. Pearl here is a palette for the neon body; it is not the
+pearl material from the original 16 looks, which was not shortlisted.
+
 The orange-red Pulse read as too aggressive, so `tools/looks/ui_atlas_shots.json` renders the same neon body in five calmer palettes: Glacier (sky blue + violet), Mint (mint + blue), Iris (violet + pink), Amber (gold + ice blue) and Pearl (white + periwinkle). Each palette has four images:
 
 - `_lo` and `_hi`: the full-screen home body at low and high outline glow. The page crossfades the two on the shared 8 s beat.
