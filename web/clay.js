@@ -1,51 +1,55 @@
-// BodyX clay athlete: the derived clay surface (tools/muscle/skin.py) with the soft orange highlight of the
-// clay-mannequin references. Tap a muscle, pick a group, or pick an exercise: the worked muscles glow
-// (primary ember, secondary amber, stabiliser pale), feathered across their borders.
+// BodyX body atlas, on the clay bodies: a matte black body that gives off its own light (the "Pearl" look, docs/looks.md).
+// Tap a muscle, pick a group or pick an exercise: the muscles light up along their own fibres (white the main ones,
+// periwinkle the ones that help, a dim blue the ones that steady) and a page says what they do, which exercises train
+// them, how you move and how hard each muscle works through the rep. The outline of the body breathes on an eight second
+// beat, and everything that moves (the joints' figures, the rep's dot, the muscles' effort) moves on that beat (rep.js).
 //
 // Several bodies carry the same muscle labels: the anatomical build (Assets/Clay, grown from the atlas by
 // tools/muscle) and the studio-sculpted bodies, external models labelled by tools/muscle/ai_surface.py and
 // studio_muscles.py: a muscular man (Assets/ClayStudio), a fit man (Assets/ClayFit) and a fit woman
-// (Assets/ClayFitWoman). The muscular body is used by default; the switch lists every body installed.
+// (Assets/ClayFitWoman). The muscular body is used by default; the picker lists every body installed.
 //
 // Deep muscles (deep.bxm next to the surface, tools/muscle/studio_muscles.py --deep) never reach the skin:
-// selecting one, or an exercise that works one, turns the clay translucent (an x-ray) and lights the muscle
-// inside it.
+// selecting one, or an exercise that works one, turns the body to glass (an x-ray) and lights the muscle inside it.
 //
-// Map: every muscle in its own colour with a thin dark outline, like a colour-coded anatomy chart (or every
-// training group in its own colour). The colours come from the app pack (catalog_clay.json mapColor and
-// groupColor, tools/muscle/clay_pack.py: muscles that touch never share one); the outline is drawn in the shader
-// from each point's distance to the nearest border, about two pixels wide at any zoom. The studio body's borders
-// are cut into the mesh (tools/muscle/cut_borders.py), so colours change on a smooth line, not across a triangle,
-// and its texture coordinate u holds each point's exact distance to that line.
+// Map: every muscle in its own colour, like a colour-coded anatomy chart (or every training group in its own colour).
+// The colours come from the app pack (catalog_clay.json mapColor and groupColor, tools/muscle/clay_pack.py: muscles that
+// touch never share one). The studio body's borders are cut into the mesh (tools/muscle/cut_borders.py), so colours
+// change on a smooth line, not across a triangle, and its texture coordinate u holds each point's distance to that line.
 //
-// Fibres: a tapped muscle comes closer (the camera zooms onto it) and shows its fibres, like an anatomy chart: the
-// fibre texture of the atlas (Assets/Anatomy/fibre_albedo.png, fibre_normal.png) laid along each muscle's own fibre
-// directions (fibres.bin next to the surface, tools/muscle/fibres.py from the research in tools/muscle/data/fibres.json:
-// fan muscles converge, feather-shaped muscles slant onto their tendons). Groups, exercises and the map show the
-// fibres of the muscles they light, and deep muscles show them in the x-ray.
+// Fibres: thin lines along each muscle's own fibre directions (fibres.bin next to the surface, tools/muscle/fibres.py
+// from the research in tools/muscle/data/fibres.json: fan muscles converge, feather-shaped muscles slant onto their
+// tendons), faint on the whole body and bright, with a slow run of light, on the muscles that are lit. A tapped muscle
+// comes closer (the camera zooms onto it).
 //
 // Explore: the camera comes close and walks round the body (drag sideways for all the way round, up and down to move
 // along it, pinch or scroll to come closer). A fixed circle sits in the middle of the view: the muscles inside it
-// light up in their chart colours with their fibres, like a colour-coded anatomy chart, and the rest of the body
-// stays grey stone with faint fibres. As the camera moves, muscles come into the circle and light up, and the ones
-// that leave it fade back to stone; a legend lists the muscles in the circle. What is in the circle comes from a
-// small picture of label numbers drawn from the same camera (an ID pass), so only the muscles you can see count.
-// Tapping a muscle brings it to the middle of the circle and shows its card.
+// light up in their chart colours, and the rest of the body stays dark. As the camera moves, muscles come into the
+// circle and light up, and the ones that leave it fade back; a legend lists the muscles in the circle. What is in the
+// circle comes from a small picture of label numbers drawn from the same camera (an ID pass), so only the muscles you
+// can see count. Tapping a muscle brings it to the middle of the circle and shows its page.
 //
 // Query parameters: body (studio | fit | woman | anatomical), assets (folder with surface.bxm, surface_labels.json/.bin;
-// overrides body), catalog, content, muscle (a catalog base name to select on load), view=map (open the map),
-// by=group (the map by training group), view=explore (open the explore view).
+// overrides body), catalog, content, muscle (a name or a catalog base), group or exercise to open on load, tab (muscles |
+// movement | studies, with exercise), view (map | explore), by=group (the map by training group).
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { parseBXM } from './bxm.js';
+import { BEAT, along, dialSvg, effortAt, heldAt, movement, phaseAt, timeAt, travel, turnOf } from './rep.js';
 
 const params = new URLSearchParams(location.search);
-// the sculpted bodies (each a full pack from tools/muscle, labelled the same way); the switch lists those installed
-const BODIES = { studio: '../Assets/ClayStudio/', fit: '../Assets/ClayFit/', woman: '../Assets/ClayFitWoman/',
-  anatomical: '../Assets/Clay/' };
+const ROOT = window.BODYX_ROOT || '../';                    // where Assets/ and Content/ are
+// the sculpted bodies (each a full pack from tools/muscle, labelled the same way); the picker lists those installed
+const BODIES = { studio: ROOT + 'Assets/ClayStudio/', fit: ROOT + 'Assets/ClayFit/', woman: ROOT + 'Assets/ClayFitWoman/',
+  anatomical: ROOT + 'Assets/Clay/' };
 const here = { anatomical: true };
-if (!params.get('assets')) {
+if (window.BODYX_BODIES) { delete here.anatomical; for (const k of window.BODYX_BODIES) here[k] = true; }
+else if (!params.get('assets')) {
   await Promise.all(Object.keys(BODIES).filter((k) => k !== 'anatomical').map(async (k) => {
     here[k] = await fetch(BODIES[k] + 'surface_labels.json', { method: 'HEAD' }).then((r) => r.ok).catch(() => false);
   }));
@@ -56,30 +60,20 @@ const ASSETS = params.get('assets') || BODIES[BODY];
 const CLAY_CATALOG = params.get('assets') ? 'catalog_clay.json'
   : { fit: 'catalog_clay_fit.json', woman: 'catalog_clay_woman.json' }[BODY] || 'catalog_clay.json';
 if (Object.values(here).filter(Boolean).length > 1) {
-  const sw = document.getElementById('bodies');
-  sw.hidden = false;
-  for (const b of sw.querySelectorAll('button')) {
-    b.hidden = !here[b.dataset.body];
-    b.setAttribute('aria-pressed', String(b.dataset.body === BODY));
-    b.addEventListener('click', () => {
-      if (b.dataset.body === BODY) return;
-      const q = new URLSearchParams(location.search);
-      q.set('body', b.dataset.body);
-      location.search = q.toString();
-    });
-  }
+  const sel = document.getElementById('body');
+  document.getElementById('bodies').hidden = false;
+  for (const o of [...sel.options]) if (!here[o.value]) o.remove();
+  sel.value = BODY;
+  sel.onchange = () => { const q = new URLSearchParams(location.search); q.set('body', sel.value); location.search = q.toString(); };
 }
-const CATALOG = params.get('catalog') || '../Assets/Anatomy/catalog.json';
-const CONTENT = params.get('content') || '../Content/content.json';
-const ROLE_COLOR = { primary: new THREE.Color(0xff5a1f), secondary: new THREE.Color(0xffa25c), stabilizer: new THREE.Color(0xf1cfb4) };
-const ROLE_ORDER = ['stabilizer', 'secondary', 'primary'];   // painted in this order, the strongest on top
+const CATALOG = params.get('catalog') || ROOT + 'Assets/Anatomy/catalog.json';
+const CONTENT = params.get('content') || ROOT + 'Content/content.json';
+const ROLES = ['primary', 'secondary', 'stabilizer'];        // strongest first
+const ROLE_COLOR = { primary: new THREE.Color(0xeef2fa), secondary: new THREE.Color(0x86a8ff), stabilizer: new THREE.Color(0x66779f) };
 const ROLE_WORD = { primary: 'Main', secondary: 'Helps', stabilizer: 'Steadies' };
-const CLAY = new THREE.Color(0xdcdad6);
-const GLOW_OUT = 0.008, RAMP_IN = 0.005;                    // metres: falloff outside a region, ramp inside it
-const LINE = new THREE.Color(0x1d1f23);                      // the map's outline
+const SKIN = [0.012, 0.013, 0.016];                          // the matte black body
+const GLOW_OUT = 0.008, RAMP_IN = 0.005;                    // metres: falloff outside a region, ramp inside it (uncut bodies)
 const BD_CAP = 0.03;                                         // metres: border distances are only needed near borders
-const MAP_FADE = 0.72;                                       // map with a selection: the rest fades this far to clay
-const STONE = new THREE.Color(0x83868b);                     // explore: the muscles outside the circle
 const GROUPS = [
   ['chest', 'Chest'], ['shoulders', 'Shoulders'], ['rotator_cuff', 'Rotator cuff'], ['biceps', 'Biceps'], ['triceps', 'Triceps'],
   ['forearms', 'Forearms'], ['hands', 'Hands'],
@@ -90,53 +84,89 @@ const GROUPS = [
   ['deep_core', 'Deep core'], ['breathing', 'Breathing muscles'],
 ];
 const $ = (id) => document.getElementById(id);
+const phone = matchMedia('(max-width: 760px)'), still = matchMedia('(prefers-reduced-motion: reduce)');
 
-// ---------------------------------------------------------------- renderer, lights
-const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });   // the page's studio gradient shows through
-renderer.setClearColor(0x000000, 0);
+// ---------------------------------------------------------------- renderer, light
+const renderer = new THREE.WebGLRenderer({ antialias: false });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setSize(innerWidth, innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 document.body.prepend(renderer.domElement);
 
 const scene = new THREE.Scene();
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-scene.environmentIntensity = 0.35;
-scene.add(new THREE.HemisphereLight(0xffffff, 0x3a3d42, 0.55));
+scene.environmentIntensity = 0.06;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x000000, 0.05));
 const camera = new THREE.PerspectiveCamera(28, innerWidth / innerHeight, 0.05, 50);
 scene.add(camera);
-// the review rig, attached to the camera: soft key high left, cool rim behind right, weak fill
-const key = new THREE.DirectionalLight(0xfff3e8, 2.6); key.position.set(-2.0, 2.6, 1.6); camera.add(key);
-const keyTarget = new THREE.Object3D(); scene.add(keyTarget); key.target = keyTarget;
-key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0004; key.shadow.normalBias = 0.015;
-Object.assign(key.shadow.camera, { left: -1.3, right: 1.3, top: 1.3, bottom: -1.3, near: 0.1, far: 20 });
-const rim = new THREE.DirectionalLight(0xdfe8ff, 1.5); rim.position.set(2.2, 1.4, -3.5); camera.add(rim);
-const fill = new THREE.DirectionalLight(0xe8ecff, 0.35); fill.position.set(2.5, 0.0, 1.5); camera.add(fill);
+// barely lit from outside (the light is the body's own): a soft key high left and a cool rim behind right
+for (const [c, k, p] of [[0xdfe6ff, 0.45, [-2.0, 2.6, 1.6]], [0xcfd8ff, 1.3, [2.2, 1.4, -3.5]], [0xffffff, 0.05, [2.5, 0, 1.5]]]) {
+  const l = new THREE.DirectionalLight(c, k);
+  l.position.set(...p); camera.add(l); camera.add(l.target);
+}
+// a faint light in the air behind the body, dithered so that it does not show bands
+function backdrop() {
+  const c = document.createElement('canvas'); c.width = 512; c.height = Math.max(64, Math.round((512 * innerHeight) / innerWidth));
+  const g = c.getContext('2d'), r = Math.hypot(c.width, c.height) * 0.62;
+  const gr = g.createRadialGradient(c.width / 2, c.height * 0.36, 0, c.width / 2, c.height * 0.36, r);
+  gr.addColorStop(0, '#151922'); gr.addColorStop(1, '#040506');
+  g.fillStyle = gr; g.fillRect(0, 0, c.width, c.height);
+  const im = g.getImageData(0, 0, c.width, c.height);
+  for (let i = 0; i < im.data.length; i += 4) { const n = Math.random() * 2 - 1; for (let k = 0; k < 3; k++) im.data[i + k] += n; }
+  g.putImageData(im, 0, 0);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+scene.background = backdrop();
+const composer = new EffectComposer(renderer);
+composer.renderTarget1.samples = composer.renderTarget2.samples = 4;
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.6, 0.45, 0.6);
+// the glow is as wide (and as smooth) on a plain screen as on a sharp one: always worked out at two dots a page pixel
+bloom.setSize = (w, h) => { const k = 2 / renderer.getPixelRatio(); UnrealBloomPass.prototype.setSize.call(bloom, w * k, h * k); };
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
 
 const controls = new OrbitControls(camera, renderer.domElement);
-controls.target.set(0, 0.95, 0);
-camera.position.set(1.55, 1.25, 3.6);
 controls.enableDamping = true;
-controls.minDistance = 0.3; controls.maxDistance = 7;
-controls.update();
-keyTarget.position.copy(controls.target);
+controls.minDistance = 0.3; controls.maxDistance = 12;
 
 // ---------------------------------------------------------------- data
+// the big files say how far they are
+const sizes = new Map();
+const load = async (url) => {
+  const r = await fetch(url);
+  if (!r.ok) return null;
+  const all = +r.headers.get('content-length') || 0;
+  if (!r.body || !all) return r.arrayBuffer();
+  const parts = [], rd = r.body.getReader();
+  let n = 0;
+  for (;;) {
+    const { done, value } = await rd.read();
+    if (done) break;
+    parts.push(value); n += value.length;
+    sizes.set(url, [n, Math.max(all, n)]);
+    const [a, b] = [...sizes.values()].reduce((s, x) => [s[0] + x[0], s[1] + x[1]], [0, 0]);
+    $('status').querySelector('span').textContent = `Loading the body, ${Math.min(99, Math.round((100 * a) / b))}%`;
+  }
+  const out = new Uint8Array(n);
+  let o = 0;
+  for (const p of parts) { out.set(p, o); o += p.length; }
+  return out.buffer;
+};
 const [sbuf, lj, lbuf, catalog, content, dbuf, clayCat, fbuf] = await Promise.all([
-  fetch(ASSETS + 'surface.bxm').then((r) => r.arrayBuffer()),
+  load(ASSETS + 'surface.bxm'),
   fetch(ASSETS + 'surface_labels.json').then((r) => r.json()),
   fetch(ASSETS + 'surface_labels.bin').then((r) => r.arrayBuffer()),
   fetch(CATALOG).then((r) => r.json()),
   fetch(CONTENT).then((r) => r.json()).catch(() => null),
-  fetch(ASSETS + 'deep.bxm').then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null),
+  load(ASSETS + 'deep.bxm').catch(() => null),
   // the app pack's catalog (clay_pack.py): curated muscle actions (tools/muscle/data) replace the atlas's categories
   fetch(ASSETS + CLAY_CATALOG).then((r) => (r.ok ? r.json() : null)).catch(() => null),
   // fibre texture coordinates per point (tools/muscle/fibres.py): two float16, across and along the fibres
-  fetch(ASSETS + 'fibres.bin').then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null),
+  load(ASSETS + 'fibres.bin').catch(() => null),
 ]);
 const surf = parseBXM(sbuf).meshes[0];
 const geom = surf.geometry;
@@ -164,25 +194,45 @@ for (const l of selectable) {
   if (!muscles.has(k)) muscles.set(k, newMuscle(l.s));
   muscles.get(k).labels.push(l.i);
 }
-// the atlas's fibre texture (tiling: 8 bundles of 2.8 mm across, 7 cm along): grey shading and a normal map
-const fibTex = (f) => {
-  const t = new THREE.TextureLoader().load('../Assets/Anatomy/' + f);
-  t.wrapS = t.wrapT = THREE.RepeatWrapping;
-  t.anisotropy = renderer.capabilities.getMaxAnisotropy();
-  return t;
-};
-const FIB_A = fibTex('fibre_albedo.png'), FIB_N = fibTex('fibre_normal.png');
+// ---------------------------------------------------------------- light and shader
+// the beat every light and graphic shares (rep.js): seconds into it, and how far out it is (0 .. 1)
+const beat = { t: 0, hold: null };
+const U = { uTime: { value: 0 }, uFade: { value: 1 }, uMap: { value: 0 }, uExplore: { value: 0 }, uBody: { value: 0.06 },
+  uRimK: { value: 0.5 }, uRimP: { value: 2 }, uGain: { value: 2.2 }, uRim: { value: new THREE.Color(0xeef2fa) },
+  uRimL: { value: new THREE.Vector3(-1, 0.35, -0.5).normalize() }, uRimR: { value: new THREE.Vector3(1, 0.35, -0.5).normalize() },
+  uFocus: { value: null }, uEff: { value: null } };
+// fibre lines, about 8 to the texture's 2.2 cm, antialiased; where they are too thin to draw, their average light
+const LINES = `
+float lineAA(float x, float w) { float d = abs(fract(x - 0.5) - 0.5); float f = fwidth(x);
+  return mix(1.0 - smoothstep(w * 0.5 - f * 0.5, w * 0.5 + f * 0.75, d), 0.9 * w, smoothstep(0.25, 0.6, f)); }
+`;
+const RIM = `
+  { vec3 nR = normalize(normal); float frR = pow(1.0 - clamp(dot(nR, normalize(vViewPosition)), 0.0, 1.0), uRimP);
+    totalEmissiveRadiance += uRim * uRimK * frR * (smoothstep(-0.15, 0.75, dot(nR, uRimL)) + smoothstep(-0.15, 0.75, dot(nR, uRimR)));
+    totalEmissiveRadiance = min(totalEmissiveRadiance, vec3(1.7)); }              // brighter than this, edges turn jagged
+`;
+
 // deep muscles: their own meshes inside the body, drawn only in the x-ray, with the atlas's fibre coordinates
 const deep = new Map();                                   // id -> THREE.Mesh
 if (dbuf) {
   for (const dm of parseBXM(dbuf).meshes) {
     const s = byId[dm.id];
     if (!s) continue;
-    const m3 = new THREE.Mesh(dm.geometry, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5, metalness: 0,
-      map: FIB_A, normalMap: FIB_N, normalScale: new THREE.Vector2(0.8, 0.8) }));
+    const u = { uCol: { value: new THREE.Color() }, uEffD: { value: 1 } };
+    const m = new THREE.MeshPhysicalMaterial({ color: new THREE.Color(...SKIN), roughness: 0.7, specularIntensity: 0.35 });
+    m.onBeforeCompile = (sh) => {
+      Object.assign(sh.uniforms, U, u);
+      sh.vertexShader = 'varying vec2 vFb;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vFb = uv;');
+      sh.fragmentShader = 'varying vec2 vFb;\nuniform vec3 uCol; uniform float uEffD, uTime, uFade, uGain;\n' + LINES +
+        sh.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+  float fr = pow(1.0 - clamp(dot(normalize(normal), normalize(vViewPosition)), 0.0, 1.0), 2.0);
+  float flow = 0.8 + 0.2 * sin(vFb.y * 3.5 - uTime * 2.356);
+  totalEmissiveRadiance += uCol * uFade * uEffD * (lineAA(vFb.x * 8.0, 0.22) * uGain * flow + 0.1 + fr * 0.9);`);
+    };
+    const m3 = new THREE.Mesh(dm.geometry, m);
     m3.visible = false;
     m3.renderOrder = 1;
-    m3.userData.id = dm.id;
+    m3.userData = { id: dm.id, u };
     deep.set(dm.id, m3);
     const k = plainByBase[s.base]?.name || s.name;
     if (!muscles.has(k)) muscles.set(k, { ...newMuscle(s), deep: [] });
@@ -200,7 +250,7 @@ const muscleOfDeep = new Map();
 for (const m of muscles.values()) for (const id of m.deep || []) muscleOfDeep.set(id, m);
 const muscleOfLabel = new Map();
 for (const m of muscles.values()) for (const i of m.labels) muscleOfLabel.set(i, m);
-// each label's map colours (null: bare skin, which stays clay)
+// each label's map colours (null: bare skin)
 const labelChart = L.map((l) => chart[l.id.split('#')[0]] || null);
 const muscleCol = labelChart.map((c) => (c ? new THREE.Color(c.mapColor) : null));
 const groupCol = labelChart.map((c) => (c ? new THREE.Color(c.groupColor || c.mapColor) : null));
@@ -212,93 +262,80 @@ for (const l of selectable) {
   if (!labelsOfBase.has(b)) labelsOfBase.set(b, []);
   labelsOfBase.get(b).push(l.i);
 }
+const muscleOfBase = new Map();
+for (const m of muscles.values()) for (const b of [m.base, ...m.labels.map((i) => L[i].s.base), ...(m.deep || []).map((id) => byId[id].base)]) if (!muscleOfBase.has(b)) muscleOfBase.set(b, m);
+const plainBase = (b) => b.replace(/^\(|\)$/g, '');
 const targetsById = content ? Object.fromEntries(content.targets.map((t) => [t.id, t])) : {};
 const studiesById = content ? Object.fromEntries(content.studies.map((s) => [s.id, s])) : {};
 
 // ---------------------------------------------------------------- the surface
-const colors = new Float32Array(nV * 3);
-const emis = new Float32Array(nV * 3);
-for (let v = 0; v < nV; v++) { colors[3 * v] = CLAY.r; colors[3 * v + 1] = CLAY.g; colors[3 * v + 2] = CLAY.b; }
-geom.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-geom.setAttribute('hle', new THREE.BufferAttribute(emis, 3));
+// lit: each point's light (linear colour, strength 0 .. 1)
+const lit = new Float32Array(nV * 4);
+geom.setAttribute('lit', new THREE.BufferAttribute(lit, 4));
 const bdist = new Float32Array(nV).fill(BD_CAP);            // distance to the nearest muscle border (filled below)
 geom.setAttribute('bd', new THREE.BufferAttribute(bdist, 1));
-const lineW = new Float32Array(nV).fill(1);                  // the outline's strength (a selection fades the rest)
-geom.setAttribute('lw', new THREE.BufferAttribute(lineW, 1));
-// fibres: each point's texture coordinates across and along its muscle's fibres (fibres.bin; none off the muscles),
-// and the fibre layer's strength (1 on the lit muscles)
-const fibUV = new Float32Array(nV * 2), hasFib = new Uint8Array(nV);
+// fibres: each point's texture coordinates across and along its muscle's fibres (fibres.bin; none off the muscles)
+const fibUV = new Float32Array(nV * 2), fibW = new Float32Array(nV), mus = new Float32Array(nV);
+const isMus = L.map((l) => !!l.s && l.s.tissue === 'muscle');
 if (fbuf && fbuf.byteLength === nV * 4) {
   const h = new Uint16Array(fbuf), half = THREE.DataUtils.fromHalfFloat;
   for (let v = 0; v < nV; v++) {
     const a = half(h[2 * v]), b = half(h[2 * v + 1]);
-    if (Number.isFinite(a) && Number.isFinite(b)) { fibUV[2 * v] = a; fibUV[2 * v + 1] = b; hasFib[v] = 1; }
+    if (isMus[lab[v]] && Number.isFinite(a) && Number.isFinite(b)) { fibUV[2 * v] = a; fibUV[2 * v + 1] = b; fibW[v] = 1; }
   }
 }
+for (let v = 0; v < nV; v++) mus[v] = isMus[lab[v]] ? 1 : 0;
 geom.setAttribute('fib', new THREE.BufferAttribute(fibUV, 2));
-const fibW = new Float32Array(nV);
 geom.setAttribute('fw', new THREE.BufferAttribute(fibW, 1));
-// explore: each point's label number, and each label's weight in the circle (0 stone .. 1 lit) and its colour there
-// (sRGB), one texel a label
+geom.setAttribute('mus', new THREE.BufferAttribute(mus, 1));
+// each point's label number, one texel a label in two small textures: the explore view's weight in the circle
+// (0 dark .. 1 lit) and its colour there (sRGB), and how hard the muscle works right now
 const lidA = new Float32Array(nV);
 for (let v = 0; v < nV; v++) lidA[v] = lab[v];
 geom.setAttribute('lid', new THREE.BufferAttribute(lidA, 1));
-const focusData = new Uint8Array(lj.labels.length * 4);
-const focusTex = new THREE.DataTexture(focusData, lj.labels.length, 1, THREE.RGBAFormat);
-focusTex.needsUpdate = true;
-const mapU = { uMap: { value: 0 }, uLine: { value: LINE }, uPx: { value: 1e-3 },
-  uFibA: { value: FIB_A }, uFibN: { value: FIB_N }, uFibShade: { value: 0.5 }, uFibBump: { value: 0.9 },
-  uExplore: { value: 0 }, uFocus: { value: focusTex }, uStone: { value: STONE } };
-const mat = new THREE.MeshStandardMaterial({ color: 0xffffff, vertexColors: true, roughness: 0.55, metalness: 0 });
+const labelTex = () => {
+  const d = new Uint8Array(lj.labels.length * 4), t = new THREE.DataTexture(d, lj.labels.length, 1, THREE.RGBAFormat);
+  t.needsUpdate = true;
+  return [d, t];
+};
+const [focusData, focusTex] = labelTex(), [effData, effTex] = labelTex();
+U.uFocus.value = focusTex; U.uEff.value = effTex;
+const mat = new THREE.MeshPhysicalMaterial({ color: new THREE.Color(...SKIN), roughness: 0.7, specularIntensity: 0.35 });
 mat.onBeforeCompile = (sh) => {
-  Object.assign(sh.uniforms, mapU);
-  sh.vertexShader = 'attribute vec3 hle;\nattribute float bd;\nattribute float lw;\nattribute vec2 fib;\nattribute float fw;\nattribute float lid;\n' +
-    'uniform sampler2D uFocus;\nuniform float uExplore;\n' +
-    'varying vec3 vHle;\nvarying float vBd;\nvarying float vLw;\nvarying float vDepth;\nvarying vec2 vFib;\nvarying float vFw;\nvarying float vFocus;\nvarying vec3 vFCol;\n' +
-    sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vHle = hle;\n vBd = bd;\n vLw = lw;\n vFib = fib;\n vFw = fw;\n' +
-      ' vFocus = 1.0; vFCol = vec3(0.0);\n' +
-      ' if (uExplore > 0.5) { vec4 ft = texelFetch(uFocus, ivec2(int(lid + 0.5), 0), 0); vFocus = ft.r; vFCol = pow(ft.gba, vec3(2.2)); }')
-      .replace('#include <project_vertex>', '#include <project_vertex>\n vDepth = -mvPosition.z;');
-  // fibres: the texture's grooves darken the colour (and the glow) and bend the normal; the tangent frame comes from
-  // the screen-space derivatives of the fibre coordinates (no tangents needed)
-  // the map's outline: points within half a line width of a border, the width about two screen pixels at the
-  // point's depth (uPx: metres per pixel at one metre) and at least a millimetre, the edge antialiased
-  // explore: a label's weight in the circle (vFocus) takes it from stone with faint fibres to its colour in the circle
-  // (vFCol) with full fibres, a soft glow and its outline
-  sh.fragmentShader = 'varying vec3 vHle;\nvarying float vBd;\nvarying float vLw;\nvarying float vDepth;\nvarying vec2 vFib;\nvarying float vFw;\nvarying float vFocus;\nvarying vec3 vFCol;\n' +
-    'uniform float uMap;\nuniform vec3 uLine;\nuniform float uPx;\nuniform sampler2D uFibA;\nuniform sampler2D uFibN;\nuniform float uFibShade;\nuniform float uFibBump;\n' +
-    'uniform float uExplore;\nuniform vec3 uStone;\n' + sh.fragmentShader
-    .replace('#include <color_fragment>', '#include <color_fragment>\n float fwE = vFw;\n' +
-      ' if (uExplore > 0.5) { diffuseColor.rgb = mix(uStone, vFCol, vFocus); fwE *= mix(0.6, 1.0, vFocus); }\n' +
-      ' float fibShade = 1.0;\n' +
-      ' if (fwE > 0.001) { float fa = texture2D(uFibA, vFib).r;' +
-      ' fibShade = mix(1.0, mix(1.0 - uFibShade, 1.0 + 0.2 * uFibShade, smoothstep(0.69, 1.0, fa)), fwE);' +
-      ' diffuseColor.rgb *= fibShade; }\n' +
-      ' if (uMap > 0.5 || uExplore > 0.5) { float hw = max(0.0005, 0.9 * uPx * vDepth);' +
-      ' float aa = max(fwidth(vBd), 1e-6) * 0.7; float k = 1.0 - smoothstep(hw - aa, hw + aa, vBd);' +
-      ' diffuseColor.rgb = mix(diffuseColor.rgb, uLine, k * (uExplore > 0.5 ? 0.75 * vFocus : vLw)); }')
-    .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' +
-      ' if (fwE > 0.001) { vec3 q0 = dFdx(-vViewPosition), q1 = dFdy(-vViewPosition);' +
-      ' vec2 st0 = dFdx(vFib), st1 = dFdy(vFib); vec3 q1p = cross(q1, normal), q0p = cross(normal, q0);' +
-      ' vec3 ft = q1p * st0.x + q0p * st1.x, fb = q1p * st0.y + q0p * st1.y;' +
-      ' float det = max(dot(ft, ft), dot(fb, fb));' +
-      ' if (det > 0.0) { float sc = inversesqrt(det); vec3 mn = texture2D(uFibN, vFib).xyz * 2.0 - 1.0;' +
-      ' mn.xy *= uFibBump * fwE; normal = normalize(mat3(ft * sc, fb * sc, normal) * mn); } }')
-    .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += (uExplore > 0.5 ? vFCol * 0.1 * vFocus : vHle) * fibShade;');
+  Object.assign(sh.uniforms, U);
+  sh.vertexShader = `attribute vec4 lit; attribute float bd; attribute vec2 fib; attribute float fw; attribute float mus; attribute float lid;
+uniform sampler2D uFocus; uniform sampler2D uEff; uniform float uExplore;
+varying vec4 vLit; varying float vBd; varying vec2 vFib; varying float vFw; varying float vMus; varying float vEff; varying float vRnd;
+` + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+  vLit = lit; vBd = bd; vFib = fib; vFw = fw; vMus = mus;
+  vEff = texelFetch(uEff, ivec2(int(lid + 0.5), 0), 0).r * 1.25;
+  vRnd = fract(sin(lid * 12.9898) * 43758.5453);
+  if (uExplore > 0.5) { vec4 ft = texelFetch(uFocus, ivec2(int(lid + 0.5), 0), 0); vLit = vec4(pow(ft.gba, vec3(2.2)), ft.r); vEff = 1.0; }`);
+  // the whole body: fibres and borders just visible. Lit muscles: bright fibres with a run of light along them and a
+  // bright border. Map and explore: the same lines in the chart's colours over a deep tint, so each muscle is a field
+  sh.fragmentShader = `varying vec4 vLit; varying float vBd; varying vec2 vFib; varying float vFw; varying float vMus; varying float vEff; varying float vRnd;
+uniform float uTime, uFade, uMap, uExplore, uBody, uRimK, uRimP, uGain; uniform vec3 uRim, uRimL, uRimR;
+` + LINES + sh.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+  float fib = mix(0.2, lineAA(vFib.x * 8.0, 0.22), vFw) * vMus;                 // no known fibres: their average light
+  float bf = fwidth(vBd), edge = (1.0 - smoothstep(0.0007 - bf, 0.0007 + bf, vBd)) * vMus;
+  float flow = 0.8 + 0.2 * sin(vFib.y * 3.5 - uTime * 2.356 + vRnd * 6.28);
+  float on = vLit.a * uFade;
+  totalEmissiveRadiance += vec3(0.55, 0.62, 0.75) * (fib + edge) * uBody * (1.0 - on);
+  if (uMap > 0.5 || uExplore > 0.5) {
+    float nv = clamp(dot(normalize(normal), normalize(vViewPosition)), 0.0, 1.0);
+    totalEmissiveRadiance += on * vLit.rgb * (fib * 0.75 * (0.7 + 0.3 * flow) + 0.1 + 0.22 * nv * nv + edge * 0.9);
+  } else totalEmissiveRadiance += on * vEff * vLit.rgb * (fib * uGain * flow + 0.03 + edge * 0.8);` + RIM);
 };
 const mesh = new THREE.Mesh(geom, mat);
-mesh.castShadow = mesh.receiveShadow = true;
 scene.add(mesh);
 for (const m3 of deep.values()) scene.add(m3);
-// x-ray: the clay goes translucent (drawn after the deep muscles, without depth writes) so a lit muscle
-// inside shows through it
+// x-ray: the body turns to glass (only its light is added, after the deep muscles) so a lit muscle inside shows
 function xray(on) {
   if (mat.transparent === on) return;
   mat.transparent = on;
-  mat.opacity = on ? 0.28 : 1;
+  mat.blending = on ? THREE.AdditiveBlending : THREE.NormalBlending;
   mat.depthWrite = !on;
   mesh.renderOrder = on ? 2 : 0;
-  mesh.castShadow = !on;
   mat.needsUpdate = true;
 }
 
@@ -400,90 +437,128 @@ if (lj.cut) {
   bdist.set(spread(d, BD_CAP, (a, b) => lab[a] === lab[b]));
 }
 
-// the fibre layer on the given labels (and nowhere else)
-function showFibres(labels) {
-  for (let v = 0; v < nV; v++) fibW[v] = hasFib[v] && labels && labels.has(lab[v]) ? 1 : 0;
-  geom.attributes.fw.needsUpdate = true;
-}
-
 // roles: { primary: [label indices], secondary: [...], stabilizer: [...] }; deepRoles: the same with deep mesh ids;
 // view.zoom: come close to the selection (a tapped muscle; view.at: the tapped point, for its side)
+const allMuscles = new Set(selectable.map((l) => l.i));
+let fadeT = 1;
 function paint(roles, deepRoles = {}, view = null) {
   let anyDeep = false;
   for (const m3 of deep.values()) m3.visible = false;
-  for (const role of ROLE_ORDER) for (const id of deepRoles[role] || []) {
+  for (const role of [...ROLES].reverse()) for (const id of deepRoles[role] || []) {
     const m3 = deep.get(id);
     if (!m3) continue;
-    const c = ROLE_COLOR[role];
-    m3.material.color.copy(c);
-    m3.material.emissive.copy(c).multiplyScalar(role === 'primary' ? 0.45 : 0.25);
+    m3.userData.u.uCol.value.copy(ROLE_COLOR[role]);
+    m3.userData.u.uEffD.value = 1;
     m3.visible = true;
     anyDeep = true;
   }
   xray(anyDeep);
-  if (mode === 'explore') { paintExplore(); return; }
-  if (mode === 'map') { paintMap(roles, deepRoles, anyDeep, view); return; }
-  for (let v = 0; v < nV; v++) {
-    colors[3 * v] = CLAY.r; colors[3 * v + 1] = CLAY.g; colors[3 * v + 2] = CLAY.b;
-    emis[3 * v] = emis[3 * v + 1] = emis[3 * v + 2] = 0;
+  setEffort(null);
+  if (mode === 'explore') return;
+  const all = Object.values(roles).flat(), focus = all.length ? new Set(all) : null;
+  lit.fill(0);
+  if (mode === 'map') {
+    // the map: every muscle (or group) in its chart colour; with a selection, the rest nearly goes out
+    const cols = mapBy === 'group' ? groupCol : muscleCol;
+    for (let v = 0; v < nV; v++) { const i = lab[v], c = cols[i]; if (c) lit.set([c.r, c.g, c.b, anyDeep ? 0.05 : focus && !focus.has(i) ? 0.14 : 1], 4 * v); }
+  } else {
+    const taken = new Uint8Array(lj.labels.length);        // a muscle in two roles shows the stronger one
+    ROLES.forEach((role, k) => { for (const i of roles[role] || []) if (!taken[i]) taken[i] = 1 + k; });
+    ROLES.forEach((role, k) => {
+      if (!(roles[role] || []).length) return;
+      const c = ROLE_COLOR[role], member = new Uint8Array(nV);
+      for (let v = 0; v < nV; v++) if (taken[lab[v]] === 1 + k) member[v] = 1;
+      // a cut surface has its borders in the mesh: the light stops on the line; otherwise it feathers across
+      const w = lj.cut ? member : regionWeights(member);
+      for (let v = 0; v < nV; v++) if (w[v] > lit[4 * v + 3]) lit.set([c.r, c.g, c.b, w[v]], 4 * v);
+    });
+    fadeT = still.matches ? 1 : 0;
   }
-  const taken = new Uint8Array(lj.labels.length);   // a muscle in two roles shows the stronger one
-  for (const role of [...ROLE_ORDER].reverse()) for (const i of roles[role] || []) if (!taken[i]) taken[i] = 1 + ROLE_ORDER.indexOf(role);
-  for (const role of ROLE_ORDER) {
-    const code = 1 + ROLE_ORDER.indexOf(role);
-    const member = new Uint8Array(nV);
-    let any = false;
-    for (let v = 0; v < nV; v++) if (taken[lab[v]] === code) { member[v] = 1; any = true; }
-    if (!any) continue;
-    const w = regionWeights(member), c = ROLE_COLOR[role];
-    for (let v = 0; v < nV; v++) {
-      const a = w[v];
-      if (a <= 0) continue;
-      colors[3 * v] += (c.r - colors[3 * v]) * a; colors[3 * v + 1] += (c.g - colors[3 * v + 1]) * a; colors[3 * v + 2] += (c.b - colors[3 * v + 2]) * a;
-      const e = a * (role === 'primary' ? 0.35 : 0.2);
-      emis[3 * v] += c.r * e; emis[3 * v + 1] += c.g * e; emis[3 * v + 2] += c.b * e;
-    }
+  geom.attributes.lit.needsUpdate = true;
+  if (all.length) {
+    // seen from the side the main muscles face, with the helping ones in the picture
+    const main = roles.primary?.length ? roles.primary : all, near = [...main, ...(roles.secondary || [])];
+    faceSelection(focus, view, new Set(main), new Set(near));
   }
-  geom.attributes.color.needsUpdate = true;
-  geom.attributes.hle.needsUpdate = true;
-  const all = Object.values(roles).flat();
-  showFibres(all.length ? new Set(all) : null);
-  if (all.length) faceSelection(new Set(all), view);
   else if (anyDeep) faceDeep(Object.values(deepRoles).flat(), view);
+  else if (view?.home) goHome();
 }
-// the map: every muscle (or group) in its chart colour; with a selection, the rest fades toward the clay
-function paintMap(roles, deepRoles, anyDeep, view) {
-  const all = Object.values(roles).flat();
-  const focus = all.length ? new Set(all) : null;
-  const cols = mapBy === 'group' ? groupCol : muscleCol;
-  for (let v = 0; v < nV; v++) {
-    const i = lab[v], c = cols[i] || CLAY;
-    const f = focus && !focus.has(i) ? MAP_FADE : 0;
-    lineW[v] = f ? 0.22 : 1;
-    colors[3 * v] = c.r + (CLAY.r - c.r) * f; colors[3 * v + 1] = c.g + (CLAY.g - c.g) * f; colors[3 * v + 2] = c.b + (CLAY.b - c.b) * f;
-    const e = focus && !f ? 0.12 : 0;
-    emis[3 * v] = c.r * e; emis[3 * v + 1] = c.g * e; emis[3 * v + 2] = c.b * e;
+// how hard each lit muscle works now: rows { labels, deep, get(t) -> 0 .. 1 or null }; null: all full
+let efforts = null;
+const bright = (x) => (x == null ? 0.62 : 0.16 + 0.98 * x);
+function setEffort(rows) {
+  efforts = rows;
+  effData.fill(204);                                       // 204 / 255 * 1.25 = 1
+  stepEffort(0);
+  effTex.needsUpdate = true;
+}
+function stepEffort(t) {
+  if (!efforts) return;
+  // a label two rows name takes the harder one
+  const got = new Map();
+  for (const r of efforts) {
+    const b = bright(r.get(t));
+    for (const i of r.labels) got.set(i, Math.max(got.get(i) || 0, b));
+    for (const id of r.deep) deep.get(id).userData.u.uEffD.value = b;
   }
-  geom.attributes.color.needsUpdate = true;
-  geom.attributes.hle.needsUpdate = true;
-  geom.attributes.lw.needsUpdate = true;
-  showFibres(focus);
-  if (focus) faceSelection(focus, view);
-  else if (anyDeep) faceDeep(Object.values(deepRoles).flat(), view);
+  for (const [i, b] of got) effData[4 * i] = Math.round((255 * b) / 1.25);
+  effTex.needsUpdate = true;
 }
 
-// explore: stone with fibres everywhere; the shader colours the muscles in the circle (the focus texture below)
-function paintExplore() {
-  for (let v = 0; v < nV; v++) fibW[v] = hasFib[v];
-  geom.attributes.fw.needsUpdate = true;
+// ---------------------------------------------------------------- the camera
+// the part of the window the body has to itself (the sheets and bars cover the rest), in page pixels
+function region() {
+  const box = (id) => { const e = $(id); return e.hidden || getComputedStyle(e).display === 'none' ? null : e.getBoundingClientRect(); };
+  const top = document.querySelector('header').getBoundingClientRect().bottom + 10;
+  if (phone.matches) {
+    const card = box('card'), side = box('side');
+    const h = card ? ($('card').classList.contains('low') ? 178 : 0.54 * innerHeight) : side ? 152 : 0;   // where the sheet comes to rest
+    return { x0: 0, x1: innerWidth, y0: top, y1: innerHeight - h - 16 };
+  }
+  const side = box('side') || box('legend'), card = box('card');
+  return { x0: side ? side.right : 0, x1: card ? card.left : innerWidth, y0: top, y1: innerHeight - 24 };
 }
+// the distance at which hw by hh metres (half sizes) fill the free part
+function fit(hw, hh) {
+  const r = region(), t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+  return Math.max((hh * innerHeight) / (t * Math.max(120, r.y1 - r.y0)), (hw * innerHeight) / (t * Math.max(120, r.x1 - r.x0)));
+}
+// the view slides so that the point looked at sits in the middle of the free part
+const slide = { x: 0, y: 0 };
+function stepSlide(dt) {
+  let x = 0, y = 0;
+  if (mode !== 'explore') { const r = region(); x = (r.x0 + r.x1 - innerWidth) / 2; y = (r.y0 + r.y1 - innerHeight) / 2; }
+  const k = still.matches ? 1 : 1 - Math.exp(-dt * 8);
+  slide.x += (x - slide.x) * k; slide.y += (y - slide.y) * k;
+  camera.setViewOffset(innerWidth, innerHeight, -slide.x, -slide.y, innerWidth, innerHeight);
+  if (!phone.matches) $('turn').style.left = `${Math.round(innerWidth / 2 + slide.x)}px`; else $('turn').style.left = '';
+}
+const nrm = geom.attributes.normal.array;
+geom.computeBoundingBox();
+const bb = geom.boundingBox, Y0 = bb.min.y, HT = bb.max.y - bb.min.y, MID = Y0 + 0.5 * HT;
+const wholeD = () => fit(0.29 * HT, 0.53 * HT);
+let tween = null, spin = null;
+// aim at a point from a direction, at a distance that is worked out again when the free part changes (reframe)
+let aim = null;
+function go(target, dir, dist) {
+  aim = { target: target.clone(), dist };
+  spin = null;
+  tween = { t: 0, fromP: camera.position.clone(), fromT: controls.target.clone(), toP: target.clone().addScaledVector(dir, dist()), toT: target.clone() };
+}
+function reframe() {
+  if (!aim || mode === 'explore') return;
+  const d = tween ? tween.toP.clone().sub(tween.toT) : camera.position.clone().sub(controls.target);
+  go(aim.target, d.normalize(), aim.dist);
+}
+const HOME = new THREE.Vector3(Math.sin(-0.25), 0.07, Math.cos(-0.25)).normalize();
+function goHome() { go(new THREE.Vector3(0, MID, 0), HOME, wholeD); }
 
 // a deep-only selection: look at it from the side of the body it lies nearest
 function faceDeep(ids, view) {
+  const boxOf = (sel) => { const b = new THREE.Box3(); for (const id of sel) if (deep.get(id)) { deep.get(id).geometry.computeBoundingBox(); b.union(deep.get(id).geometry.boundingBox); } return b; };
   if (view?.zoom) {
     // one side (the tapped one, else the one nearer the camera); both if the two lie close together
     const sideOf = (id) => (id.endsWith('_l') ? 1 : id.endsWith('_r') ? -1 : 0);
-    const boxOf = (sel) => { const b = new THREE.Box3(); for (const id of sel) if (deep.get(id)) { deep.get(id).geometry.computeBoundingBox(); b.union(deep.get(id).geometry.boundingBox); } return b; };
     const L_ = ids.filter((id) => sideOf(id) > 0), R_ = ids.filter((id) => sideOf(id) < 0);
     let pick = ids;
     if (L_.length && R_.length) {
@@ -500,24 +575,21 @@ function faceDeep(ids, view) {
     zoomTo(c, n, r);
     return;
   }
-  const box = new THREE.Box3();
-  for (const id of ids) if (deep.get(id)) { deep.get(id).geometry.computeBoundingBox(); box.union(deep.get(id).geometry.boundingBox); }
+  const box = boxOf(ids);
   if (box.isEmpty()) return;
   const c = box.getCenter(new THREE.Vector3());
-  const n = new THREE.Vector3(Math.abs(c.x) > 0.12 ? Math.sign(c.x) * 0.5 : 0, 0, c.z >= -0.02 ? 1 : -1).normalize();
-  const dist = Math.max(camera.position.distanceTo(controls.target), FAR);
-  const target = new THREE.Vector3(0, THREE.MathUtils.lerp(0.95, c.y, 0.5), 0);
-  const to = target.clone().addScaledVector(n, dist).setY(target.y + 0.3);
-  tween = { t: 0, fromP: camera.position.clone(), fromT: controls.target.clone(), toP: to, toT: target };
+  const n = new THREE.Vector3(Math.abs(c.x) > 0.12 ? Math.sign(c.x) * 0.5 : 0, 0.1, c.z >= -0.02 ? 1 : -1).normalize();
+  frame(box.min.y, box.max.y, n);
+}
+// the whole width of the body, and as much of its height as holds y0 to y1 with room round it
+function frame(y0, y1, n) {
+  const hh = THREE.MathUtils.clamp((0.5 * (y1 - y0)) * 1.35, 0.23 * HT, 0.53 * HT);
+  const y = THREE.MathUtils.clamp((y0 + y1) / 2, Y0 + hh - 0.03 * HT, Y0 + HT - hh + 0.03 * HT);
+  go(new THREE.Vector3(0, y, 0), n, () => fit(0.27 * HT, hh));
 }
 
-// come close: aim at c from direction n, near enough that a selection of radius r fills most of the view
-const FAR = 3.2;                                            // metres: a group or an exercise shows the whole body
-function zoomTo(c, n, r) {
-  const tanH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * Math.min(1, camera.aspect);
-  const d = THREE.MathUtils.clamp((2.0 * r) / tanH, 0.5, 2.8);
-  tween = { t: 0, fromP: camera.position.clone(), fromT: controls.target.clone(), toP: c.clone().addScaledVector(n, d), toT: c.clone() };
-}
+// come close: aim at c from direction n, near enough that a selection of radius r fills most of the free part
+function zoomTo(c, n, r) { go(c, n, () => THREE.MathUtils.clamp(fit(1.25 * r, 1.25 * r), 0.42, 3.2)); }
 // a tapped muscle: its side nearest the tap (or the camera), from the way its surface faces
 const labelSide = L.map((l) => { const b = l.id.split('#')[0]; return b.endsWith('_l') ? 1 : b.endsWith('_r') ? -1 : 0; });
 function zoomOn(labels, at) {
@@ -560,108 +632,274 @@ function zoomOn(labels, at) {
   return true;
 }
 
-// turn the camera to the selection: aim at its centre from the side its surface faces (lats: the back)
-const nrm = geom.attributes.normal.array;
-let tween = null;
-function faceSelection(labels, view) {
+// turn the camera to the selection: aim at its height from the side its surface faces (lats: the back)
+function faceSelection(labels, view, main = labels, near = labels) {
   if (view?.zoom && zoomOn(labels, view.at)) return;
-  const c = new THREE.Vector3(), n = new THREE.Vector3();
+  const n = new THREE.Vector3(), ys = [];
   let k = 0;
   for (let v = 0; v < nV; v += 3) {
-    if (!labels.has(lab[v])) continue;
-    c.x += pos[3 * v]; c.y += pos[3 * v + 1]; c.z += pos[3 * v + 2];
-    n.x += nrm[3 * v]; n.z += nrm[3 * v + 2];
-    k++;
+    if (!near.has(lab[v])) continue;
+    ys.push(pos[3 * v + 1]);
+    if (main.has(lab[v])) { n.x += nrm[3 * v]; n.z += nrm[3 * v + 2]; k++; }
   }
-  if (!k) return;
-  c.multiplyScalar(1 / k);
+  if (!ys.length) return;
   // a bilateral pair's normals cancel sideways: keep the front/back sense, and the current side if it is unclear
   const cur = camera.position.clone().sub(controls.target).setY(0).normalize();
-  n.y = 0;
   if (n.length() < 0.15 * k) n.copy(cur); else n.normalize();
   if (Math.abs(n.z) > 0.3) n.set(0.35 * Math.sign(cur.x || 1), 0, Math.sign(n.z)).normalize();
-  const dist = Math.max(camera.position.distanceTo(controls.target), FAR);
-  const target = new THREE.Vector3(0, THREE.MathUtils.lerp(0.95, c.y, 0.5), 0);
-  const to = target.clone().addScaledVector(n, dist).setY(target.y + 0.3);
-  tween = { t: 0, fromP: camera.position.clone(), fromT: controls.target.clone(), toP: to, toT: target };
+  ys.sort((a, b) => a - b);
+  frame(ys[Math.floor(0.03 * ys.length)], ys[Math.floor(0.97 * (ys.length - 1))], n.setY(0.08).normalize());
 }
 function stepTween(dt) {
+  if (spin) {
+    spin.t = Math.min(1, spin.t + dt / (still.matches ? 0.01 : 1.1));
+    const a = spin.from + Math.PI * spin.t * spin.t * (3 - 2 * spin.t);
+    camera.position.set(controls.target.x + Math.sin(a) * spin.r, spin.y, controls.target.z + Math.cos(a) * spin.r);
+    if (spin.t >= 1) spin = null;
+    return;
+  }
   if (!tween) return;
-  tween.t = Math.min(1, tween.t + dt / 0.7);
+  tween.t = Math.min(1, tween.t + dt / (still.matches ? 0.01 : 0.8));
   const e = tween.t * tween.t * (3 - 2 * tween.t);
-  // swing around the body (slerp of the offset) rather than through it
-  const a = tween.fromP.clone().sub(tween.fromT), b = tween.toP.clone().sub(tween.toT);
-  const ra = a.length(), rb = b.length();
-  const qa = new THREE.Vector3().copy(a).normalize(), qb = new THREE.Vector3().copy(b).normalize();
-  const q = new THREE.Quaternion().setFromUnitVectors(qa, qb);
-  const off = qa.applyQuaternion(new THREE.Quaternion().slerp(q, e)).multiplyScalar(THREE.MathUtils.lerp(ra, rb, e));
+  // swing round the body (the offset turns about the vertical) rather than through it
+  const a = new THREE.Spherical().setFromVector3(tween.fromP.clone().sub(tween.fromT)), b = new THREE.Spherical().setFromVector3(tween.toP.clone().sub(tween.toT));
+  const dth = Math.atan2(Math.sin(b.theta - a.theta), Math.cos(b.theta - a.theta));
+  const off = new THREE.Vector3().setFromSpherical(new THREE.Spherical(THREE.MathUtils.lerp(a.radius, b.radius, e), THREE.MathUtils.lerp(a.phi, b.phi, e), a.theta + dth * e));
   controls.target.lerpVectors(tween.fromT, tween.toT, e);
   camera.position.copy(controls.target).add(off);
   if (tween.t >= 1) tween = null;
 }
-
-// ---------------------------------------------------------------- UI
-let mode = 'muscles', current = null, mapBy = params.get('by') === 'group' ? 'group' : 'muscle';
+$('turn').onclick = () => {
+  tween = null;
+  const o = camera.position.clone().sub(controls.target);
+  spin = { t: 0, from: Math.atan2(o.x, o.z), r: Math.hypot(o.x, o.z), y: camera.position.y };
+};
+// ---------------------------------------------------------------- pages
+let mode = 'muscles', mapBy = params.get('by') === 'group' ? 'group' : 'muscle';
 const groupsPresent = GROUPS.filter(([g]) => [...muscles.values()].some((m) => m.group === g));
 const nDeep = [...muscles.values()].filter((m) => !m.labels.length).length;
-$('count').textContent = nDeep ? `BODYX · ${muscles.size - nDeep} ON THE SURFACE · ${nDeep} DEEP` : `BODYX · ${muscles.size} MUSCLES ON THE SURFACE`;
-
-function card(html) { $('card').innerHTML = html; $('card').style.display = html ? 'block' : 'none'; }
+$('count').textContent = `${muscles.size} muscles${nDeep ? `, ${nDeep} of them deep inside` : ''}`;
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : '');
 const groupName = (g) => (GROUPS.find(([k]) => k === g) || [g, g])[1];
+const ICON = {
+  back: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg>',
+  close: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg>',
+  size: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 9.5 5 5 5-5"/></svg>',
+  play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.2c0-.9 1-1.5 1.8-1l8.2 5.3c.7.5.7 1.5 0 2l-8.2 5.3c-.8.5-1.8-.1-1.8-1z"/></svg>',
+  pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5.5" width="4" height="13" rx="2"/><rect x="13.5" y="5.5" width="4" height="13" rx="2"/></svg>',
+};
 
-function muscleCard(m) {
-  const depth = m.labels.length ? '' : ' · deep inside, shown see-through';
-  card(`<h2>${esc(m.name)}</h2>${m.anatomical ? `<p class="anat">${esc(m.anatomical)}</p>` : ''}` +
-       `${m.fn ? `<p class="does">${esc(m.fn)}</p>` : ''}${m.fibres ? `<p class="fib"><b>Fibres</b> ${esc(m.fibres)}</p>` : ''}` +
-       `<p>${esc(groupName(m.group))}${depth}</p>${exercisesFor(m)}`);
+// what an exercise works: each target's labels (or its deep muscles when nothing of it reaches the skin), the role it
+// has, and the studies' row for it
+const RANK = { primary: 0, secondary: 1, stabilizer: 2 };
+const levelVal = { minimal: 0.12, low: 0.35, moderate: 0.62, high: 0.92 };
+const WORKS = { minimal: 'barely', low: 'a little', moderate: 'medium', high: 'hard' };
+const SURE = { high: 'Strong evidence', moderate: 'Some evidence', low: 'Early evidence' };
+const PCT = '% of max effort';
+function targetParts(id) {
+  const bases = (targetsById[id]?.bases || []).map(plainBase);
+  const labels = bases.flatMap((b) => labelsOfBase.get(b) || []);
+  return { labels, deep: labels.length ? [] : bases.flatMap((b) => deepOfBase.get(b) || []) };
 }
-function selectMuscle(m, at = null) {
-  current = { kind: 'muscle', key: m.name };
-  paint({ primary: m.labels }, { primary: m.deep || [] }, { zoom: true, at });
-  muscleCard(m);
-  renderList();
+const muscleOfTarget = (id) => (targetsById[id]?.bases || []).map((b) => muscleOfBase.get(plainBase(b))).find(Boolean);
+// the exercises that train a muscle: { ex, role, row }, strongest role first, then the harder work
+function exercisesFor(m) {
+  if (!content) return [];
+  const bases = new Set([m.base, ...m.labels.map((i) => L[i].s.base), ...(m.deep || []).map((id) => byId[id].base)]);
+  const ts = new Set(content.targets.filter((t) => t.bases.some((b) => bases.has(plainBase(b)))).map((t) => t.id));
+  const hits = [];
+  for (const ex of content.exercises) {
+    const role = ex.muscles.filter((mu) => ts.has(mu.target)).map((mu) => mu.role).sort((a, b) => RANK[a] - RANK[b])[0];
+    if (!role) continue;
+    const rows = (ex.research?.muscles || []).filter((r) => ts.has(r.target) && r.overall?.level);
+    // a study's row that names this very muscle beats one for the whole target
+    const row = rows.find((r) => r.name.toLowerCase() === m.name.toLowerCase()) || rows.sort((a, b) => levelVal[b.overall.level] - levelVal[a.overall.level])[0];
+    hits.push({ ex, role, lv: row?.overall || null });
+  }
+  return hits.sort((a, b) => RANK[a.role] - RANK[b.role] || (levelVal[b.lv?.level] || 0) - (levelVal[a.lv?.level] || 0) || a.ex.name.localeCompare(b.ex.name));
 }
-function selectGroup(g) {
-  current = { kind: 'group', key: g };
-  const labels = selectable.filter((l) => l.s.group === g).map((l) => l.i);
-  // a group lights its surface, and its deep muscles are one tap away in the list; a group with nothing on the
-  // surface (breathing, deep core) shows its deep muscles in the x-ray instead
-  const inGroup = [...muscles.values()].filter((m) => m.group === g);
-  const deepIds = labels.length ? [] : inGroup.flatMap((m) => m.deep || []);
-  paint({ primary: labels }, { primary: deepIds });
-  const names = [...new Set(inGroup.filter((m) => !labels.length || m.labels.length).map((m) => m.name))];
-  card(`<h2>${esc(groupName(g))}</h2><p>${names.map(esc).join(', ')}</p>`);
+const meter = (lv) => (levelVal[lv?.level] == null ? '' : `<div class="meter"><i class="${lv.evidence === 'measured' ? 'm' : 'e'}" style="width:${Math.round(100 * levelVal[lv.level])}%"></i></div>`);
+const KEY = '<p class="key"><span><i class="m"></i>Measured in studies</span><span><i class="e"></i>Estimated</span></p>';
+
+// the trail of pages: { kind: muscle | group | exercise, key, mode, at }
+let trail = [], tab = ['muscles', 'movement', 'studies'].includes(params.get('tab')) ? params.get('tab') : 'muscles', only = null, more = false;
+const page = () => trail[trail.length - 1] || null;
+const titleOf = (p) => (p.kind === 'exercise' ? content.exercises.find((e) => e.id === p.key)?.name : p.kind === 'group' ? groupName(p.key) : p.key);
+function open(p, keep = false) {
+  if (p.mode && p.mode !== mode) switchMode(p.mode);
+  p.mode = mode;
+  trail = keep ? [...trail, p] : [p];
+  only = null; more = false;
+  $('side').classList.remove('open'); $('card').classList.remove('low');
+  show(true);
   renderChips(); renderList();
 }
-function selectExercise(ex) {
-  current = { kind: 'exercise', key: ex.id };
-  const roles = { primary: [], secondary: [], stabilizer: [] };
-  const deepRoles = { primary: [], secondary: [], stabilizer: [] };
-  for (const mu of ex.muscles) {
-    const t = targetsById[mu.target];
-    if (!t || !roles[mu.role]) continue;
-    for (const b of t.bases) {
-      const base = b.replace(/^\(|\)$/g, '');
-      for (const i of labelsOfBase.get(base) || []) roles[mu.role].push(i);
-      // a target with nothing on the surface (deep rotators, hip flexors) shows its deep muscles
-      if (!t.bases.some((x) => labelsOfBase.has(x.replace(/^\(|\)$/g, '')))) for (const id of deepOfBase.get(base) || []) deepRoles[mu.role].push(id);
+function back() { const p = trail.length > 1 ? trail[trail.length - 2] : null; if (!p) return home(); trail = trail.slice(0, -2); open(p, true); }
+function home(view = { home: true }) {
+  trail = [];
+  card('');
+  paint({}, {}, view);
+  renderChips(); renderList();
+}
+let shut = 0;
+function card(html) {
+  const c = $('card');
+  c.innerHTML = html; c.hidden = !html; c.scrollTop = 0;
+  document.body.classList.toggle('reading', !!html);
+  parts = null; shut = performance.now();
+}
+// the top of a page: where to go back to, or the title itself, beside the buttons
+const barHtml = (title) => {
+  const p = trail[trail.length - 2], h = `<h2>${esc(title)}</h2>`;
+  return `<div class="bar">${p ? `<button class="back" data-do="back">${ICON.back}<span>${esc(titleOf(p))}</span></button>` : h}` +
+    `<span class="btns"><button class="round size" data-do="size" aria-label="Make this page smaller or bigger">${ICON.size}</button><button class="round" data-do="close" aria-label="Close">${ICON.close}</button></span></div>${p ? h : ''}`;
+};
+// draw the page on top of the trail; lights: also paint the body
+function show(lights) {
+  const p = page();
+  if (!p) return card('');
+  if (p.kind === 'muscle') showMuscle(muscles.get(p.key), p, lights);
+  else if (p.kind === 'group') showGroup(p.key, lights);
+  else showExercise(content.exercises.find((e) => e.id === p.key), lights);
+}
+function showMuscle(m, p, lights) {
+  const all = exercisesFor(m), n = (r) => all.filter((h) => h.role === r).length;
+  const list = all.filter((h) => !only || h.role === only), cut = more ? list : list.slice(0, 6);
+  card(barHtml(m.name) + `${m.anatomical ? `<p class="anat">${esc(m.anatomical)}</p>` : ''}` +
+    `${m.fn ? `<p>${esc(m.fn)}</p>` : ''}` +
+    `<div class="tiles">${ROLES.map((r) => `<button data-only="${r}" class="role-${r}" aria-pressed="${only === r}" ${n(r) ? '' : 'disabled'}><b>${n(r)}</b><small><i></i>${ROLE_WORD[r]}</small></button>`).join('')}</div>` +
+    (all.length ? `<h3>Exercises that train it</h3><div class="works">${cut.map((h) =>
+      `<button class="work role-${h.role}" data-ex="${esc(h.ex.id)}"><span>${esc(h.ex.name)}</span><small>${esc(h.lv ? WORKS[h.lv.level] : ROLE_WORD[h.role].toLowerCase())}</small>${meter(h.lv)}</button>`).join('')}</div>` +
+      (list.length > cut.length ? `<button class="more" data-do="more">Show all ${list.length}</button>` : '') + (cut.some((h) => h.lv) ? KEY : '')
+      : '<p class="soft">No exercise in the atlas trains this one on its own.</p>') +
+    (m.fibres ? `<h3>How its fibres run</h3><p class="soft" style="margin-top:0">${esc(m.fibres)}</p>` : '') +
+    `<p class="soft">Part of: ${esc(groupName(m.group))}.${m.labels.length ? '' : ' It lies deep inside, so the body turns to glass to show it.'}</p>`);
+  if (lights) paint({ primary: m.labels }, { primary: m.deep || [] }, { zoom: true, at: p.at });
+}
+function showGroup(g, lights) {
+  const inGroup = [...muscles.values()].filter((m) => m.group === g), top = inGroup.filter((m) => m.labels.length), low = inGroup.filter((m) => !m.labels.length);
+  const rows = (ms) => ms.map((m) => `<button class="row" data-m="${esc(m.name)}"><span>${esc(m.name)}${m.anatomical ? `<small>${esc(m.anatomical)}</small>` : ''}</span></button>`).join('');
+  const inEx = content ? content.exercises.filter((e) => mainGroup(e) === g).length : 0;
+  card(barHtml(groupName(g)) + `<p class="anat">${inGroup.length} ${inGroup.length === 1 ? 'muscle' : 'muscles'}${inEx ? `, the main one in ${inEx} ${inEx === 1 ? 'exercise' : 'exercises'}` : ''}</p>` +
+    `<div style="margin:14px -12px 0">${rows(top)}</div>${low.length ? `<h3>Deep inside</h3><div style="margin:0 -12px">${rows(low)}</div>` : ''}`);
+  // a group lights its surface; one with nothing on the surface (breathing, deep core) shows its deep muscles
+  const labels = selectable.filter((l) => l.s.group === g).map((l) => l.i);
+  if (lights) paint({ primary: labels }, { primary: labels.length ? [] : low.flatMap((m) => m.deep || []) });
+}
+const mainGroup = (e) => { const t = e.muscles.find((m) => m.role === 'primary'); return targetsById[t?.target]?.group || 'other'; };
+
+function showExercise(ex, lights) {
+  const r = ex.research, tabs = r ? ['muscles', 'movement', 'studies'] : ['muscles'];
+  if (!tabs.includes(tab)) tab = 'muscles';
+  card(barHtml(ex.name) +
+    (tabs.length > 1 ? `<div class="seg tabs" role="tablist">${tabs.map((t) => `<button role="tab" data-tab="${t}" aria-selected="${t === tab}">${cap(t)}</button>`).join('')}</div>` : '') +
+    (tab === 'movement' ? movementHtml(r) : tab === 'studies' ? studiesHtml(r) : worksHtml(ex)));
+  if (lights) {
+    const roles = { primary: [], secondary: [], stabilizer: [] }, deepRoles = { primary: [], secondary: [], stabilizer: [] };
+    for (const mu of ex.muscles) {
+      if (!roles[mu.role]) continue;
+      const t = targetParts(mu.target);
+      roles[mu.role].push(...t.labels); deepRoles[mu.role].push(...t.deep);
     }
+    paint(roles, deepRoles);
   }
-  paint(roles, deepRoles);
-  const legend = ['primary', 'secondary', 'stabilizer'].filter((r) => roles[r].length)
-    .map((r) => `<span style="--c:#${ROLE_COLOR[r].getHexString()}">${ROLE_WORD[r]}</span>`).join('');
-  card(`<h2>${esc(ex.name)}</h2><p>${esc(ex.summary || '')}</p><div class="legend">${legend}</div>${researchHtml(ex.research)}`);
-  renderList();
+  // the light follows the work: all of the lift on the muscles page, moment by moment on the movement page
+  if (r) {
+    const rows = r.muscles.map((m) => ({ ...targetParts(m.target), get: tab === 'movement' ? (t) => effortAt(m, r, t) : () => levelVal[m.overall?.level] ?? null }));
+    setEffort(rows.filter((x) => x.labels.length || x.deep.length));
+  }
+  if (tab === 'movement') wireMovement(r);
+}
+const rowNote = (m) => {
+  const o = m.overall;
+  if (o?.value != null && o.unit === PCT) return `${WORKS[o.level]}, ${Math.round(o.value)}%`;
+  return o?.level ? WORKS[o.level] : 'not known yet';
+};
+function worksHtml(ex) {
+  const r = ex.research;
+  const rows = (r?.muscles || ex.muscles.map((m) => ({ ...m, name: targetsById[m.target]?.name || m.target, overall: null }))).slice()
+    .sort((a, b) => RANK[a.role] - RANK[b.role] || (levelVal[b.overall?.level] || 0) - (levelVal[a.overall?.level] || 0) || (b.overall?.value || 0) - (a.overall?.value || 0));
+  const pct = rows.filter((m) => m.overall?.value != null && m.overall.unit === PCT), src = new Set(pct.flatMap((m) => m.overall.studies));
+  const roles = ROLES.filter((q) => rows.some((m) => m.role === q));
+  return `<p>${esc(ex.summary || '')}</p><h3>Muscles it works</h3><div class="works">` + rows.map((m) => {
+    const mu = muscleOfTarget(m.target);
+    const inner = `<span>${esc(cap(m.name))}</span><small>${esc(rowNote(m))}</small>${meter(m.overall)}`;
+    return mu ? `<button class="work role-${m.role}" data-m="${esc(mu.name)}" title="${esc(m.anatomical || '')}">${inner}</button>` : `<div class="work role-${m.role}">${inner}</div>`;
+  }).join('') + `</div><p class="key">${roles.map((q) => `<span class="role-${q}"><i></i>${ROLE_WORD[q]}</span>`).join('')}</p>${KEY}` +
+    (pct.length ? `<p class="soft">The percentages say how much of the hardest effort the muscle can make was used. They come from ${src.size === 1 ? 'one study' : `${src.size} studies with different weights, so compare them loosely`}. ${cites([...src])}</p>` : '');
 }
 
-// what the studies say (Content/content.json exercise.research), in everyday words: how you move, how hard each
-// muscle works through the rep (solid = measured in studies, outlined = estimated), which muscles work hardest,
-// the hardest part, good to know, try this, how sure we are, and the sources
-const LEVEL = { minimal: 0.12, low: 0.35, moderate: 0.62, high: 0.92 };
-const WORKS = { minimal: 'barely works', low: 'works a little', moderate: 'works moderately', high: 'works hard' };
-const SURE = { high: 'Strong evidence', moderate: 'Some evidence', low: 'Early evidence' };
-const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : '');
+// ---- the movement page
+const rep = { t: 0, off: 0, play: !still.matches };        // where the rep is on the beat, and whether it runs
+let parts = null;                                          // the page's moving parts
+function movementHtml(r) {
+  const n = r.phases.length, moves = r.rep !== 'hold', hi = r.hardest ? r.phases.findIndex((p) => p.id === r.hardest.phase) : -1;
+  const x = (i) => (r.rep === 'positions' ? (n > 1 ? i / (n - 1) : 0) : (i + 0.5) / n);
+  const out = [];
+  if (moves) {
+    out.push(`<div class="play"><button class="round" data-do="play"></button><output><b></b><small>Drag the dot to move through the rep</small></output></div>` +
+      `<div class="track ${r.rep}"><input type="range" min="0" max="1000" value="0" aria-label="Where you are in the rep">${hi >= 0 ? `<i class="peak" style="left:calc(10px + (100% - 20px) * ${x(hi).toFixed(3)})" title="Hardest part"></i>` : ''}</div>` +
+      `<div class="stops ${r.rep}">${r.phases.map((p) => `<span>${esc(p.name)}</span>`).join('')}</div>`);
+  } else out.push('<p>You hold this one still, so the muscles work at one steady level.</p>');
+  const nums = r.rom.filter((q) => q.dial), words = r.rom.filter((q) => !q.dial);
+  if (r.rom.length) {
+    out.push('<h3>How you move</h3>');
+    if (nums.length) {
+      out.push(`<div class="dials">${nums.map((q, i) => {
+        const h = heldAt(q), deg = Math.round(h ?? movement(q));
+        return `<div${nums.length % 2 && i === nums.length - 1 ? ' class="wide"' : ''}>${dialSvg(q)}<div><span class="deg">${deg}°</span> <b>${esc(q.joint)}</b><small>${h != null ? 'Held at this angle. ' : ''}${esc(q.text)}${q.measured ? '' : ' (the usual range, not measured)'}</small></div></div>`;
+      }).join('')}</div>`);
+    }
+    if (words.length) out.push(`<ul class="says">${words.map((q) => `<li><b>${esc(cap(q.joint))}</b> ${esc(q.text)}</li>`).join('')}</ul>`);
+  }
+  const rows = r.muscles.filter((m) => m.phases.some((p) => levelVal[p.level] != null));
+  if (rows.length) {
+    const cell = (lv, m) => {
+      if (levelVal[lv?.level] == null) return '<div class="c" aria-label="not known"><em>–</em></div>';
+      const say = `${cap(m.name)}: ${lv.level === 'moderate' ? 'medium work' : lv.level === 'high' ? 'hard work' : lv.level === 'low' ? 'a little work' : 'barely any work'}, ${lv.evidence === 'measured' ? 'measured in studies' : 'estimated'}`;
+      return `<div class="c role-${m.role}" role="img" aria-label="${esc(say)}" title="${esc(say)}"><i class="${lv.evidence === 'measured' ? 'm' : 'e'}" style="height:${Math.round(100 * levelVal[lv.level])}%"></i></div>`;
+    };
+    out.push(`<h3>How hard each muscle works</h3><div class="grid" style="--n:${n}"><div class="h"></div>${r.phases.map((p) => `<div class="h">${esc(p.name)}</div>`).join('')}` +
+      rows.map((m) => `<div class="n">${esc(cap(m.name))}</div>${r.phases.map((p) => cell(m.phases.find((q) => q.phase === p.id), m)).join('')}`).join('') + `</div>${KEY}`);
+  } else out.push('<p class="soft">No study has looked at how the work changes through this rep, so the muscles keep one steady light.</p>');
+  if (r.hardest) out.push(`<h3></h3><div class="hard"><b>Hardest part</b><p>${esc(r.hardest.text)}</p>${cites(r.hardest.studies)}</div>`);
+  return out.join('');
+}
+function wireMovement(r) {
+  const c = $('card'), n = r.phases.length, q = (s) => [...c.querySelectorAll(s)];
+  const cells = q('.grid .c'), heads = q('.grid .h').slice(1), input = c.querySelector('.track input');
+  parts = { r, n, last: -1, input, btn: c.querySelector('[data-do="play"]'), out: c.querySelector('.play output b'),
+    swings: q('.dial .swing'), roms: r.rom.filter((x) => x.dial),
+    cols: r.phases.map((_, i) => [heads[i], ...cells.filter((_, k) => k % n === i)].filter(Boolean)), stops: q('.stops span') };
+  if (input) {
+    const drag = () => { rep.play = false; const x = input.value / 1000; rep.t = r.rep === 'positions' ? timeAt(x) : Math.min(x, 0.9999); label(); stepRep(true); };
+    input.addEventListener('input', drag);
+    label();
+  }
+  stepRep(true);
+}
+function label() {
+  if (!parts?.btn) return;
+  parts.btn.innerHTML = rep.play ? ICON.pause : ICON.play;
+  parts.btn.setAttribute('aria-label', rep.play ? 'Pause' : 'Play');
+}
+function stepRep(force) {
+  if (!parts || (!rep.play && !force)) return;
+  const { r, n } = parts, t = rep.t, p = travel(r.rep, t);
+  parts.swings.forEach((g, i) => g.setAttribute('transform', turnOf(parts.roms[i], p)));
+  if (parts.input && rep.play) parts.input.value = Math.round(1000 * (r.rep === 'positions' ? p : t));
+  const k = phaseAt(r.rep, n, t);
+  if (k !== parts.last) {
+    parts.last = k;
+    parts.cols.forEach((els, i) => els.forEach((e) => e.classList.toggle('on', i === k)));
+    parts.stops.forEach((e, i) => e.classList.toggle('on', i === k));
+    if (parts.out) { parts.out.textContent = r.phases[k].name; parts.input.setAttribute('aria-valuetext', r.phases[k].name); }
+  }
+  stepEffort(t);
+}
+
+// ---- the studies page
 const shortCite = (st) => {
   const first = st.authors.split(',')[0].trim(), w = first.split(' ');
   const surname = w.length > 1 && /^[A-Z.\-]+$/.test(w[w.length - 1]) ? w.slice(0, -1).join(' ') : first;
@@ -669,148 +907,113 @@ const shortCite = (st) => {
 };
 const cites = (ids) => {
   const ss = (ids || []).map((i) => studiesById[i]).filter(Boolean);
-  return ss.length ? `<cite>${ss.map((st) => esc(shortCite(st))).join(' · ')}</cite>` : '';
+  return ss.length ? `<cite>${ss.map((st) => esc(shortCite(st))).join(', ')}</cite>` : '';
 };
-const bar = (lv) => {
-  const w = LEVEL[lv?.level];
-  if (w == null) return '<td class="na">–</td>';
-  return `<td title="${esc(WORKS[lv.level])}${lv.evidence === 'measured' ? ' (measured in studies)' : ' (estimated)'}"><i class="lv ${lv.evidence === 'measured' ? 'm' : 'e'}" style="width:${Math.round(w * 100)}%"></i></td>`;
-};
-function researchHtml(r) {
-  if (!r) return '';
-  const out = [];
-  if (r.rom.length) out.push('<h4>How you move</h4><ul class="rom">' + r.rom.map((x) => `<li><b>${esc(cap(x.joint))}</b> ${esc(x.text)}</li>`).join('') + '</ul>');
-  const rows = r.muscles.filter((m) => m.phases.some((p) => LEVEL[p.level] != null));
-  if (rows.length) {
-    out.push('<h4>Through the rep</h4><table class="grid"><tr><th></th>' + r.phases.map((p) => `<th>${esc(p.name)}</th>`).join('') + '</tr>' +
-      rows.map((m) => `<tr><th title="${esc(m.anatomical || '')}">${esc(cap(m.name))}</th>${r.phases.map((p) => bar(m.phases.find((x) => x.phase === p.id))).join('')}</tr>`).join('') +
-      '</table><p class="key"><i class="lv m"></i>measured in studies <i class="lv e"></i>estimated</p>');
-  }
-  const meas = r.muscles.filter((m) => m.overall && m.overall.evidence === 'measured' && m.overall.value != null && m.overall.unit);
+function studiesHtml(r) {
+  const out = [`<h3>How sure we are <span>${esc(SURE[r.confidence] || SURE.low)}</span></h3>`];
+  if (r.evidence) out.push(`<p class="soft" style="margin-top:0">${esc(r.evidence)}</p>`);
+  if (r.findings.length) out.push('<h3>Good to know</h3><ul class="says">' + r.findings.map((t) => `<li>${esc(t.text)}${cites(t.studies)}</li>`).join('') + '</ul>');
+  if (r.tips.length) out.push('<h3>Try this</h3><ul class="says">' + r.tips.map((v) => `<li><b>${esc(cap(v.change))}.</b> ${esc(v.effect)}${cites(v.studies)}</li>`).join('') + '</ul>');
   const units = {};
-  for (const m of meas) units[m.overall.unit] = (units[m.overall.unit] || 0) + 1;
-  const pref = '% of max effort';
-  const unit = Object.keys(units).sort((a, b) => units[b] - units[a] || (b === pref) - (a === pref))[0];
-  const bars = meas.filter((m) => m.overall.unit === unit).sort((a, b) => b.overall.value - a.overall.value);
-  if (bars.length >= 2) {
-    const top = Math.max(...bars.map((m) => m.overall.value), 1);
-    const src = new Set(bars.flatMap((m) => m.overall.studies));
-    out.push(`<h4>Which muscles work hardest <span>${esc(unit)}</span></h4><table class="bars">` + bars.map((m) =>
-      `<tr><th title="${esc(m.anatomical || '')}">${esc(cap(m.name))}</th><td><i style="width:${Math.round(100 * Math.min(m.overall.value / top, 1))}%"></i></td><td>${m.overall.value >= 10 ? Math.round(m.overall.value) : m.overall.value.toFixed(1)}</td></tr>`).join('') +
-      `</table><p class="key">${src.size > 1 ? `Measured in ${src.size} studies with different weights and set-ups, so compare bars from the same study.` : 'Measured in one study: ' + cites([...src])}</p>`);
+  for (const m of r.muscles) if (m.overall?.evidence === 'measured' && m.overall.value != null && m.overall.unit && m.overall.unit !== PCT) (units[m.overall.unit] ||= []).push(m);
+  for (const [unit, ms] of Object.entries(units)) if (ms.length > 1) {
+    const top = Math.max(...ms.map((m) => m.overall.value));
+    out.push(`<h3>Measured <span>${esc(unit)}</span></h3><div class="works">` + ms.sort((a, b) => b.overall.value - a.overall.value).map((m) =>
+      `<div class="work role-${m.role}"><span>${esc(cap(m.name))}</span><small>${m.overall.value >= 10 ? Math.round(m.overall.value) : m.overall.value}</small><div class="meter"><i style="width:${Math.round((100 * m.overall.value) / top)}%"></i></div></div>`).join('') + '</div>');
   }
-  if (r.hardest) out.push(`<div class="stick"><h4>Hardest part</h4><p>${esc(r.hardest.text)}</p>${cites(r.hardest.studies)}</div>`);
-  if (r.findings.length) out.push('<h4>Good to know</h4><ul class="tk">' + r.findings.map((t) => `<li>${esc(t.text)}${cites(t.studies)}</li>`).join('') + '</ul>');
-  if (r.tips.length) out.push('<h4>Try this</h4><ul class="tk">' + r.tips.map((v) => `<li><b>${esc(cap(v.change))}</b>: ${esc(v.effect)}${cites(v.studies)}</li>`).join('') + '</ul>');
-  if (r.evidence) out.push(`<h4>How sure we are</h4><p>${esc(r.evidence)}</p>`);
   const ss = r.studies.map((i) => studiesById[i]).filter(Boolean);
   if (ss.length) {
-    out.push(`<h4>Sources · ${ss.length} ${ss.length === 1 ? 'study' : 'studies'}</h4><ul class="st">` + ss.map((st) => {
+    out.push(`<h3>Where this comes from <span>${ss.length} ${ss.length === 1 ? 'study' : 'studies'}</span></h3><ul class="src">` + ss.map((st) => {
       const url = st.pmid ? `https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(st.pmid)}/` : `https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(st.title)}`;
-      return `<li><a href="${url}" target="_blank" rel="noopener">${esc(shortCite(st))}</a> ${esc(st.title)}. <i>${esc(st.journal)}</i></li>`;
+      return `<li><a href="${url}" target="_blank" rel="noopener">${esc(shortCite(st))}</a> ${esc(st.title)}. ${esc(st.journal)}</li>`;
     }).join('') + '</ul>');
   }
-  return `<details class="research"><summary>What the studies say <span>${esc(SURE[r.confidence] || SURE.low)}</span></summary>${out.join('')}</details>`;
+  return out.join('');
 }
-function clearSelection() { current = null; paint({}); card(''); renderChips(); renderList(); }
-// the exercises that train a muscle (content targets name catalog bases), strongest role first
-function exercisesFor(m) {
-  if (!content) return '';
-  const bases = new Set([m.base]);
-  const rank = { primary: 0, secondary: 1, stabilizer: 2 };
-  const hits = [];
-  for (const ex of content.exercises) {
-    let best = 9;
-    for (const mu of ex.muscles) {
-      const t = targetsById[mu.target];
-      if (t && t.bases.some((b) => bases.has(b.replace(/^\(|\)$/g, '')))) best = Math.min(best, rank[mu.role] ?? 9);
-    }
-    if (best < 9) hits.push([best, ex]);
-  }
-  if (!hits.length) return '';
-  hits.sort((a, b) => a[0] - b[0] || a[1].name.localeCompare(b[1].name));
-  const items = hits.slice(0, 6).map(([r, ex]) => `<button class="ex" data-ex="${esc(ex.id)}">${esc(ex.name)}<small>${['main', 'helps', 'steadies'][r]}</small></button>`).join('');
-  return `<div class="exs">${items}</div>`;
-}
-$('card').addEventListener('click', (e) => {
-  const b = e.target.closest('button.ex');
-  if (!b || !content) return;
-  const ex = content.exercises.find((x) => x.id === b.dataset.ex);
-  if (ex) { setMode('exercises'); selectExercise(ex); }
-});
 
+$('card').addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const d = b.dataset;
+  if (d.ex) { if (mode === 'explore') page().mode = 'muscles'; open({ kind: 'exercise', key: d.ex, mode: 'exercises' }, true); }
+  else if (d.m) open({ kind: 'muscle', key: d.m, mode: mode === 'map' ? 'map' : 'muscles' }, true);
+  else if (d.tab) { tab = d.tab; show(false); $('card').querySelector(`[data-tab="${tab}"]`)?.focus({ preventScroll: true }); }
+  else if (d.only) { only = only === d.only ? null : d.only; more = false; keepScroll(() => show(false)); }
+  else if (d.do === 'more') { more = true; keepScroll(() => show(false)); }
+  else if (d.do === 'back') back();
+  else if (d.do === 'close') home();
+  else if (d.do === 'size') { $('card').classList.toggle('low'); reframe(); }
+  else if (d.do === 'play') {
+    rep.play = !rep.play;
+    // carry on from here, and fall back into step with the light over the next few seconds
+    if (rep.play) rep.off = rep.t - beat.t - Math.round(rep.t - beat.t);
+    label();
+  }
+});
+const keepScroll = (f) => { const y = $('card').scrollTop; f(); $('card').scrollTop = y; };
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && page()) back(); });
+
+// ---- the list
+let exGroup = null;
 function renderChips() {
-  const el = $('chips');
+  const el = $('chips'), p = page();
+  const chip = (name, on, act) => { const b = document.createElement('button'); b.textContent = name; b.setAttribute('aria-pressed', String(on)); b.onclick = act; el.appendChild(b); };
+  const x = el.scrollLeft;
   el.innerHTML = '';
-  el.style.display = mode === 'exercises' ? 'none' : 'flex';
-  if (mode === 'map') {
-    // the map's colouring: each muscle, or each training group
-    for (const [by, name] of [['muscle', 'Each muscle'], ['group', 'Muscle groups']]) {
-      const b = document.createElement('button');
-      b.textContent = name;
-      b.setAttribute('aria-pressed', String(mapBy === by));
-      b.onclick = () => { if (mapBy !== by) { mapBy = by; clearSelection(); } };
-      el.appendChild(b);
-    }
-    return;
-  }
-  for (const [g, name] of groupsPresent) {
-    const b = document.createElement('button');
-    b.textContent = name;
-    b.setAttribute('aria-pressed', String(current?.kind === 'group' && current.key === g));
-    b.onclick = () => (current?.kind === 'group' && current.key === g ? clearSelection() : selectGroup(g));
-    el.appendChild(b);
-  }
+  // the map's colouring: each muscle, or each training group
+  if (mode === 'map') for (const [by, name] of [['muscle', 'Each muscle'], ['group', 'Muscle groups']]) chip(name, mapBy === by, () => { if (mapBy !== by) { mapBy = by; home(null); } });
+  else if (mode === 'exercises') for (const [g, name] of groupsPresent.filter(([k]) => content?.exercises.some((e) => mainGroup(e) === k))) chip(name, exGroup === g, () => { exGroup = exGroup === g ? null : g; if (exGroup) $('side').classList.add('open'); renderChips(); renderList(); });
+  else for (const [g, name] of groupsPresent) chip(name, p?.kind === 'group' && p.key === g, () => (p?.kind === 'group' && p.key === g ? home() : open({ kind: 'group', key: g })));
+  el.scrollLeft = x;
 }
 function renderList() {
-  const el = $('list'), q = $('q').value.trim().toLowerCase();
-  el.innerHTML = '';
+  const el = $('list'), q = $('q').value.trim().toLowerCase(), p = page();
+  const secs = new Map(), add = (g, html) => { if (!secs.has(g)) secs.set(g, []); secs.get(g).push(html); };
   if (mode !== 'exercises') {
-    const items = [...muscles.values()].filter((m) => !q || m.name.toLowerCase().includes(q) || (m.anatomical || '').toLowerCase().includes(q) ||
-      groupName(m.group).toLowerCase().includes(q))
-      .sort((a, b) => groupName(a.group).localeCompare(groupName(b.group)) || a.name.localeCompare(b.name));
+    const items = [...muscles.values()].filter((m) => !q || m.name.toLowerCase().includes(q) || (m.anatomical || '').toLowerCase().includes(q) || groupName(m.group).toLowerCase().includes(q));
     for (const m of items) {
-      const b = document.createElement('button');
-      const sw = mode === 'map' && m.labels.length ? hexOf(m, mapBy) : null;
-      b.innerHTML = `${sw ? `<i class="sw" style="background:${esc(sw)}"></i>` : ''}${esc(m.name)}<small>${esc(groupName(m.group))}${m.labels.length ? '' : ' · deep'}</small>`;
-      b.title = m.anatomical || '';
-      b.setAttribute('aria-pressed', String(current?.kind === 'muscle' && current.key === m.name));
-      b.onclick = () => selectMuscle(m);
-      el.appendChild(b);
+      const sw = mode === 'map' && m.labels.length ? hexOf(m, mapBy) : null, on = p?.kind === 'muscle' && p.key === m.name;
+      add(m.group, `<button class="row" data-m="${esc(m.name)}" aria-pressed="${on}">${sw ? `<i class="sw" style="background:${esc(sw)}"></i>` : ''}<span>${esc(m.name)}<small>${esc(m.anatomical || '')}${m.labels.length ? '' : `${m.anatomical ? ', ' : ''}deep inside`}</small></span></button>`);
     }
   } else {
-    const items = (content?.exercises || []).filter((e) => !q || e.name.toLowerCase().includes(q) || (e.aliases || []).some((a) => a.includes(q)));
-    for (const e of items) {
-      const b = document.createElement('button');
-      b.innerHTML = `${esc(e.name)}<small>${esc(e.movement || (e.pattern || '').replace(/_/g, ' '))} · ${esc((e.equipment || []).map((q) => q.replace(/_/g, ' ')).join(', '))}</small>`;
-      b.setAttribute('aria-pressed', String(current?.kind === 'exercise' && current.key === e.id));
-      b.onclick = () => selectExercise(e);
-      el.appendChild(b);
-    }
+    const items = (content?.exercises || []).filter((e) => (!q || e.name.toLowerCase().includes(q) || (e.aliases || []).some((a) => a.toLowerCase().includes(q))) && (!exGroup || mainGroup(e) === exGroup));
+    for (const e of items) add(mainGroup(e), `<button class="row" data-ex="${esc(e.id)}" aria-pressed="${p?.kind === 'exercise' && p.key === e.id}"><span>${esc(e.name)}<small>${esc(cap((e.equipment || []).map((x) => x.replace(/_/g, ' ')).join(', ')))}</small></span></button>`);
   }
+  const order = GROUPS.map(([g]) => g).filter((g) => secs.has(g));
+  for (const g of secs.keys()) if (!order.includes(g)) order.push(g);
+  el.innerHTML = order.length ? order.map((g) => `<h3>${esc(groupName(g))}</h3>${secs.get(g).join('')}`).join('') : `<p class="none">Nothing called “${esc($('q').value.trim())}”. Try another word.</p>`;
 }
-function setMode(m) {
+$('list').addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (b?.dataset.m) open({ kind: 'muscle', key: b.dataset.m });
+  else if (b?.dataset.ex) open({ kind: 'exercise', key: b.dataset.ex });
+});
+$('q').oninput = () => { $('side').classList.add('open'); renderList(); };
+$('q').onfocus = () => { if (phone.matches) $('side').classList.add('open'); };
+$('grip').onclick = () => { const o = $('side').classList.toggle('open'); $('grip').setAttribute('aria-expanded', String(o)); };
+
+function switchMode(m) {
   const was = mode;
   mode = m;
   for (const k of ['muscles', 'exercises', 'map', 'explore']) $('m-' + k).setAttribute('aria-pressed', String(m === k));
   $('q').placeholder = m === 'exercises' ? 'Search exercises' : 'Search muscles';
-  $('q').value = '';
-  mapU.uMap.value = m === 'map' ? 1 : 0;
-  mapU.uExplore.value = m === 'explore' ? 1 : 0;
+  $('q').value = ''; exGroup = null;
+  U.uMap.value = m === 'map' ? 1 : 0;
+  U.uExplore.value = m === 'explore' ? 1 : 0;
   document.body.classList.toggle('explore', m === 'explore');
   $('legend').hidden = $('lens').hidden = m !== 'explore';
   if (was === 'explore' && m !== 'explore') leaveExplore();
-  clearSelection();
-  if (m === 'explore' && was !== 'explore') enterExplore();
-  if (m === 'map') card('<h2>Muscle map</h2><p>Every muscle in its own colour, like an anatomy chart. Tap one to see what it does, or colour the body by muscle group.</p>');
 }
-$('m-muscles').onclick = () => setMode('muscles');
-$('m-exercises').onclick = () => setMode('exercises');
-$('m-map').onclick = () => setMode('map');
-$('m-map').hidden = !hasMap;
-$('m-explore').onclick = () => setMode('explore');
-$('m-explore').hidden = !hasMap;
-$('q').oninput = renderList;
+function setMode(m) {
+  const was = mode;
+  if (m === was && !page()) return;
+  switchMode(m);
+  $('list').scrollTop = 0; $('chips').scrollLeft = 0; $('side').classList.remove('open');
+  home(was === 'explore' ? null : { home: m !== 'explore' });
+  if (m === 'explore' && was !== 'explore') enterExplore();
+}
+for (const m of ['muscles', 'exercises', 'map', 'explore']) $('m-' + m).onclick = () => setMode(m);
+$('m-map').hidden = $('m-explore').hidden = !hasMap;
 
 // ---------------------------------------------------------------- explore
 // muscles in the circle: each muscle side by side (the pieces of a segmented muscle light together)
@@ -847,8 +1050,10 @@ const lensR = () => Math.min(0.18 * innerHeight, 0.34 * innerWidth);
 function sizeLens() {
   const R = lensR();
   $('ring').style.width = $('ring').style.height = `${2 * R}px`;
-  $('lens').style.background = `radial-gradient(circle at 50% 50%, rgba(8,9,11,0) ${R + 2}px, rgba(8,9,11,0.42) ${R + 110}px)`;
+  $('lens').style.background = `radial-gradient(circle at 50% 50%, rgba(4,5,6,0) ${R + 2}px, rgba(4,5,6,0.4) ${R + 110}px)`;
 }
+// a muscle's page over the explore view: nothing is painted, the circle keeps its light
+function glance(m) { trail = [{ kind: 'muscle', key: m.name, mode: 'explore' }]; only = null; more = false; show(false); }
 // what is in the circle: a muscle comes in when it covers 4.5% of it, or when most of what shows of it is inside
 // (a small muscle); it stays until it drops below about half of that, so muscles do not flicker at the edge
 const inC = new Float32Array(fgs.length), tot = new Float32Array(fgs.length);
@@ -942,20 +1147,18 @@ function renderLegend() {
   colourFocus(items);
   const sw = (m) => `rgb(${exCol.get(m.name).join(',')})`;
   $('lg').innerHTML = items.length ? items.map((e) =>
-    `<li><button data-m="${esc(e.m.name)}"><i class="sw" style="background:${sw(e.m)}"></i><b>${esc(e.m.name)}</b>` +
-    `<small>${esc(e.m.fn || groupName(e.m.group))}</small></button></li>`).join('')
+    `<li><button class="row" data-m="${esc(e.m.name)}"><i class="sw" style="background:${sw(e.m)}"></i><span><b>${esc(e.m.name)}</b>` +
+    `<small>${esc(e.m.fn || groupName(e.m.group))}</small></span></button></li>`).join('')
     : '<li class="none">No muscle in the circle. Move along the body.</li>';
 }
 $('lg').addEventListener('click', (e) => {
   const b = e.target.closest('button[data-m]');
   const m = b && muscles.get(b.dataset.m);
-  if (m) muscleCard(m);
+  if (m) glance(m);
 });
 
 // the explore camera: it turns round a vertical line (the body's middle, or a limb you tapped) at a height, from
 // a distance; dragging sideways turns it all the way round, dragging up and down moves it along the body
-geom.computeBoundingBox();
-const bb = geom.boundingBox, Y0 = bb.min.y, HT = bb.max.y - bb.min.y;
 const axis = (() => {
   let sz = 0, k = 0;
   for (let v = 0; v < nV; v += 5) {
@@ -1036,11 +1239,11 @@ function stepExplore(dt) {
   }
   ex.cur.x += (gx - ex.cur.x) * k; ex.cur.z += (gz - ex.cur.z) * k;
   placeExplore();
-  if (camera.position.distanceToSquared(exPrev) > 1e-10) exDirty = true;
+  if (camera.position.distanceToSquared(exPrev) > 1e-10 || Math.abs(slide.x) + Math.abs(slide.y) > 0.5) exDirty = true;
   exPrev.copy(camera.position);
 }
 function enterExplore() {
-  tween = null;
+  tween = spin = null;
   controls.enabled = false;
   const off = camera.position.clone().sub(controls.target);
   const az = Math.atan2(off.x, off.z);
@@ -1056,10 +1259,9 @@ function enterExplore() {
 function leaveExplore() {
   controls.enabled = true;
   controls.target.copy(exLook);
-  const toT = new THREE.Vector3(0, 0.95, 0), dir = camera.position.clone().sub(exLook).setY(0);
+  const dir = camera.position.clone().sub(exLook).setY(0);
   if (dir.lengthSq() < 1e-6) dir.set(0, 0, 1);
-  const toP = toT.clone().addScaledVector(dir.normalize(), 3.6).setY(1.25);
-  tween = { t: 0, fromP: camera.position.clone(), fromT: exLook.clone(), toP, toT };
+  go(new THREE.Vector3(0, MID, 0), dir.normalize().setY(0.07).normalize(), wholeD);
 }
 // a tapped point comes to the middle of the circle, seen square on: an arm or a leg becomes the line the camera
 // turns round; on the trunk the line stays inside the body, behind the point
@@ -1092,7 +1294,7 @@ function centreOn(p, n, label) {
 $('recentre').onclick = () => { Object.assign(ex.tgt, { x: axis.x, z: axis.y, d: exDefaultD() }); ex.auto = true; };
 // gestures: one finger (or the mouse) turns round and moves along the body, with the body under the finger;
 // two fingers pinch to come closer and slide to shift the view; the right mouse button or shift shifts it too
-const exPtr = new Map(), narrow = matchMedia('(max-width: 720px)');
+const exPtr = new Map(), narrow = phone;
 const exMpp = () => (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * ex.cur.d) / innerHeight;
 function exShift(dx, dy) {
   const m = exMpp(), az = ex.tgt.az;
@@ -1109,7 +1311,7 @@ renderer.domElement.addEventListener('pointermove', (e) => {
   if (mode !== 'explore' || !exPtr.has(e.pointerId)) return;
   const [ox, oy] = exPtr.get(e.pointerId);
   // on a phone the card covers the legend: walking on closes it
-  if (narrow.matches && $('card').style.display === 'block' && down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) card('');
+  if (narrow.matches && !$('card').hidden && down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) home();
   if (exPtr.size === 1) {
     const dx = e.clientX - ox, dy = e.clientY - oy;
     if (e.shiftKey || e.buttons & 2) exShift(dx, dy);
@@ -1147,62 +1349,75 @@ addEventListener('keydown', (e) => {
 // tap a muscle: the label of the nearest corner of the hit triangle (a drag rotates instead)
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
 let down = null;
-renderer.domElement.addEventListener('pointerdown', (e) => { down = [e.clientX, e.clientY]; });
+renderer.domElement.addEventListener('pointerdown', (e) => { down = [e.clientX, e.clientY]; tween = spin = null; document.activeElement?.blur?.(); $('side').classList.remove('open'); });
 renderer.domElement.addEventListener('pointerup', (e) => {
   if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
   ndc.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
   ray.setFromCamera(ndc, camera);
+  const shown = [...deep.values()].filter((m3) => m3.visible);
+  const dh = mode !== 'explore' && mat.transparent && shown.length ? ray.intersectObjects(shown, false)[0] : null;
+  const hit = dh || ray.intersectObject(mesh, false)[0];
+  if (!hit) return;
+  const p = hit.point, f = hit.face;
+  const near = dh ? -1 : [f.a, f.b, f.c].map((v) => [v, Math.hypot(pos[3 * v] - p.x, pos[3 * v + 1] - p.y, pos[3 * v + 2] - p.z)]).sort((a, b) => a[1] - b[1])[0][0];
+  const m = dh ? muscleOfDeep.get(dh.object.userData.id) : muscleOfLabel.get(lab[near]);
   if (mode === 'explore') {
-    // explore: bring the tapped point to the middle of the circle and show its muscle's card
-    const h = ray.intersectObject(mesh, false)[0];
-    if (!h) return;
-    const near = [h.face.a, h.face.b, h.face.c].map((v) => [v, Math.hypot(pos[3 * v] - h.point.x, pos[3 * v + 1] - h.point.y, pos[3 * v + 2] - h.point.z)]).sort((a, b) => a[1] - b[1])[0][0];
-    centreOn(h.point, h.face.normal, lab[near]);
-    const em = muscleOfLabel.get(lab[near]);
-    if (em) muscleCard(em);
+    // explore: bring the tapped point to the middle of the circle and show its muscle's page
+    centreOn(p, f.normal, lab[near]);
+    if (m) glance(m);
     return;
   }
-  const lit = [...deep.values()].filter((m3) => m3.visible);
-  const dh = mat.transparent && lit.length ? ray.intersectObjects(lit, false)[0] : null;
-  if (dh) { const dm = muscleOfDeep.get(dh.object.userData.id); if (dm) { if (mode === 'exercises') setMode('muscles'); selectMuscle(dm, dh.point); } return; }
-  const hit = ray.intersectObject(mesh, false)[0];
-  if (!hit) return;
-  const f = hit.face, p = hit.point;
-  const best = [f.a, f.b, f.c].map((v) => [v, Math.hypot(pos[3 * v] - p.x, pos[3 * v + 1] - p.y, pos[3 * v + 2] - p.z)]).sort((a, b) => a[1] - b[1])[0][0];
-  const m = muscleOfLabel.get(lab[best]);
   if (!m) return;
-  if (mode === 'exercises') setMode('muscles');
-  // the map by group: a tap picks the muscle's whole group
-  if (mode === 'map' && mapBy === 'group') selectGroup(m.group); else selectMuscle(m, p);
+  // from an exercise, the muscle's page leads back to it; on the map by group, a tap picks the whole group
+  if (mode === 'map' && mapBy === 'group') open({ kind: 'group', key: m.group });
+  else open({ kind: 'muscle', key: m.name, at: p, mode: mode === 'exercises' ? 'muscles' : mode }, page()?.kind === 'exercise');
 });
 
-const pxScale = () => { mapU.uPx.value = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) / innerHeight; };
-pxScale();
 addEventListener('resize', () => {
   camera.aspect = innerWidth / innerHeight;
-  camera.updateProjectionMatrix();
   renderer.setSize(innerWidth, innerHeight);
-  pxScale();
-  sizeId(); sizeLens();
+  composer.setSize(innerWidth, innerHeight);
+  scene.background.dispose(); scene.background = backdrop();
+  sizeId(); sizeLens(); reframe();
   exDirty = true;
 });
 
 renderChips(); renderList();
-const start = params.get('group') || params.get('exercise') || params.get('muscle');
-if (params.get('muscle')) { const m = [...muscles.values()].find((x) => x.base === params.get('muscle') || x.name === params.get('muscle')); if (m) selectMuscle(m); }
-else if (params.get('group')) selectGroup(params.get('group'));
-else if (params.get('exercise') && content) { const ex = content.exercises.find((e) => e.id === params.get('exercise')); if (ex) { setMode('exercises'); selectExercise(ex); } }
-if (params.get('view') === 'map' && hasMap && !start) setMode('map');
-else if (params.get('view') === 'explore' && hasMap && !start) setMode('explore');
-else if (!start) card('<h2>Tap a muscle</h2><p>Or pick a group or an exercise: the worked muscles glow.</p>');
+controls.target.set(0, MID, 0);
+goHome(); tween.t = 0.999; stepTween(1);
+stepSlide(1e3);
+const byName = params.get('muscle') && [...muscles.values()].find((x) => x.base === params.get('muscle') || x.name === params.get('muscle'));
+if (params.get('view') === 'map' && hasMap) setMode('map');
+if (byName) open({ kind: 'muscle', key: byName.name });
+else if (params.get('group')) open({ kind: 'group', key: params.get('group') });
+else if (params.get('exercise') && content?.exercises.some((e) => e.id === params.get('exercise'))) open({ kind: 'exercise', key: params.get('exercise'), mode: 'exercises' });
+else if (params.get('view') === 'explore' && hasMap) setMode('explore');
 $('status').remove();
 const clock = new THREE.Clock();
-renderer.domElement.addEventListener('pointerdown', () => { tween = null; });
+function frameTick(dt) {
+  beat.t = beat.hold ?? (still.matches ? 0.25 : (performance.now() / 1000 / BEAT) % 1);
+  if (mode === 'explore') { stepExplore(dt); stepFocus(dt); } else { stepTween(dt); if (!spin) controls.update(); }
+  stepSlide(dt);
+  // the body's light breathes: the outline, the fibres and the air behind it together
+  const k = travel('positions', beat.t);
+  // close up there is less glow, on a thinner outline, so that the fibres stay clear
+  const far = THREE.MathUtils.smoothstep(camera.position.distanceTo(controls.target), 0.5, 3.8);
+  U.uRimK.value = (0.4 + 0.75 * k) * (0.34 + 0.66 * far) * (mode === 'map' ? 0.6 : 1);
+  U.uRimP.value = 3.4 - 1.2 * far;
+  U.uGain.value = 0.95 + 1.25 * far;
+  U.uBody.value = (0.05 + 0.04 * k) * (0.7 + 0.3 * far);
+  scene.backgroundIntensity = 0.8 + 0.4 * k;
+  U.uTime.value = still.matches ? 0 : beat.t * BEAT + Math.floor(performance.now() / 1000 / BEAT) * BEAT;
+  if (fadeT < 1) fadeT = Math.min(1, fadeT + dt / 0.5);
+  U.uFade.value = fadeT * fadeT * (3 - 2 * fadeT);
+  if (rep.play) { rep.off *= Math.exp(-dt * 0.8); rep.t = (((beat.t + rep.off) % 1) + 1) % 1; }
+  stepRep(false);
+}
+let drawing = true;
 renderer.setAnimationLoop(() => {
   const dt = Math.min(clock.getDelta(), 0.1);
-  if (mode === 'explore') { stepExplore(dt); stepFocus(dt); } else { stepTween(dt); controls.update(); }
-  keyTarget.position.copy(controls.target);
-  renderer.render(scene, camera);
+  frameTick(dt);
+  if (drawing) composer.render(dt);
   // explore: look again at what is in the circle, about ten times a second while the camera moves
   exClock += dt;
   if (mode === 'explore' && exDirty && exClock > 0.09) { exClock = 0; exDirty = false; focusPass(); }
@@ -1216,4 +1431,21 @@ window.__clay = { ready: true,
     exDirty = true;
   },
   inFocus: () => [...focusSet].map((g) => `${fgs[g].m.name}${fgs[g].side > 0 ? ' (left)' : fgs[g].side < 0 ? ' (right)' : ''}`),
-  body: { y0: Y0, height: HT, axis: [axis.x, axis.y], hip: hipY } };
+  body: { y0: Y0, height: HT, axis: [axis.x, axis.y], hip: hipY },
+  // hold the beat at a moment (0 .. 1; null lets it run), open a page, finish every glide, and read what is open
+  hold(t) { beat.hold = t; if (t != null) { rep.play = true; rep.off = 0; label(); } },
+  draw(on) { drawing = on; },
+  open: (p) => open(p), tab(t) { tab = t; show(true); }, mode: setMode, home: () => home(),
+  settle() { for (let i = 0; i < 60; i++) frameTick(0.1); },
+  view(az, el = 4, k = 1) { settleView(az, el, k); },
+  state: () => ({ mode, trail: trail.map((p) => p.kind + ':' + p.key), tab, rep: rep.t, phase: parts?.last, muscles: muscles.size, exercises: content?.exercises.length }),
+  names: () => [...muscles.keys()], groups: () => groupsPresent.map(([g]) => g), exercises: () => content.exercises.map((e) => e.id),
+  // a page without its light (quick), the page pixel of a point on the body (x metres, height 0 .. 1), and the way we look
+  quiet(p, t) { if (t) tab = t; if (p.mode && p.mode !== mode) switchMode(p.mode); trail = [p]; only = null; more = true; show(false); },
+  at(x, h) { const v = new THREE.Vector3(x, Y0 + h * HT, 0.12).project(camera); return [((v.x + 1) / 2) * innerWidth, ((1 - v.y) / 2) * innerHeight]; },
+  facing: () => Math.atan2(camera.position.x - controls.target.x, camera.position.z - controls.target.z) };
+function settleView(az, el, k) {
+  const a = THREE.MathUtils.degToRad(az), e = THREE.MathUtils.degToRad(el), d = camera.position.distanceTo(controls.target) * k;
+  tween = spin = null;
+  camera.position.set(controls.target.x + Math.sin(a) * Math.cos(e) * d, controls.target.y + Math.sin(e) * d, controls.target.z + Math.cos(a) * Math.cos(e) * d);
+}

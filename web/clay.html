@@ -4,153 +4,46 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="data:,">
-<title>BodyX · Clay athlete</title>
-<meta name="description" content="The BodyX clay athlete: tap a muscle or pick an exercise and the worked muscles glow, see every muscle in its own colour on the map, or walk round the body and watch the muscles in the circle light up.">
-<style>
-  :root {
-    --bg: #17191c; --panel: rgba(30,32,36,0.72); --line: rgba(255,255,255,0.10); --ink: #eef0f3; --secondary: #a3a8b0;
-    --ember: #ff5a1f; --amber: #ffa25c; --pale: #f1cfb4;
-    color-scheme: dark;
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; background: radial-gradient(ellipse at 50% 35%, #24272c 0%, var(--bg) 70%); color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif; overflow: hidden; }
-  canvas { display: block; touch-action: none; }
-  button, input { font: inherit; color: inherit; }
-  .glass { background: var(--panel); backdrop-filter: blur(20px) saturate(140%); -webkit-backdrop-filter: blur(20px) saturate(140%);
-    border: 1px solid var(--line); box-shadow: 0 12px 34px rgba(0,0,0,0.35); }
-  header { position: fixed; top: calc(env(safe-area-inset-top) + 12px); left: 16px; right: 16px; display: flex; align-items: center; gap: 10px; z-index: 3; }
-  .brand { flex: 1; min-width: 0; }
-  .brand h1 { margin: 0; font: 400 28px/1 "New York", "Iowan Old Style", Georgia, serif; }
-  .brand small { font: 500 10px/1.6 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 1.8px; color: var(--secondary); }
-  .seg { display: flex; padding: 4px; border-radius: 22px; }
-  .seg[hidden] { display: none; }
-  .seg button { height: 34px; padding: 0 14px; border-radius: 17px; border: 0; background: transparent; font-size: 14px; font-weight: 600; cursor: pointer; }
-  .seg button[aria-pressed="true"] { background: var(--ink); color: #111317; }
-  #bodies button { font-weight: 500; }
-  #side { position: fixed; left: 16px; top: calc(env(safe-area-inset-top) + 72px); bottom: 16px; width: min(300px, calc(100vw - 32px));
-    border-radius: 20px; padding: 14px; z-index: 2; display: flex; flex-direction: column; gap: 10px; }
-  #side input { width: 100%; height: 40px; border-radius: 20px; border: 1px solid var(--line); background: rgba(0,0,0,0.25); padding: 0 14px; font-size: 15px; }
-  #side input:focus { outline: 2px solid var(--ember); }
-  #list { flex: 1; overflow: auto; display: flex; flex-direction: column; gap: 2px; }
-  #list button { text-align: left; border: 0; background: none; padding: 9px 10px; border-radius: 10px; cursor: pointer; font-size: 14px; }
-  #list button small { display: block; color: var(--secondary); font-size: 12px; }
-  #list button:hover, #list button:focus-visible { background: rgba(255,255,255,0.07); outline: none; }
-  #list button[aria-pressed="true"] { background: rgba(255,90,31,0.18); }
-  #list button i.sw { float: left; width: 12px; height: 12px; border-radius: 6px; margin: 4px 9px 0 0; box-shadow: 0 0 0 1px rgba(0,0,0,.35); }
-  #chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  #chips button { height: 30px; padding: 0 12px; border-radius: 15px; border: 1px solid var(--line); background: rgba(255,255,255,0.04); font-size: 13px; cursor: pointer; }
-  #chips button[aria-pressed="true"] { background: var(--ember); border-color: var(--ember); color: #111317; font-weight: 600; }
-  #card { position: fixed; right: 16px; bottom: 16px; width: min(320px, calc(100vw - 32px)); border-radius: 20px; padding: 16px; z-index: 2; display: none; }
-  #card h2 { margin: 0 0 4px; font: 400 22px/1.15 "New York", Georgia, serif; }
-  #card p.anat { margin: 0 0 6px; font-size: 11.5px; color: var(--secondary); }
-  #card p.does { margin: 0 0 6px; font-size: 14px; color: inherit; }
-  #card p.fib { margin: 0 0 6px; font-size: 12.5px; line-height: 1.4; color: var(--secondary); }
-  #card p.fib b { color: inherit; font-weight: 600; margin-right: 4px; }
-  #card p { margin: 6px 0 0; color: var(--secondary); font-size: 14px; line-height: 1.45; }
-  #card .exs { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; }
-  #card .exs button { all: unset; cursor: pointer; padding: 6px 10px; border-radius: 10px; font-size: 14px; background: rgba(127,127,127,.12); }
-  #card .exs button small { float: right; color: var(--secondary); font-size: 11px; margin-left: 8px; }
-  #card .exs button:hover, #card .exs button:focus-visible { background: rgba(255,90,31,.16); }
-  #card .legend { display: flex; gap: 12px; margin-top: 10px; font-size: 12px; color: var(--secondary); flex-wrap: wrap; }
-  #card { max-height: calc(100vh - 32px); overflow: auto; }
-  #card details.research { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; font-size: 13px; }
-  #card details.research summary { cursor: pointer; font-weight: 600; font-size: 14px; }
-  #card details.research summary span, #card h4 span { float: right; font: 500 10px/1.8 ui-monospace, Menlo, monospace; color: var(--secondary); letter-spacing: 1px; }
-  #card h4 { margin: 14px 0 6px; font: 500 10px/1.4 ui-monospace, Menlo, monospace; letter-spacing: 1.6px; text-transform: uppercase; color: var(--secondary); }
-  #card ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
-  #card ul.rom li span { float: right; font-family: ui-monospace, Menlo, monospace; }
-  #card ul.tk li, #card ul.st li { line-height: 1.4; }
-  #card cite { display: block; font: normal 10.5px/1.5 ui-monospace, Menlo, monospace; color: var(--amber); }
-  #card table { width: 100%; border-collapse: collapse; }
-  #card table th { text-align: left; font-weight: 400; font-size: 12px; padding: 3px 6px 3px 0; color: var(--ink); }
-  #card table.grid tr:first-child th { font-size: 11px; font-weight: 600; color: var(--secondary); }
-  #card table td { padding: 3px 0; }
-  #card table.grid td { width: 22%; padding-right: 4px; }
-  #card table.grid td.na { color: var(--secondary); text-align: center; }
-  #card i.lv { display: inline-block; height: 9px; border-radius: 5px; vertical-align: middle; }
-  #card i.lv.m { background: var(--ember); }
-  #card i.lv.e { border: 1.2px solid var(--ember); }
-  #card p.key i.lv { width: 14px; margin: 0 4px 0 8px; }
-  #card p.key { font-size: 11px; }
-  #card table.bars td:nth-child(2) { width: 50%; background: linear-gradient(rgba(127,127,127,.15), rgba(127,127,127,.15)) center / 100% 9px no-repeat; }
-  #card table.bars td:nth-child(2) i { display: block; height: 9px; border-radius: 5px; background: var(--ember); }
-  #card table.bars td:last-child { text-align: right; font: 11px ui-monospace, Menlo, monospace; padding-left: 6px; }
-  #card .stick { margin-top: 12px; padding: 8px 10px; border-radius: 12px; background: rgba(255,90,31,.10); }
-  #card .stick h4 { margin-top: 0; }
-  #card .stick p { margin-top: 4px; font-size: 13px; }
-  #card a { color: var(--amber); }
-  #card .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 5px; margin-right: 6px; vertical-align: -1px; background: var(--c); }
-  /* explore: the circle in the middle (the rest of the view a little darker) and the legend of what is in it */
-  #lens { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
-  #lens i { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); border-radius: 50%;
-    border: 1.5px solid rgba(255,255,255,0.55); box-shadow: 0 0 0 1px rgba(0,0,0,0.25), inset 0 0 0 1px rgba(0,0,0,0.18); }
-  body.explore #side { display: none; }
-  #legend { position: fixed; left: 16px; top: calc(env(safe-area-inset-top) + 72px); width: min(290px, calc(100vw - 32px));
-    max-height: calc(100vh - 100px); overflow: auto; border-radius: 20px; padding: 14px 12px 10px; z-index: 2; }
-  #legend .head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 4px; }
-  #legend h3 { margin: 0; font: 500 10px/1.4 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 1.6px; text-transform: uppercase; color: var(--secondary); }
-  #legend .head button { height: 26px; padding: 0 10px; border-radius: 13px; border: 1px solid var(--line); background: rgba(255,255,255,0.05); font-size: 12px; cursor: pointer; }
-  #legend .hint { margin: 6px 4px 10px; font-size: 12.5px; line-height: 1.4; color: var(--secondary); }
-  #lg { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
-  #lg li { animation: lgIn .25s ease-out; }
-  @keyframes lgIn { from { opacity: 0; transform: translateX(-6px); } }
-  #lg button { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 22px 1fr; column-gap: 10px; padding: 7px 6px; border-radius: 10px; cursor: pointer; }
-  #lg button:hover, #lg button:focus-visible { background: rgba(255,255,255,0.07); }
-  #lg i.sw { grid-row: span 2; width: 22px; height: 22px; border-radius: 6px; margin-top: 1px; box-shadow: 0 0 0 1px rgba(0,0,0,0.4); }
-  #lg b { font-size: 14px; font-weight: 600; }
-  #lg small { font-size: 12px; line-height: 1.35; color: var(--secondary); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  #lg li.none { padding: 6px 6px; font-size: 13px; color: var(--secondary); }
-  #status { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); font: 500 11px/1 ui-monospace, Menlo, monospace; letter-spacing: 2px; color: var(--secondary); }
-  @media (max-width: 720px) {
-    #side { top: auto; bottom: 0; left: 0; width: 100%; height: 38vh; border-radius: 20px 20px 0 0; }
-    #card { bottom: calc(38vh + 12px); max-height: calc(62vh - 90px); }
-    .brand h1 { font-size: 22px; }
-    header { flex-wrap: wrap; gap: 8px; }
-    .brand { flex-basis: 100%; }
-    .seg button { height: 32px; padding: 0 11px; font-size: 13px; }
-    #bodies { order: 3; }
-    #legend { top: auto; bottom: 0; left: 0; width: 100%; max-height: 30vh; border-radius: 20px 20px 0 0; padding-bottom: calc(env(safe-area-inset-bottom) + 8px); }
-    #legend .hint { margin-bottom: 6px; }
-    #lg { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4px; }
-    #lg small { display: none; }
-    #lg i.sw { grid-row: auto; width: 18px; height: 18px; }
-    #lg button { grid-template-columns: 18px 1fr; align-items: center; }
-    /* explore on a phone: a tapped muscle's card opens over the legend, and walking on closes it */
-    body.explore #card { left: 0; right: 0; bottom: 0; width: 100%; max-height: 34vh; border-radius: 20px 20px 0 0; z-index: 4;
-      padding-bottom: calc(env(safe-area-inset-bottom) + 12px); }
-  }
-</style>
+<title>BodyX · Body atlas</title>
+<meta name="description" content="An atlas of the body's muscles: tap one to see its fibres, what it does and which exercises train it. Pick an exercise to see the muscles it works and how you move, on a body that gives off its own light.">
+<meta name="theme-color" content="#07080b">
+<link rel="stylesheet" href="./clay.css">
 </head>
 <body>
 <header>
-  <div class="brand"><h1>Clay athlete</h1><small id="count">BODYX · LOADING</small></div>
-  <div id="bodies" class="glass seg" role="group" aria-label="Body" hidden>
-    <button data-body="studio" aria-pressed="true">Muscular</button>
-    <button data-body="fit" aria-pressed="false" hidden>Fit</button>
-    <button data-body="woman" aria-pressed="false" hidden>Fit woman</button>
-    <button data-body="anatomical" aria-pressed="false">Anatomical</button>
-  </div>
-  <div id="modes" class="glass seg" role="group" aria-label="Mode">
+  <div class="brand"><b>BodyX</b><small id="count">Loading the body</small></div>
+  <nav id="modes" class="seg" aria-label="Views">
     <button id="m-muscles" aria-pressed="true">Muscles</button>
     <button id="m-exercises" aria-pressed="false">Exercises</button>
     <button id="m-map" aria-pressed="false" hidden>Map</button>
     <button id="m-explore" aria-pressed="false" hidden>Explore</button>
-  </div>
+  </nav>
+  <label id="bodies" class="pick" hidden><span class="sr">Body</span>
+    <select id="body">
+      <option value="studio">Muscular</option>
+      <option value="fit">Fit</option>
+      <option value="woman">Fit woman</option>
+      <option value="anatomical">Anatomical</option>
+    </select>
+  </label>
 </header>
-<aside id="side" class="glass">
+<aside id="side" class="panel">
+  <button id="grip" aria-expanded="false" aria-controls="list"><span class="sr">Show the list</span></button>
   <input id="q" type="search" placeholder="Search muscles" autocomplete="off" aria-label="Search">
   <div id="chips" role="group" aria-label="Muscle groups"></div>
-  <div id="list" role="list"></div>
+  <div id="list"></div>
 </aside>
 <div id="lens" hidden><i id="ring"></i></div>
-<aside id="legend" class="glass" hidden>
-  <div class="head"><h3>In the circle</h3><button id="recentre">Back to the middle</button></div>
-  <p class="hint">Drag to walk round the body and move up and down it. Muscles light up as they pass through the circle; tap one to read about it.</p>
+<aside id="legend" class="panel" hidden>
+  <div class="head"><h3>In the circle</h3><button id="recentre" class="pill">Back to the middle</button></div>
+  <p class="hint">Drag to walk round the body and move up and down it. Muscles light up as they pass through the circle. Tap one to read about it.</p>
   <ul id="lg" aria-live="polite"></ul>
 </aside>
-<section id="card" class="glass" aria-live="polite"></section>
-<div id="status">LOADING</div>
+<section id="card" class="panel" aria-live="polite" hidden></section>
+<button id="turn" class="round" title="See the other side" aria-label="See the other side">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12c0-2.6 3.6-4.7 8-4.7s8 2.1 8 4.7-3.6 4.7-8 4.7c-.9 0-1.7-.1-2.5-.2"/><path d="M12.2 13.2 9.2 16.5l3 3.3"/></svg>
+</button>
+<div id="status" role="status"><i></i><span>Loading the body</span></div>
 <script type="importmap">
 { "imports": { "three": "./vendor/three/three.module.min.js",
                "three/addons/": "./vendor/three/" } }

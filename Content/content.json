@@ -1937,7 +1937,13 @@
       "text": "From bent with the bar on your chest to straight",
       "studies": [
        "schutz-2022"
-      ]
+      ],
+      "dial": "elbow",
+      "swing": [
+       80.0,
+       0.0
+      ],
+      "measured": true
      },
      {
       "joint": "Shoulders",
@@ -1945,6 +1951,7 @@
       "studies": []
      }
     ],
+    "rep": "positions",
     "phases": [
      {
       "id": "bottom",
@@ -2449,7 +2456,9 @@
      "text": "It gets hardest a short way above your chest, about one or two hand-widths up, where the bar slows down. Your main muscles are still working near their limit there.",
      "studies": [
       "van-den-tillaar-2013"
-     ]
+     ],
+     "phase": "mid",
+     "measured": true
     },
     "findings": [
      {
@@ -2595,7 +2604,13 @@
       "text": "From bent to straight",
       "studies": [
        "schutz-2022"
-      ]
+      ],
+      "dial": "elbow",
+      "swing": [
+       84.0,
+       0.0
+      ],
+      "measured": true
      },
      {
       "joint": "Shoulders",
@@ -2603,6 +2618,7 @@
       "studies": []
      }
     ],
+    "rep": "positions",
     "phases": [
      {
       "id": "bottom",
@@ -3031,6 +3047,7 @@
       "studies": []
      }
     ],
+    "rep": "directions",
     "phases": [
      {
       "id": "lowering",
@@ -3368,6 +3385,7 @@
       ]
      }
     ],
+    "rep": "directions",
     "phases": [
      {
       "id": "close",
@@ -3606,6 +3624,7 @@
       "studies": []
      }
     ],
+    "rep": "directions",
     "phases": [
      {
       "id": "raise",
@@ -3860,6 +3879,7 @@
       "studies": []
      }
     ],
+    "rep": "positions",
     "phases": [
      {
       "id": "top",
@@ -4319,37 +4339,68 @@
       "text": "Arms swing back behind your body, about three-quarters as far as they can go",
       "studies": [
        "mckenzie-2022b"
-      ]
+      ],
+      "dial": "shoulder",
+      "swing": [
+       -3.0,
+       -68.0
+      ],
+      "measured": true
      },
      {
       "joint": "Elbows",
       "text": "From straight to bent a bit past a right angle",
       "studies": [
        "mckenzie-2022b"
-      ]
+      ],
+      "dial": "elbow",
+      "swing": [
+       18.0,
+       115.0
+      ],
+      "measured": true
      },
      {
       "joint": "Shoulders",
       "text": "Elbows drift slightly out to the sides on the way down",
       "studies": [
        "mckenzie-2022b"
-      ]
+      ],
+      "dial": "side",
+      "swing": [
+       12.0,
+       31.0
+      ],
+      "measured": true
      },
      {
       "joint": "Upper body",
       "text": "Leans forward a little more as you go down",
       "studies": [
        "mckenzie-2022b"
-      ]
+      ],
+      "dial": "lean",
+      "swing": [
+       18.0,
+       37.0
+      ],
+      "measured": true
      },
      {
       "joint": "Shoulders",
       "text": "Upper arms turn slightly outward near the bottom",
       "studies": [
        "mckenzie-2022b"
-      ]
+      ],
+      "dial": "turn",
+      "swing": [
+       -42.0,
+       9.0
+      ],
+      "measured": true
      }
     ],
+    "rep": "positions",
     "phases": [
      {
       "id": "top",
@@ -4866,6 +4917,7 @@
       "studies": []
      }
     ],
+    "rep": "directions",
     "phases": [
      {
       "id": "lowering",
@@ -5173,12 +5225,24 @@
      {
       "joint": "Shoulders",
       "text": "From the bar at your collarbone to arms straight overhead",
-      "studies": []
+      "studies": [],
+      "dial": "shoulder",
+      "swing": [
+       30.0,
+       170.0
+      ],
+      "measured": false
      },
      {
       "joint": "Elbows",
       "text": "From bent to fully straight",
-      "studies": []
+      "studies": [],
+      "dial": "elbow",
+      "swing": [
+       100.0,
+       0.0
+      ],
+      "measured": false
      },
      {
       "joint": "Shoulder blades",
@@ -5188,6 +5252,7 @@
       ]
      }
     ],
+    "rep": "positions",
     "phases": [
      {
       "id": "bottom",
@@ -5628,7 +5693,9 @@
      "text": "It gets hardest around forehead height, roughly halfway up, where the bar slows down most. It is not hardest at the top.",
      "studies": [
       "hernandez-belmonte-2021"
-     ]
+     ],
+     "phase": "mid",
+     "measured": true
     },
     "findings": [
      {
@@ -5765,6 +5832,7 @@
       "studies": []
      }
     ],
+    "rep": "directions",
     "phases": [
      {
       "id": "lowering",
@@ -6139,6 +6207,7 @@
       "studies": []
      }
     ],
+    "rep": "directions",
     "phases": [
      {
       "id": "press",
@@ -6383,6 +6452,7 @@
       "studies": []
      }
     ],
+    "rep": "positions",
     "phases": [
      {
       "id": "bottom",
@@ -6665,9 +6735,16 @@
      {
       "joint": "Shoulders",
       "text": "Arms lift out to the side from your hips to shoulder height",
-      "studies": []
+      "studies": [],
+      "dial": "side",
+      "swing": [
+       0.0,
+       90.0
+      ],
+      "measured": false
      }
     ],
+    "rep": "positions",
     "phases": [
      {
       "id": "bottom",
@@ -7032,7 +7109,9 @@
      "text": "It gets hardest near shoulder height, where the dumbbell is furthest out from your shoulder.",
      "studies": [
       "alpert-2000"
-     ]
+     ],
+     "phase": "top",
+     "measured": true
     },
     "findings": [
      {
@@ -7144,6 +7223,7 @@
       "studies": []
      }
     ],
+    "rep": "positions",
     "phases": [
      {
       "id": "bottom",
@@ -7292,7 +7372,9 @@
     ],
     "hardest": {
      "text": "Probably hardest near shoulder height, where your straight arm puts the weight furthest from your shoulder. No study has measured this.",
-     "studies": []
+     "studies": [],
+     "phase": "top",
+     "measured": false
     },
     "findings": [
      {
@@ -7381,6 +7463,7 @@
       "studies": []
      }
     ],
+    "rep": "directions",
     "phases": [
      {
       "id": "lowering",
@@ -7689,6 +7772,7 @@
       "studies": []
      }
     ],
+    "rep": "directions",
     "phases": [
      {
       "id": "open",
@@ -7982,6 +8066,7 @@
       "studies": []
      }
     ],
+    "rep": "positions",
     "phases": [
      {
       "id": "start",
@@ -8287,6 +8372,7 @@
       "studies": []
      }
     ],
+    "rep": "positions",
     "phases": [
      {
       "id": "start",
@@ -8678,7 +8764,13 @@
       "text": "From straight to well bent",
       "studies": [
        "youdas-2010"
-      ]
+      ],
+      "dial": "elbow",
+      "swing": [
+       0.0,
+       93.0
+      ],
+      "measured": true
      },
      {
       "joint": "Shoulders",
@@ -8686,6 +8778,7 @@
       "studies": []
      }
     ],
+    "rep": "positions",
     "phases": [
      {
       "id": "bottom",
@@ -9301,9 +9394,16 @@
       "text": "From straight while hanging to fully bent at the top, a little more than in a pull-up",
       "studies": [
        "youdas-2010"
-      ]
+      ],
+      "dial": "elbow",
+      "swing": [
+       0.0,
+       101.0
+      ],
+      "measured": true
      }
     ],
+    "rep": "positions",
     "phases": [
      {
       "id": "bottom",
@@ -9798,6 +9898,7 @@
       "studies": []
      }
     ],
+    "rep": "positions",
     "phases": [
      {
       "id": "bottom",
@@ -10315,6 +10416,7 @@
       "studies": []
      }
     ],
+    "rep": "directions",
     "phases": [
      {
       "id": "pull",
@@ -10632,9 +10734,16 @@
      {
       "joint": "Elbows",
       "text": "From straight to bent",
-      "studies": []
+      "studies": [],
+      "dial": "elbow",
+      "swing": [
+       0.0,
+       100.0
+      ],
+      "measured": false
      }
     ],
+    "rep": "positions",
     "phases": [
      {
       "id": "bottom",
@@ -11094,6 +11203,7 @@
       "studies": []
      }
     ],
+    "rep": "directions",
     "phases": [
      {
       "id": "pull",
@@ -11418,6 +11528,7 @@
       "studies": []
      }
     ],
+    "rep": "positions",
     "phases": [
      {
       "id": "bottom",
@@ -11884,6 +11995,7 @@
       "studies": []
      }
     ],
+    "rep": "directions",
     "phases": [
      {
       "id": "pull",
@@ -12176,6 +12288,7 @@
       "studies": []
      }
     ],
+    "rep": "directions",
     "phases": [
      {
       "id": "up",
@@ -12372,6 +12485,7 @@
       "studies": []
      }
     ],
+    "rep": "positions",
     "phases": [
      {
       "id": "lift",
@@ -12614,6 +12728,7 @@
       "studies": []
      }
     ],
+    "rep": "positions",
     "phases": [
      {
       "id": "bottom",
@@ -12840,9 +12955,16 @@
      {
       "joint": "Elbows",
       "text": "From straight to fully bent",
-      "studies": []
+      "studies": [],
+      "dial": "elbow",
+      "swing": [
+       0.0,
+       140.0
+      ],
+      "measured": false
      }
     ],
+    "rep": "positions",
     "phases": [
      {
       "id": "bottom",
@@ -13067,7 +13189,9 @@
      "text": "It gets hardest around halfway, when your forearms are level with the floor and the bar is furthest from your elbows. Your arms are also weakest near the bottom.",
      "studies": [
       "chen-2026"
-     ]
+     ],
+     "phase": "mid",
+     "measured": true
     },
     "findings": [
      {
@@ -13176,6 +13300,7 @@
       "studies": []
      }
     ],
+    "rep": "positions",
     "phases": [
      {
       "id": "bottom",
@@ -13318,7 +13443,9 @@
      "text": "Probably hardest around halfway, when your forearm is level with the floor and the weight is furthest from your elbow.",
      "studies": [
       "chen-2026"
-     ]
+     ],
+     "phase": "mid",
+     "measured": false
     },
     "findings": [
      {
@@ -13409,9 +13536,16 @@
       "text": "From almost straight to fully bent",
       "studies": [
        "pedrosa-2023"
-      ]
+      ],
+      "dial": "elbow",
+      "swing": [
+       0.0,
+       135.0
+      ],
+      "measured": true
      }
     ],
+    "rep": "positions",
     "phases": [
      {
       "id": "bottom",
@@ -13528,7 +13662,9 @@
      "text": "It is hardest near the bottom, when your arms are almost straight, because the pad puts the weight furthest from your elbows there.",
      "studies": [
       "zabaleta-korta-2023"
-     ]
+     ],
+     "phase": "bottom",
+     "measured": true
     },
     "findings": [
      {
@@ -13627,9 +13763,16 @@
      {
       "joint": "Elbows",
       "text": "From straight to fully bent",
-      "studies": []
+      "studies": [],
+      "dial": "elbow",
+      "swing": [
+       0.0,
+       140.0
+      ],
+      "measured": false
      }
     ],
+    "rep": "positions",
     "phases": [
      {
       "id": "bottom",
@@ -13814,7 +13957,9 @@
      "text": "Probably hardest around halfway, when your forearm is level with the floor and the weight is furthest from your elbow.",
      "studies": [
       "chen-2026"
-     ]
+     ],
+     "phase": "mid",
+     "measured": false
     },
     "findings": [
      {
@@ -13906,9 +14051,16 @@
       "text": "From bent at a right angle to fully straight",
       "studies": [
        "maeo-2023"
-      ]
+      ],
+      "dial": "elbow",
+      "swing": [
+       90.0,
+       0.0
+      ],
+      "measured": true
      }
     ],
+    "rep": "positions",
     "phases": [
      {
       "id": "top",
@@ -14126,7 +14278,13 @@
       "text": "From bent at a right angle to fully straight",
       "studies": [
        "maeo-2023"
-      ]
+      ],
+      "dial": "elbow",
+      "swing": [
+       90.0,
+       0.0
+      ],
+      "measured": true
      },
      {
       "joint": "Shoulders",
@@ -14134,6 +14292,7 @@
       "studies": []
      }
     ],
+    "rep": "positions",
     "phases": [
      {
       "id": "bottom",
@@ -14356,6 +14515,7 @@
       "studies": []
      }
     ],
+    "rep": "positions",
     "phases": [
      {
       "id": "bottom",
@@ -14714,7 +14874,9 @@
      "text": "It gets hardest a short way up from your chest, as in a normal bench press. Your triceps work harder there than with a wide grip.",
      "studies": [
       "larsen-2020"
-     ]
+     ],
+     "phase": "sticking",
+     "measured": true
     },
     "findings": [
      {
@@ -14810,6 +14972,7 @@
       "studies": []
      }
     ],
+    "rep": "positions",
     "phases": [
      {
       "id": "bottom",
@@ -14922,7 +15085,9 @@
     ],
     "hardest": {
      "text": "Probably hardest at the bottom, where your forearms are nearly level and the bar is furthest from your elbows. No study has measured this.",
-     "studies": []
+     "studies": [],
+     "phase": "bottom",
+     "measured": false
     },
     "findings": [
      {
@@ -14987,6 +15152,7 @@
       "studies": []
      }
     ],
+    "rep": "positions",
     "phases": [
      {
       "id": "bottom",
@@ -15137,6 +15303,7 @@
       "studies": []
      }
     ],
+    "rep": "positions",
     "phases": [
      {
       "id": "bottom",
@@ -15331,6 +15498,7 @@
     "confidence": "low",
     "summary": "Walking with a heavy weight in each hand. It works your grip and upper back, while your trunk and hips keep you upright and steady.",
     "rom": [],
+    "rep": "hold",
     "phases": [
      {
       "id": "carry",
@@ -15575,6 +15743,7 @@
       "studies": []
      }
     ],
+    "rep": "positions",
     "phases": [
      {
       "id": "palm_down",
@@ -15889,6 +16058,7 @@
     "confidence": "low",
     "summary": "Pinching two smooth weight plates together between flat fingers and thumb and holding them at your side. It trains your thumb and finger squeeze.",
     "rom": [],
+    "rep": "hold",
     "phases": [
      {
       "id": "hold",
@@ -16074,6 +16244,7 @@
       "studies": []
      }
     ],
+    "rep": "directions",
     "phases": [
      {
       "id": "open",
@@ -16252,6 +16423,7 @@
       "studies": []
      }
     ],
+    "rep": "directions",
     "phases": [
      {
       "id": "spread",
@@ -16404,6 +16576,7 @@
       ]
      }
     ],
+    "rep": "directions",
     "phases": [
      {
       "id": "close",
@@ -16638,6 +16811,7 @@
       "studies": []
      }
     ],
+    "rep": "directions",
     "phases": [
      {
       "id": "curl",
@@ -16856,6 +17030,7 @@
       "studies": []
      }
     ],
+    "rep": "directions",
     "phases": [
      {
       "id": "raise",
@@ -17196,6 +17371,7 @@
     "confidence": "moderate",
     "summary": "Holding your body in a straight line on your forearms and toes. It works your abs and the front of your shoulders; you should feel your stomach muscles.",
     "rom": [],
+    "rep": "hold",
     "phases": [
      {
       "id": "hold",
@@ -17378,6 +17554,7 @@
     "confidence": "high",
     "summary": "Holding your body in a straight line on one forearm and the side of your feet. It works the sides of your waist; you should feel the side facing the floor.",
     "rom": [],
+    "rep": "hold",
     "phases": [
      {
       "id": "hold",
@@ -17654,6 +17831,7 @@
       "studies": []
      }
     ],
+    "rep": "directions",
     "phases": [
      {
       "id": "press",
@@ -17884,6 +18062,7 @@
       "studies": []
      }
     ],
+    "rep": "directions",
     "phases": [
      {
       "id": "out",
@@ -18229,6 +18408,7 @@
       "studies": []
      }
     ],
+    "rep": "directions",
     "phases": [
      {
       "id": "reach",
@@ -18516,23 +18696,42 @@
       "text": "From straight to deeply bent and back",
       "studies": [
        "larsen-2021"
-      ]
+      ],
+      "dial": "knee",
+      "swing": [
+       125.0,
+       0.0
+      ],
+      "measured": true
      },
      {
       "joint": "Hips",
       "text": "From standing tall to folded at the bottom",
       "studies": [
        "larsen-2021"
-      ]
+      ],
+      "dial": "hip",
+      "swing": [
+       112.0,
+       0.0
+      ],
+      "measured": true
      },
      {
       "joint": "Ankles",
       "text": "Shins tip forward as you go down, then return upright",
       "studies": [
        "larsen-2021"
-      ]
+      ],
+      "dial": "ankle",
+      "swing": [
+       15.0,
+       -3.0
+      ],
+      "measured": true
      }
     ],
+    "rep": "positions",
     "phases": [
      {
       "id": "bottom",
@@ -19021,7 +19220,9 @@
      "text": "It gets hardest a little way up from the bottom, as you lean forward and your hips start taking over from your knees.",
      "studies": [
       "larsen-2021"
-     ]
+     ],
+     "phase": "mid",
+     "measured": true
     },
     "findings": [
      {
@@ -19158,6 +19359,7 @@
       "studies": []
      }
     ],
+    "rep": "directions",
     "phases": [
      {
       "id": "descent",
@@ -19477,9 +19679,16 @@
      {
       "joint": "Knees",
       "text": "From deeply bent to nearly straight",
-      "studies": []
+      "studies": [],
+      "dial": "knee",
+      "swing": [
+       90.0,
+       0.0
+      ],
+      "measured": false
      }
     ],
+    "rep": "positions",
     "phases": [
      {
       "id": "bottom",
@@ -19754,7 +19963,9 @@
      "text": "It is hardest at the bottom, when your knees are most bent.",
      "studies": [
       "escamilla-1998"
-     ]
+     ],
+     "phase": "bottom",
+     "measured": true
     },
     "findings": [
      {
@@ -19878,6 +20089,7 @@
       "studies": []
      }
     ],
+    "rep": "positions",
     "phases": [
      {
       "id": "bottom",
@@ -20304,16 +20516,29 @@
       "text": "From straight to bent a little past a right angle",
       "studies": [
        "song-2023"
-      ]
+      ],
+      "dial": "knee",
+      "swing": [
+       0.0,
+       96.0
+      ],
+      "measured": true
      },
      {
       "joint": "Front hip",
       "text": "Bends to about a right angle as you sink",
       "studies": [
        "song-2023"
-      ]
+      ],
+      "dial": "hip",
+      "swing": [
+       0.0,
+       98.0
+      ],
+      "measured": true
      }
     ],
+    "rep": "directions",
     "phases": [
      {
       "id": "descent",
@@ -20701,6 +20926,7 @@
       "studies": []
      }
     ],
+    "rep": "directions",
     "phases": [
      {
       "id": "drive",
@@ -20983,9 +21209,16 @@
       "text": "From well bent to almost straight",
       "studies": [
        "pedrosa-2022"
-      ]
+      ],
+      "dial": "knee",
+      "swing": [
+       100.0,
+       30.0
+      ],
+      "measured": true
      }
     ],
+    "rep": "positions",
     "phases": [
      {
       "id": "bent",
@@ -21190,16 +21423,29 @@
       "text": "From standing to folded forward and back",
       "studies": [
        "lee-2018"
-      ]
+      ],
+      "dial": "lean",
+      "swing": [
+       80.0,
+       0.0
+      ],
+      "measured": true
      },
      {
       "joint": "Knees",
       "text": "Slightly bent the whole time",
       "studies": [
        "lee-2018"
-      ]
+      ],
+      "dial": "knee",
+      "swing": [
+       34.0,
+       0.0
+      ],
+      "measured": true
      }
     ],
+    "rep": "positions",
     "phases": [
      {
       "id": "bottom",
@@ -21506,7 +21752,9 @@
     ],
     "hardest": {
      "text": "No study has measured this. It is probably hardest at the bottom, where your body leans furthest forward.",
-     "studies": []
+     "studies": [],
+     "phase": "bottom",
+     "measured": false
     },
     "findings": [
      {
@@ -21649,23 +21897,42 @@
       "text": "From folded over the bar to standing tall",
       "studies": [
        "hanen-2025"
-      ]
+      ],
+      "dial": "lean",
+      "swing": [
+       88.0,
+       0.0
+      ],
+      "measured": true
      },
      {
       "joint": "Knees",
       "text": "From bent to straight",
       "studies": [
        "hanen-2025"
-      ]
+      ],
+      "dial": "knee",
+      "swing": [
+       53.0,
+       0.0
+      ],
+      "measured": true
      },
      {
       "joint": "Ankles",
       "text": "Shins move from tipped forward to upright",
       "studies": [
        "hanen-2025"
-      ]
+      ],
+      "dial": "ankle",
+      "swing": [
+       13.0,
+       0.0
+      ],
+      "measured": true
      }
     ],
+    "rep": "positions",
     "phases": [
      {
       "id": "bottom",
@@ -22172,7 +22439,9 @@
      "text": "It usually gets hardest around knee height, where your hips have to finish the lift on their own.",
      "studies": [
       "kompf-2017"
-     ]
+     ],
+     "phase": "mid",
+     "measured": true
     },
     "findings": [
      {
@@ -22274,6 +22543,7 @@
       "studies": []
      }
     ],
+    "rep": "directions",
     "phases": [
      {
       "id": "descent",
@@ -22512,6 +22782,7 @@
       "studies": []
      }
     ],
+    "rep": "positions",
     "phases": [
      {
       "id": "bottom",
@@ -22901,6 +23172,7 @@
       "studies": []
      }
     ],
+    "rep": "directions",
     "phases": [
      {
       "id": "backswing",
@@ -23133,16 +23405,29 @@
       "text": "From straight to fully bent",
       "studies": [
        "mitsuya-2026"
-      ]
+      ],
+      "dial": "knee",
+      "swing": [
+       0.0,
+       130.0
+      ],
+      "measured": true
      },
      {
       "joint": "Hips",
       "text": "Stay bent because you are sitting, which stretches the hamstrings",
       "studies": [
        "mitsuya-2026"
-      ]
+      ],
+      "dial": "hip",
+      "swing": [
+       80.0,
+       80.0
+      ],
+      "measured": true
      }
     ],
+    "rep": "positions",
     "phases": [
      {
       "id": "extended",
@@ -23382,9 +23667,16 @@
       "text": "From straight to fully bent, heels near your buttocks",
       "studies": [
        "mitsuya-2026"
-      ]
+      ],
+      "dial": "knee",
+      "swing": [
+       0.0,
+       130.0
+      ],
+      "measured": true
      }
     ],
+    "rep": "positions",
     "phases": [
      {
       "id": "extended",
@@ -23627,9 +23919,16 @@
      {
       "joint": "Knees",
       "text": "From bent at a right angle while kneeling towards straight as you lower",
-      "studies": []
+      "studies": [],
+      "dial": "knee",
+      "swing": [
+       90.0,
+       0.0
+      ],
+      "measured": false
      }
     ],
+    "rep": "positions",
     "phases": [
      {
       "id": "top",
@@ -23871,6 +24170,7 @@
       "studies": []
      }
     ],
+    "rep": "directions",
     "phases": [
      {
       "id": "lift",
@@ -24086,6 +24386,7 @@
       "studies": []
      }
     ],
+    "rep": "directions",
     "phases": [
      {
       "id": "squeeze",
@@ -24215,9 +24516,16 @@
       "text": "From heels dropped below the step to high on your toes",
       "studies": [
        "kassiano-2023"
-      ]
+      ],
+      "dial": "ankle",
+      "swing": [
+       25.0,
+       -25.0
+      ],
+      "measured": true
      }
     ],
+    "rep": "positions",
     "phases": [
      {
       "id": "bottom",
@@ -24443,7 +24751,13 @@
       "text": "Stay bent at a right angle throughout",
       "studies": [
        "kinoshita-2023"
-      ]
+      ],
+      "dial": "knee",
+      "swing": [
+       90.0,
+       90.0
+      ],
+      "measured": true
      },
      {
       "joint": "Ankles",
@@ -24451,6 +24765,7 @@
       "studies": []
      }
     ],
+    "rep": "positions",
     "phases": [
      {
       "id": "bottom",
@@ -24628,6 +24943,7 @@
       "studies": []
      }
     ],
+    "rep": "directions",
     "phases": [
      {
       "id": "lift",
@@ -24758,6 +25074,7 @@
       "studies": []
      }
     ],
+    "rep": "directions",
     "phases": [
      {
       "id": "curl",
@@ -24913,6 +25230,7 @@
       "studies": []
      }
     ],
+    "rep": "directions",
     "phases": [
      {
       "id": "lift",
@@ -25156,6 +25474,7 @@
       "studies": []
      }
     ],
+    "rep": "directions",
     "phases": [
      {
       "id": "raise",
@@ -25471,6 +25790,7 @@
       "studies": []
      }
     ],
+    "rep": "directions",
     "phases": [
      {
       "id": "lift",
@@ -25805,6 +26125,7 @@
       "studies": []
      }
     ],
+    "rep": "directions",
     "phases": [
      {
       "id": "open",
@@ -26092,6 +26413,7 @@
       "studies": []
      }
     ],
+    "rep": "directions",
     "phases": [
      {
       "id": "step",
@@ -26339,6 +26661,7 @@
       "studies": []
      }
     ],
+    "rep": "directions",
     "phases": [
      {
       "id": "lift",
@@ -26609,6 +26932,7 @@
       "studies": []
      }
     ],
+    "rep": "directions",
     "phases": [
      {
       "id": "drop",
@@ -26822,6 +27146,7 @@
       "studies": []
      }
     ],
+    "rep": "directions",
     "phases": [
      {
       "id": "hinge",
@@ -27135,6 +27460,7 @@
       "studies": []
      }
     ],
+    "rep": "directions",
     "phases": [
      {
       "id": "down",
@@ -27451,6 +27777,7 @@
       "studies": []
      }
     ],
+    "rep": "directions",
     "phases": [
      {
       "id": "turn",
@@ -27677,9 +28004,16 @@
      {
       "joint": "Hips",
       "text": "From legs flat on the floor to pointing straight up",
-      "studies": []
+      "studies": [],
+      "dial": "hip",
+      "swing": [
+       0.0,
+       90.0
+      ],
+      "measured": false
      }
     ],
+    "rep": "positions",
     "phases": [
      {
       "id": "low",
@@ -27951,6 +28285,7 @@
       "studies": []
      }
     ],
+    "rep": "directions",
     "phases": [
      {
       "id": "lift",
@@ -28202,6 +28537,7 @@
       "studies": []
      }
     ],
+    "rep": "directions",
     "phases": [
      {
       "id": "lift",
@@ -28396,6 +28732,7 @@
       "studies": []
      }
     ],
+    "rep": "directions",
     "phases": [
      {
       "id": "pull",
@@ -28558,6 +28895,7 @@
       "studies": []
      }
     ],
+    "rep": "directions",
     "phases": [
      {
       "id": "sweep",
@@ -28712,6 +29050,7 @@
       "studies": []
      }
     ],
+    "rep": "directions",
     "phases": [
      {
       "id": "turn",
@@ -28829,6 +29168,7 @@
       "studies": []
      }
     ],
+    "rep": "hold",
     "phases": [
      {
       "id": "hold",
@@ -28979,6 +29319,7 @@
       "studies": []
      }
     ],
+    "rep": "directions",
     "phases": [
      {
       "id": "spread",
@@ -29176,6 +29517,7 @@
       "studies": []
      }
     ],
+    "rep": "directions",
     "phases": [
      {
       "id": "curl",
@@ -29326,6 +29668,7 @@
     "confidence": "high",
     "summary": "Squeezing and lifting the muscles at the base of your pelvis, as if stopping wind and urine, then letting go fully. It trains the muscles that support your bladder and bowel.",
     "rom": [],
+    "rep": "directions",
     "phases": [
      {
       "id": "squeeze",
@@ -29529,6 +29872,7 @@
       "studies": []
      }
     ],
+    "rep": "positions",
     "phases": [
      {
       "id": "push",
@@ -29730,6 +30074,7 @@
       "studies": []
      }
     ],
+    "rep": "hold",
     "phases": [
      {
       "id": "punch",
@@ -29884,6 +30229,7 @@
       "studies": []
      }
     ],
+    "rep": "positions",
     "phases": [
      {
       "id": "reach",
@@ -30173,6 +30519,7 @@
       ]
      }
     ],
+    "rep": "hold",
     "phases": [
      {
       "id": "hold",
@@ -30331,6 +30678,7 @@
       "studies": []
      }
     ],
+    "rep": "directions",
     "phases": [
      {
       "id": "squeeze",
@@ -30479,6 +30827,7 @@
     "confidence": "moderate",
     "summary": "Breathing in hard through a hand-held trainer that resists your breath, then breathing out slowly. It trains your main breathing muscle under the lungs.",
     "rom": [],
+    "rep": "directions",
     "phases": [
      {
       "id": "inhale",
@@ -30642,6 +30991,7 @@
     "confidence": "low",
     "summary": "Breathing in fully, then blowing out hard through a hand-held trainer that resists your breath. It works your stomach muscles and the muscles between your ribs that push air out.",
     "rom": [],
+    "rep": "directions",
     "phases": [
      {
       "id": "exhale",

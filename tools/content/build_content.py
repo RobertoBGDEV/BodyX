@@ -922,6 +922,53 @@ def plain_level(v):
                 unit=NAMES['units'].get(v['unit'], v['unit']) if v.get('unit') else None)
 
 
+# How a rep's phases sit in time, for the movement graphics (web/rep.js, BodyXCore/Rep.swift): 'positions' are places
+# along the way (bottom, middle, top), 'directions' are the way out and the way back (lift, lower), 'hold' stays put.
+REP_POSITIONS = {'bottom', 'mid', 'top', 'sticking', 'start', 'end', 'extended', 'curled', 'bent', 'straight', 'low', 'high',
+                 'palm_down', 'palm_up', 'hold', 'plus'}
+
+
+def rep_kind(phases):
+    if len(phases) < 2:
+        return 'hold'
+    return 'positions' if any(p['id'] in REP_POSITIONS for p in phases) else 'directions'
+
+
+# The phase where the lift is hardest, read from each file's sticking point ("where"). 'guess' marks the ones whose
+# own text says no study has measured it (or gives a study of another lift).
+HARDEST_PHASE = {
+    'back-squat': ('mid', 'study'), 'barbell-bench-press': ('mid', 'study'), 'barbell-curl': ('mid', 'study'),
+    'close-grip-bench-press': ('sticking', 'study'), 'deadlift': ('mid', 'study'), 'dumbbell-lateral-raise': ('top', 'study'),
+    'front-raise': ('top', 'guess'), 'hammer-curl': ('mid', 'guess'), 'incline-dumbbell-curl': ('mid', 'guess'),
+    'leg-press': ('bottom', 'study'), 'overhead-press': ('mid', 'study'), 'preacher-curl': ('bottom', 'study'),
+    'romanian-deadlift': ('bottom', 'guess'), 'skull-crusher': ('bottom', 'guess'),
+}
+# the little moving figure of a joint's range (web/rep.js DIALS, BodyXCore/Rep.swift): which part swings, and the two
+# ends of the swing in degrees from its rest position (0: a straight elbow, knee or hip, the arm hanging, the foot flat,
+# the body upright, the forearm pointing forward). Positive bends the joint, raises the arm forward or out to the side,
+# leans the body forward, lifts the toes, turns the arm out. The amount of movement is the same as in the study.
+def rom_swing(d, r):
+    j, m, a, b = r['joint'].lower(), r['motion'].lower(), r['from_deg'], r['to_deg']
+    if 'shoulder' in j:
+        if 'rotation' in m:
+            return 'turn', [a, b]
+        if 'abduction' in m:
+            return 'side', [a, b]
+        return 'shoulder', [-a, -b] if m.startswith('extension') else [a, b]          # extension: behind the body
+    if 'ankle' in j:
+        if a > 60:                                       # an angle between the shin and the foot (90: foot flat)
+            return 'ankle', [a - 90, b - 90]
+        return 'ankle', [-a, -b] if 'to plantarflexion' in m else [a, b]              # given as toes-down degrees
+    if 'trunk' in j:
+        return 'lean', [a, b]
+    if 'hip' in j:                                       # a hinge folds the body over still legs
+        return 'lean' if d['exercise_id'] in ('deadlift', 'romanian-deadlift') else 'hip', [a, b]
+    for k in ('knee', 'elbow'):
+        if k in j:
+            return k, [a, b]
+    return None
+
+
 def plain_research(d, muscles, sp, takeaways):
     """The app's view of one research file: everyday names and text from its "plain" block (tools/content/research
     README: written for someone who has never been in a gym), the measured levels and the study ids."""
@@ -936,11 +983,19 @@ def plain_research(d, muscles, sp, takeaways):
         deg = ' (%d° to %d°)' % (r['from_deg'], r['to_deg']) if r.get('from_deg') is not None and r.get('to_deg') is not None else ''
         rom.append(dict(joint=(q or {}).get('joint') or r['joint'][:1].upper() + r['joint'][1:],
                         text=(q or {}).get('text') or r['motion'] + deg, studies=ids(r.get('source'))))
+        # degrees only where the research gives both ends; measured: taken from a study, else the usual range
+        if r.get('from_deg') is not None and r.get('to_deg') is not None:
+            dial, swing = rom_swing(d, r)
+            rom[-1].update(dial=dial, swing=[round(float(x), 1) for x in swing], measured=r.get('evidence') == 'measured')
     hardest = None
     if pl.get('hardest'):
         hardest = dict(text=pl['hardest']['text'], studies=pl['hardest'].get('studies') or (sp or {}).get('studies') or [])
     elif sp:
         hardest = dict(text='%s. %s' % (sp['where'].rstrip('.'), sp['why']), studies=sp['studies'])
+    if hardest:
+        phase, how = HARDEST_PHASE[d['exercise_id']]      # a new sticking point needs a line in the table above
+        assert phase in [p['id'] for p in d['phases']], d['exercise_id']
+        hardest.update(phase=phase, measured=how == 'study')
     findings = [dict(text=f['text'], studies=f.get('studies') or []) for f in pl.get('findings') or []] or takeaways
     tips = [dict(change=t['change'], effect=t['effect'], studies=t.get('studies') or []) for t in pl.get('tips') or []]
     if not pl.get('tips'):
@@ -948,7 +1003,7 @@ def plain_research(d, muscles, sp, takeaways):
                 for v in d.get('variations') or []]
     return app_text(dict(
         confidence=d.get('confidence') or 'low', summary=pl.get('summary'),
-        rom=rom,
+        rom=rom, rep=rep_kind(d['phases']),
         phases=[dict(id=p['id'], name=PHASE_PLAIN.get(n, n)) for p in d['phases'] for n in [(pl.get('phases') or {}).get(p['id']) or p['label']]],
         muscles=[dict(name=NAMES['research'].get(m['name'].lower()) or tname.get(m['target'], m['name']), anatomical=m['name'],
                       target=m['target'], role=m['role'], phases=[plain_level(x) for x in m['phases']],
