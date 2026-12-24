@@ -1,0 +1,48 @@
+// Enough of the Metal standard library, on top of GLM, to compile App/Sculpture/Pearl.metal with clang and run it on
+// the processor (main.cpp). half is float here, so rounding differs slightly from a phone's.
+#pragma once
+#define GLM_FORCE_SWIZZLE
+#include <glm/glm.hpp>
+#include <algorithm>
+#include <cmath>
+#include <vector>
+#define constant static const
+#define thread
+#define M_PI_F 3.14159265358979323846f
+
+namespace metal {
+typedef unsigned int uint;
+typedef glm::vec2 float2; typedef glm::vec3 float3; typedef glm::vec4 float4; typedef glm::uvec2 uint2;
+typedef float half; typedef glm::vec3 half3; typedef glm::vec4 half4;
+using glm::normalize; using glm::dot; using glm::cross; using glm::fract; using glm::mix; using glm::smoothstep; using glm::step;
+using glm::clamp; using glm::length; using glm::pow; using glm::max; using glm::min; using glm::floor; using glm::abs; using glm::sin; using glm::cos;
+inline float saturate(float x) { return std::min(1.0f, std::max(0.0f, x)); }
+
+// fwidth: the shader runs for the pixel to the right, the pixel below, and then the pixel itself (main.cpp); the n-th
+// call of the last run subtracts what the n-th calls of the first two saw
+struct Quad { int pass = 2, n = 0; std::vector<float> seen[2]; };
+inline Quad &quad() { static thread_local Quad q; return q; }
+inline float fwidth(float x) {
+    Quad &q = quad();
+    if (q.pass < 2) { q.seen[q.pass].push_back(x); return 0.0f; }
+    int i = q.n++;
+    return std::fabs(q.seen[0][i] - x) + std::fabs(q.seen[1][i] - x);
+}
+
+enum class coord { normalized }; enum class address { clamp_to_edge }; enum class filter { linear };
+enum class access { read, write, sample };
+struct sampler { constexpr sampler(coord, address, filter) {} };
+struct Image { int w = 0, h = 0; std::vector<glm::vec4> px; Image() {} Image(int w, int h) : w(w), h(h), px(size_t(w) * h) {} };
+template <typename T, access A> struct texture2d {
+    Image *im;
+    uint get_width() const { return im->w; }
+    uint get_height() const { return im->h; }
+    half4 read(uint2 p) const { return im->px[size_t(p.y) * im->w + p.x]; }
+    void write(half4 c, uint2 p) const { im->px[size_t(p.y) * im->w + p.x] = c; }
+    half4 sample(sampler, float2 at) const {
+        float x = at.x * im->w - 0.5f, y = at.y * im->h - 0.5f; int x0 = int(std::floor(x)), y0 = int(std::floor(y));
+        auto g = [&](int i, int j) { return im->px[size_t(std::clamp(j, 0, im->h - 1)) * im->w + std::clamp(i, 0, im->w - 1)]; };
+        return glm::mix(glm::mix(g(x0, y0), g(x0 + 1, y0), x - x0), glm::mix(g(x0, y0 + 1), g(x0 + 1, y0 + 1), x - x0), y - y0);
+    }
+};
+}

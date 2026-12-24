@@ -216,6 +216,17 @@ public struct ActivationLevel: Codable, Hashable, Sendable {
         default: return nil
         }
     }
+    /// The same in a word or two, for the end of a row: "hard", "a little" …
+    public var short: String? {
+        switch level {
+        case "minimal": return "barely"
+        case "low": return "a little"
+        case "moderate": return "medium"
+        case "high": return "hard"
+        default: return nil
+        }
+    }
+    public static let percent = "% of max effort"
     /// "33" (whole numbers above 10).
     public var valueLabel: String? {
         guard let value else { return nil }
@@ -235,11 +246,16 @@ public struct ResearchMuscle: Codable, Hashable, Sendable {
     public func level(in phase: String) -> ActivationLevel? { phases.first { $0.phase == phase } }
 }
 
-/// How far a joint moves, in words ("From the collarbone to arms straight overhead").
+/// How far a joint moves, in words ("From the collarbone to arms straight overhead"), and in degrees when a study
+/// or the usual range gives them: `dial` is the little figure to draw (Rep.swift) and `swing` where the joint is at
+/// the start and at the end of the movement; `measured` says the degrees come from a study.
 public struct RangeOfMotion: Codable, Hashable, Sendable {
     public var joint: String
     public var text: String
     public var studies: [String]
+    public var dial: JointDial? = nil
+    public var swing: [Double]? = nil
+    public var measured: Bool? = nil
 }
 
 public struct ResearchPhase: Codable, Identifiable, Hashable, Sendable {
@@ -247,10 +263,12 @@ public struct ResearchPhase: Codable, Identifiable, Hashable, Sendable {
     public var name: String
 }
 
-/// A sentence with the studies behind it: the hardest part of the rep, a finding.
+/// A sentence with the studies behind it: the hardest part of the rep (with the phase it is in), a finding.
 public struct ResearchNote: Codable, Hashable, Sendable {
     public var text: String
     public var studies: [String]
+    public var phase: String? = nil
+    public var measured: Bool? = nil
 }
 
 /// Something you can change and what it does ("Wider grip": "Your triceps do a little less.").
@@ -266,6 +284,8 @@ public struct ExerciseResearch: Codable, Hashable, Sendable {
     public var summary: String?
     public var rom: [RangeOfMotion]
     public var phases: [ResearchPhase]
+    /// how the phases run through a rep: places along the way, the way out and back, or a hold
+    public var rep: RepKind? = nil
     public var muscles: [ResearchMuscle]
     public var hardest: ResearchNote?
     public var findings: [ResearchNote]
@@ -292,7 +312,7 @@ public struct ExerciseResearch: Codable, Hashable, Sendable {
         }
         var count: [String: Int] = [:]
         for (_, o) in rows { count[o.unit!, default: 0] += 1 }
-        let preferred = "% of max effort"
+        let preferred = ActivationLevel.percent
         let unit = count.keys.max { a, b in            // most rows; on a tie "% of max effort", then by name
             let ka = (count[a]!, a == preferred ? 1 : 0), kb = (count[b]!, b == preferred ? 1 : 0)
             return ka != kb ? ka < kb : a > b
@@ -323,6 +343,14 @@ public struct ContentBundle: Codable, Sendable {
     public var exercises: [Exercise]
     public var labs: [ExerciseLab]
     public var studies: [Study]
+}
+
+/// An exercise that trains a muscle: as what, and how hard it makes it work when a study or an estimate says.
+public struct ExerciseHit: Identifiable, Hashable, Sendable {
+    public var exercise: Exercise
+    public var role: MuscleRole
+    public var level: ActivationLevel?
+    public var id: String { exercise.id }
 }
 
 /// Read-only access to all training content with the lookups the screens need.
@@ -389,6 +417,30 @@ public final class ContentLibrary: @unchecked Sendable {
             if (a.0.lab != nil) != (b.0.lab != nil) { return a.0.lab != nil }
             return a.0.name < b.0.name
         }.map { (exercise: $0.0, role: $0.1) }
+    }
+
+    /// The exercises that train a muscle of the sculpture: main ones first, then the harder work. Studies sometimes have
+    /// their own row for this very muscle (`name`); it beats a row for the whole target. The same list as the web's.
+    public func hits(forBases bases: Set<String>, named name: String) -> [ExerciseHit] {
+        func plain(_ b: String) -> String { b.trimmingCharacters(in: CharacterSet(charactersIn: "()")) }
+        let wanted = Set(bases.map(plain))
+        return hits(forTargets: Set(bundle.targets.filter { $0.bases.contains { wanted.contains(plain($0)) } }.map(\.id)), named: name)
+    }
+
+    public func hits(forTargets ids: Set<String>, named name: String? = nil) -> [ExerciseHit] {
+        var out: [ExerciseHit] = []
+        for e in bundle.exercises {
+            guard let role = e.muscles.filter({ ids.contains($0.target) }).map(\.role).min() else { continue }
+            let rows = (e.research?.muscles ?? []).filter { ids.contains($0.target) && $0.overall?.strength != nil }
+            let row = rows.first { $0.name.lowercased() == name?.lowercased() }
+                ?? rows.max { ($0.overall?.strength ?? 0) < ($1.overall?.strength ?? 0) }
+            out.append(ExerciseHit(exercise: e, role: role, level: row?.overall))
+        }
+        return out.sorted {
+            if $0.role != $1.role { return $0.role < $1.role }
+            let a = $0.level?.strength ?? 0, b = $1.level?.strength ?? 0
+            return a != b ? a > b : $0.exercise.name < $1.exercise.name
+        }
     }
 
     public func exercises(forGroup group: String) -> [(exercise: Exercise, role: MuscleRole)] {

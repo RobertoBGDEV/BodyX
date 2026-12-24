@@ -41,7 +41,9 @@ final class ClayPackTests: XCTestCase {
     }
     static let cache = Cache()
 
-    func load() throws -> [Body] {
+    func load() throws -> [Body] { try Self.loadBodies() }
+
+    static func loadBodies() throws -> [Body] {
         let c = Self.cache
         c.lock.lock(); defer { c.lock.unlock() }
         if let x = c.loaded { return x }
